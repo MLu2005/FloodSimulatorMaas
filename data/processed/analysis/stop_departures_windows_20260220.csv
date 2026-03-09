@@ -1,0 +1,1336 @@
+stop_id,route_short_name,departures,window,stop_name,stop_lat,stop_lon
+3828250,1,4,AM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,5,4,AM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,57,3,AM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828306,10,8,AM_PEAK,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262
+3828313,10,8,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,30,4,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,9,2,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828314,10,8,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,30,4,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,9,2,AM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828321,10,8,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,30,4,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,9,2,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828322,10,8,AM_PEAK,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206
+3828330,10,8,AM_PEAK,"Maastricht, P+R Noord",50.871967,5.716294
+3828331,10,8,AM_PEAK,"Maastricht, P+R Noord",50.871967,5.716294
+3828339,10,9,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,30,4,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,9,2,AM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828384,1,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,10,8,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,12,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,13,2,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,15,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,2,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,3,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,4,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,5,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,6,5,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,7,4,AM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828394,10,8,AM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,3,4,AM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,7,4,AM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828400,1,4,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,10,8,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,12,4,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,13,2,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,15,5,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,2,4,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,4,4,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,5,4,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,6,8,AM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828409,10,8,AM_PEAK,"Maastricht, Tongerseplein",50.844033,5.681823
+3828410,1,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,10,8,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,12,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,13,2,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,15,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,2,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,3,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,4,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,5,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,6,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,7,4,AM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828412,10,8,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849582,5.677314
+3842276,10,4,AM_PEAK,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842276,7,4,AM_PEAK,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842278,5,4,AM_PEAK,"Maastricht, De Beente",50.831639,5.705135
+3842280,1,4,AM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,10,8,AM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,5,4,AM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,57,4,AM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842281,5,4,AM_PEAK,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447
+3842283,7,4,AM_PEAK,"Maastricht, Sibemaweg",50.846009,5.718963
+3842284,10,4,AM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842284,7,4,AM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842285,10,4,AM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842285,7,4,AM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842316,10,4,AM_PEAK,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842316,7,4,AM_PEAK,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842317,10,4,AM_PEAK,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842317,7,4,AM_PEAK,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842319,8,2,AM_PEAK,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386
+3842320,8,2,AM_PEAK,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647
+3842322,4,4,AM_PEAK,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842322,8,2,AM_PEAK,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842323,4,4,AM_PEAK,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199
+3842324,4,4,AM_PEAK,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043
+3842326,1,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,350,8,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,5,5,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,57,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842327,1,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,12,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,350,8,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,5,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,57,4,AM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842332,10,4,AM_PEAK,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842332,7,4,AM_PEAK,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842338,1,4,AM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,5,4,AM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,57,4,AM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842339,10,8,AM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,15,4,AM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,7,4,AM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842340,1,4,AM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,10,8,AM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,5,4,AM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,57,4,AM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842342,57,4,AM_PEAK,"Maastricht, Oeslingerbaan",50.831272,5.726763
+3842343,1,4,AM_PEAK,"Maastricht, Molensingel",50.831194,5.713109
+3842343,57,4,AM_PEAK,"Maastricht, Molensingel",50.831194,5.713109
+3842344,5,4,AM_PEAK,"Maastricht, Oude Maasstraat",50.826445,5.707881
+3842345,1,4,AM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,10,8,AM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,5,4,AM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,57,4,AM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842346,1,4,AM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,10,8,AM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,5,4,AM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,57,3,AM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842347,57,4,AM_PEAK,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147
+3842348,57,4,AM_PEAK,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253
+3842352,7,4,AM_PEAK,"Maastricht, Sibemaweg",50.846009,5.718835
+3842354,5,4,AM_PEAK,"Maastricht, Balsemienbeemd",50.823655,5.709111
+3842355,5,4,AM_PEAK,"Maastricht, Balsemienbeemd",50.823806,5.709481
+3842356,5,8,AM_PEAK,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445
+3842359,15,4,AM_PEAK,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594
+3842360,15,4,AM_PEAK,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651
+3842374,3,4,AM_PEAK,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787
+3842376,6,4,AM_PEAK,"Maastricht, Koning Clovisstraat",50.851548,5.718364
+3842378,3,4,AM_PEAK,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305
+3842379,3,4,AM_PEAK,"Maastricht, Miradorplein",50.865558,5.716433
+3842387,15,4,AM_PEAK,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163
+3842389,15,4,AM_PEAK,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035
+3842399,3,8,AM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842399,30,4,AM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842400,30,4,AM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842437,13,2,AM_PEAK,"Maastricht, Jekermolenweg",50.835536,5.672116
+3842438,13,2,AM_PEAK,"Maastricht, Jekermolenweg",50.835401,5.672456
+3842439,3,4,AM_PEAK,"Maastricht, Bieslanderweg",50.839999,5.677595
+3842440,1,4,AM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842440,2,4,AM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842441,1,4,AM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842441,2,4,AM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842442,13,2,AM_PEAK,"Maastricht, Nekummerweg",50.828288,5.66956
+3842443,13,2,AM_PEAK,"Maastricht, Nekummerweg",50.828108,5.669885
+3842444,13,2,AM_PEAK,"Maastricht, Jezuïetenberg",50.823315,5.666932
+3842445,13,2,AM_PEAK,"Maastricht, Jezuïetenberg",50.822793,5.667241
+3842447,1,4,AM_PEAK,"Maastricht, Fagotstraat",50.856186,5.670994
+3842447,2,4,AM_PEAK,"Maastricht, Fagotstraat",50.856186,5.670994
+3842448,1,4,AM_PEAK,"Maastricht, Fagotstraat",50.856288,5.670028
+3842448,2,4,AM_PEAK,"Maastricht, Fagotstraat",50.856288,5.670028
+3842449,1,4,AM_PEAK,"Maastricht, Gentelaan",50.856066,5.665128
+3842449,2,4,AM_PEAK,"Maastricht, Gentelaan",50.856066,5.665128
+3842450,1,4,AM_PEAK,"Maastricht, Gentelaan",50.856083,5.665298
+3842450,2,4,AM_PEAK,"Maastricht, Gentelaan",50.856083,5.665298
+3842460,1,4,AM_PEAK,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842460,2,4,AM_PEAK,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842461,1,4,AM_PEAK,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842461,2,4,AM_PEAK,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842469,2,4,AM_PEAK,"Maastricht, Vezeldonk",50.86685,5.66211
+3842472,7,4,AM_PEAK,"Maastricht, Cabergerweg",50.858208,5.678703
+3842473,7,4,AM_PEAK,"Maastricht, Peter Huijssenslaan",50.86075,5.675637
+3842474,4,4,AM_PEAK,"Maastricht, Peter Huijssenslaan",50.860616,5.675494
+3842484,13,2,AM_PEAK,"Maastricht, Gewantmakersdreef Zuid",50.844542,5.661438
+3842485,13,2,AM_PEAK,"Maastricht, Gewantmakersdreef Zuid",50.844569,5.661524
+3842486,13,2,AM_PEAK,"Maastricht, Sauterneslaan",50.839646,5.667712
+3842487,13,2,AM_PEAK,"Maastricht, Sauterneslaan",50.839682,5.667798
+3842488,1,4,AM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,12,4,AM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,350,8,AM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,5,5,AM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,57,4,AM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842489,1,4,AM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,12,4,AM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,350,8,AM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,5,4,AM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,57,4,AM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842490,3,4,AM_PEAK,"Maastricht, Calvariestraat",50.847532,5.680894
+3842490,7,4,AM_PEAK,"Maastricht, Calvariestraat",50.847532,5.680894
+3842491,3,4,AM_PEAK,"Maastricht, Cannerplein",50.843726,5.67901
+3842492,4,4,AM_PEAK,"Maastricht, Cannerplein",50.844406,5.680207
+3842493,3,4,AM_PEAK,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348
+3842495,12,4,AM_PEAK,"Maastricht, Drijversstraat",50.864054,5.687717
+3842497,3,4,AM_PEAK,"Maastricht, Helmstraat",50.850352,5.688991
+3842497,7,4,AM_PEAK,"Maastricht, Helmstraat",50.850352,5.688991
+3842498,3,4,AM_PEAK,"Maastricht, Kommel",50.84862,5.684535
+3842498,7,4,AM_PEAK,"Maastricht, Kommel",50.84862,5.684535
+3842499,1,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,10,8,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,13,2,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,15,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,2,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,5,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842501,3,4,AM_PEAK,"Maastricht, Markt",50.851383,5.69002
+3842501,4,5,AM_PEAK,"Maastricht, Markt",50.851383,5.69002
+3842502,3,4,AM_PEAK,"Maastricht, Markt",50.851553,5.690106
+3842502,7,4,AM_PEAK,"Maastricht, Markt",50.851553,5.690106
+3842503,12,8,AM_PEAK,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173
+3842504,12,4,AM_PEAK,"Maastricht, Jekerweg",50.838637,5.686359
+3842505,12,9,AM_PEAK,"Maastricht, Meutestraat",50.864757,5.69069
+3842506,3,4,AM_PEAK,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842506,4,4,AM_PEAK,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842507,12,4,AM_PEAK,"Maastricht, Parkweg",50.840401,5.696024
+3842508,12,4,AM_PEAK,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636
+3842509,7,4,AM_PEAK,"Maastricht, Ruttensingel zuid",50.844121,5.675534
+3842510,4,4,AM_PEAK,"Maastricht, Ruttensingel zuid",50.843796,5.675901
+3842511,7,4,AM_PEAK,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252
+3842512,4,4,AM_PEAK,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421
+3842513,12,4,AM_PEAK,"Maastricht, St. Lambertuslaan",50.840136,5.69422
+3842515,3,4,AM_PEAK,"Maastricht, Tongersestraat",50.845527,5.684842
+3842515,4,4,AM_PEAK,"Maastricht, Tongersestraat",50.845527,5.684842
+3842516,1,5,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,13,2,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,15,4,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,2,4,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,5,4,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,7,4,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842517,4,4,AM_PEAK,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337
+3842518,1,4,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,13,2,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,15,4,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,2,4,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,5,4,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,7,4,AM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842519,1,4,AM_PEAK,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842519,2,4,AM_PEAK,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842520,3,4,AM_PEAK,"Maastricht, Vrijthof",50.849552,5.689043
+3842520,4,4,AM_PEAK,"Maastricht, Vrijthof",50.849552,5.689043
+3842521,3,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702089
+3842523,1,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,2,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,3,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,4,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,5,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,6,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,7,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,9,4,AM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842524,1,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,12,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,15,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,2,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,4,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,5,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,6,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,7,4,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,8,2,AM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842525,13,4,AM_PEAK,"Maastricht, Station Maastricht",50.851048,5.704203
+3842525,3,4,AM_PEAK,"Maastricht, Station Maastricht",50.851048,5.704203
+3842526,12,4,AM_PEAK,"Maastricht, Station Maastricht",50.851444,5.704192
+3842526,30,7,AM_PEAK,"Maastricht, Station Maastricht",50.851444,5.704192
+3842527,15,4,AM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,57,8,AM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,8,2,AM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842528,350,15,AM_PEAK,"Maastricht, Station Maastricht",50.85112,5.704317
+3842529,10,9,AM_PEAK,"Maastricht, Prins Bisschopsingel",50.841868,5.688254
+3842530,12,4,AM_PEAK,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879
+3842531,12,4,AM_PEAK,"Maastricht, Jekerweg",50.838754,5.686289
+3842532,12,4,AM_PEAK,"Maastricht, Sint Pietersberg",50.835628,5.685644
+3842533,12,4,AM_PEAK,"Maastricht, Glacisweg",50.839681,5.689589
+3842534,12,4,AM_PEAK,"Maastricht, Glacisweg",50.839779,5.689575
+3842535,12,4,AM_PEAK,"Maastricht, St. Lambertuslaan",50.840253,5.69422
+3842536,12,4,AM_PEAK,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834
+3842537,10,8,AM_PEAK,"Maastricht, Prins Bisschopsingel",50.84176,5.688282
+3850248,1,4,AM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,15,4,AM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,5,4,AM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,57,4,AM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850249,1,4,AM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,15,4,AM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,5,4,AM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,57,3,AM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850250,350,8,AM_PEAK,"Maastricht, Akersteenweg",50.84379,5.72491
+3850251,350,8,AM_PEAK,"Maastricht, Akersteenweg",50.843897,5.725081
+3850254,15,4,AM_PEAK,"Maastricht, Baron van Hovellstraat",50.843154,5.708025
+3850255,15,4,AM_PEAK,"Maastricht, Baron van Hovellstraat",50.843406,5.708027
+3850256,2,4,AM_PEAK,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662
+3850257,2,4,AM_PEAK,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588
+3850258,15,4,AM_PEAK,"Maastricht, Bloemenweg",50.84189,5.713496
+3850259,15,4,AM_PEAK,"Maastricht, Bloemenweg",50.841421,5.714004
+3850260,2,4,AM_PEAK,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587
+3850261,2,4,AM_PEAK,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275
+3850262,2,4,AM_PEAK,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554
+3850263,2,4,AM_PEAK,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339
+3850264,2,4,AM_PEAK,"Maastricht, Drenckgaard",50.832538,5.724005
+3850265,2,4,AM_PEAK,"Maastricht, Drenckgaard",50.832754,5.724049
+3850266,15,4,AM_PEAK,"Maastricht, Endepolsdomein",50.838781,5.716257
+3850267,15,4,AM_PEAK,"Maastricht, Endepolsdomein",50.837846,5.716165
+3850268,10,8,AM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,15,4,AM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,7,4,AM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850269,1,4,AM_PEAK,"Maastricht, Langendaal",50.830694,5.724346
+3850269,2,4,AM_PEAK,"Maastricht, Langendaal",50.830694,5.724346
+3850270,1,4,AM_PEAK,"Maastricht, Langendaal",50.831074,5.723554
+3850270,57,3,AM_PEAK,"Maastricht, Langendaal",50.831074,5.723554
+3850271,1,8,AM_PEAK,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850271,2,8,AM_PEAK,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850272,5,4,AM_PEAK,"Maastricht, Kapittellaan",50.831926,5.708387
+3850273,5,4,AM_PEAK,"Maastricht, Kapittellaan",50.832071,5.708275
+3850274,5,4,AM_PEAK,"Maastricht, Termileslaan",50.826282,5.708064
+3850275,2,4,AM_PEAK,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951
+3850276,2,4,AM_PEAK,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198
+3850277,1,4,AM_PEAK,"Maastricht, Roserije",50.828114,5.724526
+3850277,2,4,AM_PEAK,"Maastricht, Roserije",50.828114,5.724526
+3850278,1,4,AM_PEAK,"Maastricht, Roserije",50.828159,5.724612
+3850278,2,4,AM_PEAK,"Maastricht, Roserije",50.828159,5.724612
+3850279,2,4,AM_PEAK,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850279,4,4,AM_PEAK,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850280,2,4,AM_PEAK,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850280,4,4,AM_PEAK,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850281,5,4,AM_PEAK,"Maastricht, Wardehofplein",50.829818,5.70701
+3850282,2,4,AM_PEAK,"Maastricht, Weerhuysgaard",50.833591,5.726724
+3850283,2,4,AM_PEAK,"Maastricht, Weerhuysgaard",50.833672,5.726667
+3850284,2,4,AM_PEAK,"Maastricht, Langendaal",50.830658,5.724616
+3850288,15,4,AM_PEAK,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334
+3850289,15,4,AM_PEAK,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795
+3850290,9,2,AM_PEAK,"Borgharen, Adam van Harenstraat",50.879174,5.687573
+3850291,9,2,AM_PEAK,"Borgharen, Adam van Harenstraat",50.879219,5.687474
+3850292,9,2,AM_PEAK,"Borgharen, Middenstraat",50.875731,5.687423
+3850293,9,2,AM_PEAK,"Borgharen, Middenstraat",50.875696,5.687267
+3850294,9,2,AM_PEAK,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177
+3850295,9,2,AM_PEAK,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535
+3850296,9,2,AM_PEAK,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489
+3850297,9,2,AM_PEAK,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404
+3850309,30,4,AM_PEAK,"Maastricht, Jeruzalemweg",50.870736,5.713032
+3850310,30,4,AM_PEAK,"Maastricht, Jeruzalemweg",50.870618,5.71367
+3850312,6,8,AM_PEAK,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387
+3850313,6,4,AM_PEAK,"Maastricht, Czaar Peterstraat",50.852331,5.717972
+3850314,9,2,AM_PEAK,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974
+3850315,9,2,AM_PEAK,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046
+3850316,6,4,AM_PEAK,"Maastricht, Gravenstraat",50.860872,5.729608
+3850317,6,4,AM_PEAK,"Maastricht, Gravenstraat",50.860711,5.729507
+3850318,3,4,AM_PEAK,"Maastricht, Kemenadeplein",50.863887,5.712813
+3850321,3,4,AM_PEAK,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514
+3850322,3,5,AM_PEAK,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784
+3850323,6,4,AM_PEAK,"Maastricht, De Geusselt",50.856313,5.718071
+3850324,6,4,AM_PEAK,"Maastricht, De Geusselt",50.856429,5.7182
+3850325,3,4,AM_PEAK,"Maastricht, Voltastraat",50.852117,5.710899
+3850326,3,4,AM_PEAK,"Maastricht, Voltastraat",50.85193,5.7105
+3850332,6,4,AM_PEAK,"Maastricht, Terblijterweg",50.854355,5.729872
+3850333,6,4,AM_PEAK,"Maastricht, Terblijterweg",50.854797,5.729194
+3850334,30,4,AM_PEAK,"Maastricht, Korvetweg",50.872231,5.708795
+3850335,30,4,AM_PEAK,"Maastricht, Korvetweg",50.872268,5.708525
+3850338,2,4,AM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,4,4,AM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,6,4,AM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,7,4,AM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,8,2,AM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850339,2,4,AM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,4,4,AM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,6,4,AM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,7,4,AM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,8,2,AM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850340,3,4,AM_PEAK,"Maastricht, Kemenadeplein",50.86256,5.711654
+3850341,3,4,AM_PEAK,"Maastricht, Old Hickoryplein",50.854676,5.708744
+3850342,3,4,AM_PEAK,"Maastricht, Old Hickoryplein",50.854597,5.708275
+3850343,6,4,AM_PEAK,"Maastricht, Geusseltbad",50.85748,5.721658
+3850345,6,4,AM_PEAK,"Maastricht, Geusseltbad",50.857534,5.721616
+3850346,3,4,AM_PEAK,"Maastricht, Meerssenerweg",50.861546,5.710979
+3850347,3,4,AM_PEAK,"Maastricht, Meerssenerweg",50.860919,5.710279
+3850350,13,2,AM_PEAK,"Maastricht, Aramislaan",50.839135,5.674254
+3850350,3,4,AM_PEAK,"Maastricht, Aramislaan",50.839135,5.674254
+3850351,13,2,AM_PEAK,"Maastricht, Aramislaan",50.83938,5.673559
+3850351,3,4,AM_PEAK,"Maastricht, Aramislaan",50.83938,5.673559
+3850352,3,4,AM_PEAK,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208
+3850359,13,2,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,15,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,4,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,5,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850360,13,2,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,15,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,5,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,7,4,AM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850371,3,4,AM_PEAK,"Maastricht, Medoclaan/Campagne",50.839161,5.66761
+3850372,3,4,AM_PEAK,"Maastricht, Medoclaan/Campagne",50.838363,5.666654
+3850373,3,4,AM_PEAK,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817
+3850374,3,4,AM_PEAK,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675
+3850377,2,5,AM_PEAK,"Maastricht, Papyrussingel",50.86415,5.663671
+3850378,2,8,AM_PEAK,"Maastricht, Pergamijndonk",50.864782,5.66643
+3850388,7,4,AM_PEAK,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637
+3850389,4,4,AM_PEAK,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892
+3850390,7,4,AM_PEAK,"Maastricht, Cantecleerstraat",50.858649,5.663723
+3850391,4,4,AM_PEAK,"Maastricht, Cantecleerstraat",50.858478,5.663623
+3850392,7,4,AM_PEAK,"Maastricht, Clavecymbelstraat",50.859753,5.667877
+3850393,4,4,AM_PEAK,"Maastricht, Clavecymbelstraat",50.859682,5.667876
+3850394,13,2,AM_PEAK,"Maastricht, Javastraat",50.841421,5.665948
+3850395,13,2,AM_PEAK,"Maastricht, Javastraat",50.842484,5.664975
+3850396,13,2,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,15,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,5,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,7,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850397,13,2,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,15,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,4,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,5,4,AM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850398,15,4,AM_PEAK,"Maastricht, Duitsepoort",50.845395,5.707231
+3850399,15,4,AM_PEAK,"Maastricht, Duitsepoort",50.845854,5.707121
+3850400,1,4,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,10,8,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,13,2,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,15,5,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,2,4,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,4,5,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,5,4,AM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850401,1,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,13,2,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,15,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,2,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,5,4,AM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850402,2,4,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,3,4,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,4,4,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,6,4,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,7,4,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,8,2,AM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850403,2,4,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,3,4,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,4,4,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,6,4,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,7,4,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,8,2,AM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850404,1,4,AM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,13,2,AM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,15,4,AM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,2,4,AM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,5,4,AM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850405,7,4,AM_PEAK,"Maastricht, Statensingel",50.854582,5.683551
+3850406,1,4,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,10,8,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,13,2,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,15,4,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,2,4,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,5,4,AM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850407,1,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,12,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,2,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,350,8,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,4,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,5,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,57,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,6,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,7,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,8,2,AM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850408,1,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,12,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,2,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,3,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,350,8,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,4,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,5,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,57,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,6,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,7,4,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,8,2,AM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3828250,1,6,MIDDAY,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,5,6,MIDDAY,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,57,6,MIDDAY,"Maastricht, Forum MECC",50.837101,5.712526
+3828306,10,12,MIDDAY,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262
+3828313,10,12,MIDDAY,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,30,6,MIDDAY,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,9,3,MIDDAY,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828314,10,12,MIDDAY,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,30,6,MIDDAY,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,9,3,MIDDAY,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828321,10,12,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,30,6,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,9,3,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828322,10,12,MIDDAY,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206
+3828330,10,12,MIDDAY,"Maastricht, P+R Noord",50.871967,5.716294
+3828331,10,12,MIDDAY,"Maastricht, P+R Noord",50.871967,5.716294
+3828339,10,13,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,30,6,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,9,3,MIDDAY,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828384,1,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,10,12,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,12,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,13,3,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,15,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,2,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,3,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,4,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,5,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,6,7,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,7,6,MIDDAY,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828394,10,12,MIDDAY,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,3,6,MIDDAY,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,7,6,MIDDAY,"Maastricht, Tongerseplein",50.845312,5.680951
+3828400,1,6,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,10,12,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,12,6,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,13,3,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,15,7,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,2,6,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,4,6,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,5,6,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,6,12,MIDDAY,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828409,10,12,MIDDAY,"Maastricht, Tongerseplein",50.844033,5.681823
+3828410,1,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,10,12,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,12,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,13,3,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,15,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,2,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,3,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,4,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,5,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,6,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,7,6,MIDDAY,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828412,10,12,MIDDAY,"Maastricht, Koningin Emmaplein",50.849582,5.677314
+3842276,10,6,MIDDAY,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842276,7,6,MIDDAY,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842278,5,6,MIDDAY,"Maastricht, De Beente",50.831639,5.705135
+3842280,1,6,MIDDAY,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,10,12,MIDDAY,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,5,6,MIDDAY,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,57,6,MIDDAY,"Maastricht, Gouvernement",50.838061,5.703504
+3842281,5,6,MIDDAY,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447
+3842283,7,6,MIDDAY,"Maastricht, Sibemaweg",50.846009,5.718963
+3842284,10,6,MIDDAY,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842284,7,6,MIDDAY,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842285,10,6,MIDDAY,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842285,7,6,MIDDAY,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842316,10,6,MIDDAY,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842316,7,6,MIDDAY,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842317,10,6,MIDDAY,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842317,7,6,MIDDAY,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842319,8,3,MIDDAY,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386
+3842320,8,3,MIDDAY,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647
+3842322,4,6,MIDDAY,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842322,8,3,MIDDAY,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842323,4,6,MIDDAY,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199
+3842324,4,6,MIDDAY,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043
+3842326,1,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,350,12,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,5,7,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,57,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842327,1,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,12,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,350,12,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,5,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,57,6,MIDDAY,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842332,10,6,MIDDAY,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842332,7,6,MIDDAY,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842338,1,6,MIDDAY,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,5,6,MIDDAY,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,57,6,MIDDAY,"Maastricht, Forum MECC",50.837029,5.712795
+3842339,10,12,MIDDAY,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,15,6,MIDDAY,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,7,6,MIDDAY,"Maastricht, Forum MECC",50.837099,5.713363
+3842340,1,6,MIDDAY,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,10,12,MIDDAY,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,5,6,MIDDAY,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,57,6,MIDDAY,"Maastricht, Gouvernement",50.837413,5.703925
+3842342,57,6,MIDDAY,"Maastricht, Oeslingerbaan",50.831272,5.726763
+3842343,1,6,MIDDAY,"Maastricht, Molensingel",50.831194,5.713109
+3842343,57,6,MIDDAY,"Maastricht, Molensingel",50.831194,5.713109
+3842344,5,6,MIDDAY,"Maastricht, Oude Maasstraat",50.826445,5.707881
+3842345,1,6,MIDDAY,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,10,12,MIDDAY,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,5,6,MIDDAY,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,57,6,MIDDAY,"Maastricht, Randwycksingel",50.837804,5.708641
+3842346,1,6,MIDDAY,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,10,12,MIDDAY,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,5,6,MIDDAY,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,57,6,MIDDAY,"Maastricht, Randwycksingel",50.837859,5.708315
+3842347,57,6,MIDDAY,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147
+3842348,57,6,MIDDAY,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253
+3842352,7,6,MIDDAY,"Maastricht, Sibemaweg",50.846009,5.718835
+3842354,5,6,MIDDAY,"Maastricht, Balsemienbeemd",50.823655,5.709111
+3842355,5,6,MIDDAY,"Maastricht, Balsemienbeemd",50.823806,5.709481
+3842356,5,12,MIDDAY,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445
+3842359,15,6,MIDDAY,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594
+3842360,15,6,MIDDAY,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651
+3842374,3,6,MIDDAY,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787
+3842376,6,6,MIDDAY,"Maastricht, Koning Clovisstraat",50.851548,5.718364
+3842378,3,6,MIDDAY,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305
+3842379,3,6,MIDDAY,"Maastricht, Miradorplein",50.865558,5.716433
+3842387,15,6,MIDDAY,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163
+3842389,15,6,MIDDAY,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035
+3842399,3,12,MIDDAY,"Maastricht, P+R Noord",50.872012,5.716337
+3842399,30,6,MIDDAY,"Maastricht, P+R Noord",50.872012,5.716337
+3842400,30,6,MIDDAY,"Maastricht, P+R Noord",50.872012,5.716337
+3842437,13,3,MIDDAY,"Maastricht, Jekermolenweg",50.835536,5.672116
+3842438,13,3,MIDDAY,"Maastricht, Jekermolenweg",50.835401,5.672456
+3842439,3,6,MIDDAY,"Maastricht, Bieslanderweg",50.839999,5.677595
+3842440,1,6,MIDDAY,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842440,2,6,MIDDAY,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842441,1,6,MIDDAY,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842441,2,6,MIDDAY,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842442,13,3,MIDDAY,"Maastricht, Nekummerweg",50.828288,5.66956
+3842443,13,3,MIDDAY,"Maastricht, Nekummerweg",50.828108,5.669885
+3842444,13,3,MIDDAY,"Maastricht, Jezuïetenberg",50.823315,5.666932
+3842445,13,3,MIDDAY,"Maastricht, Jezuïetenberg",50.822793,5.667241
+3842447,1,6,MIDDAY,"Maastricht, Fagotstraat",50.856186,5.670994
+3842447,2,6,MIDDAY,"Maastricht, Fagotstraat",50.856186,5.670994
+3842448,1,6,MIDDAY,"Maastricht, Fagotstraat",50.856288,5.670028
+3842448,2,6,MIDDAY,"Maastricht, Fagotstraat",50.856288,5.670028
+3842449,1,6,MIDDAY,"Maastricht, Gentelaan",50.856066,5.665128
+3842449,2,6,MIDDAY,"Maastricht, Gentelaan",50.856066,5.665128
+3842450,1,6,MIDDAY,"Maastricht, Gentelaan",50.856083,5.665298
+3842450,2,6,MIDDAY,"Maastricht, Gentelaan",50.856083,5.665298
+3842460,1,6,MIDDAY,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842460,2,6,MIDDAY,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842461,1,6,MIDDAY,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842461,2,6,MIDDAY,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842469,2,6,MIDDAY,"Maastricht, Vezeldonk",50.86685,5.66211
+3842472,7,6,MIDDAY,"Maastricht, Cabergerweg",50.858208,5.678703
+3842473,7,6,MIDDAY,"Maastricht, Peter Huijssenslaan",50.86075,5.675637
+3842474,4,6,MIDDAY,"Maastricht, Peter Huijssenslaan",50.860616,5.675494
+3842484,13,3,MIDDAY,"Maastricht, Gewantmakersdreef Zuid",50.844542,5.661438
+3842485,13,3,MIDDAY,"Maastricht, Gewantmakersdreef Zuid",50.844569,5.661524
+3842486,13,3,MIDDAY,"Maastricht, Sauterneslaan",50.839646,5.667712
+3842487,13,3,MIDDAY,"Maastricht, Sauterneslaan",50.839682,5.667798
+3842488,1,6,MIDDAY,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,12,6,MIDDAY,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,350,12,MIDDAY,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,5,6,MIDDAY,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,57,6,MIDDAY,"Maastricht, Centre Céramique",50.845257,5.701963
+3842489,1,6,MIDDAY,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,12,6,MIDDAY,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,350,12,MIDDAY,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,5,6,MIDDAY,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,57,6,MIDDAY,"Maastricht, Centre Céramique",50.846262,5.702538
+3842490,3,6,MIDDAY,"Maastricht, Calvariestraat",50.847532,5.680894
+3842490,7,6,MIDDAY,"Maastricht, Calvariestraat",50.847532,5.680894
+3842491,3,6,MIDDAY,"Maastricht, Cannerplein",50.843726,5.67901
+3842492,4,6,MIDDAY,"Maastricht, Cannerplein",50.844406,5.680207
+3842493,3,6,MIDDAY,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348
+3842495,12,6,MIDDAY,"Maastricht, Drijversstraat",50.864054,5.687717
+3842497,3,6,MIDDAY,"Maastricht, Helmstraat",50.850352,5.688991
+3842497,7,6,MIDDAY,"Maastricht, Helmstraat",50.850352,5.688991
+3842498,3,6,MIDDAY,"Maastricht, Kommel",50.84862,5.684535
+3842498,7,6,MIDDAY,"Maastricht, Kommel",50.84862,5.684535
+3842499,1,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,10,12,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,13,3,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,15,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,2,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,5,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842501,3,6,MIDDAY,"Maastricht, Markt",50.851383,5.69002
+3842501,4,7,MIDDAY,"Maastricht, Markt",50.851383,5.69002
+3842502,3,6,MIDDAY,"Maastricht, Markt",50.851553,5.690106
+3842502,7,6,MIDDAY,"Maastricht, Markt",50.851553,5.690106
+3842503,12,12,MIDDAY,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173
+3842504,12,6,MIDDAY,"Maastricht, Jekerweg",50.838637,5.686359
+3842505,12,13,MIDDAY,"Maastricht, Meutestraat",50.864757,5.69069
+3842506,3,6,MIDDAY,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842506,4,6,MIDDAY,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842507,12,6,MIDDAY,"Maastricht, Parkweg",50.840401,5.696024
+3842508,12,6,MIDDAY,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636
+3842509,7,6,MIDDAY,"Maastricht, Ruttensingel zuid",50.844121,5.675534
+3842510,4,6,MIDDAY,"Maastricht, Ruttensingel zuid",50.843796,5.675901
+3842511,7,6,MIDDAY,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252
+3842512,4,6,MIDDAY,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421
+3842513,12,6,MIDDAY,"Maastricht, St. Lambertuslaan",50.840136,5.69422
+3842515,3,6,MIDDAY,"Maastricht, Tongersestraat",50.845527,5.684842
+3842515,4,6,MIDDAY,"Maastricht, Tongersestraat",50.845527,5.684842
+3842516,1,7,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,13,3,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,15,6,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,2,6,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,5,6,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,7,6,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842517,4,6,MIDDAY,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337
+3842518,1,6,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,13,3,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,15,6,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,2,6,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,5,6,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,7,6,MIDDAY,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842519,1,6,MIDDAY,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842519,2,6,MIDDAY,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842520,3,6,MIDDAY,"Maastricht, Vrijthof",50.849552,5.689043
+3842520,4,6,MIDDAY,"Maastricht, Vrijthof",50.849552,5.689043
+3842521,3,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702089
+3842523,1,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,2,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,3,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,4,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,5,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,6,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,7,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,9,6,MIDDAY,"Maastricht, Station Maastricht",50.850652,5.704527
+3842524,1,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,12,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,15,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,2,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,4,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,5,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,6,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,7,6,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,8,3,MIDDAY,"Maastricht, Station Maastricht",50.85085,5.704316
+3842525,13,6,MIDDAY,"Maastricht, Station Maastricht",50.851048,5.704203
+3842525,3,6,MIDDAY,"Maastricht, Station Maastricht",50.851048,5.704203
+3842526,12,6,MIDDAY,"Maastricht, Station Maastricht",50.851444,5.704192
+3842526,30,12,MIDDAY,"Maastricht, Station Maastricht",50.851444,5.704192
+3842527,15,6,MIDDAY,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,57,12,MIDDAY,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,8,3,MIDDAY,"Maastricht, Station Maastricht",50.851273,5.704276
+3842528,350,24,MIDDAY,"Maastricht, Station Maastricht",50.85112,5.704317
+3842529,10,13,MIDDAY,"Maastricht, Prins Bisschopsingel",50.841868,5.688254
+3842530,12,6,MIDDAY,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879
+3842531,12,6,MIDDAY,"Maastricht, Jekerweg",50.838754,5.686289
+3842532,12,6,MIDDAY,"Maastricht, Sint Pietersberg",50.835628,5.685644
+3842533,12,6,MIDDAY,"Maastricht, Glacisweg",50.839681,5.689589
+3842534,12,6,MIDDAY,"Maastricht, Glacisweg",50.839779,5.689575
+3842535,12,6,MIDDAY,"Maastricht, St. Lambertuslaan",50.840253,5.69422
+3842536,12,6,MIDDAY,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834
+3842537,10,12,MIDDAY,"Maastricht, Prins Bisschopsingel",50.84176,5.688282
+3850248,1,6,MIDDAY,"Maastricht, MUMC",50.835195,5.712881
+3850248,15,6,MIDDAY,"Maastricht, MUMC",50.835195,5.712881
+3850248,5,6,MIDDAY,"Maastricht, MUMC",50.835195,5.712881
+3850248,57,6,MIDDAY,"Maastricht, MUMC",50.835195,5.712881
+3850249,1,6,MIDDAY,"Maastricht, MUMC",50.835239,5.713166
+3850249,15,6,MIDDAY,"Maastricht, MUMC",50.835239,5.713166
+3850249,5,6,MIDDAY,"Maastricht, MUMC",50.835239,5.713166
+3850249,57,6,MIDDAY,"Maastricht, MUMC",50.835239,5.713166
+3850250,350,12,MIDDAY,"Maastricht, Akersteenweg",50.84379,5.72491
+3850251,350,12,MIDDAY,"Maastricht, Akersteenweg",50.843897,5.725081
+3850254,15,6,MIDDAY,"Maastricht, Baron van Hovellstraat",50.843154,5.708025
+3850255,15,6,MIDDAY,"Maastricht, Baron van Hovellstraat",50.843406,5.708027
+3850256,2,6,MIDDAY,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662
+3850257,2,6,MIDDAY,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588
+3850258,15,6,MIDDAY,"Maastricht, Bloemenweg",50.84189,5.713496
+3850259,15,6,MIDDAY,"Maastricht, Bloemenweg",50.841421,5.714004
+3850260,2,6,MIDDAY,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587
+3850261,2,6,MIDDAY,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275
+3850262,2,6,MIDDAY,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554
+3850263,2,6,MIDDAY,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339
+3850264,2,6,MIDDAY,"Maastricht, Drenckgaard",50.832538,5.724005
+3850265,2,6,MIDDAY,"Maastricht, Drenckgaard",50.832754,5.724049
+3850266,15,6,MIDDAY,"Maastricht, Endepolsdomein",50.838781,5.716257
+3850267,15,6,MIDDAY,"Maastricht, Endepolsdomein",50.837846,5.716165
+3850268,10,12,MIDDAY,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,15,6,MIDDAY,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,7,6,MIDDAY,"Maastricht, Forum MECC",50.837009,5.713405
+3850269,1,6,MIDDAY,"Maastricht, Langendaal",50.830694,5.724346
+3850269,2,6,MIDDAY,"Maastricht, Langendaal",50.830694,5.724346
+3850270,1,6,MIDDAY,"Maastricht, Langendaal",50.831074,5.723554
+3850270,57,6,MIDDAY,"Maastricht, Langendaal",50.831074,5.723554
+3850271,1,12,MIDDAY,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850271,2,12,MIDDAY,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850272,5,6,MIDDAY,"Maastricht, Kapittellaan",50.831926,5.708387
+3850273,5,6,MIDDAY,"Maastricht, Kapittellaan",50.832071,5.708275
+3850274,5,6,MIDDAY,"Maastricht, Termileslaan",50.826282,5.708064
+3850275,2,6,MIDDAY,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951
+3850276,2,6,MIDDAY,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198
+3850277,1,6,MIDDAY,"Maastricht, Roserije",50.828114,5.724526
+3850277,2,6,MIDDAY,"Maastricht, Roserije",50.828114,5.724526
+3850278,1,6,MIDDAY,"Maastricht, Roserije",50.828159,5.724612
+3850278,2,6,MIDDAY,"Maastricht, Roserije",50.828159,5.724612
+3850279,2,6,MIDDAY,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850279,4,6,MIDDAY,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850280,2,6,MIDDAY,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850280,4,6,MIDDAY,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850281,5,6,MIDDAY,"Maastricht, Wardehofplein",50.829818,5.70701
+3850282,2,6,MIDDAY,"Maastricht, Weerhuysgaard",50.833591,5.726724
+3850283,2,6,MIDDAY,"Maastricht, Weerhuysgaard",50.833672,5.726667
+3850284,2,6,MIDDAY,"Maastricht, Langendaal",50.830658,5.724616
+3850288,15,6,MIDDAY,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334
+3850289,15,6,MIDDAY,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795
+3850290,9,3,MIDDAY,"Borgharen, Adam van Harenstraat",50.879174,5.687573
+3850291,9,2,MIDDAY,"Borgharen, Adam van Harenstraat",50.879219,5.687474
+3850292,9,3,MIDDAY,"Borgharen, Middenstraat",50.875731,5.687423
+3850293,9,2,MIDDAY,"Borgharen, Middenstraat",50.875696,5.687267
+3850294,9,3,MIDDAY,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177
+3850295,9,3,MIDDAY,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535
+3850296,9,3,MIDDAY,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489
+3850297,9,2,MIDDAY,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404
+3850309,30,6,MIDDAY,"Maastricht, Jeruzalemweg",50.870736,5.713032
+3850310,30,6,MIDDAY,"Maastricht, Jeruzalemweg",50.870618,5.71367
+3850312,6,12,MIDDAY,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387
+3850313,6,6,MIDDAY,"Maastricht, Czaar Peterstraat",50.852331,5.717972
+3850314,9,3,MIDDAY,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974
+3850315,9,3,MIDDAY,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046
+3850316,6,6,MIDDAY,"Maastricht, Gravenstraat",50.860872,5.729608
+3850317,6,6,MIDDAY,"Maastricht, Gravenstraat",50.860711,5.729507
+3850318,3,6,MIDDAY,"Maastricht, Kemenadeplein",50.863887,5.712813
+3850321,3,6,MIDDAY,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514
+3850322,3,7,MIDDAY,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784
+3850323,6,6,MIDDAY,"Maastricht, De Geusselt",50.856313,5.718071
+3850324,6,6,MIDDAY,"Maastricht, De Geusselt",50.856429,5.7182
+3850325,3,6,MIDDAY,"Maastricht, Voltastraat",50.852117,5.710899
+3850326,3,6,MIDDAY,"Maastricht, Voltastraat",50.85193,5.7105
+3850332,6,6,MIDDAY,"Maastricht, Terblijterweg",50.854355,5.729872
+3850333,6,6,MIDDAY,"Maastricht, Terblijterweg",50.854797,5.729194
+3850334,30,6,MIDDAY,"Maastricht, Korvetweg",50.872231,5.708795
+3850335,30,6,MIDDAY,"Maastricht, Korvetweg",50.872268,5.708525
+3850338,2,6,MIDDAY,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,4,6,MIDDAY,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,6,6,MIDDAY,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,7,6,MIDDAY,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,8,3,MIDDAY,"Maastricht, Scharnerweg",50.848844,5.717706
+3850339,2,6,MIDDAY,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,4,6,MIDDAY,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,6,6,MIDDAY,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,7,6,MIDDAY,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,8,3,MIDDAY,"Maastricht, Scharnerweg",50.848908,5.717521
+3850340,3,6,MIDDAY,"Maastricht, Kemenadeplein",50.86256,5.711654
+3850341,3,6,MIDDAY,"Maastricht, Old Hickoryplein",50.854676,5.708744
+3850342,3,6,MIDDAY,"Maastricht, Old Hickoryplein",50.854597,5.708275
+3850343,6,6,MIDDAY,"Maastricht, Geusseltbad",50.85748,5.721658
+3850345,6,6,MIDDAY,"Maastricht, Geusseltbad",50.857534,5.721616
+3850346,3,6,MIDDAY,"Maastricht, Meerssenerweg",50.861546,5.710979
+3850347,3,6,MIDDAY,"Maastricht, Meerssenerweg",50.860919,5.710279
+3850350,13,3,MIDDAY,"Maastricht, Aramislaan",50.839135,5.674254
+3850350,3,6,MIDDAY,"Maastricht, Aramislaan",50.839135,5.674254
+3850351,13,3,MIDDAY,"Maastricht, Aramislaan",50.83938,5.673559
+3850351,3,6,MIDDAY,"Maastricht, Aramislaan",50.83938,5.673559
+3850352,3,6,MIDDAY,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208
+3850359,13,3,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,15,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,4,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,5,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850360,13,3,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,15,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,5,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,7,6,MIDDAY,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850371,3,6,MIDDAY,"Maastricht, Medoclaan/Campagne",50.839161,5.66761
+3850372,3,6,MIDDAY,"Maastricht, Medoclaan/Campagne",50.838363,5.666654
+3850373,3,6,MIDDAY,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817
+3850374,3,6,MIDDAY,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675
+3850377,2,7,MIDDAY,"Maastricht, Papyrussingel",50.86415,5.663671
+3850378,2,12,MIDDAY,"Maastricht, Pergamijndonk",50.864782,5.66643
+3850388,7,6,MIDDAY,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637
+3850389,4,6,MIDDAY,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892
+3850390,7,6,MIDDAY,"Maastricht, Cantecleerstraat",50.858649,5.663723
+3850391,4,6,MIDDAY,"Maastricht, Cantecleerstraat",50.858478,5.663623
+3850392,7,6,MIDDAY,"Maastricht, Clavecymbelstraat",50.859753,5.667877
+3850393,4,6,MIDDAY,"Maastricht, Clavecymbelstraat",50.859682,5.667876
+3850394,13,3,MIDDAY,"Maastricht, Javastraat",50.841421,5.665948
+3850395,13,3,MIDDAY,"Maastricht, Javastraat",50.842484,5.664975
+3850396,13,3,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,15,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,5,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,7,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850397,13,3,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,15,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,4,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,5,6,MIDDAY,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850398,15,6,MIDDAY,"Maastricht, Duitsepoort",50.845395,5.707231
+3850399,15,6,MIDDAY,"Maastricht, Duitsepoort",50.845854,5.707121
+3850400,1,6,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,10,12,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,13,3,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,15,6,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,2,6,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,4,7,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850400,5,6,MIDDAY,"Maastricht, Statensingel",50.854525,5.684488
+3850401,1,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,13,3,MIDDAY,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,15,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,2,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,5,6,MIDDAY,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850402,2,6,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,3,6,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,4,6,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,6,6,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,7,6,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,8,3,MIDDAY,"Maastricht, Koningsplein",50.848064,5.71053
+3850403,2,6,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,3,6,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,4,6,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,6,6,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,7,6,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,8,3,MIDDAY,"Maastricht, Koningsplein",50.84837,5.710432
+3850404,1,6,MIDDAY,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,13,3,MIDDAY,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,15,6,MIDDAY,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,2,6,MIDDAY,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,5,6,MIDDAY,"Maastricht, St. Annalaan",50.849055,5.67237
+3850405,7,6,MIDDAY,"Maastricht, Statensingel",50.854582,5.683551
+3850406,1,6,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850406,10,12,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850406,13,3,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850406,15,6,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850406,2,6,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850406,5,6,MIDDAY,"Maastricht, Statensingel",50.854016,5.683363
+3850407,1,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,12,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,2,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,350,12,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,4,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,5,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,57,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,6,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,7,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,8,3,MIDDAY,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850408,1,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,12,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,2,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,3,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,350,12,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,4,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,5,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,57,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,6,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,7,6,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,8,3,MIDDAY,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3828250,1,4,PM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,5,4,PM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828250,57,4,PM_PEAK,"Maastricht, Forum MECC",50.837101,5.712526
+3828306,10,8,PM_PEAK,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262
+3828313,10,8,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,30,4,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828313,9,2,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.857274,5.698977
+3828314,10,8,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,30,4,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828314,9,2,PM_PEAK,"Maastricht, Franciscus Romanusweg",50.856321,5.699013
+3828321,10,8,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,30,4,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828321,9,2,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301
+3828322,10,8,PM_PEAK,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206
+3828330,10,8,PM_PEAK,"Maastricht, P+R Noord",50.871967,5.716294
+3828331,10,8,PM_PEAK,"Maastricht, P+R Noord",50.871967,5.716294
+3828339,10,9,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,30,4,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828339,9,2,PM_PEAK,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513
+3828384,1,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,10,8,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,12,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,13,2,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,15,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,2,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,3,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,4,5,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,5,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,6,5,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828384,7,4,PM_PEAK,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885
+3828394,10,8,PM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,3,4,PM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828394,7,4,PM_PEAK,"Maastricht, Tongerseplein",50.845312,5.680951
+3828400,1,4,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,10,8,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,12,4,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,13,2,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,15,5,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,2,4,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,4,4,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,5,4,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828400,6,8,PM_PEAK,"Maastricht, Boschstraat/Markt",50.852614,5.69
+3828409,10,8,PM_PEAK,"Maastricht, Tongerseplein",50.844033,5.681823
+3828410,1,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,10,8,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,12,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,13,2,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,15,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,2,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,3,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,4,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,5,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,6,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828410,7,4,PM_PEAK,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933
+3828412,10,8,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849582,5.677314
+3842276,10,4,PM_PEAK,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842276,7,4,PM_PEAK,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196
+3842278,5,4,PM_PEAK,"Maastricht, De Beente",50.831639,5.705135
+3842280,1,4,PM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,10,8,PM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,5,4,PM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842280,57,4,PM_PEAK,"Maastricht, Gouvernement",50.838061,5.703504
+3842281,5,4,PM_PEAK,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447
+3842283,7,4,PM_PEAK,"Maastricht, Sibemaweg",50.846009,5.718963
+3842284,10,4,PM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842284,7,4,PM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574
+3842285,10,4,PM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842285,7,4,PM_PEAK,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943
+3842316,10,4,PM_PEAK,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842316,7,4,PM_PEAK,"Maastricht, Nijverheidsweg",50.842413,5.719051
+3842317,10,4,PM_PEAK,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842317,7,4,PM_PEAK,"Maastricht, Nijverheidsweg",50.84235,5.719193
+3842319,8,2,PM_PEAK,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386
+3842320,8,2,PM_PEAK,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647
+3842322,4,4,PM_PEAK,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842322,8,2,PM_PEAK,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992
+3842323,4,4,PM_PEAK,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199
+3842324,4,4,PM_PEAK,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043
+3842326,1,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,350,8,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,5,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842326,57,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842783,5.702514
+3842327,1,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,12,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,350,8,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,5,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842327,57,4,PM_PEAK,"Maastricht, Bonnefantenmuseum",50.842719,5.702883
+3842332,10,4,PM_PEAK,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842332,7,4,PM_PEAK,"Maastricht, Burght/Demertstraat",50.837876,5.721517
+3842338,1,4,PM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,5,4,PM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842338,57,4,PM_PEAK,"Maastricht, Forum MECC",50.837029,5.712795
+3842339,10,8,PM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,15,4,PM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842339,7,4,PM_PEAK,"Maastricht, Forum MECC",50.837099,5.713363
+3842340,1,4,PM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,10,8,PM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,5,4,PM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842340,57,4,PM_PEAK,"Maastricht, Gouvernement",50.837413,5.703925
+3842342,57,4,PM_PEAK,"Maastricht, Oeslingerbaan",50.831272,5.726763
+3842343,1,4,PM_PEAK,"Maastricht, Molensingel",50.831194,5.713109
+3842343,57,4,PM_PEAK,"Maastricht, Molensingel",50.831194,5.713109
+3842344,5,4,PM_PEAK,"Maastricht, Oude Maasstraat",50.826445,5.707881
+3842345,1,4,PM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,10,8,PM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,5,4,PM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842345,57,4,PM_PEAK,"Maastricht, Randwycksingel",50.837804,5.708641
+3842346,1,4,PM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,10,8,PM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,5,4,PM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842346,57,4,PM_PEAK,"Maastricht, Randwycksingel",50.837859,5.708315
+3842347,57,4,PM_PEAK,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147
+3842348,57,4,PM_PEAK,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253
+3842352,7,4,PM_PEAK,"Maastricht, Sibemaweg",50.846009,5.718835
+3842354,5,4,PM_PEAK,"Maastricht, Balsemienbeemd",50.823655,5.709111
+3842355,5,4,PM_PEAK,"Maastricht, Balsemienbeemd",50.823806,5.709481
+3842356,5,8,PM_PEAK,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445
+3842359,15,4,PM_PEAK,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594
+3842360,15,4,PM_PEAK,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651
+3842374,3,4,PM_PEAK,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787
+3842376,6,4,PM_PEAK,"Maastricht, Koning Clovisstraat",50.851548,5.718364
+3842378,3,4,PM_PEAK,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305
+3842379,3,4,PM_PEAK,"Maastricht, Miradorplein",50.865558,5.716433
+3842387,15,4,PM_PEAK,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163
+3842389,15,4,PM_PEAK,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035
+3842399,3,8,PM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842399,30,4,PM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842400,30,4,PM_PEAK,"Maastricht, P+R Noord",50.872012,5.716337
+3842437,13,2,PM_PEAK,"Maastricht, Jekermolenweg",50.835536,5.672116
+3842438,13,2,PM_PEAK,"Maastricht, Jekermolenweg",50.835401,5.672456
+3842439,3,4,PM_PEAK,"Maastricht, Bieslanderweg",50.839999,5.677595
+3842440,1,4,PM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842440,2,4,PM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335
+3842441,1,4,PM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842441,2,4,PM_PEAK,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507
+3842442,13,2,PM_PEAK,"Maastricht, Nekummerweg",50.828288,5.66956
+3842443,13,2,PM_PEAK,"Maastricht, Nekummerweg",50.828108,5.669885
+3842444,13,2,PM_PEAK,"Maastricht, Jezuïetenberg",50.823315,5.666932
+3842445,13,2,PM_PEAK,"Maastricht, Jezuïetenberg",50.822793,5.667241
+3842447,1,4,PM_PEAK,"Maastricht, Fagotstraat",50.856186,5.670994
+3842447,2,4,PM_PEAK,"Maastricht, Fagotstraat",50.856186,5.670994
+3842448,1,4,PM_PEAK,"Maastricht, Fagotstraat",50.856288,5.670028
+3842448,2,4,PM_PEAK,"Maastricht, Fagotstraat",50.856288,5.670028
+3842449,1,4,PM_PEAK,"Maastricht, Gentelaan",50.856066,5.665128
+3842449,2,4,PM_PEAK,"Maastricht, Gentelaan",50.856066,5.665128
+3842450,1,4,PM_PEAK,"Maastricht, Gentelaan",50.856083,5.665298
+3842450,2,4,PM_PEAK,"Maastricht, Gentelaan",50.856083,5.665298
+3842460,1,4,PM_PEAK,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842460,2,4,PM_PEAK,"Maastricht, Malpertuisplein",50.857419,5.663034
+3842461,1,4,PM_PEAK,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842461,2,4,PM_PEAK,"Maastricht, Malpertuisplein",50.857401,5.66319
+3842469,2,4,PM_PEAK,"Maastricht, Vezeldonk",50.86685,5.66211
+3842472,7,4,PM_PEAK,"Maastricht, Cabergerweg",50.858208,5.678703
+3842473,7,4,PM_PEAK,"Maastricht, Peter Huijssenslaan",50.86075,5.675637
+3842474,4,4,PM_PEAK,"Maastricht, Peter Huijssenslaan",50.860616,5.675494
+3842484,13,2,PM_PEAK,"Maastricht, Gewantmakersdreef Zuid",50.844542,5.661438
+3842485,13,2,PM_PEAK,"Maastricht, Gewantmakersdreef Zuid",50.844569,5.661524
+3842486,13,2,PM_PEAK,"Maastricht, Sauterneslaan",50.839646,5.667712
+3842487,13,2,PM_PEAK,"Maastricht, Sauterneslaan",50.839682,5.667798
+3842488,1,4,PM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,12,4,PM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,350,8,PM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,5,3,PM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842488,57,4,PM_PEAK,"Maastricht, Centre Céramique",50.845257,5.701963
+3842489,1,4,PM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,12,4,PM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,350,8,PM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,5,4,PM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842489,57,4,PM_PEAK,"Maastricht, Centre Céramique",50.846262,5.702538
+3842490,3,4,PM_PEAK,"Maastricht, Calvariestraat",50.847532,5.680894
+3842490,7,4,PM_PEAK,"Maastricht, Calvariestraat",50.847532,5.680894
+3842491,3,4,PM_PEAK,"Maastricht, Cannerplein",50.843726,5.67901
+3842492,4,4,PM_PEAK,"Maastricht, Cannerplein",50.844406,5.680207
+3842493,3,4,PM_PEAK,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348
+3842495,12,4,PM_PEAK,"Maastricht, Drijversstraat",50.864054,5.687717
+3842497,3,4,PM_PEAK,"Maastricht, Helmstraat",50.850352,5.688991
+3842497,7,4,PM_PEAK,"Maastricht, Helmstraat",50.850352,5.688991
+3842498,3,4,PM_PEAK,"Maastricht, Kommel",50.84862,5.684535
+3842498,7,4,PM_PEAK,"Maastricht, Kommel",50.84862,5.684535
+3842499,1,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,10,8,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,13,2,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,15,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,2,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842499,5,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849562,5.678195
+3842501,3,4,PM_PEAK,"Maastricht, Markt",50.851383,5.69002
+3842501,4,4,PM_PEAK,"Maastricht, Markt",50.851383,5.69002
+3842502,3,4,PM_PEAK,"Maastricht, Markt",50.851553,5.690106
+3842502,7,4,PM_PEAK,"Maastricht, Markt",50.851553,5.690106
+3842503,12,8,PM_PEAK,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173
+3842504,12,4,PM_PEAK,"Maastricht, Jekerweg",50.838637,5.686359
+3842505,12,9,PM_PEAK,"Maastricht, Meutestraat",50.864757,5.69069
+3842506,3,4,PM_PEAK,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842506,4,4,PM_PEAK,"Maastricht, Bouillonstraat",50.846976,5.687492
+3842507,12,4,PM_PEAK,"Maastricht, Parkweg",50.840401,5.696024
+3842508,12,4,PM_PEAK,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636
+3842509,7,4,PM_PEAK,"Maastricht, Ruttensingel zuid",50.844121,5.675534
+3842510,4,4,PM_PEAK,"Maastricht, Ruttensingel zuid",50.843796,5.675901
+3842511,7,4,PM_PEAK,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252
+3842512,4,4,PM_PEAK,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421
+3842513,12,4,PM_PEAK,"Maastricht, St. Lambertuslaan",50.840136,5.69422
+3842515,3,4,PM_PEAK,"Maastricht, Tongersestraat",50.845527,5.684842
+3842515,4,4,PM_PEAK,"Maastricht, Tongersestraat",50.845527,5.684842
+3842516,1,5,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,13,2,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,15,4,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,2,4,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,5,4,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842516,7,4,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489
+3842517,4,4,PM_PEAK,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337
+3842518,1,4,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,13,2,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,15,4,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,2,4,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,5,4,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842518,7,4,PM_PEAK,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665
+3842519,1,4,PM_PEAK,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842519,2,4,PM_PEAK,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627
+3842520,3,4,PM_PEAK,"Maastricht, Vrijthof",50.849552,5.689043
+3842520,4,4,PM_PEAK,"Maastricht, Vrijthof",50.849552,5.689043
+3842521,3,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702089
+3842523,1,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,2,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,3,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,4,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,5,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,6,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,7,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842523,9,4,PM_PEAK,"Maastricht, Station Maastricht",50.850652,5.704527
+3842524,1,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,12,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,15,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,2,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,4,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,5,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,6,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,7,4,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842524,8,2,PM_PEAK,"Maastricht, Station Maastricht",50.85085,5.704316
+3842525,13,4,PM_PEAK,"Maastricht, Station Maastricht",50.851048,5.704203
+3842525,3,4,PM_PEAK,"Maastricht, Station Maastricht",50.851048,5.704203
+3842526,12,4,PM_PEAK,"Maastricht, Station Maastricht",50.851444,5.704192
+3842526,30,8,PM_PEAK,"Maastricht, Station Maastricht",50.851444,5.704192
+3842527,15,4,PM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,57,8,PM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842527,8,2,PM_PEAK,"Maastricht, Station Maastricht",50.851273,5.704276
+3842528,350,16,PM_PEAK,"Maastricht, Station Maastricht",50.85112,5.704317
+3842529,10,9,PM_PEAK,"Maastricht, Prins Bisschopsingel",50.841868,5.688254
+3842530,12,4,PM_PEAK,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879
+3842531,12,4,PM_PEAK,"Maastricht, Jekerweg",50.838754,5.686289
+3842532,12,4,PM_PEAK,"Maastricht, Sint Pietersberg",50.835628,5.685644
+3842533,12,4,PM_PEAK,"Maastricht, Glacisweg",50.839681,5.689589
+3842534,12,4,PM_PEAK,"Maastricht, Glacisweg",50.839779,5.689575
+3842535,12,4,PM_PEAK,"Maastricht, St. Lambertuslaan",50.840253,5.69422
+3842536,12,4,PM_PEAK,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834
+3842537,10,8,PM_PEAK,"Maastricht, Prins Bisschopsingel",50.84176,5.688282
+3850248,1,4,PM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,15,4,PM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,5,4,PM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850248,57,4,PM_PEAK,"Maastricht, MUMC",50.835195,5.712881
+3850249,1,4,PM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,15,4,PM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,5,4,PM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850249,57,4,PM_PEAK,"Maastricht, MUMC",50.835239,5.713166
+3850250,350,8,PM_PEAK,"Maastricht, Akersteenweg",50.84379,5.72491
+3850251,350,8,PM_PEAK,"Maastricht, Akersteenweg",50.843897,5.725081
+3850254,15,4,PM_PEAK,"Maastricht, Baron van Hovellstraat",50.843154,5.708025
+3850255,15,4,PM_PEAK,"Maastricht, Baron van Hovellstraat",50.843406,5.708027
+3850256,2,4,PM_PEAK,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662
+3850257,2,4,PM_PEAK,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588
+3850258,15,4,PM_PEAK,"Maastricht, Bloemenweg",50.84189,5.713496
+3850259,15,4,PM_PEAK,"Maastricht, Bloemenweg",50.841421,5.714004
+3850260,2,4,PM_PEAK,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587
+3850261,2,4,PM_PEAK,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275
+3850262,2,4,PM_PEAK,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554
+3850263,2,4,PM_PEAK,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339
+3850264,2,4,PM_PEAK,"Maastricht, Drenckgaard",50.832538,5.724005
+3850265,2,4,PM_PEAK,"Maastricht, Drenckgaard",50.832754,5.724049
+3850266,15,4,PM_PEAK,"Maastricht, Endepolsdomein",50.838781,5.716257
+3850267,15,4,PM_PEAK,"Maastricht, Endepolsdomein",50.837846,5.716165
+3850268,10,8,PM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,15,4,PM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850268,7,4,PM_PEAK,"Maastricht, Forum MECC",50.837009,5.713405
+3850269,1,4,PM_PEAK,"Maastricht, Langendaal",50.830694,5.724346
+3850269,2,4,PM_PEAK,"Maastricht, Langendaal",50.830694,5.724346
+3850270,1,4,PM_PEAK,"Maastricht, Langendaal",50.831074,5.723554
+3850270,57,4,PM_PEAK,"Maastricht, Langendaal",50.831074,5.723554
+3850271,1,8,PM_PEAK,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850271,2,8,PM_PEAK,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208
+3850272,5,4,PM_PEAK,"Maastricht, Kapittellaan",50.831926,5.708387
+3850273,5,4,PM_PEAK,"Maastricht, Kapittellaan",50.832071,5.708275
+3850274,5,4,PM_PEAK,"Maastricht, Termileslaan",50.826282,5.708064
+3850275,2,4,PM_PEAK,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951
+3850276,2,4,PM_PEAK,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198
+3850277,1,4,PM_PEAK,"Maastricht, Roserije",50.828114,5.724526
+3850277,2,4,PM_PEAK,"Maastricht, Roserije",50.828114,5.724526
+3850278,1,4,PM_PEAK,"Maastricht, Roserije",50.828159,5.724612
+3850278,2,4,PM_PEAK,"Maastricht, Roserije",50.828159,5.724612
+3850279,2,4,PM_PEAK,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850279,4,4,PM_PEAK,"Maastricht, Scharn Kerk",50.847853,5.72467
+3850280,2,5,PM_PEAK,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850280,4,4,PM_PEAK,"Maastricht, Scharn Kerk",50.847871,5.724812
+3850281,5,4,PM_PEAK,"Maastricht, Wardehofplein",50.829818,5.70701
+3850282,2,4,PM_PEAK,"Maastricht, Weerhuysgaard",50.833591,5.726724
+3850283,2,4,PM_PEAK,"Maastricht, Weerhuysgaard",50.833672,5.726667
+3850284,2,4,PM_PEAK,"Maastricht, Langendaal",50.830658,5.724616
+3850288,15,4,PM_PEAK,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334
+3850289,15,4,PM_PEAK,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795
+3850290,9,2,PM_PEAK,"Borgharen, Adam van Harenstraat",50.879174,5.687573
+3850291,9,2,PM_PEAK,"Borgharen, Adam van Harenstraat",50.879219,5.687474
+3850292,9,2,PM_PEAK,"Borgharen, Middenstraat",50.875731,5.687423
+3850293,9,2,PM_PEAK,"Borgharen, Middenstraat",50.875696,5.687267
+3850294,9,2,PM_PEAK,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177
+3850295,9,2,PM_PEAK,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535
+3850296,9,2,PM_PEAK,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489
+3850297,9,2,PM_PEAK,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404
+3850309,30,4,PM_PEAK,"Maastricht, Jeruzalemweg",50.870736,5.713032
+3850310,30,4,PM_PEAK,"Maastricht, Jeruzalemweg",50.870618,5.71367
+3850312,6,8,PM_PEAK,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387
+3850313,6,4,PM_PEAK,"Maastricht, Czaar Peterstraat",50.852331,5.717972
+3850314,9,2,PM_PEAK,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974
+3850315,9,2,PM_PEAK,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046
+3850316,6,4,PM_PEAK,"Maastricht, Gravenstraat",50.860872,5.729608
+3850317,6,4,PM_PEAK,"Maastricht, Gravenstraat",50.860711,5.729507
+3850318,3,4,PM_PEAK,"Maastricht, Kemenadeplein",50.863887,5.712813
+3850321,3,4,PM_PEAK,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514
+3850322,3,5,PM_PEAK,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784
+3850323,6,4,PM_PEAK,"Maastricht, De Geusselt",50.856313,5.718071
+3850324,6,4,PM_PEAK,"Maastricht, De Geusselt",50.856429,5.7182
+3850325,3,4,PM_PEAK,"Maastricht, Voltastraat",50.852117,5.710899
+3850326,3,4,PM_PEAK,"Maastricht, Voltastraat",50.85193,5.7105
+3850332,6,4,PM_PEAK,"Maastricht, Terblijterweg",50.854355,5.729872
+3850333,6,4,PM_PEAK,"Maastricht, Terblijterweg",50.854797,5.729194
+3850334,30,4,PM_PEAK,"Maastricht, Korvetweg",50.872231,5.708795
+3850335,30,4,PM_PEAK,"Maastricht, Korvetweg",50.872268,5.708525
+3850338,2,4,PM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,4,4,PM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,6,4,PM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,7,4,PM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850338,8,2,PM_PEAK,"Maastricht, Scharnerweg",50.848844,5.717706
+3850339,2,4,PM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,4,4,PM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,6,4,PM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,7,4,PM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850339,8,2,PM_PEAK,"Maastricht, Scharnerweg",50.848908,5.717521
+3850340,3,4,PM_PEAK,"Maastricht, Kemenadeplein",50.86256,5.711654
+3850341,3,4,PM_PEAK,"Maastricht, Old Hickoryplein",50.854676,5.708744
+3850342,3,4,PM_PEAK,"Maastricht, Old Hickoryplein",50.854597,5.708275
+3850343,6,4,PM_PEAK,"Maastricht, Geusseltbad",50.85748,5.721658
+3850345,6,4,PM_PEAK,"Maastricht, Geusseltbad",50.857534,5.721616
+3850346,3,4,PM_PEAK,"Maastricht, Meerssenerweg",50.861546,5.710979
+3850347,3,4,PM_PEAK,"Maastricht, Meerssenerweg",50.860919,5.710279
+3850350,13,2,PM_PEAK,"Maastricht, Aramislaan",50.839135,5.674254
+3850350,3,4,PM_PEAK,"Maastricht, Aramislaan",50.839135,5.674254
+3850351,13,2,PM_PEAK,"Maastricht, Aramislaan",50.83938,5.673559
+3850351,3,4,PM_PEAK,"Maastricht, Aramislaan",50.83938,5.673559
+3850352,3,4,PM_PEAK,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208
+3850359,13,2,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,15,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,4,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850359,5,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478
+3850360,13,2,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,15,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,5,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850360,7,4,PM_PEAK,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187
+3850371,3,4,PM_PEAK,"Maastricht, Medoclaan/Campagne",50.839161,5.66761
+3850372,3,4,PM_PEAK,"Maastricht, Medoclaan/Campagne",50.838363,5.666654
+3850373,3,4,PM_PEAK,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817
+3850374,3,4,PM_PEAK,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675
+3850377,2,5,PM_PEAK,"Maastricht, Papyrussingel",50.86415,5.663671
+3850378,2,8,PM_PEAK,"Maastricht, Pergamijndonk",50.864782,5.66643
+3850388,7,4,PM_PEAK,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637
+3850389,4,4,PM_PEAK,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892
+3850390,7,4,PM_PEAK,"Maastricht, Cantecleerstraat",50.858649,5.663723
+3850391,4,4,PM_PEAK,"Maastricht, Cantecleerstraat",50.858478,5.663623
+3850392,7,4,PM_PEAK,"Maastricht, Clavecymbelstraat",50.859753,5.667877
+3850393,4,4,PM_PEAK,"Maastricht, Clavecymbelstraat",50.859682,5.667876
+3850394,13,2,PM_PEAK,"Maastricht, Javastraat",50.841421,5.665948
+3850395,13,2,PM_PEAK,"Maastricht, Javastraat",50.842484,5.664975
+3850396,13,2,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,15,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,5,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850396,7,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575
+3850397,13,2,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,15,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,4,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850397,5,4,PM_PEAK,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847
+3850398,15,4,PM_PEAK,"Maastricht, Duitsepoort",50.845395,5.707231
+3850399,15,4,PM_PEAK,"Maastricht, Duitsepoort",50.845854,5.707121
+3850400,1,4,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,10,8,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,13,2,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,15,4,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,2,4,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,4,4,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850400,5,4,PM_PEAK,"Maastricht, Statensingel",50.854525,5.684488
+3850401,1,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,13,2,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,15,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,2,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850401,5,4,PM_PEAK,"Maastricht, Koningin Emmaplein",50.849627,5.677087
+3850402,2,4,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,3,4,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,4,4,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,6,4,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,7,4,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850402,8,2,PM_PEAK,"Maastricht, Koningsplein",50.848064,5.71053
+3850403,2,4,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,3,4,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,4,4,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,6,4,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,7,4,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850403,8,2,PM_PEAK,"Maastricht, Koningsplein",50.84837,5.710432
+3850404,1,4,PM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,13,2,PM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,15,4,PM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,2,4,PM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850404,5,4,PM_PEAK,"Maastricht, St. Annalaan",50.849055,5.67237
+3850405,7,4,PM_PEAK,"Maastricht, Statensingel",50.854582,5.683551
+3850406,1,4,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,10,8,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,13,2,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,15,4,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,2,4,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850406,5,4,PM_PEAK,"Maastricht, Statensingel",50.854016,5.683363
+3850407,1,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,12,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,2,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,350,8,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,4,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,5,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,57,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,6,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,7,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850407,8,2,PM_PEAK,"Maastricht, Wilhelminasingel",50.849139,5.702075
+3850408,1,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,12,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,2,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,3,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,350,8,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,4,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,5,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,57,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,6,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,7,4,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162
+3850408,8,2,PM_PEAK,"Maastricht, Wilhelminasingel",50.849409,5.702162

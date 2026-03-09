@@ -1,0 +1,494 @@
+trip_id,stop_id,route_id,route_short_name,route_long_name,agency_name,stop_name,stop_lat,stop_lon,nearest_node
+338891770,3842460,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Malpertuisplein",50.857419,5.663034,41986415
+338891770,3842449,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Gentelaan",50.856066,5.665128,41984314
+338891770,3842447,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Fagotstraat",50.856186,5.670994,5647993647
+338891770,3842440,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335,41980858
+338891770,3842518,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338891770,3842516,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338891770,3842499,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338891770,3850400,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338891770,3828400,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338891770,3842523,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338891770,3850407,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338891770,3842488,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Centre Céramique",50.845257,5.701963,41967896
+338891770,3842326,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,41965805
+338891770,3842340,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Gouvernement",50.837413,5.703925,10688537545
+338891770,3842345,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Randwycksingel",50.837804,5.708641,10688522272
+338891770,3842338,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Forum MECC",50.837029,5.712795,41957261
+338891770,3850248,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, MUMC",50.835195,5.712881,1993628587
+338891770,3842343,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Molensingel",50.831194,5.713109,1343312322
+338891770,3850269,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Langendaal",50.830694,5.724346,41950832
+338891770,3850277,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Roserije",50.828114,5.724526,41948013
+338891770,3850271,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208,41943217
+338891771,3850278,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Roserije",50.828159,5.724612,7928084577
+338891771,3850270,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Langendaal",50.831074,5.723554,41951412
+338891771,3850249,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, MUMC",50.835239,5.713166,1993628587
+338891771,3828250,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Forum MECC",50.837101,5.712526,41957261
+338891771,3842346,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Randwycksingel",50.837859,5.708315,10688522272
+338891771,3842280,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Gouvernement",50.838061,5.703504,10688537538
+338891771,3842327,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497
+338891771,3842489,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971
+338891771,3850408,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338891771,3842524,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338891773,3828410,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338891773,3828384,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338891773,3850406,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338891773,3850401,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+338891773,3850404,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+338891773,3842519,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627,8458079764
+338891773,3842441,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507,41981583
+338891773,3842448,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Fagotstraat",50.856288,5.670028,4621412473
+338891773,3842450,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Gentelaan",50.856083,5.665298,41984314
+338891773,3842461,146478,1,Malberg via MUMC - De Heeg,Arriva,"Maastricht, Malpertuisplein",50.857401,5.66319,41986415
+338891832,3850378,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Pergamijndonk",50.864782,5.66643,41996655
+338891832,3842469,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Vezeldonk",50.86685,5.66211,42000989
+338891832,3842460,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Malpertuisplein",50.857419,5.663034,41986415
+338891832,3842449,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Gentelaan",50.856066,5.665128,41984314
+338891832,3842447,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Fagotstraat",50.856186,5.670994,5647993647
+338891832,3842440,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335,41980858
+338891832,3842518,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338891832,3842516,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338891832,3842499,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338891832,3850400,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338891832,3828400,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338891832,3842523,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338891832,3850407,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338891832,3850402,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338891832,3850338,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+338891832,3850279,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Scharn Kerk",50.847853,5.72467,5964604498
+338891832,3850257,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588,41968071
+338891832,3850261,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275,41964902
+338891832,3850263,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339,41960944
+338891832,3850275,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951,41957054
+338891832,3850283,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Weerhuysgaard",50.833672,5.726667,1696272109
+338891832,3850264,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Drenckgaard",50.832538,5.724005,41952617
+338891832,3850269,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Langendaal",50.830694,5.724346,41950832
+338891832,3850277,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Roserije",50.828114,5.724526,41948013
+338891832,3850271,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208,41943217
+338891833,3850278,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Roserije",50.828159,5.724612,7928084577
+338891833,3850284,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Langendaal",50.830658,5.724616,41950877
+338891833,3850265,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Drenckgaard",50.832754,5.724049,41952739
+338891833,3850282,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Weerhuysgaard",50.833591,5.726724,1696272109
+338891833,3850276,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198,41957450
+338891833,3850262,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554,41960944
+338891833,3850260,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587,41964902
+338891833,3850256,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662,41968071
+338891833,3850280,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Scharn Kerk",50.847871,5.724812,5964604498
+338891833,3850339,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+338891833,3850403,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338891833,3850408,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338891833,3842524,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338891835,3828410,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338891835,3828384,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338891835,3850406,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338891835,3850401,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+338891835,3850404,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+338891835,3842519,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627,8458079764
+338891835,3842441,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507,41981583
+338891835,3842448,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Fagotstraat",50.856288,5.670028,4621412473
+338891835,3842450,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Gentelaan",50.856083,5.665298,41984314
+338891835,3842461,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Malpertuisplein",50.857401,5.66319,41986415
+338891835,3850377,146479,2,Oud Caberg via Heer - De Heeg,Arriva,"Maastricht, Papyrussingel",50.86415,5.663671,41996246
+338891861,3842399,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, P+R Noord",50.872012,5.716337,7794536417
+338891861,3842379,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Miradorplein",50.865558,5.716433,41997823
+338891861,3842374,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787,41994778
+338891861,3850340,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Kemenadeplein",50.86256,5.711654,295207842
+338891861,3850347,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Meerssenerweg",50.860919,5.710279,41990495
+338891861,3850322,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784,2612385568
+338891861,3850342,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Old Hickoryplein",50.854597,5.708275,41981730
+338891861,3850326,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Voltastraat",50.85193,5.7105,4923833092
+338891861,3850403,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338891861,3850408,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338891861,3842525,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Station Maastricht",50.851048,5.704203,41976530
+338891861,3828410,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338891861,3828384,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338891861,3842501,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Markt",50.851383,5.69002,41975773
+338891861,3842520,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Vrijthof",50.849552,5.689043,2617862431
+338891861,3842506,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Bouillonstraat",50.846976,5.687492,41970756
+338891861,3842515,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Tongersestraat",50.845527,5.684842,41968513
+338891861,3842491,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Cannerplein",50.843726,5.67901,4536356747
+338891861,3842439,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Bieslanderweg",50.839999,5.677595,41960372
+338891861,3850350,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Aramislaan",50.839135,5.674254,41959972
+338891861,3850372,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Medoclaan/Campagne",50.838363,5.666654,41958721
+338891861,3850374,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675,41957004
+338891862,3850373,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817,41957004
+338891862,3850371,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Medoclaan/Campagne",50.839161,5.66761,1431670068
+338891862,3850351,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Aramislaan",50.83938,5.673559,41960323
+338891862,3850352,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208,41961201
+338891862,3842493,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348,4536356747
+338891862,3828394,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Tongerseplein",50.845312,5.680951,602122080
+338891862,3842490,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Calvariestraat",50.847532,5.680894,41971356
+338891862,3842498,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Kommel",50.84862,5.684535,41973061
+338891862,3842497,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Helmstraat",50.850352,5.688991,2617862431
+338891862,3842502,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Markt",50.851553,5.690106,41975773
+338891862,3842523,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338891862,3842521,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702089,41972736
+338891862,3850402,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338891862,3850325,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Voltastraat",50.852117,5.710899,4923833085
+338891862,3850341,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Old Hickoryplein",50.854676,5.708744,41981730
+338891862,3850321,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514,295208244
+338891862,3850346,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Meerssenerweg",50.861546,5.710979,41992353
+338891862,3850318,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Kemenadeplein",50.863887,5.712813,571490248
+338891862,3842378,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305,5073252760
+338891971,3842401,146507,3,Wolder via Koningsplein - Nazareth/P+R Noord,Arriva,"Maastricht, Miradorplein",50.865558,5.716433,41997823
+338891978,3842523,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338891978,3850407,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338891978,3850402,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338891978,3850338,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+338891978,3850279,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Scharn Kerk",50.847853,5.72467,5964604498
+338891978,3842323,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199,31092739
+338891979,3842524,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338891979,3828410,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338891979,3828384,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338891979,3842501,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Markt",50.851383,5.69002,41975773
+338891979,3842520,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Vrijthof",50.849552,5.689043,2617862431
+338891979,3842506,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Bouillonstraat",50.846976,5.687492,41970756
+338891979,3842515,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Tongersestraat",50.845527,5.684842,41968513
+338891979,3842492,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Cannerplein",50.844406,5.680207,41967334
+338891979,3842510,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Ruttensingel zuid",50.843796,5.675901,41966671
+338891979,3842512,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421,41969188
+338891979,3842517,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337,41972460
+338891979,3850397,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,10154787059
+338891979,3850359,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,41970908
+338891980,3850391,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Cantecleerstraat",50.858478,5.663623,41987312
+338891980,3850393,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Clavecymbelstraat",50.859682,5.667876,1616971330
+338891980,3850389,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892,41991006
+338891980,3842474,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Peter Huijssenslaan",50.860616,5.675494,41991039
+338891980,3850400,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338891980,3828400,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338891981,3842322,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,41976361
+338891981,3842324,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043,31092739
+338891981,3850280,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Scharn Kerk",50.847871,5.724812,5964604498
+338891981,3850339,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+338891981,3850403,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338891981,3850408,146481,4,Pottenberg/Caberg via Scharn - Valkenburg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892045,3850360,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,41972588
+338892045,3850396,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,41974166
+338892045,3842518,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338892045,3842516,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338892045,3842499,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338892045,3850400,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338892045,3828400,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892045,3842523,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338892045,3850407,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338892045,3842488,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Centre Céramique",50.845257,5.701963,41967896
+338892045,3842326,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,41965805
+338892045,3842340,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Gouvernement",50.837413,5.703925,10688537545
+338892045,3842345,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Randwycksingel",50.837804,5.708641,10688522272
+338892045,3842338,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Forum MECC",50.837029,5.712795,41957261
+338892045,3850248,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, MUMC",50.835195,5.712881,1993628587
+338892045,3850273,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Kapittellaan",50.832071,5.708275,41952091
+338892045,3842278,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, De Beente",50.831639,5.705135,41951617
+338892045,3842281,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447,41949640
+338892045,3842344,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Oude Maasstraat",50.826445,5.707881,298842092
+338892045,3842354,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Balsemienbeemd",50.823655,5.709111,41943189
+338892045,3842356,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445,41942211
+338892046,3842355,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Balsemienbeemd",50.823806,5.709481,41943522
+338892046,3850274,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Termileslaan",50.826282,5.708064,298842092
+338892046,3850281,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Wardehofplein",50.829818,5.70701,41949841
+338892046,3850272,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Kapittellaan",50.831926,5.708387,41952091
+338892046,3850249,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, MUMC",50.835239,5.713166,1993628587
+338892046,3828250,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Forum MECC",50.837101,5.712526,41957261
+338892046,3842346,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Randwycksingel",50.837859,5.708315,10688522272
+338892046,3842280,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Gouvernement",50.838061,5.703504,10688537538
+338892046,3842327,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497
+338892046,3842489,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971
+338892046,3850408,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892046,3842524,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892048,3828410,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892048,3828384,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892048,3850406,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338892048,3850401,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+338892048,3850404,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+338892048,3850397,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,10154787059
+338892048,3850359,146482,5,Daalhof via MUMC - Heugem,Arriva,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,41970908
+338892121,3828400,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892121,3842523,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338892121,3850407,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338892121,3850402,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338892121,3850338,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+338892121,3850313,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Czaar Peterstraat",50.852331,5.717972,2285674907
+338892121,3850312,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387,41983294
+338892121,3850323,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, De Geusselt",50.856313,5.718071,41984201
+338892121,3850343,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Geusseltbad",50.85748,5.721658,41986265
+338892121,3850332,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Terblijterweg",50.854355,5.729872,41981660
+338892121,3850316,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Gravenstraat",50.860872,5.729608,41991417
+338892122,3850317,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Gravenstraat",50.860711,5.729507,41990863
+338892122,3850333,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Terblijterweg",50.854797,5.729194,3876503262
+338892122,3850345,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Geusseltbad",50.857534,5.721616,41986265
+338892122,3850324,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, De Geusselt",50.856429,5.7182,41984201
+338892122,3842376,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Koning Clovisstraat",50.851548,5.718364,41976359
+338892122,3850339,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+338892122,3850403,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338892122,3850408,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892122,3842524,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892122,3828410,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892122,3828384,146439,6,Markt via De Geusselt - Amby,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892195,3850268,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Forum MECC",50.837009,5.713405,41957261
+338892195,3842285,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943,41957790
+338892195,3842276,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196,41958661
+338892195,3842317,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Nijverheidsweg",50.84235,5.719193,10681954497
+338892195,3842283,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Sibemaweg",50.846009,5.718963,41969193
+338892195,3850339,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+338892195,3850403,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338892195,3850408,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892195,3842524,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892195,3828410,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892195,3828384,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892195,3850405,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Statensingel",50.854582,5.683551,5647935531
+338892195,3842472,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Cabergerweg",50.858208,5.678703,41987382
+338892195,3842473,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Peter Huijssenslaan",50.86075,5.675637,41991224
+338892195,3850388,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637,41990610
+338892195,3850392,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Clavecymbelstraat",50.859753,5.667877,1616971330
+338892195,3850390,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Cantecleerstraat",50.858649,5.663723,41987312
+338892196,3850360,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,41972588
+338892196,3850396,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,41974166
+338892196,3842518,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338892196,3842516,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338892196,3842511,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252,41968610
+338892196,3842509,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Ruttensingel zuid",50.844121,5.675534,41967008
+338892196,3828394,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Tongerseplein",50.845312,5.680951,602122080
+338892196,3842490,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Calvariestraat",50.847532,5.680894,41971356
+338892196,3842498,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Kommel",50.84862,5.684535,41973061
+338892196,3842497,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Helmstraat",50.850352,5.688991,2617862431
+338892196,3842502,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Markt",50.851553,5.690106,41975773
+338892196,3842523,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338892196,3850407,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338892196,3850402,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338892196,3850338,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+338892196,3842352,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Sibemaweg",50.846009,5.718835,41969193
+338892196,3842316,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Nijverheidsweg",50.842413,5.719051,10681954497
+338892196,3842332,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Burght/Demertstraat",50.837876,5.721517,41958272
+338892196,3842284,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574,41957790
+338892196,3842339,146440,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,Arriva,"Maastricht, Forum MECC",50.837099,5.713363,41957261
+338892255,3842527,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Station Maastricht",50.851273,5.704276,41976530
+338892255,3850407,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338892255,3850402,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+338892255,3850338,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+338892255,3842319,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386,41973713
+338892256,3842322,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,41976361
+338892256,3842320,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647,41973713
+338892256,3850339,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+338892256,3850403,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+338892256,3850408,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892256,3842524,146441,8,Maastricht via Bemelen - Valkenburg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892291,3842523,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+338892291,3828313,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, Franciscus Romanusweg",50.857274,5.698977,41984296
+338892291,3828339,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513,42001634
+338892291,3850315,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046,42004465
+338892291,3850294,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177,42005398
+338892291,3850292,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Middenstraat",50.875731,5.687423,42015177
+338892291,3850290,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Adam van Harenstraat",50.879174,5.687573,42021299
+338892291,3850296,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489,42021770
+338892292,3850297,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404,7548478392
+338892292,3850291,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Adam van Harenstraat",50.879219,5.687474,42021299
+338892292,3850293,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Middenstraat",50.875696,5.687267,42015177
+338892292,3850295,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535,42004794
+338892292,3850314,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974,42004465
+338892292,3828321,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301,42001634
+338892292,3828314,146442,9,Maastricht via Borgharen - Bunde,Arriva,"Maastricht, Franciscus Romanusweg",50.856321,5.699013,41984296
+338892326,3828330,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, P+R Noord",50.871967,5.716294,7794536417
+338892326,3828322,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206,42011418
+338892326,3828321,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301,42001634
+338892326,3828314,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Franciscus Romanusweg",50.856321,5.699013,41984296
+338892326,3828410,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892326,3828384,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892326,3850406,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338892326,3828412,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Koningin Emmaplein",50.849582,5.677314,41973494
+338892326,3828409,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Tongerseplein",50.844033,5.681823,41967102
+338892326,3842537,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Prins Bisschopsingel",50.84176,5.688282,295034684
+338892326,3842340,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Gouvernement",50.837413,5.703925,10688537545
+338892326,3842345,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Randwycksingel",50.837804,5.708641,10688522272
+338892326,3850268,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Forum MECC",50.837009,5.713405,41957261
+338892327,3842316,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Nijverheidsweg",50.842413,5.719051,10681954497
+338892327,3842332,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Burght/Demertstraat",50.837876,5.721517,41958272
+338892327,3842284,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574,41957790
+338892327,3842339,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Forum MECC",50.837099,5.713363,41957261
+338892327,3842346,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Randwycksingel",50.837859,5.708315,10688522272
+338892327,3842280,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Gouvernement",50.838061,5.703504,10688537538
+338892327,3842529,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Prins Bisschopsingel",50.841868,5.688254,295034684
+338892327,3828394,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Tongerseplein",50.845312,5.680951,602122080
+338892327,3842499,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338892327,3850400,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338892327,3828400,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892327,3828313,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Franciscus Romanusweg",50.857274,5.698977,41984296
+338892327,3828339,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513,42001634
+338892327,3828306,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262,42011418
+338892327,3828331,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, P+R Noord",50.871967,5.716294,7794536417
+338892328,3842285,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943,41957790
+338892328,3842276,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196,41958661
+338892328,3842317,146845,10,P+R Noord via Centrum - Randwyck,Arriva,"Maastricht, Nijverheidsweg",50.84235,5.719193,10681954497
+338892443,3842505,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Meutestraat",50.864757,5.69069,41996768
+338892443,3842495,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Drijversstraat",50.864054,5.687717,41995531
+338892443,3842530,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879,41992014
+338892443,3828384,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892443,3828400,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892443,3842526,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Station Maastricht",50.851444,5.704192,41976530
+338892443,3850407,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338892443,3842488,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Centre Céramique",50.845257,5.701963,41967896
+338892443,3842535,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, St. Lambertuslaan",50.840253,5.69422,41961146
+338892443,3842534,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Glacisweg",50.839779,5.689575,41960487
+338892443,3842532,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Sint Pietersberg",50.835628,5.685644,2503257628
+338892443,3842531,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Jekerweg",50.838754,5.686289,41959506
+338892443,3842503,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173,41956762
+338892444,3842504,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Jekerweg",50.838637,5.686359,41959506
+338892444,3842533,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Glacisweg",50.839681,5.689589,41960487
+338892444,3842513,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, St. Lambertuslaan",50.840136,5.69422,41961146
+338892444,3842507,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Parkweg",50.840401,5.696024,41961160
+338892444,3842327,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497
+338892444,3842489,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971
+338892444,3850408,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338892444,3842524,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892444,3828410,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892444,3842536,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834,41992014
+338892444,3842508,146444,12,Maastricht Boschpoort via Station - St Pietersberg,Arriva,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636,41995308
+338892503,3842525,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Station Maastricht",50.851048,5.704203,41976530
+338892503,3828410,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892503,3828384,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892503,3850406,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338892503,3850401,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+338892503,3850404,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+338892503,3850397,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,10154787059
+338892503,3850359,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,41970908
+338892503,3842484,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Gewantmakersdreef Zuid",50.844542,5.661438,41967868
+338892503,3850394,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Javastraat",50.841421,5.665948,41962947
+338892503,3842486,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Sauterneslaan",50.839646,5.667712,41960222
+338892503,3850351,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Aramislaan",50.83938,5.673559,41960323
+338892503,3842437,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Jekermolenweg",50.835536,5.672116,41955605
+338892503,3842442,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Nekummerweg",50.828288,5.66956,259069797
+338892503,3842444,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Jezuïetenberg",50.823315,5.666932,41942882
+338892504,3842445,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Jezuïetenberg",50.822793,5.667241,41942074
+338892504,3842443,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Nekummerweg",50.828108,5.669885,259069797
+338892504,3842438,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Jekermolenweg",50.835401,5.672456,41955605
+338892504,3850350,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Aramislaan",50.839135,5.674254,41959972
+338892504,3842487,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Sauterneslaan",50.839682,5.667798,41960222
+338892504,3850395,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Javastraat",50.842484,5.664975,41965048
+338892504,3842485,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Gewantmakersdreef Zuid",50.844569,5.661524,41967868
+338892504,3850360,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,41972588
+338892504,3850396,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,41974166
+338892504,3842518,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338892504,3842516,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338892504,3842499,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338892504,3850400,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338892504,3828400,146445,13,Maastricht Station - Kanne (B),Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892537,3842527,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Station Maastricht",50.851273,5.704276,41976530
+338892537,3850398,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Duitsepoort",50.845395,5.707231,41968133
+338892537,3850254,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Baron van Hovellstraat",50.843154,5.708025,567496782
+338892537,3850259,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Bloemenweg",50.841421,5.714004,510130042
+338892537,3850267,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Endepolsdomein",50.837846,5.716165,41957790
+338892537,3842339,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Forum MECC",50.837099,5.713363,41957261
+338892537,3850248,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, MUMC",50.835195,5.712881,1993628587
+338892537,3842389,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035,41950221
+338892537,3850288,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334,41943803
+338892537,3842359,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594,41941476
+338892538,3842360,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651,41941476
+338892538,3850289,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795,41945058
+338892538,3842387,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163,41950221
+338892538,3850249,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, MUMC",50.835239,5.713166,1993628587
+338892538,3850268,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Forum MECC",50.837009,5.713405,41957261
+338892538,3850266,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Endepolsdomein",50.838781,5.716257,724407286
+338892538,3850258,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Bloemenweg",50.84189,5.713496,41963947
+338892538,3850255,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Baron van Hovellstraat",50.843406,5.708027,41966548
+338892538,3850399,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Duitsepoort",50.845854,5.707121,41969675
+338892538,3842524,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+338892538,3828410,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+338892538,3828384,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+338892538,3850406,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+338892538,3850401,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+338892538,3850404,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+338892538,3850397,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,10154787059
+338892538,3850359,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,41970908
+338892541,3850360,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,41972588
+338892541,3850396,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,41974166
+338892541,3842518,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166
+338892541,3842516,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292
+338892541,3842499,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947
+338892541,3850400,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Statensingel",50.854525,5.684488,477851603
+338892541,3828400,146447,15,Daalhof via Station en MUMC - Eijsden,Arriva,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298
+338892743,3842400,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, P+R Noord",50.872012,5.716337,7794536417
+338892743,3850310,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Jeruzalemweg",50.870618,5.71367,42006716
+338892743,3850334,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Korvetweg",50.872231,5.708795,942572749
+338892743,3828321,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301,42001634
+338892743,3828314,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Franciscus Romanusweg",50.856321,5.699013,41984296
+338892743,3842526,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Station Maastricht",50.851444,5.704192,41976530
+338892746,3828313,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Franciscus Romanusweg",50.857274,5.698977,41984296
+338892746,3828339,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513,42001634
+338892746,3850335,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Korvetweg",50.872268,5.708525,942572749
+338892746,3850309,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, Jeruzalemweg",50.870736,5.713032,42006716
+338892746,3842399,146452,30,Maastricht via MA Airport - Sittard,Arriva,"Maastricht, P+R Noord",50.872012,5.716337,7794536417
+338893510,3842348,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253,2297990
+338893510,3850270,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Langendaal",50.831074,5.723554,41951412
+338893510,3850249,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, MUMC",50.835239,5.713166,1993628587
+338893510,3828250,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Forum MECC",50.837101,5.712526,41957261
+338893510,3842346,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Randwycksingel",50.837859,5.708315,10688522272
+338893510,3842280,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Gouvernement",50.838061,5.703504,10688537538
+338893510,3842327,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497
+338893510,3842489,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971
+338893510,3850408,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338893510,3842527,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Station Maastricht",50.851273,5.704276,41976530
+338893513,3850407,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338893513,3842488,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Centre Céramique",50.845257,5.701963,41967896
+338893513,3842326,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,41965805
+338893513,3842340,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Gouvernement",50.837413,5.703925,10688537545
+338893513,3842345,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Randwycksingel",50.837804,5.708641,10688522272
+338893513,3842338,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Forum MECC",50.837029,5.712795,41957261
+338893513,3850248,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, MUMC",50.835195,5.712881,1993628587
+338893513,3842343,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Molensingel",50.831194,5.713109,1343312322
+338893513,3842342,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Oeslingerbaan",50.831272,5.726763,41951441
+338893513,3842347,146407,57,Maastricht via Epen - Gulpen,Arriva,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147,3224611638
+338894304,3850251,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Akersteenweg",50.843897,5.725081,41966333
+338894304,3842327,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497
+338894304,3842489,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971
+338894304,3850408,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+338894304,3842528,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Station Maastricht",50.85112,5.704317,41976530
+338894305,3850407,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+338894305,3842488,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Centre Céramique",50.845257,5.701963,41967896
+338894305,3842326,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,41965805
+338894305,3850250,146476,350,Maastricht via Gulpen - Aachen,Arriva,"Maastricht, Akersteenweg",50.84379,5.72491,41966333
+339531390,3842523,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Station Maastricht",50.850652,5.704527,41973899
+339531390,3850407,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736
+339531390,3850402,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Koningsplein",50.848064,5.71053,41972024
+339531390,3850338,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Scharnerweg",50.848844,5.717706,41972889
+339531390,3842319,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386,41973713
+339531390,3850285,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Rijksweg/Veldstraat",50.836998,5.72672,41957205
+339531390,3842332,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Burght/Demertstraat",50.837876,5.721517,41958272
+339531390,3842284,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574,41957790
+339531390,3842339,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Forum MECC",50.837099,5.713363,41957261
+339531391,3850268,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Forum MECC",50.837009,5.713405,41957261
+339531391,3842285,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943,41957790
+339531391,3842277,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Burght/R. v. Heerstraat",50.837829,5.722241,41958661
+339531391,3842286,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Veldstraat",50.836252,5.729724,41956426
+339531391,3842322,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,41976361
+339531391,3842320,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647,41973713
+339531391,3850339,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+339531391,3850403,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+339531391,3850408,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+339531391,3842524,146497,11,Maastricht Station via Scharn - Forum MECC,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+339533745,3842527,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Station Maastricht",50.851273,5.704276,41976530
+339533745,3850398,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Duitsepoort",50.845395,5.707231,41968133
+339533745,3850254,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Baron van Hovellstraat",50.843154,5.708025,567496782
+339533745,3850259,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Bloemenweg",50.841421,5.714004,510130042
+339533745,3850267,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Endepolsdomein",50.837846,5.716165,41957790
+339533745,3842339,146483,615,Maastricht - MUMC,Arriva,"Maastricht, Forum MECC",50.837099,5.713363,41957261
+339533745,3850248,146483,615,Maastricht - MUMC,Arriva,"Maastricht, MUMC",50.835195,5.712881,1993628587
+339533806,3842322,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,41976361
+339533806,3842320,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647,41973713
+339533806,3850339,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+339533806,3850403,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+339533806,3850408,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+339533806,3842524,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Station Maastricht",50.85085,5.704316,41976530
+339533806,3828410,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919
+339533806,3828384,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981
+339533806,3850406,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Statensingel",50.854016,5.683363,520588966
+339533806,3850401,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748
+339533806,3850404,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, St. Annalaan",50.849055,5.67237,41973018
+339533806,3842519,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627,8458079764
+339533806,3842441,146491,650,Bocholtz via Gulpen - Maastricht Centrum,Arriva,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507,41981583
+339533879,3850285,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Rijksweg/Veldstraat",50.836998,5.72672,41957205
+339533879,3842276,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196,41958661
+339533879,3842317,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Nijverheidsweg",50.84235,5.719193,10681954497
+339533879,3842283,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Sibemaweg",50.846009,5.718963,41969193
+339533879,3850339,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Scharnerweg",50.848908,5.717521,41972889
+339533879,3850403,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Koningsplein",50.84837,5.710432,41972136
+339533879,3850408,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567
+339533879,3842525,146516,659,Maastricht via Gulpen - Vaals,Arriva,"Maastricht, Station Maastricht",50.851048,5.704203,41976530

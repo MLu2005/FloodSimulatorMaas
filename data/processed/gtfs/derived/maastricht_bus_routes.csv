@@ -1,0 +1,39 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_color,route_text_color,route_url,agency_name
+146407,ARR,57,Maastricht via Epen - Gulpen,,3,00becd,000000,,Arriva
+146439,ARR,6,Markt via De Geusselt - Amby,,3,00ffff,000000,,Arriva
+146440,ARR,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,,3,ffff00,000000,,Arriva
+146441,ARR,8,Maastricht via Bemelen - Valkenburg,,3,7570b3,000000,,Arriva
+146442,ARR,9,Maastricht via Borgharen - Bunde,,3,99cc00,000000,,Arriva
+146444,ARR,12,Maastricht Boschpoort via Station - St Pietersberg,,3,007446,ffffff,,Arriva
+146445,ARR,13,Maastricht Station - Kanne (B),,3,524fa2,ffffff,,Arriva
+146447,ARR,15,Daalhof via Station en MUMC - Eijsden,,3,00a886,000000,,Arriva
+146452,ARR,30,Maastricht via MA Airport - Sittard,,3,00becd,000000,,Arriva
+146476,ARR,350,Maastricht via Gulpen - Aachen,,3,0000ff,ffffff,,Arriva
+146478,ARR,1,Malberg via MUMC - De Heeg,,3,ff00ff,000000,,Arriva
+146479,ARR,2,Oud Caberg via Heer - De Heeg,,3,800080,ffffff,,Arriva
+146481,ARR,4,Pottenberg/Caberg via Scharn - Valkenburg,,3,ffcc00,000000,,Arriva
+146482,ARR,5,Daalhof via MUMC - Heugem,,3,0000ff,ffffff,,Arriva
+146483,ARR,615,Maastricht - MUMC,,3,00becd,000000,,Arriva
+146491,ARR,650,Bocholtz via Gulpen - Maastricht Centrum,,3,00becd,000000,,Arriva
+146497,ARR,11,Maastricht Station via Scharn - Forum MECC,,3,c6a572,000000,,Arriva
+146507,ARR,3,Wolder via Koningsplein - Nazareth/P+R Noord,,3,339966,000000,,Arriva
+146516,ARR,659,Maastricht via Gulpen - Vaals,,3,00becd,000000,,Arriva
+146845,ARR,10,P+R Noord via Centrum - Randwyck,,3,e00000,ffffff,,Arriva
+147376,ARR,10,P+R Noord via Centrum - Randwyck,,3,e00000,ffffff,,Arriva
+141629,DELIJN,62,Maastricht - Tongeren,,3,e40521,ffffff,,De Lijn
+141639,DELIJN,63,Maastricht - Maaseik,,3,ffcc00,000000,,De Lijn
+141667,DELIJN,63,Maaseik - Maastricht,,3,ffcc00,000000,,De Lijn
+141669,DELIJN,45,Genk - Maastricht,,3,005460,ffffff,,De Lijn
+141677,DELIJN,45,Maastricht - Genk,,3,005460,ffffff,,De Lijn
+141683,DELIJN,62,Tongeren - Maastricht,,3,e40521,ffffff,,De Lijn
+141706,DELIJN,20a,Hasselt - Maastricht,,3,70a3bd,000000,,De Lijn
+141711,DELIJN,20a,Maastricht - Hasselt,,3,70a3bd,000000,,De Lijn
+145767,DELIJN,206,Beverst - Maastricht,,3,ffffff,b59e6a,,De Lijn
+145897,DELIJN,206,Maastricht - Beverst,,3,ffffff,b59e6a,,De Lijn
+141790,IFF:ARRIVA,Stopbus ipv trein,Stopbus ipv trein Liège-Guillemins <-> Maastricht,,3,,,,Arriva
+145169,IFF:ARRIVA,Stopbus ipv trein,Stopbus ipv trein Maastricht <-> Sittard,,3,,,,Arriva
+145170,IFF:ARRIVA,Stopbus ipv trein,Stopbus ipv trein Maastricht Randwyck <-> Sittard,,3,,,,Arriva
+145568,IFF:ARRIVA,Stopbus ipv trein,Stopbus ipv trein Bunde <-> Maastricht,,3,,,,Arriva
+146189,IFF:ARRIVA,Snelbus ipv trein,Snelbus ipv trein Heerlen <-> Maastricht,,3,,,,Arriva
+146191,IFF:ARRIVA,Stopbus ipv trein,Stopbus ipv trein Maastricht <-> Visé,,3,,,,Arriva
+145193,IFF:NS,Snelbus ipv trein,Snelbus ipv trein Maastricht <-> Sittard,,3,,,,NS

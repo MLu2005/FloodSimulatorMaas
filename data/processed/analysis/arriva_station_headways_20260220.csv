@@ -1,0 +1,49 @@
+route_short_name,route_long_name,window,departures,avg_headway_min
+7,Forum MECC via Sibemaweg - Caberg/Pottenberg,AM_PEAK,16,7.33
+350,Maastricht via Gulpen - Aachen,AM_PEAK,15,7.5
+1,Malberg via MUMC - De Heeg,AM_PEAK,8,14.71
+10,P+R Noord via Centrum - Randwyck,AM_PEAK,8,15.14
+12,Maastricht Boschpoort via Station - St Pietersberg,AM_PEAK,8,13.57
+15,Daalhof via Station en MUMC - Eijsden,AM_PEAK,8,15.43
+2,Oud Caberg via Heer - De Heeg,AM_PEAK,8,15.0
+3,Wolder via Koningsplein - Nazareth/P+R Noord,AM_PEAK,8,14.71
+4,Pottenberg/Caberg via Scharn - Valkenburg,AM_PEAK,8,15.14
+5,Daalhof via MUMC - Heugem,AM_PEAK,8,15.43
+57,Maastricht via Epen - Gulpen,AM_PEAK,8,14.29
+6,Markt via De Geusselt - Amby,AM_PEAK,8,15.43
+30,Maastricht via MA Airport - Sittard,AM_PEAK,7,15.0
+13,Maastricht Station - Kanne (B),AM_PEAK,4,36.33
+8,Maastricht via Bemelen - Valkenburg,AM_PEAK,4,26.0
+9,Maastricht via Borgharen - Bunde,AM_PEAK,4,21.67
+350,Maastricht via Gulpen - Aachen,MIDDAY,24,7.35
+7,Forum MECC via Sibemaweg - Caberg/Pottenberg,MIDDAY,24,7.39
+1,Malberg via MUMC - De Heeg,MIDDAY,12,14.82
+10,P+R Noord via Centrum - Randwyck,MIDDAY,12,15.09
+12,Maastricht Boschpoort via Station - St Pietersberg,MIDDAY,12,14.09
+15,Daalhof via Station en MUMC - Eijsden,MIDDAY,12,15.27
+2,Oud Caberg via Heer - De Heeg,MIDDAY,12,15.0
+3,Wolder via Koningsplein - Nazareth/P+R Noord,MIDDAY,12,14.82
+30,Maastricht via MA Airport - Sittard,MIDDAY,12,15.55
+4,Pottenberg/Caberg via Scharn - Valkenburg,MIDDAY,12,15.09
+5,Daalhof via MUMC - Heugem,MIDDAY,12,15.27
+57,Maastricht via Epen - Gulpen,MIDDAY,12,13.82
+6,Markt via De Geusselt - Amby,MIDDAY,12,15.27
+13,Maastricht Station - Kanne (B),MIDDAY,6,33.8
+8,Maastricht via Bemelen - Valkenburg,MIDDAY,6,27.6
+9,Maastricht via Borgharen - Bunde,MIDDAY,6,25.8
+350,Maastricht via Gulpen - Aachen,PM_PEAK,16,7.27
+7,Forum MECC via Sibemaweg - Caberg/Pottenberg,PM_PEAK,16,7.33
+1,Malberg via MUMC - De Heeg,PM_PEAK,8,14.71
+10,P+R Noord via Centrum - Randwyck,PM_PEAK,8,15.14
+12,Maastricht Boschpoort via Station - St Pietersberg,PM_PEAK,8,13.57
+15,Daalhof via Station en MUMC - Eijsden,PM_PEAK,8,15.43
+2,Oud Caberg via Heer - De Heeg,PM_PEAK,8,15.0
+3,Wolder via Koningsplein - Nazareth/P+R Noord,PM_PEAK,8,14.71
+30,Maastricht via MA Airport - Sittard,PM_PEAK,8,15.86
+4,Pottenberg/Caberg via Scharn - Valkenburg,PM_PEAK,8,15.0
+5,Daalhof via MUMC - Heugem,PM_PEAK,8,15.86
+57,Maastricht via Epen - Gulpen,PM_PEAK,8,13.14
+6,Markt via De Geusselt - Amby,PM_PEAK,8,15.43
+13,Maastricht Station - Kanne (B),PM_PEAK,4,36.33
+8,Maastricht via Bemelen - Valkenburg,PM_PEAK,4,26.0
+9,Maastricht via Borgharen - Bunde,PM_PEAK,4,20.67

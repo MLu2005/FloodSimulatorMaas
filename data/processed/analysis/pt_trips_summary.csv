@@ -1,0 +1,49 @@
+route_type,agency_name,route_short_name,route_long_name,trip_count
+3,Arriva,350,Maastricht via Gulpen - Aachen,860
+2,NS,Intercity,Alkmaar <-> Maastricht IC2700,801
+3,Arriva,10,P+R Noord via Centrum - Randwyck,792
+3,Arriva,5,Daalhof via MUMC - Heugem,607
+3,Arriva,6,Markt via De Geusselt - Amby,598
+3,Arriva,15,Daalhof via Station en MUMC - Eijsden,545
+3,Arriva,2,Oud Caberg via Heer - De Heeg,506
+3,Arriva,3,Wolder via Koningsplein - Nazareth/P+R Noord,492
+3,Arriva,4,Pottenberg/Caberg via Scharn - Valkenburg,424
+3,Arriva,1,Malberg via MUMC - De Heeg,422
+3,Arriva,12,Maastricht Boschpoort via Station - St Pietersberg,386
+3,NS,Snelbus ipv trein,Snelbus ipv trein Maastricht <-> Sittard,384
+3,Arriva,7,Forum MECC via Sibemaweg - Caberg/Pottenberg,380
+2,NS,Intercity,Enkhuizen <-> Maastricht IC2900,377
+3,Arriva,30,Maastricht via MA Airport - Sittard,364
+3,Arriva,57,Maastricht via Epen - Gulpen,353
+2,Arriva,Stoptrein RS18,Kerkrade Centrum <-> Maastricht Randwyck ST32000,302
+2,Arriva,Sneltrein RE18,Liège-Guillemins <-> Aachen Hbf S18900,244
+3,Arriva,8,Maastricht via Bemelen - Valkenburg,242
+3,Arriva,9,Maastricht via Borgharen - Bunde,235
+3,Arriva,13,Maastricht Station - Kanne (B),232
+3,De Lijn,63,Maastricht - Maaseik,197
+3,De Lijn,20a,Maastricht - Hasselt,191
+3,De Lijn,20a,Hasselt - Maastricht,187
+2,Arriva,Stoptrein RS12,Roermond <-> Maastricht Randwyck ST32400,181
+2,NS,Intercity,Den Haag Centraal <-> Nijmegen IC3100,153
+3,De Lijn,63,Maaseik - Maastricht,140
+3,De Lijn,45,Genk - Maastricht,134
+3,De Lijn,45,Maastricht - Genk,131
+2,NS,Intercity,Rotterdam Centraal <-> Utrecht Centraal IC2800,114
+3,Arriva,Snelbus ipv trein,Snelbus ipv trein Heerlen <-> Maastricht,109
+3,Arriva,11,Maastricht Station via Scharn - Forum MECC,104
+3,Arriva,Stopbus ipv trein,Stopbus ipv trein Maastricht <-> Sittard,100
+3,De Lijn,62,Maastricht - Tongeren,77
+3,De Lijn,62,Tongeren - Maastricht,76
+3,Arriva,Stopbus ipv trein,Stopbus ipv trein Maastricht Randwyck <-> Sittard,21
+2,Arriva,Stoptrein RS18,Heerlen <-> Maastricht Randwyck ST2000,9
+3,Arriva,615,Maastricht - MUMC,6
+2,Arriva,Sneltrein RE18,Liège-Guillemins <-> Maastricht S16900,4
+2,Arriva,Nachttrein,Maastricht <-> Schiphol Airport NT32700,4
+3,De Lijn,206,Maastricht - Beverst,3
+3,Arriva,Stopbus ipv trein,Stopbus ipv trein Liège-Guillemins <-> Maastricht,3
+2,NS,Intercity,Den Haag Centraal <-> Utrecht Centraal IC83100,2
+3,Arriva,659,Maastricht via Gulpen - Vaals,2
+3,Arriva,650,Bocholtz via Gulpen - Maastricht Centrum,2
+3,Arriva,Stopbus ipv trein,Stopbus ipv trein Bunde <-> Maastricht,2
+3,De Lijn,206,Beverst - Maastricht,2
+3,Arriva,Stopbus ipv trein,Stopbus ipv trein Maastricht <-> Visé,1

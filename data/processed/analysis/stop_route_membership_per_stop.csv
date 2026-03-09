@@ -1,0 +1,234 @@
+stop_id,stop_name,stop_lat,stop_lon,nearest_node,routes_here
+3828250,"Maastricht, Forum MECC",50.837101,5.712526,41957261,"1, 5, 57"
+3828306,"Maastricht, W. Alexanderweg/Korvetweg",50.873194,5.708262,42011418,10
+3828313,"Maastricht, Franciscus Romanusweg",50.857274,5.698977,41984296,"9, 10, 30"
+3828314,"Maastricht, Franciscus Romanusweg",50.856321,5.699013,41984296,"9, 10, 30"
+3828321,"Maastricht, W. Alexanderweg/Balijeweg",50.867327,5.704301,42001634,"9, 10, 30"
+3828322,"Maastricht, W. Alexanderweg/Korvetweg",50.873356,5.708206,42011418,10
+3828330,"Maastricht, P+R Noord",50.871967,5.716294,7794536417,10
+3828331,"Maastricht, P+R Noord",50.871967,5.716294,7794536417,10
+3828339,"Maastricht, W. Alexanderweg/Balijeweg",50.86729,5.704513,42001634,"9, 10, 30"
+3828384,"Maastricht, Boschstraat/Maagdendries",50.854583,5.689885,611615981,"1, 2, 3, 4, 5, 6, 7, 10, 12, 13, 15, 650"
+3828394,"Maastricht, Tongerseplein",50.845312,5.680951,602122080,"3, 7, 10"
+3828400,"Maastricht, Boschstraat/Markt",50.852614,5.69,41978298,"1, 2, 4, 5, 6, 10, 12, 13, 15"
+3828409,"Maastricht, Tongerseplein",50.844033,5.681823,41967102,10
+3828410,"Maastricht, Mosae Forum/Centrum",50.852559,5.693933,41978919,"1, 2, 3, 4, 5, 6, 7, 10, 12, 13, 15, 650"
+3828412,"Maastricht, Koningin Emmaplein",50.849582,5.677314,41973494,10
+3842276,"Maastricht, Burght/R. v. Heerstraat",50.838333,5.72196,41958661,"7, 10, 659"
+3842277,"Maastricht, Burght/R. v. Heerstraat",50.837829,5.722241,41958661,11
+3842278,"Maastricht, De Beente",50.831639,5.705135,41951617,5
+3842280,"Maastricht, Gouvernement",50.838061,5.703504,10688537538,"1, 5, 10, 57"
+3842281,"Maastricht, Heugemerstraat/Wardehof",50.829588,5.705447,41949640,5
+3842283,"Maastricht, Sibemaweg",50.846009,5.718963,41969193,"7, 659"
+3842284,"Maastricht, Station Maastricht Randwyck",50.837485,5.716574,41957790,"7, 10, 11"
+3842285,"Maastricht, Station Maastricht Randwyck",50.837403,5.716943,41957790,"7, 10, 11"
+3842286,"Maastricht, Veldstraat",50.836252,5.729724,41956426,11
+3842316,"Maastricht, Nijverheidsweg",50.842413,5.719051,10681954497,"7, 10"
+3842317,"Maastricht, Nijverheidsweg",50.84235,5.719193,10681954497,"7, 10, 659"
+3842319,"Maastricht, Bergerstraat/Bernhardlaan",50.849689,5.72386,41973713,"8, 11"
+3842320,"Maastricht, Bergerstraat/Bernhardlaan",50.849735,5.723647,41973713,"8, 11, 650"
+3842322,"Maastricht, Bergerstraat/Vijverdal",50.851298,5.729992,41976361,"4, 8, 11, 650"
+3842323,"Maastricht, Burg. Cortenstraat/Padualaan",50.848966,5.728199,31092739,4
+3842324,"Maastricht, Burg. Cortenstraat/Padualaan",50.84894,5.728043,31092739,4
+3842326,"Maastricht, Bonnefantenmuseum",50.842783,5.702514,41965805,"1, 5, 57, 350"
+3842327,"Maastricht, Bonnefantenmuseum",50.842719,5.702883,307110497,"1, 5, 12, 57, 350"
+3842332,"Maastricht, Burght/Demertstraat",50.837876,5.721517,41958272,"7, 10, 11"
+3842338,"Maastricht, Forum MECC",50.837029,5.712795,41957261,"1, 5, 57"
+3842339,"Maastricht, Forum MECC",50.837099,5.713363,41957261,"7, 10, 11, 15, 615"
+3842340,"Maastricht, Gouvernement",50.837413,5.703925,10688537545,"1, 5, 10, 57"
+3842342,"Maastricht, Oeslingerbaan",50.831272,5.726763,41951441,57
+3842343,"Maastricht, Molensingel",50.831194,5.713109,1343312322,"1, 57"
+3842344,"Maastricht, Oude Maasstraat",50.826445,5.707881,298842092,5
+3842345,"Maastricht, Randwycksingel",50.837804,5.708641,10688522272,"1, 5, 10, 57"
+3842346,"Maastricht, Randwycksingel",50.837859,5.708315,10688522272,"1, 5, 10, 57"
+3842347,"Maastricht, Rijksweg Eykelborg",50.827274,5.729147,3224611638,57
+3842348,"Maastricht, Rijksweg Eykelborg",50.828163,5.729253,2297990,57
+3842352,"Maastricht, Sibemaweg",50.846009,5.718835,41969193,7
+3842354,"Maastricht, Balsemienbeemd",50.823655,5.709111,41943189,5
+3842355,"Maastricht, Balsemienbeemd",50.823806,5.709481,41943522,5
+3842356,"Maastricht, Beemdenplein/Maasveld",50.822841,5.707445,41942211,5
+3842359,"Maastricht, Molensingel/Slagmolen",50.821679,5.711594,41941476,15
+3842360,"Maastricht, Molensingel/Slagmolen",50.821634,5.711651,41941476,15
+3842374,"Maastricht, Kasteel Erensteinstraat",50.863445,5.716787,41994778,3
+3842376,"Maastricht, Koning Clovisstraat",50.851548,5.718364,41976359,6
+3842378,"Maastricht, Meerssenerweg/Miradorplein",50.86596,5.714305,5073252760,3
+3842379,"Maastricht, Miradorplein",50.865558,5.716433,41997823,3
+3842387,"Maastricht, Molensingel/Graanmolen",50.829902,5.712163,41950221,15
+3842389,"Maastricht, Molensingel/Graanmolen",50.829948,5.712035,41950221,15
+3842399,"Maastricht, P+R Noord",50.872012,5.716337,7794536417,"3, 30"
+3842400,"Maastricht, P+R Noord",50.872012,5.716337,7794536417,30
+3842401,"Maastricht, Miradorplein",50.865558,5.716433,41997823,3
+3842437,"Maastricht, Jekermolenweg",50.835536,5.672116,41955605,13
+3842438,"Maastricht, Jekermolenweg",50.835401,5.672456,41955605,13
+3842439,"Maastricht, Bieslanderweg",50.839999,5.677595,41960372,3
+3842440,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.853992,5.671335,41980858,"1, 2"
+3842441,"Maastricht, Brusselseweg/Zuyd Hogeschool",50.854297,5.671507,41981583,"1, 2, 650"
+3842442,"Maastricht, Nekummerweg",50.828288,5.66956,259069797,13
+3842443,"Maastricht, Nekummerweg",50.828108,5.669885,259069797,13
+3842444,"Maastricht, Jezuïetenberg",50.823315,5.666932,41942882,13
+3842445,"Maastricht, Jezuïetenberg",50.822793,5.667241,41942074,13
+3842447,"Maastricht, Fagotstraat",50.856186,5.670994,5647993647,"1, 2"
+3842448,"Maastricht, Fagotstraat",50.856288,5.670028,4621412473,"1, 2"
+3842449,"Maastricht, Gentelaan",50.856066,5.665128,41984314,"1, 2"
+3842450,"Maastricht, Gentelaan",50.856083,5.665298,41984314,"1, 2"
+3842460,"Maastricht, Malpertuisplein",50.857419,5.663034,41986415,"1, 2"
+3842461,"Maastricht, Malpertuisplein",50.857401,5.66319,41986415,"1, 2"
+3842469,"Maastricht, Vezeldonk",50.86685,5.66211,42000989,2
+3842472,"Maastricht, Cabergerweg",50.858208,5.678703,41987382,7
+3842473,"Maastricht, Peter Huijssenslaan",50.86075,5.675637,41991224,7
+3842474,"Maastricht, Peter Huijssenslaan",50.860616,5.675494,41991039,4
+3842484,"Maastricht, Gewantmakersdreef Zuid",50.844542,5.661438,41967868,13
+3842485,"Maastricht, Gewantmakersdreef Zuid",50.844569,5.661524,41967868,13
+3842486,"Maastricht, Sauterneslaan",50.839646,5.667712,41960222,13
+3842487,"Maastricht, Sauterneslaan",50.839682,5.667798,41960222,13
+3842488,"Maastricht, Centre Céramique",50.845257,5.701963,41967896,"1, 5, 12, 57, 350"
+3842489,"Maastricht, Centre Céramique",50.846262,5.702538,5480718971,"1, 5, 12, 57, 350"
+3842490,"Maastricht, Calvariestraat",50.847532,5.680894,41971356,"3, 7"
+3842491,"Maastricht, Cannerplein",50.843726,5.67901,4536356747,3
+3842492,"Maastricht, Cannerplein",50.844406,5.680207,41967334,4
+3842493,"Maastricht, Cannerweg/Cannerplein",50.843329,5.679348,4536356747,3
+3842495,"Maastricht, Drijversstraat",50.864054,5.687717,41995531,12
+3842497,"Maastricht, Helmstraat",50.850352,5.688991,2617862431,"3, 7"
+3842498,"Maastricht, Kommel",50.84862,5.684535,41973061,"3, 7"
+3842499,"Maastricht, Koningin Emmaplein",50.849562,5.678195,6103981947,"1, 2, 5, 10, 13, 15"
+3842501,"Maastricht, Markt",50.851383,5.69002,41975773,"3, 4"
+3842502,"Maastricht, Markt",50.851553,5.690106,41975773,"3, 7"
+3842503,"Maastricht, Mergelweg/Sportpark",50.836581,5.682173,41956762,12
+3842504,"Maastricht, Jekerweg",50.838637,5.686359,41959506,12
+3842505,"Maastricht, Meutestraat",50.864757,5.69069,41996768,12
+3842506,"Maastricht, Bouillonstraat",50.846976,5.687492,41970756,"3, 4"
+3842507,"Maastricht, Parkweg",50.840401,5.696024,41961160,12
+3842508,"Maastricht, Pastoor Moormanstraat",50.863503,5.688636,41995308,12
+3842509,"Maastricht, Ruttensingel zuid",50.844121,5.675534,41967008,7
+3842510,"Maastricht, Ruttensingel zuid",50.843796,5.675901,41966671,4
+3842511,"Maastricht, Ruttensingel/Asterstraat",50.845715,5.674252,41968610,7
+3842512,"Maastricht, Ruttensingel/Asterstraat",50.845922,5.67421,41969188,4
+3842513,"Maastricht, St. Lambertuslaan",50.840136,5.69422,41961146,12
+3842515,"Maastricht, Tongersestraat",50.845527,5.684842,41968513,"3, 4"
+3842516,"Maastricht, Via Regia/St. Annadal",50.84894,5.671489,7591988292,"1, 2, 5, 7, 13, 15"
+3842517,"Maastricht, Via Regia/St. Annadal",50.8483,5.672337,41972460,4
+3842518,"Maastricht, Via Regia/Brusselse Poort",50.850257,5.669665,2477853166,"1, 2, 5, 7, 13, 15"
+3842519,"Maastricht, Via Regia/Dr. v. Kleefstraat",50.850994,5.669627,8458079764,"1, 2, 650"
+3842520,"Maastricht, Vrijthof",50.849552,5.689043,2617862431,"3, 4"
+3842521,"Maastricht, Wilhelminasingel",50.849139,5.702089,41972736,3
+3842523,"Maastricht, Station Maastricht",50.850652,5.704527,41973899,"1, 2, 3, 4, 5, 6, 7, 9, 11"
+3842524,"Maastricht, Station Maastricht",50.85085,5.704316,41976530,"1, 2, 4, 5, 6, 7, 8, 11, 12, 15, 650"
+3842525,"Maastricht, Station Maastricht",50.851048,5.704203,41976530,"3, 13, 659"
+3842526,"Maastricht, Station Maastricht",50.851444,5.704192,41976530,"12, 30"
+3842527,"Maastricht, Station Maastricht",50.851273,5.704276,41976530,"8, 15, 57, 615"
+3842528,"Maastricht, Station Maastricht",50.85112,5.704317,41976530,350
+3842529,"Maastricht, Prins Bisschopsingel",50.841868,5.688254,295034684,10
+3842530,"Maastricht, Bosscherweg/v. Eijckstraat",50.860896,5.68879,41992014,12
+3842531,"Maastricht, Jekerweg",50.838754,5.686289,41959506,12
+3842532,"Maastricht, Sint Pietersberg",50.835628,5.685644,2503257628,12
+3842533,"Maastricht, Glacisweg",50.839681,5.689589,41960487,12
+3842534,"Maastricht, Glacisweg",50.839779,5.689575,41960487,12
+3842535,"Maastricht, St. Lambertuslaan",50.840253,5.69422,41961146,12
+3842536,"Maastricht, Bosscherweg/v. Eijckstraat",50.861094,5.688834,41992014,12
+3842537,"Maastricht, Prins Bisschopsingel",50.84176,5.688282,295034684,10
+3850248,"Maastricht, MUMC",50.835195,5.712881,1993628587,"1, 5, 15, 57, 615"
+3850249,"Maastricht, MUMC",50.835239,5.713166,1993628587,"1, 5, 15, 57"
+3850250,"Maastricht, Akersteenweg",50.84379,5.72491,41966333,350
+3850251,"Maastricht, Akersteenweg",50.843897,5.725081,41966333,350
+3850254,"Maastricht, Baron van Hovellstraat",50.843154,5.708025,567496782,"15, 615"
+3850255,"Maastricht, Baron van Hovellstraat",50.843406,5.708027,41966548,15
+3850256,"Maastricht, Burgemeester Cortenstraat",50.84539,5.727662,41968071,2
+3850257,"Maastricht, Burgemeester Cortenstraat",50.844914,5.727588,41968071,2
+3850258,"Maastricht, Bloemenweg",50.84189,5.713496,41963947,15
+3850259,"Maastricht, Bloemenweg",50.841421,5.714004,510130042,"15, 615"
+3850260,"Maastricht, Dorpstraat/De Leim",50.84291,5.727587,41964902,2
+3850261,"Maastricht, Dorpstraat/De Leim",50.84264,5.7275,41964902,2
+3850262,"Maastricht, Dorpstraat/Kerk",50.840339,5.727554,41960944,2
+3850263,"Maastricht, Dorpstraat/Kerk",50.840097,5.727339,41960944,2
+3850264,"Maastricht, Drenckgaard",50.832538,5.724005,41952617,2
+3850265,"Maastricht, Drenckgaard",50.832754,5.724049,41952739,2
+3850266,"Maastricht, Endepolsdomein",50.838781,5.716257,724407286,15
+3850267,"Maastricht, Endepolsdomein",50.837846,5.716165,41957790,"15, 615"
+3850268,"Maastricht, Forum MECC",50.837009,5.713405,41957261,"7, 10, 11, 15"
+3850269,"Maastricht, Langendaal",50.830694,5.724346,41950832,"1, 2"
+3850270,"Maastricht, Langendaal",50.831074,5.723554,41951412,"1, 57"
+3850271,"Maastricht, Langendaal/Varensdaal",50.823432,5.724208,41943217,"1, 2"
+3850272,"Maastricht, Kapittellaan",50.831926,5.708387,41952091,5
+3850273,"Maastricht, Kapittellaan",50.832071,5.708275,41952091,5
+3850274,"Maastricht, Termileslaan",50.826282,5.708064,298842092,5
+3850275,"Maastricht, Rijksweg/Veldstraat",50.836676,5.725951,41957054,2
+3850276,"Maastricht, Rijksweg/Veldstraat",50.837431,5.726198,41957450,2
+3850277,"Maastricht, Roserije",50.828114,5.724526,41948013,"1, 2"
+3850278,"Maastricht, Roserije",50.828159,5.724612,7928084577,"1, 2"
+3850279,"Maastricht, Scharn Kerk",50.847853,5.72467,5964604498,"2, 4"
+3850280,"Maastricht, Scharn Kerk",50.847871,5.724812,5964604498,"2, 4"
+3850281,"Maastricht, Wardehofplein",50.829818,5.70701,41949841,5
+3850282,"Maastricht, Weerhuysgaard",50.833591,5.726724,1696272109,2
+3850283,"Maastricht, Weerhuysgaard",50.833672,5.726667,1696272109,2
+3850284,"Maastricht, Langendaal",50.830658,5.724616,41950877,2
+3850285,"Maastricht, Rijksweg/Veldstraat",50.836998,5.72672,41957205,"11, 659"
+3850288,"Maastricht, Molensingel/Malvabeemd",50.823969,5.712334,41943803,15
+3850289,"Maastricht, Molensingel/Malvabeemd",50.82493,5.712795,41945058,15
+3850290,"Borgharen, Adam van Harenstraat",50.879174,5.687573,42021299,9
+3850291,"Borgharen, Adam van Harenstraat",50.879219,5.687474,42021299,9
+3850292,"Borgharen, Middenstraat",50.875731,5.687423,42015177,9
+3850293,"Borgharen, Middenstraat",50.875696,5.687267,42015177,9
+3850294,"Borgharen, Sluisdijk/Stuw",50.870136,5.699177,42005398,9
+3850295,"Borgharen, Sluisdijk/Stuw",50.869626,5.698535,42004794,9
+3850296,"Borgharen, Trichtervoogdenstraat",50.87958,5.690489,42021770,9
+3850297,"Borgharen, Trichtervoogdenstraat",50.879688,5.690404,7548478392,9
+3850309,"Maastricht, Jeruzalemweg",50.870736,5.713032,42006716,30
+3850310,"Maastricht, Jeruzalemweg",50.870618,5.71367,42006716,30
+3850312,"Maastricht, Burg. Van Oppenstraat",50.855478,5.714387,41983294,6
+3850313,"Maastricht, Czaar Peterstraat",50.852331,5.717972,2285674907,6
+3850314,"Maastricht, Balijeweg/Ankerkade",50.869089,5.700974,42004465,9
+3850315,"Maastricht, Balijeweg/Ankerkade",50.86916,5.701046,42004465,9
+3850316,"Maastricht, Gravenstraat",50.860872,5.729608,41991417,6
+3850317,"Maastricht, Gravenstraat",50.860711,5.729507,41990863,6
+3850318,"Maastricht, Kemenadeplein",50.863887,5.712813,571490248,3
+3850321,"Maastricht, Meerssenerweg/Mosa",50.858416,5.708514,295208244,3
+3850322,"Maastricht, Meerssenerweg/Mosa",50.857573,5.707784,2612385568,3
+3850323,"Maastricht, De Geusselt",50.856313,5.718071,41984201,6
+3850324,"Maastricht, De Geusselt",50.856429,5.7182,41984201,6
+3850325,"Maastricht, Voltastraat",50.852117,5.710899,4923833085,3
+3850326,"Maastricht, Voltastraat",50.85193,5.7105,4923833092,3
+3850332,"Maastricht, Terblijterweg",50.854355,5.729872,41981660,6
+3850333,"Maastricht, Terblijterweg",50.854797,5.729194,3876503262,6
+3850334,"Maastricht, Korvetweg",50.872231,5.708795,942572749,30
+3850335,"Maastricht, Korvetweg",50.872268,5.708525,942572749,30
+3850338,"Maastricht, Scharnerweg",50.848844,5.717706,41972889,"2, 4, 6, 7, 8, 11"
+3850339,"Maastricht, Scharnerweg",50.848908,5.717521,41972889,"2, 4, 6, 7, 8, 11, 650, 659"
+3850340,"Maastricht, Kemenadeplein",50.86256,5.711654,295207842,3
+3850341,"Maastricht, Old Hickoryplein",50.854676,5.708744,41981730,3
+3850342,"Maastricht, Old Hickoryplein",50.854597,5.708275,41981730,3
+3850343,"Maastricht, Geusseltbad",50.85748,5.721658,41986265,6
+3850345,"Maastricht, Geusseltbad",50.857534,5.721616,41986265,6
+3850346,"Maastricht, Meerssenerweg",50.861546,5.710979,41992353,3
+3850347,"Maastricht, Meerssenerweg",50.860919,5.710279,41990495,3
+3850350,"Maastricht, Aramislaan",50.839135,5.674254,41959972,"3, 13"
+3850351,"Maastricht, Aramislaan",50.83938,5.673559,41960323,"3, 13"
+3850352,"Maastricht, Cannerweg/Gerlachus",50.840632,5.676208,41961201,3
+3850359,"Maastricht, Keurmeestersdreef oost",50.84756,5.662478,41970908,"4, 5, 13, 15"
+3850360,"Maastricht, Keurmeestersdreef oost",50.848418,5.664187,41972588,"5, 7, 13, 15"
+3850371,"Maastricht, Medoclaan/Campagne",50.839161,5.66761,1431670068,3
+3850372,"Maastricht, Medoclaan/Campagne",50.838363,5.666654,41958721,3
+3850373,"Maastricht, Medoclaan/Emilionlaan",50.836604,5.661817,41957004,3
+3850374,"Maastricht, Medoclaan/Emilionlaan",50.836631,5.661675,41957004,3
+3850377,"Maastricht, Papyrussingel",50.86415,5.663671,41996246,2
+3850378,"Maastricht, Pergamijndonk",50.864782,5.66643,41996655,2
+3850388,"Maastricht, Clavecymbelstr/Prestantstr",50.86061,5.670637,41990610,7
+3850389,"Maastricht, Clavecymbelstr/Prestantstr",50.860537,5.670892,41991006,4
+3850390,"Maastricht, Cantecleerstraat",50.858649,5.663723,41987312,7
+3850391,"Maastricht, Cantecleerstraat",50.858478,5.663623,41987312,4
+3850392,"Maastricht, Clavecymbelstraat",50.859753,5.667877,1616971330,7
+3850393,"Maastricht, Clavecymbelstraat",50.859682,5.667876,1616971330,4
+3850394,"Maastricht, Javastraat",50.841421,5.665948,41962947,13
+3850395,"Maastricht, Javastraat",50.842484,5.664975,41965048,13
+3850396,"Maastricht, Dr. Bakstr/Brusselse Poort",50.849866,5.667575,41974166,"5, 7, 13, 15"
+3850397,"Maastricht, Dr. Bakstr/Brusselse Poort",50.850216,5.667847,10154787059,"4, 5, 13, 15"
+3850398,"Maastricht, Duitsepoort",50.845395,5.707231,41968133,"15, 615"
+3850399,"Maastricht, Duitsepoort",50.845854,5.707121,41969675,15
+3850400,"Maastricht, Statensingel",50.854525,5.684488,477851603,"1, 2, 4, 5, 10, 13, 15"
+3850401,"Maastricht, Koningin Emmaplein",50.849627,5.677087,6753392748,"1, 2, 5, 13, 15, 650"
+3850402,"Maastricht, Koningsplein",50.848064,5.71053,41972024,"2, 3, 4, 6, 7, 8, 11"
+3850403,"Maastricht, Koningsplein",50.84837,5.710432,41972136,"2, 3, 4, 6, 7, 8, 11, 650, 659"
+3850404,"Maastricht, St. Annalaan",50.849055,5.67237,41973018,"1, 2, 5, 13, 15, 650"
+3850405,"Maastricht, Statensingel",50.854582,5.683551,5647935531,7
+3850406,"Maastricht, Statensingel",50.854016,5.683363,520588966,"1, 2, 5, 10, 13, 15, 650"
+3850407,"Maastricht, Wilhelminasingel",50.849139,5.702075,41972736,"1, 2, 4, 5, 6, 7, 8, 11, 12, 57, 350"
+3850408,"Maastricht, Wilhelminasingel",50.849409,5.702162,41973567,"1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 57, 350, 650, 659"

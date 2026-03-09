@@ -1,0 +1,21 @@
+route_short_name,route_long_name,unique_dates,trips_total,avg_trips_per_date
+350,Maastricht via Gulpen - Aachen,296,860,2.9054054054054053
+10,P+R Noord via Centrum - Randwyck,296,792,2.675675675675676
+5,Daalhof via MUMC - Heugem,296,607,2.050675675675676
+6,Markt via De Geusselt - Amby,296,598,2.02027027027027
+15,Daalhof via Station en MUMC - Eijsden,296,545,1.8412162162162162
+2,Oud Caberg via Heer - De Heeg,296,506,1.7094594594594594
+3,Wolder via Koningsplein - Nazareth/P+R Noord,296,492,1.662162162162162
+4,Pottenberg/Caberg via Scharn - Valkenburg,296,424,1.4324324324324325
+1,Malberg via MUMC - De Heeg,296,422,1.4256756756756757
+12,Maastricht Boschpoort via Station - St Pietersberg,296,386,1.304054054054054
+7,Forum MECC via Sibemaweg - Caberg/Pottenberg,296,380,1.2837837837837838
+30,Maastricht via MA Airport - Sittard,296,364,1.2297297297297298
+57,Maastricht via Epen - Gulpen,296,353,1.1925675675675675
+8,Maastricht via Bemelen - Valkenburg,296,242,0.8175675675675675
+9,Maastricht via Borgharen - Bunde,296,235,0.793918918918919
+13,Maastricht Station - Kanne (B),296,232,0.7837837837837838
+11,Maastricht Station via Scharn - Forum MECC,156,104,0.6666666666666666
+615,Maastricht - MUMC,156,6,0.038461538461538464
+650,Bocholtz via Gulpen - Maastricht Centrum,156,2,0.01282051282051282
+659,Maastricht via Gulpen - Vaals,156,2,0.01282051282051282
