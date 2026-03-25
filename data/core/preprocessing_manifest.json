@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-03-25T20:52:49",
+  "core": {
+    "nodes_rows": 4369,
+    "edges_rows": 10581,
+    "nodes_clean_rows": 4369,
+    "edges_clean_rows": 10581
+  },
+  "layers": {
+    "water_crossing_relations": 113,
+    "water_crossing_edges": 69,
+    "water_crossing_count_gt_1": 39,
+    "topology_counts": {
+      "intersection": 3073,
+      "major_intersection": 607,
+      "connector": 142,
+      "endpoint": 547
+    }
+  },
+  "semantics": {
+    "bridge_osm_edges": 129,
+    "tunnel_osm_edges": 59,
+    "crosses_water_edges": 69,
+    "water_count_gt_1": 39
+  }
+}

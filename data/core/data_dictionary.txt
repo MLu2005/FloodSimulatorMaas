@@ -1,0 +1,47 @@
+CORE DATA DICTIONARY
+
+AUTHORITATIVE CORE
+- nodes.parquet: authoritative node table for the cleaned road-network baseline
+- edges.parquet: authoritative edge table for the cleaned road-network baseline
+- study_area.geojson: study area geometry
+- preprocessing_manifest.json: current counts and rebuild metadata
+
+CORE NODES IMPORTANT COLUMNS
+- node_id: unique node identifier
+- x, y: projected coordinates
+- geometry: node geometry
+- street_count: street count aligned to current topology layer
+- node_class: endpoint / connector / intersection / major_intersection
+- is_intersection: helper boolean derived from node_class
+- is_major_intersection: helper boolean derived from node_class
+
+CORE EDGES IMPORTANT COLUMNS
+- edge_id: unique edge identifier
+- u, v: source and target node ids
+- osmid: original OSM way id or ids
+- highway: OSM highway classification
+- length: edge length
+- bridge: raw OSM bridge tag value
+- tunnel: raw OSM tunnel tag value
+- has_bridge_tag: helper boolean derived from bridge
+- has_tunnel_tag: helper boolean derived from tunnel
+- water_crossing_count: helper count synchronized from layers/road_water_crossings_agg.parquet
+- is_water_crossing_candidate: helper boolean synchronized from layers/road_water_crossings_agg.parquet
+
+CONVENIENCE / QA TABLES
+- nodes_clean.parquet: derived cleaned node view for QA / downstream convenience
+- edges_clean.parquet: derived cleaned edge view for QA / downstream convenience
+
+CLEAN EDGE SEMANTICS
+- bridge_osm_raw / tunnel_osm_raw: raw OSM bridge/tunnel semantics copied into edges_clean
+- bridge_osm_bool / tunnel_osm_bool: normalized booleans derived from raw OSM values
+- crosses_water_count_raw / crosses_water_bool: synchronized water crossing aggregate
+- structure_semantics: none / bridge_over_water / bridge_nonwater / water_crossing_unmapped
+- model_bridge_flag / model_tunnel_flag: model-facing helper flags separate from raw OSM semantics
+
+LAYERS
+- water.parquet: water geometry layer
+- road_water_crossings.parquet: raw edge-water crossing relations
+- road_water_crossings_agg.parquet: aggregated crossing counts per edge
+- topological_nodes.parquet: topology classification layer for nodes
+- topological_intersections.parquet: subset/view of topological intersection nodes

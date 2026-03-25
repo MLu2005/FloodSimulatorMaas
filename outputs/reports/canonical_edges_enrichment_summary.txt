@@ -1,0 +1,9 @@
+CANONICAL EDGES ENRICHMENT SUMMARY
+
+rows=10581
+imputed_speed=663
+imputed_lanes=9239
+imputed_capacity=10581
+
+service_capacity_vps = capacity_veh_per_hour / 3600
+storage_capacity_veh = floor(length_m / 7.5) * lanes_est

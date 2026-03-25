@@ -1,0 +1,5 @@
+Prototype study area v1
+- custom polygon, not municipality boundary
+- includes Maastricht core, Borgharen/Limmel, east side
+- west and southwest manually clipped
+- intended for prototype evacuation routing baseline
