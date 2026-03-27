@@ -5,7 +5,7 @@ Loads Maastricht road network from parquet files into a mutable NetworkX
 MultiDiGraph. The graph is mutable for pre-simulation structural interventions
 like emergency links.
 
-Deferred:
+TODO (for later):
 - Geometry attributes (not needed for mesoscopic simulation)
 - Bridge/tunnel semantic flags (not used in v1 routing or movement)
 """

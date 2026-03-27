@@ -1,11 +1,11 @@
 """
-YAML scenario file loader for the flood evacuation simulation engine.
+This is  the YAML scenario file loader for the flood evacuation simulation engine
 
 ScenarioLoader is the sole entry point for reading scenario YAML files.
 It handles YAML parsing, Pydantic validation, path resolution, and error
 wrapping so that all failure modes surface as ScenarioConfigError.
 
-Deferred: schema version migration — the version field is present and
+TODO (for later): schema version migration — the version field is present and
 validated but migration logic (transforming an old dict to match the current
 schema) is not yet implemented. Future: detect version mismatch and transform
 dict before model_validate.
@@ -57,7 +57,7 @@ class ScenarioLoader:
             project_root=Path("/custom/root"),
         )
 
-    Deferred: schema version migration (version field present but migration
+    TODO (for later): schema version migration (version field present but migration
     logic is not implemented; future: detect version mismatch and transform
     dict before model_validate).
     """

@@ -6,7 +6,7 @@ susceptibility data (edge elevation). Low-elevation edges receive higher
 failure probability. Falls back to uniform susceptibility if terrain data
 is unavailable.
 
-Deferred (v2 scope):
+Future improvement:
 - Water-proximity features beyond elevation
 - Per-seed multi-realization sampling
 """

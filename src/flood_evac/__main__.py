@@ -6,7 +6,7 @@ Usage::
     python -m flood_evac --config scenario.yaml
     python -m flood_evac --experiment experiment.yaml
 
-Deferred (v2 scope):
+Future improvement:
 - --output flag for writing results to JSON/CSV
 - --verbose flag for tick-by-tick progress
 - Parallel seed execution

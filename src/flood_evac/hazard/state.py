@@ -6,7 +6,7 @@ NetworkState aggregates EdgeState for all impacted edges, providing
 apply_event() for the simulation kernel HAZARD phase and get_edge_state()
 for the routing engine (pull-based: router reads this on each route computation).
 
-Deferred (v2 scope):
+Future improvement:
 - Reversal events / edge recovery (floods are persistent in v1)
 - Partial state snapshots per tick
 """
@@ -22,7 +22,7 @@ class EdgeState:
     Baseline (no flood event fired): speed_multiplier=1.0,
     capacity_multiplier=1.0, is_closed=False.
 
-    Deferred: state reversal (v2 scope — floods are persistent in v1).
+    TODO (for later): state reversal (v2 scope — floods are persistent in v1).
     """
 
     speed_multiplier: float = 1.0
@@ -37,7 +37,7 @@ class NetworkState:
     edge cost calculations (pull pattern — no push notification, no
     NetworkX graph mutation).
 
-    Deferred: reversal events, per-tick state snapshots (v2 scope).
+    TODO (for later): reversal events, per-tick state snapshots (v2 scope).
     """
 
     def __init__(self) -> None:

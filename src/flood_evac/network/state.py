@@ -22,7 +22,7 @@ Design notes:
   from flood closures).
 - _contraflow_edges tracks edge IDs marked for contraflow direction reversal.
 
-Deferred:
+TODO (for later):
 - Per-edge historical state logging for bottleneck analysis.
 - Thread-safe variant (not needed for v1 single-threaded engine).
 - Full bidirectional contraflow (adding reverse edges to the graph).
@@ -48,7 +48,7 @@ class EdgeState:
     occupancy and queue_count are maintained by MovementEngine and
     are the single source of truth for edge load.
 
-    Deferred: per-edge historical state logging for bottleneck analysis.
+    TODO (for later): per-edge historical state logging for bottleneck analysis.
     Not thread-safe (v1 is single-threaded).
     """
     speed_multiplier: float = 1.0
@@ -231,7 +231,7 @@ class NetworkState:
 
         The contraflow_edges list marks edges as impassable in their original
         direction (simulating traffic reversal). Full bidirectional contraflow
-        graph modification is deferred to v2.
+        graph modification is something we can add later.
 
         Parameters
         ----------

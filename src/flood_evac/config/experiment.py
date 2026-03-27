@@ -1,10 +1,10 @@
 """
-Experiment configuration models for the flood evacuation simulation engine.
+Experiment configuration models for the flood evacuation simulation engine
 
-ExperimentConfig defines the schema for experiment YAML files used by the CLI.
-It maps to ExperimentRunner.run_experiment() overrides format.
+ExperimentConfig it defines the schema for experiment YAML files used by the CLI
+It maps to ExperimentRunner.run_experiment() overrides format
 
-Deferred (v2 scope):
+Future Improvment:
 - Experiment YAML version migration
 - Per-experiment seed override
 """
@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class ExperimentOverride(BaseModel):
-    """A single parameter override for one experiment condition."""
+    #A single parameter override for one experiment condition
 
     model_config = ConfigDict(extra="forbid")
 
@@ -27,8 +27,7 @@ class ExperimentOverride(BaseModel):
 
 
 class ExperimentEntry(BaseModel):
-    """One named experiment with a list of parameter override conditions."""
-
+    #One named experiment with a list of parameter override conditions
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(description="Unique experiment identifier")
@@ -38,7 +37,7 @@ class ExperimentEntry(BaseModel):
 
 
 class ExperimentConfig(BaseModel):
-    """Root model for experiment YAML files."""
+    #Root model for experiment YAML files
 
     model_config = ConfigDict(extra="forbid")
 

@@ -38,7 +38,7 @@ class Packet:
     route is a list of node IDs from current_node_id to the exit node.
     current_node_id is None until the packet departs (status transitions from WAITING to AT_NODE).
 
-    Deferred:
+    TODO (for later):
     - num_people field for people-based metrics (v2 scope)
     - Heterogeneous vehicle knowledge classes (v2 scope)
     """

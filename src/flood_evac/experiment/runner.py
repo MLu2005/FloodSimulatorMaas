@@ -15,7 +15,7 @@ Usage:
     runner = ExperimentRunner(base_config, num_seeds=10)
     results = runner.run_all()
 
-Deferred (v2 scope):
+Future improvement:
 - Parallel seed execution (multiprocessing)
 - Result persistence to disk (CSV/JSON)
 """

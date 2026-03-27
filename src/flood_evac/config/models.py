@@ -5,7 +5,7 @@ All models use extra="forbid" to reject unknown keys, ensuring YAML files do not
 silently pass with typos or deprecated fields. This module is the single source
 of truth for configuration data contracts.
 
-Deferred: cross-validation of exit_node_ids against the canonical network graph
+TODO (for later): cross-validation of exit_node_ids against the canonical network graph
 is performed in SimulationEngine.run(), not here.
 """
 from enum import Enum

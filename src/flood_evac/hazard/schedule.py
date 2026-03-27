@@ -6,10 +6,10 @@ enabling O(1) lookup per tick during simulation. The simulation kernel
 calls get_events_at_tick() in the HAZARD phase and passes each returned
 FloodEvent to NetworkState.apply_event().
 
-Edge ID cross-validation against the canonical network graph is deferred
+Edge ID cross-validation against the canonical network graph is planned for later
 to SimulationEngine.run() (the config layer does not know the network).
 
-Deferred (v2 scope):
+Future improvement:
 - Streaming/incremental event loading
 - Reversal/recovery events
 """

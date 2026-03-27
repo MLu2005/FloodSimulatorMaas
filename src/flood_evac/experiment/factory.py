@@ -5,7 +5,7 @@ build_simulation() assembles all components from a ScenarioConfig and returns
 a ready-to-run SimulationEngine. Used by ExperimentRunner.run_experiment()
 to avoid duplicating wiring logic across experiments.
 
-Deferred (v2 scope):
+Future improvement:
 - Parallel-safe deep-copy of network for multi-process runs
 """
 from __future__ import annotations

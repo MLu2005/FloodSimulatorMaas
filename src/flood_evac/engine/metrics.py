@@ -11,7 +11,7 @@ Usage by SimulationEngine:
     # after run:
     result = collector.build_result(snapshots, demand_layer)
 
-Deferred (v2 scope):
+Future improvement:
 - Histogram outputs for travel time distribution
 """
 from __future__ import annotations
