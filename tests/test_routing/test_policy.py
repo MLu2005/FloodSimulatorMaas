@@ -1,4 +1,4 @@
-"""Tests for RTE-01: RoutingPolicy Protocol."""
+#Tests for RTE-01: RoutingPolicy Protocol
 import pytest
 
 try:
@@ -11,25 +11,24 @@ pytestmark = pytest.mark.skipif(not _IMPORT_OK, reason="flood_evac.routing.polic
 
 
 def test_routing_policy_importable():
-    """RoutingPolicy Protocol should be importable from flood_evac.routing.policy."""
+    #routingPolicy Protocol should be importable from flood_evac.routing.policy
     from flood_evac.routing.policy import RoutingPolicy
     assert RoutingPolicy is not None
 
 
 def test_routing_policy_has_compute_route():
-    """RoutingPolicy Protocol should define compute_route."""
+    #foutingPolicy Protocol should define compute_route
     from flood_evac.routing.policy import RoutingPolicy
     assert hasattr(RoutingPolicy, "compute_route")
 
 
 def test_routing_policy_has_should_reroute():
-    """RoutingPolicy Protocol should define should_reroute."""
+    #RoutingPolicy Protocol should define should_reroute
     from flood_evac.routing.policy import RoutingPolicy
     assert hasattr(RoutingPolicy, "should_reroute")
 
 
 def test_stub_satisfies_protocol():
-    """A minimal stub with both methods should satisfy RoutingPolicy structurally."""
     from flood_evac.routing.policy import RoutingPolicy
 
     class _Stub:
@@ -40,6 +39,6 @@ def test_stub_satisfies_protocol():
             return False
 
     stub = _Stub()
-    # Structural check — Protocol is satisfied if methods exist with correct names
+    # check protocol is satisfied if methods exist with correct names
     assert hasattr(stub, "compute_route")
     assert hasattr(stub, "should_reroute")

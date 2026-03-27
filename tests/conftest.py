@@ -5,8 +5,7 @@ Provides reusable test data for config and loader tests. Fixtures are
 session-scoped where safe (dicts are immutable in use), function-scoped
 where file I/O is involved.
 
-Deferred: fixtures for network, demand, routing, and simulation tests will
-be added in their respective phases.
+Future additions: fixtures for network, demand, routing, and simulation tests.
 """
 import textwrap
 from pathlib import Path
@@ -20,9 +19,6 @@ def valid_scenario_dict() -> dict:
 
     Contains only required fields (network, demand). Optional sections
     (hazard, routing, simulation, seed) are absent to verify defaults work.
-    Node IDs are intentionally fictional (1, 2, 3) — ID cross-validation
-    against the canonical network is deferred to SimulationEngine.run(),
-    not the config loader.
     """
     return {
         "version": 1,

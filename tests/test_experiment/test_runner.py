@@ -1,4 +1,4 @@
-"""Tests for ExperimentRunner and build_simulation factory (OUT-03)."""
+#Tests for ExperimentRunner and build_simulation factory (OUT-03)
 import pytest
 import networkx as nx
 
@@ -11,7 +11,7 @@ from flood_evac.experiment.factory import build_simulation
 from flood_evac.models.data import SimulationResult
 
 
-# ── Minimal Fixture ──────────────────────────────────────────────────────────
+#  Minimal Fixture 
 
 def make_minimal_scenario() -> ScenarioConfig:
     """ScenarioConfig pointing to a stub in-memory network via monkeypatching.
@@ -20,7 +20,7 @@ def make_minimal_scenario() -> ScenarioConfig:
     non-existent files — factory must be patched or the test uses a mock network.
     """
     # We use a real config structure; tests that need actual simulation
-    # will patch the CanonicalNetwork loader.
+    # will patch the CanonicalNetwork loader
     return ScenarioConfig(
         network=NetworkConfig(
             edges_path="tests/fixtures/stub_edges.parquet",
@@ -34,10 +34,10 @@ def make_minimal_scenario() -> ScenarioConfig:
     )
 
 
-# ── Tests ─────────────────────────────────────────────────────────────────────
+# Tests 
 
 def test_experiment_result_dataclass():
-    """OUT-03: ExperimentResult is a dataclass with expected fields."""
+    #OUT-03: ExperimentResult is a dataclass with expected fields
     result = ExperimentResult(
         experiment_id="rq1_baseline",
         num_runs=3,
@@ -54,7 +54,7 @@ def test_experiment_result_dataclass():
 
 
 def test_run_all_returns_five_experiments(monkeypatch):
-    """OUT-03: run_all() returns dict with all 5 experiment keys."""
+    #OUT-03: run_all() returns dict with all 5 experiment keys
 
     def fake_run_experiment(self, experiment_id, overrides):
         return ExperimentResult(
@@ -82,7 +82,7 @@ def test_run_all_returns_five_experiments(monkeypatch):
 
 
 def test_run_experiment_aggregates_over_seeds(monkeypatch):
-    """OUT-03: run_experiment runs num_seeds times and returns aggregated metrics."""
+    #OUT-03: run_experiment runs num_seeds times and returns aggregated metrics
     from flood_evac.models.data import SimulationResult
 
     def fake_run_single(config, seed):
@@ -111,7 +111,7 @@ def test_run_experiment_aggregates_over_seeds(monkeypatch):
 
 
 def test_experiment_result_mean_clearance_none_when_no_clearance(monkeypatch):
-    """OUT-03: mean_clearance_time is None when no runs had clearance."""
+    #OUT-03: mean_clearance_time is None when no runs had clearance
     from flood_evac.models.data import SimulationResult
 
     def fake_run_single(config, seed):
@@ -136,7 +136,7 @@ def test_experiment_result_mean_clearance_none_when_no_clearance(monkeypatch):
 
 
 def test_patch_config_produces_valid_scenario():
-    """OUT-03: ExperimentRunner._patch_config correctly applies overrides."""
+    #OUT-03: ExperimentRunner._patch_config correctly applies overrides
     cfg = make_minimal_scenario()
     runner = ExperimentRunner(cfg, num_seeds=1)
     patched = runner._patch_config({"routing": {"strategy": "adaptive"}})

@@ -1,11 +1,4 @@
-"""Shared fixtures for routing layer tests.
-
-Uses the established 3-node triangle pattern from test_network/test_state.py.
-Triangle topology:
-    0 --(ff=10, cap=600)--> 1 --(ff=20, cap=600)--> 2 (exit)
-    0 --(ff=50, cap=600)-------------------------> 2 (exit)
-Shortest: 0->1->2 (cost 30). Direct: 0->2 (cost 50).
-"""
+#Shared fixtures for routing layer tests, uses the established 3-node triangle pattern from test_network/test_state.py
 import types
 import networkx as nx
 import pytest

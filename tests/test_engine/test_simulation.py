@@ -1,7 +1,7 @@
 """Tests for SimulationEngine: loop order determinism, trapped detection,
-interventions activation, and termination.
+interventions activation, and termination
 
-All tests use lightweight stubs (no real network data) to keep fast.
+All tests use lightweight stubs (no real network data) for computation time to be lower
 """
 from __future__ import annotations
 
@@ -30,15 +30,14 @@ from flood_evac.models.data import Agent, PacketStatus
 from flood_evac.network.state import NetworkState
 
 
-# ---------------------------------------------------------------------------
-# Helpers / fixtures
-# ---------------------------------------------------------------------------
+
+# Helpers
 
 def _make_linear_graph(n_nodes: int = 3) -> nx.MultiDiGraph:
-    """Build a linear n-node directed graph: 0 -> 1 -> ... -> n-1.
+    """Build a linear n-node directed graph: 0 -> 1 -> ... -> n-1
 
     Node n-1 is the exit. All edges carry the minimal attributes needed by
-    NetworkState, MovementEngine, and the routing layer.
+    NetworkState, MovementEngine, and the routing layer
     """
     g = nx.MultiDiGraph()
     for i in range(n_nodes):
@@ -58,7 +57,7 @@ def _make_linear_graph(n_nodes: int = 3) -> nx.MultiDiGraph:
 
 
 def _make_stub_canonical(g: nx.MultiDiGraph):
-    """Wrap a NetworkX graph in a stub that looks like CanonicalNetwork."""
+    #Wrap a NetworkX graph in a stub that looks like CanonicalNetwork
     return SimpleNamespace(graph=g)
 
 
@@ -70,7 +69,7 @@ def sim_config():
 @pytest.fixture
 def three_node_setup(sim_config):
     """Return (engine, network_state, demand_layer, movement_engine) for a
-    simple 3-node linear graph with one agent starting at node 0.
+    simple 3-node linear graph with one agent starting at node 0
     """
     g = _make_linear_graph(3)
     canonical = _make_stub_canonical(g)
@@ -101,12 +100,12 @@ def three_node_setup(sim_config):
     return engine, network_state, demand_layer, movement_engine
 
 
-# ---------------------------------------------------------------------------
+
 # Wave 1: Core 9-Phase Orchestration (SIM-01)
-# ---------------------------------------------------------------------------
+
 
 class TestKernelStepOrder:
-    """test_kernel_step_order: verify all sub-components called in order."""
+    #test_kernel_step_order: verify all sub components called in order
 
     def test_step_increments_tick(self, three_node_setup):
         engine, _, _, _ = three_node_setup
@@ -117,7 +116,7 @@ class TestKernelStepOrder:
         assert engine.current_tick == 1
 
     def test_step_calls_phases_in_order(self, sim_config):
-        """Mock all internal phases and verify they are invoked in sequence."""
+        #mock all internal phases and verify they are invoked in sequence
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -190,18 +189,18 @@ class TestKernelStepOrder:
 
 
 class TestKernelRunTermination:
-    """test_kernel_run_termination: verify loop exits based on max_ticks."""
+    #test_kernel_run_termination: verify loop exits based on max_ticks
 
     def test_run_terminates_at_max_ticks(self, sim_config):
-        """Engine stops at max_ticks even if agents are not terminal."""
+        #engine stops at max_ticks even if agents are not terminal
         sim_config = SimulationConfig(tick_duration_sec=5.0, max_ticks=5)
 
         g = _make_linear_graph(2)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
 
-        # No agents — is_complete() is always True, so we need agents that never clear
-        # to test max_ticks boundary properly. Use a demand entry with departure_tick=999.
+        # No agents — is_complete() is always true so we need agents that never clear
+        # to test max_ticks boundary properly, use a demand entry with departure_tick=999
         demand_config = DemandConfig(
             entries=[DemandEntry(origin_node_id=0, num_vehicles=1, departure_tick=999)]
         )
@@ -228,8 +227,8 @@ class TestKernelRunTermination:
         assert len(engine._snapshots) == 5
 
     def test_run_terminates_when_all_evacuated(self, sim_config):
-        """Engine stops early when all agents are terminal (EVACUATED)."""
-        # Single agent at the node just before exit, single edge
+        #engine stops early when all agents are terminal
+        #single agent at the node just before exit, single edge
         g = _make_linear_graph(2)  # node 0 -> node 1 (exit)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -256,10 +255,10 @@ class TestKernelRunTermination:
         )
 
         result = engine.run()
-        # All agents evacuated
+        # all agents evacuated
         assert result.total_evacuated == 1
         assert result.total_trapped == 0
-        # Stopped before max_ticks=100
+        # stopped before max_ticks=100
         assert engine.current_tick < 99
 
     def test_run_returns_simulation_result(self, three_node_setup):
@@ -270,18 +269,17 @@ class TestKernelRunTermination:
         assert len(result.snapshots) > 0
 
 
-# ---------------------------------------------------------------------------
+
 # Wave 2: Trapped Detection (SIM-04)
-# ---------------------------------------------------------------------------
 
 class TestTrappedDetection:
-    """test_trapped_detection: hazard blocks path, agent becomes TRAPPED."""
+    #test_trapped_detection: hazard blocks path, agent becomes TRAPPED
 
     def test_agent_trapped_when_only_path_blocked(self, sim_config):
-        """Inject a flood closure on the only exit edge; agent must become TRAPPED."""
+        #inject a flood closure on the only exit edge agent must become TRAPPED
         from flood_evac.config.models import FloodEvent, ImpactType
 
-        # 3-node graph: 0 -> 1 -> 2 (exit). Block edge 1->2 at tick 0.
+        # 3-node graph: 0 -> 1 -> 2 (exit). Block edge 1->2 at tick 0
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -311,22 +309,22 @@ class TestTrappedDetection:
             exit_node_ids=[2],
         )
 
-        # Run until complete or a few ticks
+        # run until complete or a few ticks
         for _ in range(10):
             engine.step()
             if engine.is_complete():
                 break
 
-        # Agent must be TRAPPED (no path to exit exists after blocking 1->2)
+        #agent must be TRAPPED
         agents = demand_layer.all_agents
         assert len(agents) == 1
         assert agents[0].status == PacketStatus.TRAPPED
 
     def test_agent_not_trapped_when_alternative_path_exists(self, sim_config):
-        """Agent is NOT trapped if an alternative path to exit is open."""
+        #agent is NOT trapped if an alternative path to exit is open
         from flood_evac.config.models import FloodEvent, ImpactType
 
-        # 4-node graph: 0->1->3 (direct), also 0->2->3 (alternative). Exit: 3.
+        # 4-node graph: 0->1->3 (direct), also 0->2->3 (alternative), exit
         g = nx.MultiDiGraph()
         g.add_node(0, is_exit=False)
         g.add_node(1, is_exit=False)
@@ -381,20 +379,19 @@ class TestTrappedDetection:
         )
 
 
-# ---------------------------------------------------------------------------
+
 # Wave 3: Interventions Activation (INT-01, INT-02)
-# ---------------------------------------------------------------------------
 
 class TestInterventionCapacityBoost:
-    """test_intervention_capacity_boost: capacity multiplier updates at exact tick."""
+    #test_intervention_capacity_boost: capacity multiplier updates at exact tick
 
     def test_capacity_boost_applied_at_intervention_tick(self, sim_config):
-        """InterventionConfig capacity_addition applies at the scheduled tick."""
+       #nterventionConfig capacity_addition applies at the scheduled tick
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
 
-        # Edge 0->1 has edge_id=1. Boost at tick 2.
+        # Edge 0->1 has edge_id=1, boost at tick 2
         intervention = InterventionConfig(
             capacity_additions=[CapacityAddition(edge_id=1, capacity_factor=2.0)]
         )
@@ -425,7 +422,7 @@ class TestInterventionCapacityBoost:
         edge_key = network_state._edge_id_to_key[1]
         assert network_state._states[edge_key].capacity_multiplier == pytest.approx(1.0)
 
-        # Run tick 0 and tick 1 — no change yet
+        # Run tick 0 and tick 1 no change yet
         engine.step()  # tick 0
         engine.step()  # tick 1
         assert network_state._states[edge_key].capacity_multiplier == pytest.approx(1.0)
@@ -435,7 +432,7 @@ class TestInterventionCapacityBoost:
         assert network_state._states[edge_key].capacity_multiplier == pytest.approx(2.0)
 
     def test_capacity_boost_not_applied_before_tick(self, sim_config):
-        """Capacity multiplier remains 1.0 before the intervention tick."""
+        #capacity multiplier remains 1.0 before the intervention tick
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -469,15 +466,15 @@ class TestInterventionCapacityBoost:
         edge_key = network_state._edge_id_to_key[1]
         for _ in range(4):  # ticks 0-3
             engine.step()
-        # Still 1.0 — intervention at tick 5 not yet reached
+        # Still 1.0, intervention at tick 5 not yet reached
         assert network_state._states[edge_key].capacity_multiplier == pytest.approx(1.0)
 
 
 class TestInterventionContraflow:
-    """test_intervention_contraflow: contraflow makes original direction impassable."""
+    #test_intervention_contraflow: contraflow makes original direction impassable
 
     def test_contraflow_closes_original_direction_at_tick(self, sim_config):
-        """Contraflow intervention closes the original edge at the designated tick."""
+        #contraflow intervention closes the original edge at the designated tick
         from flood_evac.config.models import FloodEvent, ImpactType
 
         g = _make_linear_graph(3)
@@ -526,7 +523,7 @@ class TestInterventionContraflow:
         assert 1 in network_state._contraflow_edges
 
     def test_contraflow_at_tick_0(self, sim_config):
-        """Contraflow applied at tick 0 closes edge immediately."""
+        #contraflow applied at tick 0 closes edge immediately
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -561,15 +558,13 @@ class TestInterventionContraflow:
         assert 1 in network_state._contraflow_edges
 
 
-# ---------------------------------------------------------------------------
 # Additional integration tests
-# ---------------------------------------------------------------------------
 
 class TestEngineIntegration:
-    """End-to-end integration smoke tests."""
+    #End-to-end integration smoke tests
 
     def test_no_agents_is_immediately_complete(self, sim_config):
-        """Engine with no demand agents is complete before any step."""
+        #Engine with no demand agents is complete before any step
         g = _make_linear_graph(2)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -597,7 +592,7 @@ class TestEngineIntegration:
         assert result.total_trapped == 0
 
     def test_snapshot_counts_sum_to_total_agents(self, three_node_setup):
-        """Each tick snapshot's field sum equals total agent count."""
+        #Each tick snapshot field sum equals total agent count
         engine, _, demand_layer, _ = three_node_setup
         total_agents = len(demand_layer.all_agents)
 
@@ -623,7 +618,7 @@ def test_update_routing_respects_willingness():
     from flood_evac.models.data import Agent, PacketStatus
     from flood_evac.engine.simulation import SimulationEngine
     
-    # Agent always asks for reroute, but willingness is 0.0
+    # Agent always asks for reroute, but willingness is 0
     agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0, rerouting_willingness=0.0)
     agent.status = PacketStatus.IN_TRANSIT
     
@@ -645,5 +640,5 @@ def test_update_routing_respects_willingness():
     )
     engine._update_routing(tick=0)
     
-    # compute_route should NOT be called because willingness is 0.0
+    # compute_route should NOT be called because willingness is 0
     router.compute_route.assert_not_called()

@@ -1,8 +1,7 @@
-"""
-Tests for pure dataclass domain models: PacketStatus, Packet, TickSnapshot, SimulationResult.
 
-These models have no Pydantic dependency — stdlib only.
-"""
+#Tests for pure dataclass domain models: PacketStatus, Packet, TickSnapshot, SimulationResult
+
+
 import pytest
 
 try:
@@ -18,10 +17,10 @@ pytestmark = pytest.mark.skipif(
 
 
 class TestPacketStatus:
-    """PacketStatus enum has all 6 lifecycle values."""
+    #packetStatus enum has all 6 lifecycle values
 
     def test_all_status_values_exist(self):
-        """PacketStatus has WAITING, AT_NODE, IN_TRANSIT, IN_QUEUE, EVACUATED, TRAPPED."""
+        #packetStatus has WAITING, AT_NODE, IN_TRANSIT, IN_QUEUE, EVACUATED, and TRAPPED
         assert hasattr(PacketStatus, "WAITING")
         assert hasattr(PacketStatus, "AT_NODE")
         assert hasattr(PacketStatus, "IN_TRANSIT")
@@ -32,10 +31,10 @@ class TestPacketStatus:
 
 
 class TestPacket:
-    """Packet dataclass construction and defaults."""
+    #packet dataclass construction and defaults
 
     def test_packet_constructs_with_defaults(self):
-        """Packet(1, 42, 5, 0) has status=WAITING, current_node_id=None, route=[]."""
+       #Packet(1, 42, 5, 0) has status=WAITING, current_node_id=None, route=[]
         p = Packet(packet_id=1, origin_node_id=42, num_vehicles=5, departure_tick=0)
         assert p.packet_id == 1
         assert p.origin_node_id == 42
@@ -46,18 +45,18 @@ class TestPacket:
         assert p.route == []
 
     def test_packet_is_dataclass(self):
-        """Packet has __dataclass_fields__."""
+        #packet has __dataclass_fields__
         assert hasattr(Packet, "__dataclass_fields__")
 
     def test_two_packets_have_independent_routes(self):
-        """Two Packet instances do not share the same route list."""
+        #two Packet instances do not share the same route list
         p1 = Packet(packet_id=1, origin_node_id=1, num_vehicles=1, departure_tick=0)
         p2 = Packet(packet_id=2, origin_node_id=2, num_vehicles=1, departure_tick=0)
         p1.route.append(99)
         assert 99 not in p2.route
 
     def test_no_pydantic_in_data_module(self):
-        """data.py must not import pydantic."""
+        #data.py without import pydantic
         import importlib
         import importlib.util
         spec = importlib.util.find_spec("flood_evac.models.data")
@@ -76,10 +75,10 @@ class TestPacket:
 
 
 class TestTickSnapshot:
-    """TickSnapshot dataclass construction."""
+    #TickSnapshot dataclass construction
 
     def test_tick_snapshot_constructs(self):
-        """TickSnapshot(tick=0, ...) constructs without error."""
+       #TickSnapshot(tick=0, ...) constructs without error
         snap = TickSnapshot(
             tick=0,
             waiting=10,
@@ -94,15 +93,15 @@ class TestTickSnapshot:
         assert snap.evacuated == 0
 
     def test_tick_snapshot_is_dataclass(self):
-        """TickSnapshot has __dataclass_fields__."""
+        #TickSnapshot has __dataclass_fields__
         assert hasattr(TickSnapshot, "__dataclass_fields__")
 
 
 class TestSimulationResult:
-    """SimulationResult dataclass construction and defaults."""
+    #SimulationResult dataclass construction and defaults
 
     def test_simulation_result_constructs(self):
-        """SimulationResult with all defaults constructs without error."""
+        #SimulationResult with all defaults constructs without error
         result = SimulationResult(
             snapshots=[],
             clearance_time=None,
@@ -116,7 +115,7 @@ class TestSimulationResult:
         assert result.total_evacuated == 0
 
     def test_simulation_result_snapshots_is_list(self):
-        """SimulationResult.snapshots is a list (can append TickSnapshot)."""
+        #simulationResult.snapshots is a list
         result = SimulationResult()
         snap = TickSnapshot(
             tick=1,
@@ -131,7 +130,7 @@ class TestSimulationResult:
         assert len(result.snapshots) == 1
 
     def test_two_results_have_independent_snapshots(self):
-        """Two SimulationResult instances do not share the same snapshots list."""
+       #two SimulationResult instances do not share the same snapshots list
         r1 = SimulationResult()
         r2 = SimulationResult()
         snap = TickSnapshot(tick=0, waiting=1, at_node=0, in_transit=0, in_queue=0, evacuated=0, trapped=0)

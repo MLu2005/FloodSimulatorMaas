@@ -18,7 +18,7 @@ from flood_evac.routing.static import StaticRouter
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 def make_2node_network():
-    """A→B where B is an exit. High capacity so agent clears in 1-2 ticks."""
+    #A to B where B is an exit, high capacity so agent clears in a couple ticks
     g = nx.MultiDiGraph()
     g.add_node(0, is_exit=False)
     g.add_node(1, is_exit=True)
@@ -33,7 +33,7 @@ def make_2node_network():
 
 
 def make_engine(canonical, agents=None):
-    """Build a minimal SimulationEngine from a canonical network."""
+    #build a minimal SimulationEngine from a canonical networ
     cfg = SimulationConfig(tick_duration_sec=5.0, max_ticks=20)
     ns = NetworkState(canonical)
     schedule = FloodScheduleManager([])
@@ -53,10 +53,10 @@ def make_engine(canonical, agents=None):
     )
 
 
-# ── Tests ─────────────────────────────────────────────────────────────────────
+# tests
 
 def test_tick_snapshots_collected_per_tick():
-    """OUT-01: result.snapshots has one entry per executed tick."""
+    #OUT-01: result.snapshots has one entry per executed tick
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -68,7 +68,7 @@ def test_tick_snapshots_collected_per_tick():
 
 
 def test_snapshot_fields_are_non_negative():
-    """OUT-01: all count fields in every snapshot are non-negative integers."""
+   #)UT-01: all count fields in every snapshot are non negative integers
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -82,25 +82,25 @@ def test_snapshot_fields_are_non_negative():
 
 
 def test_clearance_time_none_when_no_evacuations():
-    """OUT-02: clearance_time is None when no agents evacuated."""
+    #OUT-02: clearance_time is none when no agents evacuated
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
-    # No agents → vacuously complete, clearance_time may be None
+    #No agents means no complete, clearance_time may be none
     assert result.clearance_time is None or isinstance(result.clearance_time, int)
 
 
 def test_mean_travel_time_none_when_no_evacuations():
-    """OUT-02: mean_travel_time is None when no agents evacuated."""
+    #OUT-02: mean_travel_time is none when no agents evacuated
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
-    # No agents in demand layer → no evacuations
+    # No agents in demand layer means no evacuations
     assert result.mean_travel_time is None
 
 
 def test_bottleneck_edges_is_list_of_ints():
-    """OUT-02: bottleneck_edges is a list (possibly empty) of integer edge IDs."""
+    #OUT-02: bottleneck_edges is a list of integer edge IDs
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -110,7 +110,7 @@ def test_bottleneck_edges_is_list_of_ints():
 
 
 def test_bottleneck_edges_populated_under_congestion(make_3node_graph, test_config):
-    """OUT-02: bottleneck_edges reflects real queue pressure on the bottleneck edge."""
+    #OUT-02: bottleneck_edges reflects real queue pressure on the bottleneck edge
     from flood_evac.config.models import DemandConfig, DemandEntry
 
     canonical = make_3node_graph()
@@ -143,7 +143,7 @@ def test_bottleneck_edges_populated_under_congestion(make_3node_graph, test_conf
 
 
 def test_agent_exposure_on_flooded_edge():
-    """OUT-02: SimulationResult exposes per-agent flooded-edge exposure."""
+    #OUT-02: SimulationResult exposes per agent flooded/edge exposure
     from flood_evac.config.models import DemandConfig, DemandEntry, FloodEvent, ImpactType
 
     g = nx.MultiDiGraph()

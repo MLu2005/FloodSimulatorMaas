@@ -14,9 +14,7 @@ from flood_evac.config.loader import ScenarioLoader
 from flood_evac.config.models import ScenarioConfig, ScenarioConfigError
 
 
-# ---------------------------------------------------------------------------
 # Helpers to build minimal valid YAML strings
-# ---------------------------------------------------------------------------
 
 _MINIMAL_YAML = textwrap.dedent("""\
     version: 1
@@ -35,22 +33,22 @@ _MINIMAL_YAML = textwrap.dedent("""\
 
 
 class TestValidLoading:
-    """Verify loader correctly parses valid YAML files."""
+#Verify loader correctly parses valid YAML files
 
     def test_valid_yaml_loads(self, tmp_yaml_file):
-        """ScenarioLoader.load on valid YAML returns ScenarioConfig without error."""
+       #ScenarioLoader.load on valid YAML returns ScenarioConfig without error
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert isinstance(config, ScenarioConfig)
 
     def test_version_correct(self, tmp_yaml_file):
-        """Loaded config has version=1."""
+        #Loaded config has version=1
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert config.version == 1
 
     def test_optional_sections_present(self, tmp_yaml_file):
-        """Config returned from minimal YAML has hazard, routing, simulation (never None)."""
+        #Config returned from minimal YAML has hazard, routing, simulation
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert config.hazard is not None
@@ -58,7 +56,7 @@ class TestValidLoading:
         assert config.simulation is not None
 
     def test_static_method_no_instance(self, tmp_yaml_file):
-        """ScenarioLoader.load is callable without instantiation."""
+        #ScenarioLoader.load is callable without instantiation
         path = tmp_yaml_file(_MINIMAL_YAML)
         # Must not raise AttributeError or TypeError
         config = ScenarioLoader.load(path)
@@ -66,10 +64,10 @@ class TestValidLoading:
 
 
 class TestLoaderErrorHandling:
-    """Verify loader raises ScenarioConfigError for invalid inputs."""
+    #Verify loader raises ScenarioConfigError for invalid inputs
 
     def test_missing_required_field(self, tmp_yaml_file):
-        """YAML missing network.edges_path raises ScenarioConfigError naming the field."""
+        #YAML missing network.edges_path raises ScenarioConfigError naming the field
         broken = textwrap.dedent("""\
             version: 1
             network:
@@ -89,8 +87,7 @@ class TestLoaderErrorHandling:
         assert "edges_path" in msg or "network" in msg
 
     def test_wrong_type_raises_detail(self, tmp_yaml_file):
-        """YAML with tick_duration_sec=0 (invalid; must be > 0) raises ScenarioConfigError
-        containing the field name in the message."""
+        #YAML with tick_duration_sec=0 (invalid; must be greater than 0) raises ScenarioConfigError containing the field name in the message
         broken = textwrap.dedent("""\
             version: 1
             network:
@@ -113,7 +110,7 @@ class TestLoaderErrorHandling:
         assert "tick_duration_sec" in msg
 
     def test_extra_field_forbidden(self, tmp_yaml_file):
-        """YAML with unknown top-level key raises ScenarioConfigError (extra=forbid)."""
+        #ΥAML with unknown top level key raises ScenarioConfigError 
         broken = textwrap.dedent("""\
             version: 1
             network:
@@ -132,12 +129,12 @@ class TestLoaderErrorHandling:
             ScenarioLoader.load(path)
 
     def test_file_not_found(self):
-        """ScenarioLoader.load on nonexistent path raises ScenarioConfigError (not FileNotFoundError)."""
+        #ScenarioLoader.load on nonexistent path raises ScenarioConfigError
         with pytest.raises(ScenarioConfigError):
             ScenarioLoader.load(Path("/nonexistent/does_not_exist.yaml"))
 
     def test_file_not_found_is_not_raw_os_error(self):
-        """ScenarioConfigError is raised — not bare FileNotFoundError — for missing file."""
+        #ScenarioConfigError is raised not bare FileNotFoundError fro  missing file
         try:
             ScenarioLoader.load(Path("/nonexistent/does_not_exist.yaml"))
             assert False, "Expected ScenarioConfigError"
@@ -147,7 +144,7 @@ class TestLoaderErrorHandling:
             pytest.fail("Got FileNotFoundError instead of ScenarioConfigError")
 
     def test_malformed_yaml_raises_scenario_error(self, tmp_yaml_file):
-        """Malformed YAML raises ScenarioConfigError (not yaml.YAMLError)."""
+        #malforeod YAML raises ScenarioConfigError (not yaml.YAMLError)
         malformed = "version: 1\n  bad_indent: [\nno_close"
         path = tmp_yaml_file(malformed)
         try:
@@ -159,17 +156,17 @@ class TestLoaderErrorHandling:
             pytest.fail("Got raw yaml.YAMLError instead of ScenarioConfigError")
 
     def test_empty_file_raises_scenario_error(self, tmp_yaml_file):
-        """Empty YAML file raises ScenarioConfigError."""
+        #Empty YAML file raises ScenarioConfigError
         path = tmp_yaml_file("")
         with pytest.raises(ScenarioConfigError):
             ScenarioLoader.load(path)
 
 
 class TestPathResolution:
-    """Verify loader resolves relative paths to absolute."""
+    #Verify loader resolves relative paths to absolute
 
     def test_edges_path_resolved_to_absolute(self, tmp_yaml_file):
-        """Returned config has network.edges_path as an absolute path string."""
+        #Returned config has network.edges_path as an absolute path string
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert config.network.edges_path.startswith("/"), (
@@ -177,7 +174,7 @@ class TestPathResolution:
         )
 
     def test_nodes_path_resolved_to_absolute(self, tmp_yaml_file):
-        """Returned config has network.nodes_path as an absolute path string."""
+        #Returned config has network.nodes_path as an absolute path string
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert config.network.nodes_path.startswith("/"), (
@@ -185,7 +182,7 @@ class TestPathResolution:
         )
 
     def test_paths_are_strings(self, tmp_yaml_file):
-        """network.edges_path and nodes_path are str (not Path objects)."""
+        #network.edges_path and nodes_path are str (not Path objects)
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
         assert isinstance(config.network.edges_path, str)

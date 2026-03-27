@@ -29,8 +29,7 @@ EDGES_PATH = Path("data/core/edges.parquet")
 def canonical_network():
     """Return a CanonicalNetwork loaded from canonical parquet files.
 
-    Module-scoped because the graph build is idempotent and ~72ms --
-    fast enough for a single load per test module, no need to repeat
-    per test function.
+    Module-scoped because the graph build  ~72ms fast enough for a single load per test module, no need to repeat
+    per test function
     """
     return CanonicalNetwork(NODES_PATH, EDGES_PATH)
