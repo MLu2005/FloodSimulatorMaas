@@ -59,9 +59,8 @@ def main() -> None:
     print(f"[OK] Backup nodes -> {nodes_backup}")
     print(f"[OK] Backup edges -> {edges_backup}")
 
-    # ------------------------------------------------------------------
     # Sync edges.parquet from crossings agg
-    # ------------------------------------------------------------------
+
     crossing_subset = crossings_agg[
         ["edge_id", "crosses_water_count_raw", "crosses_water_bool"]
     ].drop_duplicates(subset=["edge_id"]).copy()
@@ -92,9 +91,8 @@ def main() -> None:
     edges["water_crossing_count"] = edges["crosses_water_count_raw"]
     edges["is_water_crossing_candidate"] = edges["crosses_water_bool"]
 
-    # ------------------------------------------------------------------
     # Sync nodes.parquet from topological_nodes
-    # ------------------------------------------------------------------
+
     topo_subset = topo_nodes[
         [
             "node_id",
@@ -128,9 +126,8 @@ def main() -> None:
 
     nodes["is_major_intersection"] = nodes["node_class"].eq("major_intersection")
 
-    # ------------------------------------------------------------------
     # Save authoritative core
-    # ------------------------------------------------------------------
+
     edges.to_parquet(edges_path)
     nodes.to_parquet(nodes_path)
 

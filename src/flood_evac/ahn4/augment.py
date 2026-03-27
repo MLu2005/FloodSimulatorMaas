@@ -1,3 +1,8 @@
+"""
+It handles loading our graph data, wrangling coordinate reference systems, 
+merging AHN4 tiles into a continuous mosaic, and carefully sampling elevation values
+It includes a robust fallback search for when roads run over missing pixels
+"""
 from __future__ import annotations
 
 import math

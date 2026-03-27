@@ -1,7 +1,9 @@
-"""Movement Engine matching agents to physical edge capacity.
+"""
+The Movement Engine, This is where agents actually hit the road
 
-Advances agents along their computed routes tick-by-tick.
-Enforces transit delays, service rate constraints, and spatial spillback.
+It moves agents along their routes tick-by-tick while enforcing physically realistic 
+constraints like transit delays, service rates (capacity), and spatial spillback 
+(traffic jams backing up)
 """
 from __future__ import annotations
 
@@ -15,9 +17,12 @@ if TYPE_CHECKING:
 
 
 class MovementEngine:
-    """Simulates physical movement of agents across the road network.
+    """
+    Handles the physical simulation of agents driving on the network
     
-    Tracks agent positions using transit lists and queue lists per edge.
+    We track everyone's position by keeping a mapping of edge -> transit list 
+    (agents currently driving down the edge) and queue list (agents waiting 
+    at the end of the edge to enter the intersection)
     """
 
     def __init__(self, network: "NetworkState", config: "SimulationConfig") -> None:
@@ -36,9 +41,12 @@ class MovementEngine:
             self.flow_credits[edge_key] = 0.0
 
     def add_agent_to_edge(self, agent: "Agent", edge_key: tuple[int, int, int]) -> None:
-        """Inject an agent into the start of an edge's transit list.
+        """
+        Drop an agent onto the beginning of an edge
         
-        Status changes to IN_TRANSIT. Transit ticks are calculated from edge physics.
+        This flips their status to IN_TRANSIT and figures out how many ticks 
+        it'll take them to drive the length of the edge based on speed limits 
+        and any flood-related speed reductions
         """
         from flood_evac.models.data import PacketStatus
 
@@ -62,7 +70,7 @@ class MovementEngine:
         self.transit_list[edge_key].append((agent, float(transit_ticks)))
         
     def _advance_transit(self) -> None:
-        """Move agents through transit delay. Move to queue if transit is complete."""
+       #Tick down the transit timer for everyone currently driving. Once they finish the drive, dump them into the edge's queue
         from flood_evac.models.data import PacketStatus
         
         for edge_key, t_list in self.transit_list.items():
@@ -77,7 +85,13 @@ class MovementEngine:
             self.transit_list[edge_key] = new_t_list
 
     def _process_queues(self) -> None:
-        """Release queued agents based on dynamic service rate (flow accumulation)."""
+        """
+        Process the intersection queues and let agents move to their next edge
+        
+        We accumulate "flow credits" based on the edge's capacity. When enough 
+        credits build up, we let vehicles through—as long as the next edge isn't 
+        already backed up with a traffic jam (spillback)
+        """
         from flood_evac.models.data import PacketStatus
         
         for edge_key, q_list in list(self.queue_list.items()):
@@ -144,7 +158,7 @@ class MovementEngine:
                     break
 
     def _sync_network_state(self) -> None:
-        """Update NetworkState to match internal movement engine lists."""
+        #Push our internal transit and queue headcounts out to the shared NetworkState so other components can see the congestion
         for edge_key in self.network._states.keys():
             t_count = sum(a.num_vehicles for a, _ in self.transit_list[edge_key])
             q_count = sum(a.num_vehicles for a in self.queue_list[edge_key])
@@ -152,7 +166,7 @@ class MovementEngine:
             self.network.set_queue_count(*edge_key, q_count)
 
     def step(self) -> None:
-        """Advance the simulation by one tick."""
+        #Push the movement simulation forward by a single tick
         self._advance_transit()
         self._process_queues()
         self._sync_network_state()

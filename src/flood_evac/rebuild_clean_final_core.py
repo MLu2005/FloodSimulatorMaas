@@ -1,3 +1,11 @@
+"""
+The final data assembly script for our network
+
+This script takes the raw nodes and edges, merges in the water crossings and 
+topological intersections we computed earlier, and guarantees we have a clean, 
+strict schema for `nodes_clean.parquet` and `edges_clean.parquet` before the 
+simulation engine ever touches them
+"""
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +103,7 @@ def osm_tag_to_bool(value: Any) -> bool:
 
 
 def classify_structure_semantics(row: pd.Series) -> str:
+    #Figure out exactly what kind of bridge or crossing we're dealing with
     if row["bridge_osm_bool"] and row["crosses_water_bool"]:
         return "bridge_over_water"
     if row["bridge_osm_bool"] and not row["crosses_water_bool"]:
@@ -105,6 +114,7 @@ def classify_structure_semantics(row: pd.Series) -> str:
 
 
 def main() -> None:
+  # Read all the loose data layers, run our integrity checks, and dump the final core files
     project_root = Path(__file__).resolve().parents[2]
 
     core_dir = project_root / "data" / "core"

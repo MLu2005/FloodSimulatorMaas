@@ -1,23 +1,21 @@
 """
-ExperimentRunner: batch execution of the 5 research question experiments.
+The Experiment Runner
 
-Automates parameter sweeps over stochastic seeds and aggregates SimulationResult
-outputs into ExperimentResult objects for statistical analysis (OUT-03).
+This handles the automated batch execution for the core research questions
+It takes a base configuration, sweeps through predefined parameter sets (like 
+routing strategies or compliance levels), and runs multiple stochastic seeds 
+for each combination to get statistically significant results
 
-5 mandated experiments:
-  rq1_baseline    — deterministic vs stochastic flood (homogeneous routing)
-  rq3_routing     — static vs adaptive vs congestion_aware routing strategies
-  rq4_intervention — no intervention vs contraflow/closure interventions
-  rq5_behavior    — compliance and information_access sensitivity sweep
-  rq35_interaction — combined routing × intervention × behavior
+The 5 mandated experiments:
+  deterministic vs stochastic flood (homogeneous routing)
+  static vs adaptive vs congestion_aware routing strategies
+  no intervention vs contraflow/closure interventions
+  compliance and information_access sensitivity sweep
+  combined routing, intervention, and behavior
 
 Usage:
     runner = ExperimentRunner(base_config, num_seeds=10)
     results = runner.run_all()
-
-Future improvement:
-- Parallel seed execution (multiprocessing)
-- Result persistence to disk (CSV/JSON)
 """
 from __future__ import annotations
 
@@ -32,17 +30,18 @@ if TYPE_CHECKING:
 
 @dataclass
 class ExperimentResult:
-    """Aggregated output from one batch experiment sweep.
+    """
+    The rolled-up results from one completed experiment batch
 
     Fields:
-        experiment_id: Unique experiment name (e.g. 'rq3_routing').
-        num_runs: Total simulation runs (num_overrides × num_seeds).
-        results: All individual SimulationResult objects.
-        mean_clearance_time: Mean clearance tick across runs (None if none cleared).
-        mean_evacuated: Mean total_evacuated agents per run.
-        mean_trapped: Mean total_trapped agents per run.
-        std_clearance_time: Std dev of clearance ticks (None if < 2 cleared runs).
-        parameter_sets: Parameter dict used for each run group.
+        experiment_id: Which RQ this was
+        num_runs: Total simulation iterations we just processed
+        results: The raw `SimulationResult` objects from every single run
+        mean_clearance_time: Average ticks to clear the network (None if things failed)
+        mean_evacuated: Average headcount of safe agents across all runs
+        mean_trapped: Average headcount of trapped agents
+        std_clearance_time: How much variance we saw in clearance times
+        parameter_sets: The exact tweaks that defined this batch
     """
 
     experiment_id: str
@@ -56,16 +55,15 @@ class ExperimentResult:
 
 
 def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationResult":
-    """Run one simulation from a ScenarioConfig with a given seed.
-
-    Assembles all components via build_simulation() factory and calls run().
+    """
+    Fire up the factory and run a single simulation instance
 
     Args:
-        config: Fully-specified ScenarioConfig (already patched for experiment).
-        seed: Random seed for this run.
+        config: The exact configuration describing this specific run
+        seed: The RNG seed to use for stochastic chaos
 
     Returns:
-        SimulationResult from SimulationEngine.run().
+        The final `SimulationResult` after the engine finishes processing
     """
     # Patch seed into config for this run
     patched = config.model_copy(update={"seed": seed})
@@ -75,11 +73,12 @@ def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationRes
 
 
 class ExperimentRunner:
-    """Runs batch experiments sweeping parameters over multiple stochastic seeds.
+    """
+    The orchestrator that runs massive batches of experiments
 
     Args:
-        base_config: ScenarioConfig providing the baseline network, demand, and defaults.
-        num_seeds: Number of random seeds to run per parameter combination.
+        base_config: The default "vanilla" scenario configs. We patch this for experiments
+        num_seeds: How many parallel universes (stochastic runs) to test per parameter combo
     """
 
     # 5 predefined experiment definitions: name → list of parameter override sets
@@ -114,13 +113,14 @@ class ExperimentRunner:
         self._num_seeds = num_seeds
 
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
-        """Apply a nested override dict to the base config (Pydantic v2 safe).
+        """
+        Takes a base config and deeply merges our experiment overrides into it
 
         Args:
-            config_patch: Dict of field overrides (may be nested for sub-configs).
+            config_patch: A dictionary of the exact settings we want to forcefully overwrite
 
         Returns:
-            New ScenarioConfig with patches applied.
+            A shiny new patched `ScenarioConfig` ready for the engine
         """
         base_dict = self._base_config.model_dump()
         for key, value in config_patch.items():
@@ -132,14 +132,15 @@ class ExperimentRunner:
         return ScenarioConfig.model_validate(base_dict)
 
     def run_experiment(self, experiment_id: str, overrides: list[dict]) -> ExperimentResult:
-        """Run one experiment: each override × num_seeds, aggregate results.
+        """
+        Execute one specific experiment and aggregate all the data
 
         Args:
-            experiment_id: Unique name for this experiment.
-            overrides: List of dicts with 'params' (label) and 'config_patch' (overrides).
+            experiment_id: A unique identifier 
+            overrides: The list of config variations we're testing against the baseline
 
         Returns:
-            ExperimentResult with aggregated statistics.
+            The final `ExperimentResult` containing all aggregated stats
         """
         all_results = []
         parameter_sets = []
@@ -171,10 +172,11 @@ class ExperimentRunner:
         )
 
     def run_all(self) -> dict[str, ExperimentResult]:
-        """Run all 5 predefined experiments and return keyed results.
+        """
+        Brute force loop through all 5 predefined research question experiments
 
         Returns:
-            Dict mapping experiment_id → ExperimentResult.
+            A dictionary tracking each experiment ID to its final statistical result
         """
         return {
             exp_id: self.run_experiment(exp_id, overrides)

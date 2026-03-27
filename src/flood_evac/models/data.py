@@ -1,25 +1,25 @@
 """
-Pure dataclass domain models for the flood evacuation simulation engine.
+Pure dataclass domain models for the flood evacuation simulation engine
 
-This module uses only the Python standard library — no Pydantic dependency.
+Uses only the Python standard library
 """
 from dataclasses import dataclass, field
 from enum import Enum, auto
 
 
 class PacketStatus(Enum):
-    """Lifecycle state of a vehicle packet.
+    """Lifecycle state of a vehicle packet
 
     Valid state transitions:
-    - WAITING     -> AT_NODE:    departure_tick has been reached; packet placed at origin node
+    - WAITING     -> AT_NODE: departure_tick has been reached; packet placed at origin node
     - AT_NODE     -> IN_TRANSIT: packet begins traversing an outgoing edge
-    - IN_TRANSIT  -> IN_QUEUE:   destination edge is at capacity; packet queues at edge exit
-    - IN_TRANSIT  -> EVACUATED:  packet reaches an exit node while traversing
+    - IN_TRANSIT  -> IN_QUEUE: destination edge is at capacity; packet queues at edge exit
+    - IN_TRANSIT  -> EVACUATED: packet reaches an exit node while traversing
     - IN_QUEUE    -> IN_TRANSIT: queue clears; packet resumes movement
-    - IN_QUEUE    -> EVACUATED:  exit node is reachable from queue position
+    - IN_QUEUE    -> EVACUATED: exit node is reachable from queue position
     - any non-terminal -> TRAPPED: no feasible path to any exit node exists
 
-    Terminal states: EVACUATED, TRAPPED (no further transitions).
+    Terminal states: EVACUATED, TRAPPED (no further transitions)
     """
 
     WAITING = auto()
@@ -32,11 +32,11 @@ class PacketStatus(Enum):
 
 @dataclass
 class Packet:
-    """Mesoscopic vehicle group moving through the road network.
+    """Mesoscopic vehicle group moving through the road network
 
-    num_vehicles represents a grouped set of vehicles for capacity calculations.
-    route is a list of node IDs from current_node_id to the exit node.
-    current_node_id is None until the packet departs (status transitions from WAITING to AT_NODE).
+    num_vehicles represents a grouped set of vehicles for capacity calculations
+    route is a list of node IDs from current_node_id to the exit node
+    current_node_id is None until the packet departs (status transitions from WAITING to AT_NODE)
 
     TODO (for later):
     - num_people field for people-based metrics (v2 scope)
@@ -54,12 +54,12 @@ class Packet:
 
 @dataclass
 class Agent:
-    """A boundedly rational evacuee agent with heterogeneous behavioral properties.
+    """A boundedly rational evacuee agent with heterogeneous behavioral properties
 
-    Extends the mesoscopic packet concept with individual behavioral attributes
+    Extends the packet concept with individual behavioral attributes
     that influence routing decisions and departure timing. In homogeneous mode,
     all agents receive identical default parameters. In heterogeneous mode,
-    the DemandLayer (Phase 5) assigns stochastic behavioral properties.
+    the DemandLayer assigns stochastic behavioral properties
 
     Fields:
         agent_id: Unique identifier
@@ -90,10 +90,10 @@ class Agent:
 
 @dataclass
 class TickSnapshot:
-    """Aggregate packet counts by PacketStatus at a single simulation tick.
+    """Aggregate packet counts by PacketStatus at a single simulation tick
 
-    All counts are vehicle-packet counts, not individual vehicle counts —
-    multiply by num_vehicles for vehicle-level metrics.
+    All counts are vehicle-packet counts, not individual vehicle counts 
+    multiply by num_vehicles for vehicle-level metrics
     """
 
     tick: int
@@ -107,13 +107,13 @@ class TickSnapshot:
 
 @dataclass
 class SimulationResult:
-    """Full output of a completed simulation run.
+    """Full output of a completed simulation run
 
-    clearance_time is the tick when the last packet was evacuated (None if not all evacuated).
+    clearance_time is the tick when the last packet was evacuated (None if not all evacuated)
     bottleneck_edges is an ordered list of edge_ids ranked by maximum queue length observed
-    across all ticks.
+    across all ticks
     agent_exposure maps agent_id -> number of ticks the agent spent traversing a
-    closed or flood-affected edge.
+    closed or flood-affected edge
     """
 
     snapshots: list[TickSnapshot] = field(default_factory=list)

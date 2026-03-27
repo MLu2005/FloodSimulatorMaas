@@ -1,15 +1,12 @@
 """
-CongestionAwareRouter: routing with dynamic queue-delay cost.
+The Congestion-Aware Router, it actively watches the queue buildups at intersections
 
-Cost formula per edge:
-    cost = ff_time_sec / speed_multiplier  +  congestion_weight * (queue_count / effective_capacity)
-    effective_capacity = capacity_veh_per_hour * capacity_multiplier * (tick_duration_sec / 3600)
+When calculating the cost of a road, it combines the free-flow driving time with 
+a penalty for how backed up the queue is. The `congestion_weight` dictates how 
+much agents hate sitting in traffic versus just taking a longer but clearer route
 
-Guards:
-    speed_multiplier == 0.0 → cost = math.inf (edge blocked)
-    effective_capacity == 0  → congestion term = math.inf
-
-should_reroute: delegates to AdaptiveRouter logic (blockage + interval).
+For rerouting logic, it acts exactly like the Adaptive Router (checks for blockages 
+and reroutes periodically).
 """
 from __future__ import annotations
 
@@ -34,16 +31,21 @@ def _make_congestion_cost_fn(
     tick_duration_sec: float = 5.0,
     reversed_graph: bool = False,
 ):
-    """Return a cost function combining free-flow time and queue delay.
+    """
+    Build a custom routing cost function that heavily penalizes traffic jams
+
+    This function adds a dynamic penalty based on how many cars are queued up 
+    waiting to leave an edge. The smaller the edge's capacity, the worse a 
+    queue of X cars is going to hurt
 
     Args:
-        network_state: Current per-edge state (speed, capacity, queue).
-        information_access: Agent's fraction of network disruption visible.
-        rng: Seeded Random for information_access degradation.
-        congestion_weight: Weight for congestion term [0.0, 1.0].
-        tick_duration_sec: Seconds per tick for capacity unit conversion.
-        reversed_graph: If True, swap (u, v) -> (v, u) for state lookup since the
-            graph has been reversed but _states still uses original (u, v, key) keys.
+        network_state: The live network state containing the queue_counts
+        information_access: How well the agent knows about road closures (same as Static)
+        rng: The seeded random generator
+        congestion_weight: How much the agent hates traffic. 0.0 means they ignore queues, 
+                           1.0 means they heavily penalize them
+        tick_duration_sec: Used to convert hourly vehicle capacity into per-tick capacity
+        reversed_graph: True if we're running Dijkstra backwards from the exits
     """
     states = network_state._states
 
@@ -86,12 +88,13 @@ def _make_congestion_cost_fn(
 
 
 class CongestionAwareRouter:
-    """Routing strategy that incorporates live queue counts into edge costs.
+    """
+    A router that actively routes agents around traffic jams
 
     Args:
-        reroute_interval: Ticks between forced recomputation (from RoutingConfig).
-        congestion_weight: Weight for queue-delay term (from RoutingConfig).
-        tick_duration_sec: Seconds per tick for capacity conversion (from SimulationConfig).
+        reroute_interval: How often to refresh the route
+        congestion_weight: The dial for how heavily we penalize queued-up roads
+        tick_duration_sec: From the main simulation config, used for math
     """
 
     def __init__(
@@ -111,7 +114,7 @@ class CongestionAwareRouter:
         network_state: "NetworkState",
         exit_node_ids: list[int],
     ) -> list[int]:
-        """Compute route using congestion-weighted edge costs."""
+        #Find the fastest path out, heavily penalizing roads with long queues
         if agent.current_node_id is None:
             return []
 
@@ -147,5 +150,5 @@ class CongestionAwareRouter:
         network_state: "NetworkState",
         current_tick: int,
     ) -> bool:
-        """Delegate to AdaptiveRouter.should_reroute (blockage + interval + compliance)."""
+        #Just use the Adaptive Router's logic to figure out if we need a recalculation
         return self._adaptive.should_reroute(agent, graph, network_state, current_tick)

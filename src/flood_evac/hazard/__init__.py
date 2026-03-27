@@ -35,7 +35,7 @@ def build_hazard_schedule(
 
     Args:
         hazard_config: HazardConfig with optional stochastic sub-config.
-        sim_config: SimulationConfig (provides max_ticks for tick distribution).
+        sim_config: The SimulationConfig (tells us the max_ticks for scheduling).
         canonical_edge_ids: All edge IDs in the canonical network graph.
         seed: Random seed (forwarded to StochasticFloodGenerator).
 

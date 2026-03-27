@@ -1,9 +1,9 @@
 """
-Canonical road network loader for the flood evacuation simulation engine.
+Canonical road network loader for the flood evacuation simulation engine
 
 Loads Maastricht road network from parquet files into a mutable NetworkX
 MultiDiGraph. The graph is mutable for pre-simulation structural interventions
-like emergency links.
+like emergency links
 
 TODO (for later):
 - Geometry attributes (not needed for mesoscopic simulation)
@@ -18,33 +18,33 @@ import pandas as pd
 
 
 class NetworkLoadError(Exception):
-    """Raised when the canonical network cannot be loaded or validated.
+    """Raised when the canonical network cannot be loaded or validated
 
     Covers: missing parquet files, schema mismatch, exit node validation
     failures. Callers catch this single exception type for all network
-    loading errors.
+    loading errors
     """
 
 
 class CanonicalNetwork:
-    """Immutable road network loaded from canonical parquet files.
+    """Immutable road network loaded from canonical parquet files
 
     Builds a NetworkX MultiDiGraph from nodes.parquet and edges.parquet.
     The graph is mutable for pre-simulation structural interventions like
-    emergency links.
+    emergency links
 
     Edge attributes loaded (7 attributes per edge):
-    - edge_id: int -- unique edge identifier
-    - length_m: float -- edge length in meters (renamed from parquet 'length')
-    - ff_time_sec: float -- free-flow travel time in seconds (pre-computed)
-    - speed_kph: float -- free-flow speed in km/h
-    - highway: str -- OSM highway classification
-    - lanes_est: float -- estimated lane count
-    - capacity_veh_per_hour: float -- estimated vehicle capacity per hour
+    - edge_id: int, unique edge identifier
+    - length_m: float, edge length in meters (renamed from parquet 'length')
+    - ff_time_sec: float, free-flow travel time in seconds (pre-computed)
+    - speed_kph: float, free-flow speed in km/h
+    - highway: str, OSM highway classification
+    - lanes_est: float, estimated lane count
+    - capacity_veh_per_hour: float, estimated vehicle capacity per hour
 
     Node attributes loaded (2 attributes per node):
-    - x: float -- projected x coordinate
-    - y: float -- projected y coordinate
+    - x: float, projected x coordinate
+    - y: float, projected y coordinate
 
     Args:
         nodes_path: Path to nodes.parquet (4,369 rows expected for Maastricht)
@@ -115,17 +115,17 @@ class CanonicalNetwork:
         return self._graph.number_of_edges()
 
     def validate_exits(self, exit_node_ids: list[int]) -> None:
-        """Validate that exit nodes exist and are topologically reachable.
+        """Validate that exit nodes exist and are topologically reachable
 
         Checks two conditions for each exit node:
-        1. Existence: the node_id must be in the graph
-        2. Reachability: the node must have at least one incoming edge
+        1) Existence: the node_id must be in the graph
+        2) Reachability: the node must have at least one incoming edge
            (in_degree > 0); nodes with no incoming edges cannot be reached
            by any evacuee
 
-        Called by SimulationEngine.run() before starting the tick loop.
+        Called by SimulationEngine.run() before starting the tick loop
         Not called during CanonicalNetwork construction -- exit validation
-        requires the scenario config which arrives separately.
+        requires the scenario config which arrives separately
 
         Args:
             exit_node_ids: List of node IDs to validate as exit nodes

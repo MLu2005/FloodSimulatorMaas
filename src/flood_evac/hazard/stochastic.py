@@ -1,14 +1,12 @@
 """
-Stochastic flood event generator for the flood evacuation simulation engine.
+The Stochastic Hazard Generator
 
-StochasticFloodGenerator produces FloodEvent objects from geographic
-susceptibility data (edge elevation). Low-elevation edges receive higher
-failure probability. Falls back to uniform susceptibility if terrain data
-is unavailable.
+This builds flood events dynamically based on the geography of the road network
+It looks at the actual elevation of each road (if the terrain parquet is available)
+and targets the lowest-lying areas first because those are most susceptible to flooding
 
-Future improvement:
-- Water-proximity features beyond elevation
-- Per-seed multi-realization sampling
+If no terrain data is found, it falls back to a uniform random distribution, meaning 
+every road has an equal chance of going under
 """
 from __future__ import annotations
 
@@ -30,19 +28,17 @@ _IMPACT_FACTORS = {
 
 
 class StochasticFloodGenerator:
-    """Generates flood events stochastically from geographic susceptibility.
+    """
+    Spins up randomized flood events based on road elevation
 
-    Susceptibility is derived from edge elevation: lower elevation → higher
-    flood probability. The generator selects the top `severity_level` fraction
-    of edges by susceptibility and assigns each a random impact type and tick.
-
-    If the terrain parquet file is unavailable, uniform susceptibility (0.5 for
-    all edges) is used as a fallback.
+    It grabs the lowest-lying roads (how many depends on `severity_level`) and 
+    slaps them with a random impact (closure, speed bump, capacity drop) at a 
+    random tick early in the simulation
 
     Args:
-        config: StochasticHazardConfig with severity_level and susceptibility_source.
-        sim_config: SimulationConfig providing max_ticks for tick distribution.
-        seed: Integer random seed for reproducibility.
+        config: The hazard settings (severity and where to find the terrain data)
+        sim_config: The main sim config, needed to know how many ticks we have to work with
+        seed: Keeps the stochastic chaos predictable across runs
     """
 
     def __init__(
@@ -56,17 +52,16 @@ class StochasticFloodGenerator:
         self._rng = np.random.default_rng(seed)
 
     def generate(self, edge_ids: list[int]) -> list[FloodEvent]:
-        """Generate flood events for the given edge IDs.
-
-        Selects the top `severity_level` fraction of edges by susceptibility
-        and creates one FloodEvent per selected edge.
+        """
+        Build the actual list of disasters for this run
 
         Args:
-            edge_ids: Complete list of edge IDs in the canonical network.
+            edge_ids: Every single road in our network. We need them all to figure 
+                      out which ones are the most vulnerable
 
         Returns:
-            List of FloodEvent objects consumable by FloodScheduleManager.
-            Returns empty list if severity_level=0.0 or edge_ids is empty.
+            A list of ready-to-fire `FloodEvent` objects. Can be empty if the 
+            severity is turned all the way down
         """
         if not edge_ids or self._config.severity_level <= 0.0:
             return []
@@ -97,19 +92,18 @@ class StochasticFloodGenerator:
         return events
 
     def _load_susceptibility(self, edge_ids: list[int]) -> dict[int, float]:
-        """Load susceptibility scores from terrain parquet, or use fallback.
+        """
+        Read the terrain data and figure out how vulnerable each road is
 
-        Susceptibility = 1.0 - normalized_elevation:
-            lower elevation → higher susceptibility → higher failure probability.
-
-        Falls back to uniform 0.5 for all edges if terrain file is absent,
-        or if an edge has no elevation data (NaN → 0.5 after fillna).
+        The math is simple: lower elevation = higher susceptibility score
+        If the parquet file is missing or a road doesn't have data, we just 
+        shrug and give it a middle-of-the-road 0.5 score
 
         Args:
-            edge_ids: Edge IDs to compute susceptibility for.
+            edge_ids: The roads we need scores for
 
         Returns:
-            Dict mapping edge_id → susceptibility score in [0.0, 1.0].
+            A dictionary mapping `edge_id` to a danger score from 0.0 (safe) to 1.0 (doomed)
         """
         source_path = Path(self._config.susceptibility_source)
         if not source_path.exists():

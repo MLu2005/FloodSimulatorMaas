@@ -1,16 +1,15 @@
 """
-Demand layer for the flood evacuation simulation engine.
+The Demand Layer
 
-DemandLayer is the single owner of all Agent objects for a simulation run.
-It creates agents from DemandConfig and BehaviorConfig at startup and manages
-their lifecycle through status transitions enforced against VALID_TRANSITIONS.
+The single source of truth for all agents in the simulation
+It spins up the agents at the start using the configs and handles their entire 
+lifecycle from WAITING to EVACUATED (or TRAPPED)
 
-Integration points:
-- SimulationKernel calls tick_depart() each tick to activate departing agents.
-- MovementEngine calls set_status() to advance agents through the state machine.
-- MetricsCollector reads all_agents and agents_by_status() for aggregation.
-- RoutingPolicy reads agent.compliance_rate and agent.information_access.
-- MovementEngine reads agent.rerouting_willingness for reroute acceptance.
+It hooks into almost everything:
+- The SimulationEngine wakes up departing agents via `tick_depart()`
+- The MovementEngine pushes them through status transitions via `set_status()`
+- The MetricsCollector grabs headcount snapshots from here
+- The routing layers read agents' personal behavior quirks (compliance, information access)
 """
 from __future__ import annotations
 
@@ -31,19 +30,20 @@ VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
 
 
 def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
-    """Sample per-agent behavioral properties from BehaviorConfig.
+    """
+    Roll the dice to give an agent their personal behavioral traits
 
-    In homogeneous mode, returns the config's baseline values unchanged.
-    In heterogeneous mode, samples stochastically using the provided seeded
-    random.Random instance.
+    If we're running simple homogeneous mode, everyone gets the exact baseline values
+    If we're in heterogeneous mode, we sample from normal or uniform distributions 
+    so every agent behaves a bit differently (some are stubborn, some are slow to leave, etc)
 
     Args:
-        behavior: BehaviorConfig with mode and distribution parameters.
-        rng: Seeded random.Random instance for reproducible sampling.
+        behavior: The config defining how wide our trait distributions are
+        rng: The seeded random generator so agent behavior is consistently distinct
 
     Returns:
-        Dict with keys: departure_delay, compliance_rate, information_access,
-        rerouting_willingness.
+        A dictionary containing their generated personality traits: 
+        delay, compliance, info access, and willingness to reroute
     """
     if behavior.mode == "homogeneous":
         delay = 0
@@ -81,23 +81,21 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
 
 
 class DemandLayer:
-    """Stateful manager for all Agent objects in a simulation run.
+    """
+    Manages the entire population of agents for the simulation
 
-    Creates one Agent per DemandEntry at construction. Agents begin with
-    status WAITING. Behavioral properties (departure_delay, compliance_rate,
-    information_access, rerouting_willingness) are assigned from BehaviorConfig
-    — identically in homogeneous mode, stochastically in heterogeneous mode.
+    When initialized, it creates one Agent per `DemandEntry` from the config
+    Everyone starts out WAITING. We also roll their behavioral stats right away 
+    based on the `BehaviorConfig`
 
     Parameters:
-        config: DemandConfig containing DemandEntry objects with origin nodes,
-                vehicle counts, and base departure ticks.
-        behavior: BehaviorConfig controlling mode and behavioral distributions.
-                  Defaults to homogeneous mode with all properties at 1.0.
-        seed: Random seed for reproducible heterogeneous property assignment.
-              Must match ScenarioConfig.seed.
+        config: The raw demand configurations (who, where, and when)
+        behavior: How they act (homogeneous vs heterogeneous). If omitted, 
+                  we assume everyone acts perfectly identical (homogeneous, 1.0 traits)
+        seed: The main simulation seed to make sure agent quirks are reproducible
 
     Attributes:
-        _agents: Internal list of all Agent objects.
+        _agents: Our internal roster of every single agent
     """
 
     def __init__(
@@ -106,17 +104,16 @@ class DemandLayer:
         behavior: BehaviorConfig | None = None,
         seed: int = 42,
     ) -> None:
-        """Create one Agent per DemandEntry, all in WAITING status.
-
-        In homogeneous mode, all agents receive the exact BehaviorConfig baseline
-        values. In heterogeneous mode, each agent receives stochastically sampled
-        values using a seeded random.Random instance.
+        """
+        Build the agent roster. We create one Agent for every demand entry
+        
+        Depending on the mode, they either all act the same or get randomized 
+        behavior traits. Everyone starts in the WAITING status
 
         Args:
-            config: DemandConfig with a (possibly empty) list of DemandEntry objects.
-            behavior: BehaviorConfig. If None, defaults to homogeneous mode with
-                      all properties at 1.0.
-            seed: Random seed for heterogeneous mode reproducibility.
+            config: The demand entries
+            behavior: The behavioral bound
+            seed: The RNG seed to use for trait generation.
         """
         if behavior is None:
             behavior = BehaviorConfig()
@@ -134,28 +131,28 @@ class DemandLayer:
 
     @property
     def all_agents(self) -> list[Agent]:
-        """Read-only access to the full agent list.
+        """Read-only access to the full agent list
 
         Returns a shallow copy to prevent external callers from modifying
-        the internal list. Individual Agent objects are still mutable.
+        the internal list. Individual Agent objects are still mutable
 
         Returns:
-            A list of all Agent objects managed by this layer.
+            A list of all Agent objects managed by this layer
         """
         return list(self._agents)
 
     def tick_depart(self, tick: int) -> list[Agent]:
-        """Activate all WAITING agents whose effective departure tick matches tick.
+        """
+        Wake up any agents who need to depart right now
 
-        Effective departure tick = departure_tick + departure_delay.
-        For each matching agent: sets status to AT_NODE and sets
-        current_node_id to the agent's origin_node_id.
+        We check their baseline departure tick plus any personal delay they rolled.
+        If it's go-time, they switch to AT_NODE and are dropped at their origin
 
         Args:
-            tick: The current simulation tick (0-indexed, >= 0).
+            tick: The current clock tick
 
         Returns:
-            List of Agent objects activated at this tick (may be empty).
+            A list of the newly spawned agents (could be empty)
         """
         activated: list[Agent] = []
         for a in self._agents:
@@ -166,15 +163,18 @@ class DemandLayer:
         return activated
 
     def set_status(self, agent: Agent, new_status: PacketStatus) -> None:
-        """Transition an agent to a new status, enforcing VALID_TRANSITIONS.
+        """
+        Safely move an agent from their current status to a new one
+
+        This checks our `VALID_TRANSITIONS` state machine to make sure we aren't 
+        doing something illegal (like marking an EVACUATED agent IN_TRANSIT)
 
         Args:
-            agent: The Agent object to update.
-            new_status: The target PacketStatus to transition to.
+            agent: The agent to move
+            new_status: Where they are going next
 
         Raises:
-            ValueError: If the transition from agent.status to new_status is
-                        not in VALID_TRANSITIONS.
+            ValueError: If the jump isn't allowed by our state machine
         """
         allowed = VALID_TRANSITIONS[agent.status]
         if new_status not in allowed:
@@ -185,30 +185,27 @@ class DemandLayer:
         agent.status = new_status
 
     def all_terminal(self) -> bool:
-        """Return True if every agent has reached a terminal state.
+        """
+        Check if the simulation is over
 
-        Terminal states are EVACUATED and TRAPPED. Returns True for an empty
-        agent list (vacuous truth — no pending agents remain).
-
-        Returns:
-            True if all agents are EVACUATED or TRAPPED; False otherwise.
+        It's only over when every single agent is either EVACUATED or TRAPPED
+        (If we have zero agents, we just return True)
         """
         terminal = {PacketStatus.EVACUATED, PacketStatus.TRAPPED}
         return all(a.status in terminal for a in self._agents)
 
     def agents_by_status(self, *statuses: PacketStatus) -> list[Agent]:
-        """Return all agents whose current status matches any of the given statuses.
+        """Return all agents whose current status matches any of the given statuses
 
         Args:
-            *statuses: One or more PacketStatus values to filter by.
+            *statuses: One or more PacketStatus values to filter by
 
         Returns:
-            List of Agent objects whose status is in the provided statuses.
+            List of Agent objects whose status is in the provided statuses
         """
         status_set = set(statuses)
         return [a for a in self._agents if a.status in status_set]
 
-    # --- Deprecated aliases (will be removed in v2) ---
     @property
     def all_packets(self) -> list[Agent]:  # type: ignore[override]
         """Deprecated: use all_agents."""

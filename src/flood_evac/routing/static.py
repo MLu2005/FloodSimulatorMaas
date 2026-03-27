@@ -1,9 +1,12 @@
 """
-StaticRouter: computes route once at departure, never reroutes.
+The Static Router
 
-Uses nx.multi_source_dijkstra_path on the original (frozen) graph for efficient
-multi-exit nearest-path computation. Supports information_access degradation:
-agents with partial information treat some closed edges as open.
+This router calculates a path once when the agent departs and never looks back.
+It uses NetworkX's multi-source Dijkstra starting backwards from all exit nodes 
+simultaneously, which makes finding the nearest exit extremely fast
+
+It also supports `information_access`. If an agent has limited information, 
+it might try to route through an edge that is actually flooded and closed
 """
 from __future__ import annotations
 
@@ -24,18 +27,19 @@ def _make_degraded_cost_fn(
     rng: random.Random,
     reversed_graph: bool = False,
 ):
-    """Return cost function that degrades agent's awareness of closed edges.
+    """
+    Build a custom routing cost function that simulates imperfect information
 
-    Agents with information_access < 1.0 treat closed edges (speed_multiplier=0.0)
-    as open with probability (1 - information_access). This produces suboptimal
-    routes for agents with limited information.
+    If an agent doesn't have a radio or internet (information_access < 1.0), they 
+    might not know a road is flooded. This function randomly hides closures from 
+    them based on their access level, leading them to make bad routing choices
 
     Args:
-        network_state: Current network state with per-edge speed/capacity multipliers.
-        information_access: Fraction of disruptions agent can observe [0.0, 1.0].
-        rng: Seeded random.Random for reproducibility (seed = agent.agent_id).
-        reversed_graph: If True, swap (u, v) -> (v, u) for state lookup since the
-            graph has been reversed but _states still uses original (u, v, key) keys.
+        network_state: The live network state with the current speeds and capacities
+        information_access: From 0.0 (knows nothing) to 1.0 (omniscient)
+        rng: The seeded random generator so the agent makes consistent mistakes
+        reversed_graph: Since Dijkstra runs backwards from exits, the graph is 
+            reversed. We need to flip (u, v) back to (v, u) to check edge states
     """
     states = network_state._states
 
@@ -62,13 +66,15 @@ def _make_degraded_cost_fn(
 
 
 class StaticRouter:
-    """Routing strategy that computes a route once and never reroutes.
+    """
+    The "set it and forget it" routing strategy. Finds a route once and never changes it
 
-    Uses multi-source Dijkstra to efficiently find the path to the nearest
-    exit regardless of how many exits exist.
+    Under the hood, we flip the graph backwards and run Dijkstra from all the 
+    exit nodes simultaneously to efficiently find the shortest path to safety
 
     Args:
-        reroute_interval: Unused. Present for interface symmetry.
+        reroute_interval: We don't actually use this here since we never reroute, 
+                          but we keep it so the factory can treat all routers the same
     """
 
     def __init__(self, reroute_interval: int = 10) -> None:
@@ -82,17 +88,18 @@ class StaticRouter:
         network_state: "NetworkState",
         exit_node_ids: list[int],
     ) -> list[int]:
-        """Compute shortest path from agent.current_node_id to nearest exit.
+        """
+        Calculate the shortest path out of here
 
         Args:
-            agent: Agent needing a route (uses agent_id and information_access).
-            graph: Frozen MultiDiGraph of the road network.
-            network_state: Current per-edge runtime state.
-            exit_node_ids: All valid evacuation exit nodes.
+            agent: The person we're trying to evacuate (we need their info access level)
+            graph: The base road network
+            network_state: The live traffic and flood status right now
+            exit_node_ids: Where safety is
 
         Returns:
-            Ordered list [current_node_id, ..., exit_node_id].
-            Returns [] if no path exists (caller marks agent TRAPPED).
+            A list of nodes to drive down: [current_node, ..., safe_exit]
+            If there's no way out at all, we hand back [] and they get marked TRAPPED
         """
         if agent.current_node_id is None:
             return []
@@ -101,9 +108,9 @@ class StaticRouter:
         cost_fn = _make_degraded_cost_fn(network_state, agent.information_access, rng, reversed_graph=True)
 
         try:
-            # Reverse graph so Dijkstra traverses edges backwards from exits.
+            # Reverse graph so Dijkstra traverses edges backwards from exits
             # multi_source_dijkstra on reversed graph: sources=exits,
-            # returns distances and paths keyed by node.
+            # returns distances and paths keyed by node
             reversed_graph = graph.reverse(copy=False)
             distances, paths = nx.multi_source_dijkstra(
                 reversed_graph, sources=set(exit_node_ids), weight=cost_fn
@@ -115,7 +122,7 @@ class StaticRouter:
             reversed_path = paths.get(agent.current_node_id)
             if reversed_path is None:
                 return []
-            # path is from exit → current_node; reverse for agent's travel direction
+            # path is from exit current_node; reverse for agent's travel direction
             return list(reversed(reversed_path))
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return []
@@ -127,5 +134,5 @@ class StaticRouter:
         network_state: "NetworkState",
         current_tick: int,
     ) -> bool:
-        """StaticRouter never triggers rerouting."""
+        #The Static Router never triggers rerouting, so this always returns False
         return False

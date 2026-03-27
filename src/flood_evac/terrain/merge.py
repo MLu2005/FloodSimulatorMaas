@@ -81,7 +81,7 @@ def build_merged_terrain(
         if not all_vrt:
             raise RuntimeError("No raster handles opened")
 
-        # Use AHN resolution as primary if present, otherwise first available.
+        # Use AHN resolution as primary if present, otherwise first available
         ref = ahn_vrt[0] if ahn_vrt else all_vrt[0]
         xres, yres = ref.res
         yres = abs(yres)

@@ -1,15 +1,17 @@
 """
-AdaptiveRouter: reroutes when edges are blocked or interval elapsed.
+The Adaptive Router
 
-Extends StaticRouter compute_route logic. should_reroute() triggers when:
-1. Any edge on the agent's remaining route is blocked (speed_multiplier == 0.0)
-2. current_tick % reroute_interval == 0 (periodic refresh)
+This strategy acts just like the Static Router when finding a path, but it 
+actively monitors the network and recalculates when things go wrong
 
-Compliance gate: if random() > compliance_rate, should_reroute returns False
-even when a reroute is warranted. This simulates non-compliant agents who
-ignore official rerouting instructions.
+It triggers a reroute if:
+1) A flood suddenly blocks a road the agent was planning to take (speed drops to 0)
+2) A certain amount of time has passed (`reroute_interval`), acting as a periodic GPS refresh
 
-Seeding: random.Random(agent.agent_id) for deterministic compliance sampling.
+It also introduces the concept of compliance. Even if a reroute is desperately 
+needed, we do a dice roll against the agent's `compliance_rate`. If they are 
+stubborn (non-compliant), they'll completely ignore the reroute instructions and 
+stick to their original, possibly doomed, path
 """
 from __future__ import annotations
 
@@ -26,11 +28,12 @@ if TYPE_CHECKING:
 
 
 class AdaptiveRouter:
-    """Routing strategy that recomputes routes on blockage or at intervals.
+    """
+    A smart router that adapts to changing road conditions
 
     Args:
-        reroute_interval: Number of ticks between forced route recomputation.
-                          Must be > 0. Sourced from RoutingConfig.reroute_interval.
+        reroute_interval: How many ticks to wait before forcing a route refresh 
+                          (like a GPS recalculating periodically). Must be > 0
     """
 
     def __init__(self, reroute_interval: int = 10) -> None:
@@ -46,7 +49,7 @@ class AdaptiveRouter:
         network_state: "NetworkState",
         exit_node_ids: list[int],
     ) -> list[int]:
-        """Delegate to StaticRouter.compute_route (information_access applies)."""
+        #Just use the static router's Dijkstra math to find the actual path
         return self._static.compute_route(agent, graph, network_state, exit_node_ids)
 
     def should_reroute(
@@ -56,32 +59,32 @@ class AdaptiveRouter:
         network_state: "NetworkState",
         current_tick: int,
     ) -> bool:
-        """Return True if agent should recompute their route.
+        """
+        Decide if it's time for this agent to find a new path
 
-        Triggers:
-        - Any edge on the remaining route has speed_multiplier == 0.0, OR
-        - current_tick % reroute_interval == 0
+        We trigger a reroute if the interval timer pops, or if we look ahead on 
+        the agent's planned route and see that a road has been washed out (speed == 0)
 
-        Compliance gate: sample random() with seed=agent.agent_id. If the
-        sampled value > compliance_rate, agent ignores reroute even if triggered.
+        If a reroute is needed, we do a final check against the agent's `compliance_rate`
+        If they fail the roll, they ignore the advice and we return False anyway
 
         Args:
-            agent: Agent whose route and compliance_rate are checked.
-            graph: Road network graph (used to check edge existence for blockage).
-            network_state: Used to check per-edge speed_multiplier.
-            current_tick: Current simulation tick.
+            agent: The driver we're evaluating
+            graph: The base road network
+            network_state: The live traffic/flood state
+            current_tick: The clock, used for interval checks
 
         Returns:
-            True if the route should be recomputed AND agent complies.
+            True if we should reroute AND the agent agrees to reroute
         """
         # Determine if reroute is warranted
         reroute_warranted = False
 
-        # Check 1: interval trigger
+        # Check 1) interval trigger
         if current_tick % self._reroute_interval == 0:
             reroute_warranted = True
 
-        # Check 2: blockage on remaining route
+        # Check 2) blockage on remaining route
         if not reroute_warranted and agent.route and agent.current_node_id is not None:
             try:
                 current_idx = agent.route.index(agent.current_node_id)
@@ -104,6 +107,6 @@ class AdaptiveRouter:
         if not reroute_warranted:
             return False
 
-        # Compliance gate: non-compliant agents ignore reroute
+        # Compliance gate) non-compliant agents ignore reroute
         rng = random.Random(agent.agent_id + current_tick)  # tick-varied seed
         return rng.random() < agent.compliance_rate

@@ -1,15 +1,13 @@
 """
-Command-line interface for the flood evacuation simulation engine.
+The big red button for the flood evacuation simulation engine.
+
+This handles parsing our command-line arguments and deciding whether we're 
+running a single vanilla scenario or a massive batch of experiments.
 
 Usage::
 
     python -m flood_evac --config scenario.yaml
     python -m flood_evac --experiment experiment.yaml
-
-Future improvement:
-- --output flag for writing results to JSON/CSV
-- --verbose flag for tick-by-tick progress
-- Parallel seed execution
 """
 from __future__ import annotations
 
@@ -18,7 +16,7 @@ from pathlib import Path
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    """Build and return the CLI argument parser."""
+    """Wire up the CLI argument parser."""
     parser = argparse.ArgumentParser(
         prog="python -m flood_evac",
         description="Flood evacuation simulation engine CLI",
@@ -38,7 +36,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _run_single(config_path: str) -> None:
-    """Load and run a single simulation from a scenario YAML."""
+    """Load up a single scenario YAML and let the engine rip."""
     from flood_evac.config.loader import ScenarioLoader
     from flood_evac.experiment.factory import build_simulation
 
@@ -59,7 +57,7 @@ def _run_single(config_path: str) -> None:
 
 
 def _run_experiment(experiment_path: str) -> None:
-    """Load and run a batch experiment from an experiment YAML."""
+    """Load an experiment YAML, patch the configs, and run the whole batch."""
     import yaml
 
     from flood_evac.config.experiment import ExperimentConfig
@@ -90,7 +88,7 @@ def _run_experiment(experiment_path: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Parse arguments and dispatch to the requested CLI flow."""
+    """Figure out what the user wants and route them to the right execution flow."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 

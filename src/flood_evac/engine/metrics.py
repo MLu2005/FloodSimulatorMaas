@@ -1,18 +1,15 @@
 """
-MetricsCollector for the flood evacuation simulation engine.
+The Metrics Collector
 
-Collects per-tick data during simulation and computes run-level metrics
-for SimulationResult (OUT-02): mean_travel_time, bottleneck_edges, agent_exposure.
+This runs in the background during the simulation, taking notes every tick
+When the simulation finishes, it crunches the numbers to give us the final run-level metrics
+like mean travel time, which edges were the worst bottlenecks, and how many agents
+actually had to drive through flooded areas
 
-Usage by SimulationEngine:
+Usage :
     collector = MetricsCollector(config)
-    # each tick:
-    collector.record_tick(tick, demand_layer, movement_engine)
-    # after run:
-    result = collector.build_result(snapshots, demand_layer)
-
-Future improvement:
-- Histogram outputs for travel time distribution
+    collector.record_tick(...) # Call this every tick
+    result = collector.build_result(...) # Call this at the very end
 """
 from __future__ import annotations
 
@@ -26,10 +23,11 @@ if TYPE_CHECKING:
 
 
 class MetricsCollector:
-    """Accumulates per-tick data and computes run-level metrics.
+    """
+    Gathers data tick-by-tick and builds the final simulation results
 
     Args:
-        config: SimulationConfig providing tick_duration_sec.
+        config: We just need this to know how long a tick is (tick_duration_sec)
     """
 
     def __init__(self, config: "SimulationConfig") -> None:
@@ -45,11 +43,15 @@ class MetricsCollector:
         movement_engine: "MovementEngine",
         network_state=None,
     ) -> None:
-        """Record per-tick metrics. Call once per tick after Phase 7 (Movement).
+        """
+        Jot down the metrics for the current tick
+        
+        This happens right after the Movement phase, so we can see exactly who is stuck
+        in queues and who is driving through flood zones
 
         Args:
-            tick: Current simulation tick.
-            movement_engine: MovementEngine with current transit_list / queue_list.
+            tick: The current simulation tick number
+            movement_engine: The engine holding the live transit and queue lists
         """
         for edge_key, q_list in movement_engine.queue_list.items():
             attributed_counts: dict[tuple[int, int, int], int] = {}
@@ -91,15 +93,16 @@ class MetricsCollector:
         demand_layer: "DemandLayer",
         network_state,
     ) -> "SimulationResult":
-        """Compute final SimulationResult from accumulated data.
+        """
+        Crunch all the accumulated tick data into a final SimulationResult
 
         Args:
-            snapshots: All per-tick TickSnapshot objects from the engine.
-            demand_layer: DemandLayer with all agents and their final statuses.
-            network_state: NetworkState for edge_id lookups.
+            snapshots: Every single TickSnapshot captured during the run
+            demand_layer: The demand layer containing all agents and their final states
+            network_state: The network state so we can look up edge IDs
 
         Returns:
-            Fully-populated SimulationResult.
+            The final, calculated SimulationResult
         """
         from flood_evac.models.data import PacketStatus, SimulationResult
 

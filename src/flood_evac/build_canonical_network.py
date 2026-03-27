@@ -1,3 +1,11 @@
+"""
+The Canonical Network Builder
+
+This script fetches raw OpenStreetMap data for Maastricht, sanitizes the crazy 
+array of OSM tags into strict, predictable types, estimates capacity and speed 
+limits based on road types, and spits out clean Parquet files ready for the 
+evacuation simulation engine
+"""
 from pathlib import Path
 from typing import Any
 
@@ -10,6 +18,11 @@ PLACE_NAME = "Maastricht, Limburg, Netherlands"
 
 
 def normalize_scalar_like(value: Any) -> str | None:
+    """
+    Cleans up weird scalar values from OSM
+    Sometimes OSM gives us lists, dicts, or pandas NaNs when we just want a string
+    This flattens everything down to a simple string or None
+    """
     if value is None:
         return None
 
@@ -38,6 +51,11 @@ def normalize_scalar_like(value: Any) -> str | None:
 
 
 def normalize_highway(value: Any) -> str | None:
+    """
+    Ensures the highway tag is a clean string
+    If it's already a string list representation (like "['residential', 'unclassified']"),
+    we leave it alone for now
+    """
     text = normalize_scalar_like(value)
     if text is None:
         return None
@@ -47,6 +65,11 @@ def normalize_highway(value: Any) -> str | None:
 
 
 def parse_maxspeed_to_kph(value: Any) -> float | None:
+    """
+    Parses messy maxspeed strings into clean floats (kilometers per hour)
+
+    Deals with lists, mph conversions, and plain integer strings
+    """
     text = normalize_scalar_like(value)
     if text is None:
         return None
@@ -76,6 +99,10 @@ def parse_maxspeed_to_kph(value: Any) -> float | None:
 
 
 def estimate_lanes(value: Any, highway: Any) -> int:
+    """
+    Guesses the number of lanes based on the raw value or the highway type
+    Defaults to 1 lane if we have absolutely no idea
+    """
     text = normalize_scalar_like(value)
 
     if text is not None:
@@ -104,6 +131,12 @@ def estimate_lanes(value: Any, highway: Any) -> int:
 
 
 def estimate_speed_kph(row: pd.Series) -> float:
+    """
+    Guesses the speed limit for an edge
+
+    First tries to parse the explicit maxspeed tag. If that fails, it falls back
+    to some sensible defaults based on the road class (motorway -> 100, residential -> 30)
+    """
     parsed = parse_maxspeed_to_kph(row.get("maxspeed"))
     if parsed is not None:
         return parsed
@@ -130,6 +163,11 @@ def estimate_speed_kph(row: pd.Series) -> float:
 
 
 def estimate_capacity_veh_per_hour(row: pd.Series) -> int:
+    """
+    Computes road capacity (vehicles per hour) based on lanes and road type
+
+    Motorways can handle more cars per lane than tiny residential streets
+    """
     lanes = int(row["lanes_est"])
     highway = normalize_scalar_like(row.get("highway"))
     highway = highway.lower() if highway is not None else ""
@@ -149,6 +187,10 @@ def estimate_capacity_veh_per_hour(row: pd.Series) -> int:
 
 
 def sanitize_object_columns_for_parquet(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Parquet hates mixed types in columns. This forces all object columns
+    to be strict pandas strings so pyarrow doesn't crash during export
+    """
     df = df.copy()
 
     object_cols = df.select_dtypes(include=["object"]).columns
@@ -159,6 +201,10 @@ def sanitize_object_columns_for_parquet(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    """
+    Pulls OSM data, runs it through the sanitizer, computes structural properties,
+    and drops the final Parquet files into the `data/processed/` directory
+    """
     project_root = Path(__file__).resolve().parents[2]
     processed_dir = project_root / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)

@@ -1,8 +1,8 @@
 """
-Public API for the flood_evac.config package.
+Public API for the flood_evac.config package
 
 Re-exports all Pydantic v2 configuration models, ScenarioConfigError,
-and ScenarioLoader for use by downstream simulation phases.
+and ScenarioLoader for use by downstream simulation phases
 """
 from flood_evac.config.loader import ScenarioLoader
 from flood_evac.config.experiment import ExperimentConfig

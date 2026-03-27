@@ -1,17 +1,12 @@
 """
-Flood schedule management for the flood evacuation simulation engine.
+The Flood Schedule Manager
 
-FloodScheduleManager indexes flood events by tick at construction time,
-enabling O(1) lookup per tick during simulation. The simulation kernel
-calls get_events_at_tick() in the HAZARD phase and passes each returned
-FloodEvent to NetworkState.apply_event().
+This acts as the timeline for all incoming flood events. When it boots up, 
+it groups all the flood events by their scheduled tick. This means during the 
+simulation loop, we can just do a fast O(1) lookup to find out what hazards 
+are hitting the network right now
 
-Edge ID cross-validation against the canonical network graph is planned for later
-to SimulationEngine.run() (the config layer does not know the network).
-
-Future improvement:
-- Streaming/incremental event loading
-- Reversal/recovery events
+Note: We don't validate if the edge IDs actually exist during config loading. That check happens at runtime
 """
 from collections import defaultdict
 
@@ -19,40 +14,37 @@ from flood_evac.config.models import FloodEvent
 
 
 class FloodScheduleManager:
-    """Stores and indexes flood events for efficient per-tick lookup.
+    """
+    Holds onto all the flood events and doles them out tick by tick
 
-    Constructed from a list of FloodEvent objects (sourced from HazardConfig.events).
-    Events are indexed by tick at construction time — iteration at simulation
-    runtime is O(1) per tick.
-
-    Usage by simulation kernel (HAZARD phase):
-        events = schedule_manager.get_events_at_tick(current_tick)
-        for event in events:
-            network_state.apply_event(event)
+    We build this by passing in the raw list of events from the config. It 
+    shreds that list into a dictionary keyed by the tick number so the engine 
+    can just ask "what's happening at tick 42?" and get an instant answer
     """
 
     def __init__(self, events: list[FloodEvent]) -> None:
-        """Index events by tick.
+        """
+        Set up the timeline
 
         Args:
-            events: List of FloodEvent objects from HazardConfig.events.
-                    May be empty (no flood events = baseline simulation).
+            events: Every flood event planned for the scenario. Can be totally 
+                    empty if we're just running a dry baseline
         """
         self._by_tick: dict[int, list[FloodEvent]] = defaultdict(list)
         for event in events:
             self._by_tick[event.tick].append(event)
 
     def get_events_at_tick(self, tick: int) -> list[FloodEvent]:
-        """Return all flood events scheduled for the given tick.
+        """
+        Get the list of disasters scheduled for precisely this moment
 
-        Returns an empty list if no events are scheduled at this tick.
-        Events returned here have persistent effect — the caller is
-        responsible for applying them to NetworkState exactly once.
+        Keep in mind that when these events fire, they are persistent. The engine 
+        takes these and permanently degrades the network state
 
         Args:
-            tick: The simulation tick to query (0-indexed, >= 0).
+            tick: Our current simulation clock
 
         Returns:
-            List of FloodEvent objects scheduled at this tick (may be empty).
+            A list of events (could be empty if nothing bad is happening right now)
         """
         return list(self._by_tick[tick])

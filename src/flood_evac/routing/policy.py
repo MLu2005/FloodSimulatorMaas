@@ -1,8 +1,9 @@
 """
-RoutingPolicy Protocol for the flood evacuation routing layer.
+The Routing Policy Protocol
 
-Defines the structural interface all router implementations must satisfy.
-Uses typing.Protocol (structural subtyping) — no base class inheritance required.
+This lays out the exact interface that every routing strategy needs to implement
+We're using `typing.Protocol` here, so as long as a router class has these methods, 
+it works—no strict base class inheritance needed
 """
 from __future__ import annotations
 
@@ -16,11 +17,14 @@ if TYPE_CHECKING:
 
 
 class RoutingPolicy(Protocol):
-    """Structural interface for all routing strategies.
+    """
+    The blueprint for all our routing strategies
 
-    Implementations must provide compute_route() and should_reroute().
-    The caller (MovementEngine) is responsible for applying
-    agent.rerouting_willingness gate before accepting a should_reroute() result.
+    If you're building a new router, you just need to implement `compute_route()` 
+    and `should_reroute()`
+    
+    Keep in mind: The engine applying the routes handles the `rerouting_willingness` 
+    check, so the router itself doesn't need to worry about the agent's willingness to listen
     """
 
     def compute_route(
@@ -30,11 +34,12 @@ class RoutingPolicy(Protocol):
         network_state: "NetworkState",
         exit_node_ids: list[int],
     ) -> list[int]:
-        """Compute a route from agent.current_node_id to the nearest exit.
+        """
+        Calculate the best path from where the agent currently is, all the way to an exit
 
         Returns:
-            Ordered list of node IDs from current_node_id to exit (inclusive).
-            Returns [] if no path exists (agent will be marked TRAPPED).
+            A list of node IDs forming a path (from current_node_id to the exit)
+            If no escape route is possible, this should return an empty list `[]`
         """
         ...
 
@@ -45,8 +50,9 @@ class RoutingPolicy(Protocol):
         network_state: "NetworkState",
         current_tick: int,
     ) -> bool:
-        """Return True if the agent's current route should be recomputed.
-
-        Note: caller must apply agent.compliance_rate gate before rerouting.
+        """
+        Check if we should bother finding a new route for this agent right now
+        Note: returning True just means the environment changed enough to warrant 
+        rerouting. The engine will still decide if the agent complies
         """
         ...

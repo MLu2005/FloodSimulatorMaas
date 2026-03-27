@@ -1,12 +1,12 @@
 """
-Pydantic v2 configuration models for the flood evacuation simulation engine.
+Pydantic v2 configuration models for the flood evacuation simulation engine
 
 All models use extra="forbid" to reject unknown keys, ensuring YAML files do not
 silently pass with typos or deprecated fields. This module is the single source
-of truth for configuration data contracts.
+of truth for configuration data contracts
 
 TODO (for later): cross-validation of exit_node_ids against the canonical network graph
-is performed in SimulationEngine.run(), not here.
+is performed in SimulationEngine.run(), not here
 """
 from enum import Enum
 from typing import Literal
@@ -15,14 +15,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class ScenarioConfigError(Exception):
-    """Raised when a scenario YAML file fails Pydantic validation or cannot be parsed."""
+    """Raised when a scenario YAML file fails Pydantic validation or cannot be parsed"""
 
 
 class ImpactType(str, Enum):
-    """Flood impact type applied to an edge.
+    """Flood impact type applied to an edge
 
     Inherits from str to allow direct YAML string coercion via Pydantic:
-    the string "closed" is automatically converted to ImpactType.CLOSED.
+    the string "closed" is automatically converted to ImpactType.CLOSED
     """
 
     CLOSED = "closed"
@@ -31,12 +31,12 @@ class ImpactType(str, Enum):
 
 
 class NetworkConfig(BaseModel):
-    """Paths and topology settings for the road network.
+    """Paths and topology settings for the road network
 
     edges_path and nodes_path are stored as str here and resolved to absolute
     Path objects by ScenarioLoader before returning to callers. exit_node_ids
     are not validated against the canonical network here — that cross-validation
-    happens in SimulationEngine.run().
+    happens in SimulationEngine.run()
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -65,7 +65,7 @@ class DemandConfig(BaseModel):
 
 
 class FloodEvent(BaseModel):
-    """A single flood event that impairs an edge at a given tick.
+    """A single flood event that impairs an edge at a given tick
 
     factor semantics depend on impact type:
     - CLOSED: factor is ignored (edge is fully blocked)
@@ -86,10 +86,10 @@ class FloodEvent(BaseModel):
 
 
 class StochasticHazardConfig(BaseModel):
-    """Parameters for stochastic flood event generation.
+    """Parameters for stochastic flood event generation
 
     When present in HazardConfig, flood events are generated stochastically
-    from geographic susceptibility data rather than using the explicit events list.
+    from geographic susceptibility data rather than using the explicit events list
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -111,11 +111,11 @@ class StochasticHazardConfig(BaseModel):
 
 
 class HazardConfig(BaseModel):
-    """Optional hazard (flood) configuration.
+    """Optional hazard (flood) configuration
 
     If absent from YAML, defaults to no flood events. Callers may always
     iterate .events without a None check. If stochastic is set, flood events
-    are generated stochastically instead of using the events list.
+    are generated stochastically instead of using the events list
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -131,10 +131,10 @@ class HazardConfig(BaseModel):
 
 
 class RoutingConfig(BaseModel):
-    """Routing strategy configuration.
+    """Routing strategy configuration
 
     reroute_interval is only used by AdaptiveRouter; StaticRouter ignores it.
-    congestion_weight is only used by CongestionAwareRouter.
+    congestion_weight is only used by CongestionAwareRouter
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -161,7 +161,7 @@ class SimulationConfig(BaseModel):
 
     tick_duration_sec=5.0 is chosen because the Maastricht median edge is ~65m
     at ~34 km/h, giving ~7s traversal time; 5s provides sub-traversal resolution
-    without excessive tick count.
+    without excessive tick count
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -179,12 +179,12 @@ class SimulationConfig(BaseModel):
 
 
 class BehaviorConfig(BaseModel):
-    """Heterogeneous agent behavioral parameters.
+    """Heterogeneous agent behavioral parameters
 
     Controls compliance, departure timing, information access, and rerouting
     behavior for agents. In homogeneous mode all agents share these values.
     In heterogeneous mode, DemandLayer assigns stochastic properties using
-    these as distribution parameters.
+    these as distribution parameters
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -220,9 +220,9 @@ class BehaviorConfig(BaseModel):
 
 
 class CapacityAddition(BaseModel):
-    """A structural capacity boost applied to a specific edge.
+    """A structural capacity boost applied to a specific edge
 
-    Used for pre-disaster interventions to increase throughput on key corridors.
+    Used for pre-disaster interventions to increase throughput on key corridors
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -235,10 +235,10 @@ class CapacityAddition(BaseModel):
 
 
 class EmergencyLink(BaseModel):
-    """A temporary emergency link added to the network.
+    """A temporary emergency link added to the network
 
     Represents pre-disaster infrastructure additions such as contraflow
-    preparations or temporary road connections.
+    preparations or temporary road connections
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -250,11 +250,11 @@ class EmergencyLink(BaseModel):
 
 
 class InterventionConfig(BaseModel):
-    """Municipal intervention specifications applied to the network.
+    """Municipal intervention specifications applied to the network
 
     Structural interventions (capacity_additions, emergency_links) are applied
     before the simulation begins. Operational interventions (contraflow_edges,
-    closures) are applied post-disaster during the simulation run.
+    closures) are applied post-disaster during the simulation run
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -272,11 +272,11 @@ class InterventionConfig(BaseModel):
 
 
 class ScenarioConfig(BaseModel):
-    """Root configuration object loaded by ScenarioLoader.
+    """Root configuration object loaded by ScenarioLoader
 
     version field enables future YAML migration. Optional sections (hazard,
     routing, simulation, behavior, interventions) are always present on the
-    object (never None) — callers do not need None checks.
+    object (never None) — callers do not need None checks
     """
 
     model_config = ConfigDict(extra="forbid")

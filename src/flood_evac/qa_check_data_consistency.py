@@ -24,9 +24,7 @@ def main() -> None:
     print("[INFO] Running QA checks...")
     print()
 
-    # -----------------------------
     # Basic counts
-    # -----------------------------
     print(f"[INFO] edges rows = {len(edges)}")
     print(f"[INFO] nodes rows = {len(nodes)}")
     print(f"[INFO] edges_clean rows = {len(edges_clean)}")
@@ -38,9 +36,7 @@ def main() -> None:
     if len(nodes) != len(nodes_clean):
         fail("nodes and nodes_clean row counts differ")
 
-    # -----------------------------
     # Crossing QA
-    # -----------------------------
     raw_rel = len(crossings)
     crossing_edges = int(crossings_agg["crosses_water_bool"].sum())
     max_cross = int(crossings_agg["crosses_water_count_raw"].max())
@@ -69,9 +65,8 @@ def main() -> None:
     if gt1 != 39:
         fail(f"crossing count > 1 mismatch: expected 39, got {gt1}")
 
-    # -----------------------------
     # Topology QA
-    # -----------------------------
+
     topo_counts = topo_nodes["node_class"].value_counts().to_dict()
 
     print()
@@ -91,9 +86,9 @@ def main() -> None:
         if actual != expected:
             fail(f"topology mismatch for {key}: expected {expected}, got {actual}")
 
-    # -----------------------------
+
     # Core-vs-layers consistency
-    # -----------------------------
+
     if "water_crossing_count" in edges.columns:
         merged_edges = edges[["edge_id", "water_crossing_count"]].merge(
             crossings_agg[["edge_id", "crosses_water_count_raw"]],
@@ -121,9 +116,8 @@ def main() -> None:
         if int(mism) != 0:
             fail("core nodes.parquet is not synchronized with topological_nodes")
 
-    # -----------------------------
+
     # Clean semantics QA
-    # -----------------------------
     bridge_osm_edges = int(edges_clean["bridge_osm_bool"].sum())
     tunnel_osm_edges = int(edges_clean["tunnel_osm_bool"].sum())
     crosses_water_edges = int(edges_clean["crosses_water_bool"].sum())

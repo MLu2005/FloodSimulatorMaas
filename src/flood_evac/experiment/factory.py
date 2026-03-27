@@ -1,12 +1,10 @@
 """
-Simulation factory for the flood evacuation experiment runner.
+The Simulation Engine Factory
 
-build_simulation() assembles all components from a ScenarioConfig and returns
-a ready-to-run SimulationEngine. Used by ExperimentRunner.run_experiment()
-to avoid duplicating wiring logic across experiments.
-
-Future improvement:
-- Parallel-safe deep-copy of network for multi-process runs
+This wires together the massive hairball of components needed to run a single 
+evacuation simulation based on a `ScenarioConfig`. It abstracts all the dependency 
+injection away from the `ExperimentRunner` so we don't have to duplicate this 
+setup code everywhere
 """
 from __future__ import annotations
 
@@ -18,14 +16,15 @@ if TYPE_CHECKING:
 
 
 def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
-    """Assemble a SimulationEngine from a ScenarioConfig.
+    """
+    Builds the whole SimulationEngine stack from the ground up
 
     Args:
-        config: Fully-specified ScenarioConfig for this run.
-        seed: Random seed (used for stochastic hazard generation).
+        config: The complete scenario configuration that dictates this run
+        seed: The master RNG seed
 
     Returns:
-        SimulationEngine ready to call .run() on.
+        A completely wired up, ready to rock `SimulationEngine`
     """
     from flood_evac.demand.layer import DemandLayer
     from flood_evac.engine.movement import MovementEngine
@@ -35,37 +34,37 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
     from flood_evac.network.state import NetworkState
     from flood_evac.routing.factory import build_router
 
-    # 1. Load canonical network
+    # 1) Load canonical network
     canonical = CanonicalNetwork(
         nodes_path=config.network.nodes_path,
         edges_path=config.network.edges_path,
     )
 
-    # 2. Build mutable network state
+    # 2) Build mutable network state
     network_state = NetworkState(canonical)
 
-    # 3. Get edge IDs for stochastic hazard generation
+    # 3) Get edge IDs for stochastic hazard generation
     canonical_edge_ids = [
         data["edge_id"]
         for _, _, data in canonical.graph.edges(data=True)
         if "edge_id" in data
     ]
 
-    # 4. Build hazard schedule (deterministic or stochastic per HAZ-05)
+    # 4) Build hazard schedule
     hazard_schedule = build_hazard_schedule(
         config.hazard, config.simulation, canonical_edge_ids, seed=seed
     )
 
-    # 5. Build demand layer (DemandLayer accepts DemandConfig, BehaviorConfig, seed)
+    # 5) Build demand layer
     demand_layer = DemandLayer(config.demand, config.behavior, seed=seed)
 
-    # 6. Build routing policy via existing routing factory
+    # 6) Build routing policy via existing routing factory
     router = build_router(config.routing, tick_duration_sec=config.simulation.tick_duration_sec)
 
-    # 7. Build movement engine
+    # 7) Build movement engine
     movement_engine = MovementEngine(network_state, config.simulation)
 
-    # 8. Apply pre-simulation structural interventions (capacity additions, emergency links)
+    # 8) Apply pre-simulation structural interventions (capacity additions, emergency links)
     if config.interventions.capacity_additions or config.interventions.emergency_links:
         network_state.apply_intervention(config.interventions)
 
@@ -82,9 +81,10 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
 
 
 def _build_router(config: "ScenarioConfig"):
-    """Build routing policy from config strategy string.
+    """
+    Helper to spin up the correct router class based on the config
 
-    Delegates to the existing routing factory for consistent router construction.
+    Just delegates down to the routing factory with the right simulation parameters
     """
     from flood_evac.routing.factory import build_router
     return build_router(config.routing, tick_duration_sec=config.simulation.tick_duration_sec)

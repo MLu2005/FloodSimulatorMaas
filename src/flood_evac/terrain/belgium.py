@@ -149,12 +149,12 @@ def download_belgium_official_sources_for_aoi(
     timeout_s: float = 300.0,
 ) -> dict[str, object]:
     """
-    Download Belgian official terrain chunks for the current AOI.
+    Download Belgian official terrain chunks for the current AOI
 
     Currently implemented official auto-download:
-    - Flanders/Brussels DHMV II DTM 1m via WCS.
+    - Flanders/Brussels DHMV II DTM 1m via WCS
 
-    Wallonia remains supported via local files or manifest workflow.
+    Wallonia remains supported via local files or manifest workflow
     """
     meta: dict[str, object] = {
         "requested_mode": belgium_mode,
@@ -245,7 +245,7 @@ def download_belgium_manifest(
     timeout_s: float = 300.0,
 ) -> dict[str, object]:
     """
-    Download Belgian rasters listed in a local manifest JSON.
+    Download Belgian rasters listed in a local manifest JSON
 
     Manifest schema:
     {

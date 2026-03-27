@@ -1,14 +1,14 @@
 """
 This is  the YAML scenario file loader for the flood evacuation simulation engine
 
-ScenarioLoader is the sole entry point for reading scenario YAML files.
+ScenarioLoader is the sole entry point for reading scenario YAML files
 It handles YAML parsing, Pydantic validation, path resolution, and error
-wrapping so that all failure modes surface as ScenarioConfigError.
+wrapping so that all failure modes surface as ScenarioConfigError
 
 TODO (for later): schema version migration — the version field is present and
 validated but migration logic (transforming an old dict to match the current
 schema) is not yet implemented. Future: detect version mismatch and transform
-dict before model_validate.
+dict before model_validate
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def _find_project_root(start: Path) -> Path:
 
 
 class ScenarioLoader:
-    """Loads and validates scenario YAML files into ScenarioConfig objects.
+    """Loads and validates scenario YAML files into ScenarioConfig objects
 
     This class is the sole entry point for reading scenario files. It handles:
       - YAML parsing (via yaml.safe_load)
@@ -59,28 +59,28 @@ class ScenarioLoader:
 
     TODO (for later): schema version migration (version field present but migration
     logic is not implemented; future: detect version mismatch and transform
-    dict before model_validate).
+    dict before model_validate)
     """
 
     @staticmethod
     def load(path: Path, project_root: Path | None = None) -> ScenarioConfig:
-        """Load, validate, and return a ScenarioConfig from a YAML file.
+        """Load, validate, and return a ScenarioConfig from a YAML file
 
         Args:
             path: Path to the scenario YAML file (absolute or relative to cwd).
             project_root: Override the project root used for resolving relative
                 paths inside the YAML. If None, the root is auto-detected by
-                walking up from `path` looking for pyproject.toml.
+                walking up from `path` looking for pyproject.toml
 
         Returns:
             A fully validated ScenarioConfig with network.edges_path and
-            network.nodes_path resolved to absolute path strings.
+            network.nodes_path resolved to absolute path strings
 
         Raises:
             ScenarioConfigError: For any failure — file not found, YAML parse
-                error, empty file, Pydantic validation error, or unknown fields.
+                error, empty file, Pydantic validation error, or unknown fields
                 The error message names the specific field(s) that caused the
-                failure so a researcher can fix their YAML without reading source.
+                failure so a researcher can fix their YAML without reading source
         """
         path = Path(path)
 

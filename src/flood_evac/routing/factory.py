@@ -1,9 +1,12 @@
 """
-Router factory: builds RoutingPolicy instances from RoutingConfig.
+The Router Factory
 
-Maps RoutingConfig.strategy to the concrete router class and passes through
-relevant config parameters. tick_duration_sec comes from SimulationConfig
-for CongestionAwareRouter capacity unit conversion.
+This wires up the right routing policy based on the `RoutingConfig`
+It just maps the requested strategy (like 'static' or 'adaptive') to the actual 
+router class and hands it the parameters it needs
+
+Note: `tick_duration_sec` gets passed through from the main simulation config 
+because the congestion-aware router needs it to figure out flow capacities per tick
 """
 from __future__ import annotations
 
@@ -22,18 +25,18 @@ def build_router(
     config: "RoutingConfig",
     tick_duration_sec: float = 5.0,
 ) -> RoutingPolicy:
-    """Build and return the appropriate RoutingPolicy from configuration.
+    """
+    Spin up the correct routing policy based on what the user asked for in the config
 
     Args:
-        config: RoutingConfig from scenario YAML. Drives strategy selection.
-        tick_duration_sec: Seconds per tick from SimulationConfig (needed by
-                           CongestionAwareRouter for capacity unit conversion).
+        config: The routing part of the scenario YAML that tells us which strategy to use
+        tick_duration_sec: How long a tick is (the congestion-aware router needs this)
 
     Returns:
-        Concrete RoutingPolicy implementation matching config.strategy.
+        A ready-to-use RoutingPolicy object
 
     Raises:
-        ValueError: If config.strategy is not a recognised value.
+        ValueError: If someone typos the strategy name in the YAML
     """
     if config.strategy == "static":
         return StaticRouter()

@@ -1,3 +1,10 @@
+"""
+Main entry point for smashing AHN4 elevation data into our road network
+
+This script orchestrates the whole pipeline: fetching the PDOK index, downloading 
+the needed tiles based on our bounding box, sampling the rasters, and bolting the z-values 
+onto our node and edge parquet files
+"""
 from __future__ import annotations
 
 import argparse

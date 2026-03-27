@@ -1,14 +1,13 @@
 """
-Runtime edge state for the flood evacuation simulation engine.
+Hazard-specific runtime road state
 
-EdgeState tracks current flood impact on a single edge.
-NetworkState aggregates EdgeState for all impacted edges, providing
-apply_event() for the simulation kernel HAZARD phase and get_edge_state()
-for the routing engine (pull-based: router reads this on each route computation).
+This module tracks the physical damage to the road network. `EdgeState` holds 
+the real-time speed and capacity multipliers for a specific road, and `NetworkState` 
+aggregates all the damaged roads together
 
-Future improvement:
-- Reversal events / edge recovery (floods are persistent in v1)
-- Partial state snapshots per tick
+When the engine processes a flood event, it calls `apply_event()` here. Later, 
+the routing engine queries `get_edge_state()` on the fly when deciding if a 
+road is safe to drive on
 """
 from dataclasses import dataclass
 
@@ -17,12 +16,11 @@ from flood_evac.config.models import FloodEvent, ImpactType
 
 @dataclass
 class EdgeState:
-    """Current flood impact state of a single network edge.
+    """
+    How badly a single road is damaged right now
 
-    Baseline (no flood event fired): speed_multiplier=1.0,
-    capacity_multiplier=1.0, is_closed=False.
-
-    TODO (for later): state reversal (v2 scope — floods are persistent in v1).
+    By default (baseline), everything is fine: multipliers are 1.0 and it's not closed
+    Once a flood hits, these values get crushed down to limit or block traffic
     """
 
     speed_multiplier: float = 1.0
@@ -31,29 +29,28 @@ class EdgeState:
 
 
 class NetworkState:
-    """Mutable runtime state of the road network under flood conditions.
+    """
+    The live tracking system for flooded roads
 
-    The router calls get_edge_state() to incorporate flood impacts into
-    edge cost calculations (pull pattern — no push notification, no
-    NetworkX graph mutation).
-
-    TODO (for later): reversal events, per-tick state snapshots (v2 scope).
+    Instead of mutating the base NetworkX graph every time a flood happens 
+    (which would be incredibly slow), we just log the damage here. The routers 
+    are responsible for pulling from this state when they calculate travel times
     """
 
     def __init__(self) -> None:
         self._edge_states: dict[int, EdgeState] = {}
 
     def apply_event(self, event: FloodEvent) -> None:
-        """Apply a flood event to the named edge's state.
+        """
+        Smash a road with a flood event
 
-        Flood events are PERSISTENT in v1: once applied at tick T, the edge
-        remains in the degraded/closed state for the rest of the simulation.
-        Multiple events on the same edge overwrite the previous state.
+        Note that in v1, floods are permanent. Once a road goes down, it 
+        stays down for the rest of the simulation. If multiple events hit the 
+        same road, the newest one simply overwrites the old one
 
-        Factor semantics:
-        - CLOSED: sets is_closed=True (factor is ignored)
-        - SPEED_REDUCTION: sets speed_multiplier=event.factor
-        - CAPACITY_REDUCTION: sets capacity_multiplier=event.factor
+        Args:
+            event: The flood event to apply. Can close the road, slow it down, 
+                   or reduce its capacity
         """
         state = self._edge_states.setdefault(event.edge_id, EdgeState())
         if event.impact == ImpactType.CLOSED:
@@ -64,9 +61,11 @@ class NetworkState:
             state.capacity_multiplier = event.factor
 
     def get_edge_state(self, edge_id: int) -> EdgeState:
-        """Return current state for edge_id.
+        """
+        Check how a specific edge is doing
 
-        Returns a baseline EdgeState() with all defaults if no flood event
-        has ever fired on this edge (avoids KeyError for callers).
+        If we've never recorded any flood damage for this `edge_id`, we just 
+        return a perfectly healthy baseline `EdgeState()`. This saves the caller 
+        from having to catch KeyErrors all over the place
         """
         return self._edge_states.get(edge_id, EdgeState())

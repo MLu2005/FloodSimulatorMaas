@@ -13,7 +13,7 @@ Use these scripts as the active working pipeline:
 - build_ahn_road_elevation_layer.py (backward-compatible alias of run_ahn4_dtm_pipeline.py)
 - run_terrain_merged_pipeline.py (optional merged terrain pipeline: AHN4 DTM + Belgian DTM/MNT under data/dtm/*, with outputs under data/dtm/terrain_merged; includes official Flanders WCS auto-download fallback)
 
-Scripts moved to maintenance_legacy are not part of the normal day-to-day rebuild path.
+Scripts moved to maintenance_legacy are not part of the normal day-to-day rebuild path
 
 Authoritative data:
 - data/core
