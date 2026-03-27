@@ -159,7 +159,7 @@ class TestExitValidation:
             canonical_network.validate_exits([unreachable[0]])
 
     def test_validate_exits_lists_all_invalid(self, canonical_network):
-        """Multiple missing nodes all listed in one NetworkLoadError."""
+    #Multiple missing nodes all listed in one NetworkLoadError
         bad_ids = [111111111, 222222222, 333333333]
         with pytest.raises(NetworkLoadError) as exc_info:
             canonical_network.validate_exits(bad_ids)

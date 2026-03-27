@@ -1,4 +1,4 @@
-"""Tests for MovementEngine wave 1."""
+
 
 def test_movement_engine_initializes(movement_engine, network_state):
     # The fixture initializes MovementEngine properly
@@ -18,7 +18,7 @@ def test_advance_transit_time(movement_engine):
     agent.current_node_id = 1
     edge_0_1 = (0, 1, 0)
     
-    # 0->1 ff_time=10s, tick=5s. Should take 2 ticks exactly.
+    # 0->1 ff_time=10s, tick=5s. Should take 2 ticks
     movement_engine.add_agent_to_edge(agent, edge_0_1)
     
     assert agent.status == PacketStatus.IN_TRANSIT
@@ -38,18 +38,18 @@ def test_service_rate_limit(movement_engine):
     
     edge_1_2 = (1, 2, 0)
     # 1->2 has 360 veh/hr = 0.5 veh/tick
-    # So 1 vehicle requires 2 ticks (1.0 flow_credit) to leave.
+    # So one vehicle requires 2 ticks to leave
     
     agent = Agent(agent_id=1, origin_node_id=1, num_vehicles=1, departure_tick=0, route=[1, 2])
     agent.current_node_id = 1
     movement_engine.queue_list[edge_1_2].append(agent)
     
-    # Tick 1: adds 0.5 flow credits. Not enough to move agent (requires 1).
+    # Tick 1: adds 0.5 flow credits not enough to move an agent
     movement_engine._process_queues()
     assert len(movement_engine.queue_list[edge_1_2]) == 1
     assert movement_engine.flow_credits[edge_1_2] == 0.5
     
-    # Tick 2: adds 0.5 -> 1.0 flow credits. Enough to move! Agent reaches exit (EVACUATED).
+    # Tick 2: adds 0.5 -> 1.0 flow credits, enough to move agent, reaches evacuated
     movement_engine._process_queues()
     from flood_evac.models.data import PacketStatus
     assert len(movement_engine.queue_list[edge_1_2]) == 0
@@ -62,8 +62,8 @@ def test_spillback_blocks_entry(movement_engine):
     edge_0_1 = (0, 1, 0)
     edge_1_2 = (1, 2, 0)
     
-    # Fill edge 1->2 artificially above its storage capacity (capacity = ~6.6)
-    # We will put an agent of size 7 in the transit list of 1->2.
+    # Fill edge 1->2 artificially above its storage capacity
+    # Put an agent of size 7 in the transit list of 1->2
     blocker = Agent(agent_id=99, origin_node_id=1, num_vehicles=7, departure_tick=0, route=[1, 2])
     blocker.status = PacketStatus.IN_TRANSIT
     movement_engine.transit_list[edge_1_2].append((blocker, 10.0))
@@ -74,17 +74,17 @@ def test_spillback_blocks_entry(movement_engine):
     agent.status = PacketStatus.IN_QUEUE
     movement_engine.queue_list[edge_0_1].append(agent)
     
-    # Give 0->1 plenty of flow credits to move the agent out.
+    # Give 0->1 plenty of flow credits to move the agent out
     movement_engine.flow_credits[edge_0_1] = 100.0
     
-    # Process queues: spillback should prevent agent from leaving 0->1
+    # Process queues:  should prevent agent from leaving 0->1
     movement_engine._process_queues()
     
     assert len(movement_engine.queue_list[edge_0_1]) == 1
     assert movement_engine.queue_list[edge_0_1][0] == agent
     # Agent status remains in queue
     assert getattr(agent, "status", PacketStatus.IN_QUEUE) in [PacketStatus.IN_QUEUE, PacketStatus.IN_TRANSIT] 
-    # Did not consume flow credits! (100.0 + 2.5 base service rate)
+    # Did not consume flow credits( 100.0 + 2.5 base service rate)
     assert movement_engine.flow_credits[edge_0_1] == 102.5
 
 def test_state_sync(movement_engine, network_state):

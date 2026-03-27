@@ -21,7 +21,7 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture
 def two_entry_config():
-    """DemandConfig with two entries for use across multiple test classes."""
+    #DemandConfig with two entries for use across multiple test classes
     return DemandConfig(entries=[
         DemandEntry(origin_node_id=101, num_vehicles=5, departure_tick=0),
         DemandEntry(origin_node_id=202, num_vehicles=10, departure_tick=5),
@@ -30,7 +30,7 @@ def two_entry_config():
 
 @pytest.fixture
 def three_entry_config():
-    """DemandConfig with three entries at different ticks."""
+   #DemandConfig with three entries at different ticks
     return DemandConfig(entries=[
         DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0),
         DemandEntry(origin_node_id=2, num_vehicles=2, departure_tick=0),
@@ -39,10 +39,9 @@ def three_entry_config():
 
 
 class TestAgentInit:
-    """DEM-01, DEM-03: Agent creation from DemandConfig."""
-
+    #DEM-01, DEM-03: agent creation from DemandConfig
     def test_agent_count_matches_entries(self):
-        """DemandLayer with 3 entries produces exactly 3 agents via all_agents."""
+    
         config = DemandConfig(entries=[
             DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0),
             DemandEntry(origin_node_id=2, num_vehicles=1, departure_tick=0),
@@ -52,7 +51,7 @@ class TestAgentInit:
         assert len(layer.all_agents) == 3
 
     def test_agent_fields_set_correctly(self, two_entry_config):
-        """First agent fields match the first DemandEntry exactly."""
+        #First agent fields match the first DemandEntry exactly
         layer = DemandLayer(two_entry_config)
         a = layer.all_agents[0]
         assert a.origin_node_id == 101
@@ -62,7 +61,7 @@ class TestAgentInit:
         assert a.current_node_id is None
 
     def test_agent_ids_are_sequential(self):
-        """agent_ids are 0, 1, 2 for a 3-entry config (0-indexed)."""
+       #sgent_ids are 0, 1, 2 for a 3-entry config 
         config = DemandConfig(entries=[
             DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0),
             DemandEntry(origin_node_id=2, num_vehicles=1, departure_tick=1),
@@ -73,7 +72,7 @@ class TestAgentInit:
         assert ids == [0, 1, 2]
 
     def test_grouped_vehicles_num_vehicles_preserved(self):
-        """DemandEntry with num_vehicles=50 produces Agent with num_vehicles=50 (DEM-03)."""
+        #DemandEntry with num_vehicles=50 produces Agent with num_vehicles=50 (DEM-03)
         config = DemandConfig(entries=[
             DemandEntry(origin_node_id=42, num_vehicles=50, departure_tick=0),
         ])
@@ -81,41 +80,40 @@ class TestAgentInit:
         assert layer.all_agents[0].num_vehicles == 50
 
     def test_empty_demand_config_creates_no_agents(self):
-        """DemandConfig(entries=[]) produces a layer with zero agents."""
         layer = DemandLayer(DemandConfig(entries=[]))
         assert len(layer.all_agents) == 0
 
 
 class TestTickDepart:
-    """DEM-01, DEM-02: tick_depart activates agents by their effective departure tick."""
+    #DEM-01, DEM-02: tick_depart activates agents by their effective departure tick
 
     def test_tick_depart_activates_matching_agents(self, three_entry_config):
-        """tick_depart(0) activates both entries at tick 0, returns list of length 2."""
+        #tick_depart(0) activates both entries at tick 0, returns list of length 2
         layer = DemandLayer(three_entry_config)
         activated = layer.tick_depart(0)
         assert len(activated) == 2
 
     def test_tick_depart_sets_status_to_at_node(self, two_entry_config):
-        """Activated agent status is AT_NODE after tick_depart."""
+        #activated agent status is AT_NODE after tick_depart
         layer = DemandLayer(two_entry_config)
         activated = layer.tick_depart(0)
         assert len(activated) == 1
         assert activated[0].status == PacketStatus.AT_NODE
 
     def test_tick_depart_sets_current_node_id(self, two_entry_config):
-        """After tick_depart(0), current_node_id == origin_node_id."""
+        #after tick_depart(0), current_node_id == origin_node_id
         layer = DemandLayer(two_entry_config)
         activated = layer.tick_depart(0)
         a = activated[0]
         assert a.current_node_id == a.origin_node_id
 
     def test_tick_depart_no_match_returns_empty_list(self, two_entry_config):
-        """tick_depart on a tick with no departures returns an empty list."""
+        #tick_depart on a tick with no departures returns an empty list
         layer = DemandLayer(two_entry_config)
         assert layer.tick_depart(999) == []
 
     def test_tick_depart_does_not_activate_other_ticks(self, three_entry_config):
-        """tick_depart(0) leaves the tick=5 agent as WAITING."""
+        #tick_depart(0) leaves the tick=5 agent as WAITING
         layer = DemandLayer(three_entry_config)
         layer.tick_depart(0)
         waiting = [a for a in layer.all_agents if a.status == PacketStatus.WAITING]
@@ -123,7 +121,7 @@ class TestTickDepart:
         assert waiting[0].departure_tick == 5
 
     def test_tick_depart_respects_departure_delay(self):
-        """Agent with departure_tick=0 and departure_delay=3 activates at tick 3, not tick 0."""
+        #agent with departure_tick=0 and departure_delay=3 activates at tick 3 not 0 
         config = DemandConfig(entries=[
             DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0),
         ])
@@ -139,10 +137,9 @@ class TestTickDepart:
 
 
 class TestSetStatus:
-    """DEM-02: set_status enforces valid state machine transitions."""
+    #DEM-02: set_status enforces valid state machine transitions
 
     def _make_agent_with_status(self, status: PacketStatus) -> "Agent":
-        """Helper: build a minimal Agent with the given status."""
         a = Agent(
             agent_id=0,
             origin_node_id=1,
@@ -154,7 +151,7 @@ class TestSetStatus:
         return a
 
     def test_valid_transition_waiting_to_at_node(self):
-        """WAITING -> AT_NODE is valid; no exception raised."""
+       #WAITING -> AT_NODE is valid; no exception raised
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -162,7 +159,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.AT_NODE
 
     def test_valid_transition_at_node_to_in_transit(self):
-        """AT_NODE -> IN_TRANSIT is valid; no exception raised."""
+        #AT_NODE -> IN_TRANSIT is valid, no exception raised
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -171,7 +168,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.IN_TRANSIT
 
     def test_valid_transition_in_transit_to_in_queue(self):
-        """IN_TRANSIT -> IN_QUEUE is valid."""
+        #IN_TRANSIT -> IN_QUEUE is valid
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -181,7 +178,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.IN_QUEUE
 
     def test_valid_transition_in_transit_to_evacuated(self):
-        """IN_TRANSIT -> EVACUATED is valid."""
+        #IN_TRANSIT -> EVACUATED is valid
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -191,7 +188,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.EVACUATED
 
     def test_valid_transition_in_queue_to_in_transit(self):
-        """IN_QUEUE -> IN_TRANSIT is valid (queue cleared)."""
+        #IN_QUEUE -> IN_TRANSIT is valid, clear queue
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -202,7 +199,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.IN_TRANSIT
 
     def test_valid_transition_to_trapped_from_waiting(self):
-        """WAITING -> TRAPPED is valid (any non-terminal -> TRAPPED)."""
+        #WAITING -> TRAPPED is valid 
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -210,7 +207,7 @@ class TestSetStatus:
         assert a.status == PacketStatus.TRAPPED
 
     def test_invalid_transition_waiting_to_in_transit_raises(self):
-        """WAITING -> IN_TRANSIT is invalid; raises ValueError."""
+        #WAITING -> IN_TRANSIT is invalid, ValueError
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -218,7 +215,7 @@ class TestSetStatus:
             layer.set_status(a, PacketStatus.IN_TRANSIT)
 
     def test_invalid_transition_error_message_contains_ids(self):
-        """ValueError message references agent_id, old status, and new status names."""
+        #ValueError message references agent_id, old status, and new status names
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -230,7 +227,7 @@ class TestSetStatus:
         assert "IN_TRANSIT" in msg
 
     def test_invalid_transition_evacuated_to_anything_raises(self):
-        """EVACUATED is terminal; any further transition raises ValueError."""
+        #EVACUATED is terminal, any further transition raises ValueError
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]
@@ -242,19 +239,19 @@ class TestSetStatus:
 
 
 class TestAllTerminal:
-    """DEM-02: all_terminal() returns True only when all agents are EVACUATED or TRAPPED."""
+    #DEM-02: all_terminal() returns True only when all agents are either Evacuated or Trapped
 
     def _make_layer(self, n: int) -> "DemandLayer":
         entries = [DemandEntry(origin_node_id=i, num_vehicles=1, departure_tick=0) for i in range(n)]
         return DemandLayer(DemandConfig(entries=entries))
 
     def test_all_terminal_false_when_waiting_agents_remain(self):
-        """One WAITING agent: all_terminal() is False."""
+        #one WAITING agent means all_terminal is false
         layer = self._make_layer(1)
         assert layer.all_terminal() is False
 
     def test_all_terminal_true_when_all_evacuated(self):
-        """All agents EVACUATED: all_terminal() is True."""
+        #All agents EVACUATED all_rerminal true
         layer = self._make_layer(2)
         for a in layer.all_agents:
             layer.set_status(a, PacketStatus.AT_NODE)
@@ -263,7 +260,7 @@ class TestAllTerminal:
         assert layer.all_terminal() is True
 
     def test_all_terminal_true_when_mix_evacuated_and_trapped(self):
-        """EVACUATED + TRAPPED mix: all_terminal() is True."""
+        #EVACUATED + TRAPPED mix means all_terminal is true
         layer = self._make_layer(2)
         a0, a1 = layer.all_agents
         layer.set_status(a0, PacketStatus.AT_NODE)
@@ -273,7 +270,7 @@ class TestAllTerminal:
         assert layer.all_terminal() is True
 
     def test_all_terminal_false_when_in_transit_agent_exists(self):
-        """One IN_TRANSIT agent: all_terminal() is False."""
+        #One IN_TRANSIT agent  all_terminal false
         layer = self._make_layer(1)
         a = layer.all_agents[0]
         layer.set_status(a, PacketStatus.AT_NODE)
@@ -282,16 +279,16 @@ class TestAllTerminal:
 
 
 class TestAgentsByStatus:
-    """DEM-02: agents_by_status filters by one or more statuses."""
+    #DEM-02: agents_by_status filters by one or more status
 
     def test_agents_by_status_single_status(self, three_entry_config):
-        """Layer with 3 WAITING agents: agents_by_status(WAITING) returns all 3."""
+        #Layer with 3 WAITING agents: agents_by_status(WAITING) returns all 3 
         layer = DemandLayer(three_entry_config)
         result = layer.agents_by_status(PacketStatus.WAITING)
         assert len(result) == 3
 
     def test_agents_by_status_multiple_statuses(self, two_entry_config):
-        """agents_by_status(WAITING, AT_NODE) returns union of both groups."""
+        #agents_by_status(WAITING, AT_NODE) returns union of the two groups
         layer = DemandLayer(two_entry_config)
         activated = layer.tick_depart(0)
         assert len(activated) == 1
@@ -299,14 +296,14 @@ class TestAgentsByStatus:
         assert len(result) == 2
 
     def test_agents_by_status_empty_when_no_match(self, two_entry_config):
-        """agents_by_status(EVACUATED) returns [] when no agents are evacuated."""
+        #afents_by_status(EVACUATED) returns nothing when no agents are evacuated
         layer = DemandLayer(two_entry_config)
         result = layer.agents_by_status(PacketStatus.EVACUATED)
         assert result == []
 
 
 class TestBehavioralHeterogeneity:
-    """DEM-03: Agent behavioral properties are assigned from BehaviorConfig."""
+    #DEM-03: Agent behavioral properties are assigned from BehaviorConfig
 
     def _make_n_agents(self, n: int, behavior: BehaviorConfig, seed: int = 42) -> list:
         entries = [DemandEntry(origin_node_id=i, num_vehicles=1, departure_tick=0) for i in range(n)]
@@ -314,25 +311,25 @@ class TestBehavioralHeterogeneity:
         return layer.all_agents
 
     def test_homogeneous_agents_have_uniform_compliance_rate(self):
-        """Homogeneous mode: all 10 agents get compliance_rate == BehaviorConfig.compliance_rate."""
+        #homogeneous mode: all 10 agents get compliance_rate == BehaviorConfig.compliance_rate
         behavior = BehaviorConfig(mode="homogeneous", compliance_rate=0.8)
         agents = self._make_n_agents(10, behavior)
         assert all(a.compliance_rate == 0.8 for a in agents)
 
     def test_homogeneous_agents_have_uniform_information_access(self):
-        """Homogeneous mode: all agents get information_access == BehaviorConfig.information_access."""
+        #homogeneous mode: all agents get information_access == BehaviorConfig.information_access
         behavior = BehaviorConfig(mode="homogeneous", information_access=0.6)
         agents = self._make_n_agents(10, behavior)
         assert all(a.information_access == 0.6 for a in agents)
 
     def test_homogeneous_agents_have_uniform_rerouting_willingness(self):
-        """Homogeneous mode: all agents get rerouting_willingness == BehaviorConfig.rerouting_willingness."""
+        #homogeneous mode: all agents get rerouting_willingness == BehaviorConfig.rerouting_willingness
         behavior = BehaviorConfig(mode="homogeneous", rerouting_willingness=0.5)
         agents = self._make_n_agents(10, behavior)
         assert all(a.rerouting_willingness == 0.5 for a in agents)
 
     def test_behavioral_floats_are_in_range(self):
-        """All behavioral floats are in [0.0, 1.0] for heterogeneous mode."""
+        #all behavioral floats are in noremalized range for heterogeneous mode
         behavior = BehaviorConfig(
             mode="heterogeneous",
             compliance_rate=0.7,
@@ -346,7 +343,7 @@ class TestBehavioralHeterogeneity:
             assert 0.0 <= a.rerouting_willingness <= 1.0
 
     def test_departure_delay_uniform_in_range(self):
-        """Heterogeneous mode with uniform delay: all delays in [0, max_ticks]."""
+        #heterogeneous mode with uniform delay: all delays in [0, max_ticks]
         behavior = BehaviorConfig(
             mode="heterogeneous",
             departure_delay_distribution="uniform",
@@ -357,7 +354,7 @@ class TestBehavioralHeterogeneity:
             assert 0 <= a.departure_delay <= 10
 
     def test_departure_delay_normal_in_range(self):
-        """Heterogeneous mode with normal delay: all delays clamped to [0, max_ticks]."""
+        #heterogeneous mode with normal delay: all delays to [0, max_ticks]
         behavior = BehaviorConfig(
             mode="heterogeneous",
             departure_delay_distribution="normal",
@@ -368,7 +365,7 @@ class TestBehavioralHeterogeneity:
             assert 0 <= a.departure_delay <= 20
 
     def test_departure_delay_none_gives_zero(self):
-        """Heterogeneous mode with distribution=none: all delays == 0."""
+        #heterogeneous mode with distribution=none: all delays == 0
         behavior = BehaviorConfig(
             mode="heterogeneous",
             departure_delay_distribution="none",
@@ -378,7 +375,7 @@ class TestBehavioralHeterogeneity:
         assert all(a.departure_delay == 0 for a in agents)
 
     def test_same_seed_produces_same_properties(self):
-        """Same seed produces identical behavioral property assignments (reproducibility)."""
+        #same seed produces identical behavioral property assignments
         behavior = BehaviorConfig(
             mode="heterogeneous",
             compliance_rate=0.7,
@@ -393,7 +390,7 @@ class TestBehavioralHeterogeneity:
 
 
 class TestModeToggle:
-    """DEM-04: Homogeneous vs Heterogeneous mode support."""
+    #DEM-04: Homogeneous vs Heterogeneous mode support
 
     def _make_layer(self, mode: str, n: int = 20, **kwargs) -> DemandLayer:
         entries = [DemandEntry(origin_node_id=i, num_vehicles=1, departure_tick=0) for i in range(n)]
@@ -401,20 +398,20 @@ class TestModeToggle:
         return DemandLayer(DemandConfig(entries=entries), behavior=behavior, seed=42)
 
     def test_homogeneous_all_agents_identical_rates(self):
-        """Homogeneous mode: all agents have identical compliance_rate."""
+        #homogeneous mode: all agents have identical compliance_rate
         layer = self._make_layer("homogeneous", compliance_rate=0.9)
         rates = {a.compliance_rate for a in layer.all_agents}
         assert len(rates) == 1
         assert 0.9 in rates
 
     def test_heterogeneous_agents_have_varying_rates(self):
-        """Heterogeneous mode: agents have varying compliance_rate values (N=50)."""
+        #heterogeneous mode: agents have varying compliance_rate values 
         layer = self._make_layer("heterogeneous", n=50, compliance_rate=0.7)
         rates = {a.compliance_rate for a in layer.all_agents}
         assert len(rates) > 1, "Heterogeneous mode must produce varying compliance_rate values"
 
     def test_mode_default_is_homogeneous(self):
-        """DemandLayer() with no behavior arg defaults to homogeneous mode (all properties at 1.0)."""
+       #DemandLayer() with no behavior arg defaults to homogeneous mode (all properties to 1)
         config = DemandConfig(entries=[DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=0)])
         layer = DemandLayer(config)
         a = layer.all_agents[0]

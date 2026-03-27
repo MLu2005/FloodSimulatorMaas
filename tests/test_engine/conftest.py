@@ -9,7 +9,7 @@ from flood_evac.models.data import Agent, PacketStatus
 
 @pytest.fixture
 def test_config():
-    """Returns a test config with 5.0 tick duration."""
+   #returns a test config with 5.0 tick duration.
     return SimulationConfig(tick_duration_sec=5.0)
 
 
@@ -20,10 +20,10 @@ def make_3node_graph():
     Node 0 -> 1 -> 2.
     Edge 0->1: high capacity (1800 veh/hr = 0.5 veh/sec), speed 36 km/h. Length 100m.
        Service rate per 5s tick: 2.5 veh/tick
-       Storage: ~13 vehicles (133 * 1 * 0.1)
+       Storage: ~13 vehicles
     Edge 1->2: bottleneck (360 veh/hr = 0.1 veh/sec), speed 18 km/h. Length 50m.
        Service rate per 5s tick: 0.5 veh/tick
-       Storage: ~6 vehicles (133 * 1 * 0.05)
+       Storage: ~6 vehicles 
     """
     def _make():
         g = nx.MultiDiGraph()

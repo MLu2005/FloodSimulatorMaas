@@ -15,9 +15,7 @@ except ImportError:
 pytestmark = pytest.mark.skipif(not _IMPORT_OK, reason="hazard module not yet implemented")
 
 
-# ---------------------------------------------------------------------------
 # Fixtures
-# ---------------------------------------------------------------------------
 
 @pytest.fixture
 def speed_event() -> "FloodEvent":
@@ -34,25 +32,25 @@ def capacity_event() -> "FloodEvent":
     return FloodEvent(edge_id=300, tick=7, impact=ImpactType.CAPACITY_REDUCTION, factor=0.3)
 
 
-# ---------------------------------------------------------------------------
+
 # HAZ-01: Events stored
-# ---------------------------------------------------------------------------
+
 
 class TestFloodScheduleManagerStorage:
     def test_empty_events_list(self):
-        """Manager accepts an empty events list without error."""
+        #Manager accepts an empty events list without error
         mgr = FloodScheduleManager([])
         assert mgr.get_events_at_tick(0) == []
 
     def test_single_event_stored(self, speed_event):
-        """A single event is retrievable by its tick."""
+        #A single event is retrievable by its tick
         mgr = FloodScheduleManager([speed_event])
         result = mgr.get_events_at_tick(3)
         assert len(result) == 1
         assert result[0].edge_id == 100
 
     def test_multiple_events_same_tick(self, speed_event, closed_event):
-        """Multiple events at the same tick are all stored and returned."""
+        #Multiple events at the same tick are all stored and returned
         mgr = FloodScheduleManager([speed_event, closed_event])
         result = mgr.get_events_at_tick(3)
         assert len(result) == 2
@@ -60,24 +58,23 @@ class TestFloodScheduleManagerStorage:
         assert edge_ids == {100, 200}
 
     def test_events_different_ticks(self, speed_event, capacity_event):
-        """Events at different ticks are stored separately and don't bleed."""
+        #Events at different ticks are stored separately and don't bleed
         mgr = FloodScheduleManager([speed_event, capacity_event])
         assert len(mgr.get_events_at_tick(3)) == 1
         assert len(mgr.get_events_at_tick(7)) == 1
 
 
-# ---------------------------------------------------------------------------
 # HAZ-02: Query by tick
-# ---------------------------------------------------------------------------
+
 
 class TestFloodScheduleManagerQuery:
     def test_tick_with_no_events_returns_empty_list(self, speed_event):
-        """Querying a tick with no events returns an empty list (not KeyError)."""
+        #Querying a tick with no events returns an empty list
         mgr = FloodScheduleManager([speed_event])
         assert mgr.get_events_at_tick(999) == []
 
     def test_tick_zero_is_valid(self):
-        """Tick 0 is a valid query target (departure_tick >= 0 from Phase 1)."""
+        #Tick 0 is a valid query target 
         event = FloodEvent(edge_id=1, tick=0, impact=ImpactType.CLOSED, factor=1.0)
         mgr = FloodScheduleManager([event])
         result = mgr.get_events_at_tick(0)
@@ -85,7 +82,7 @@ class TestFloodScheduleManagerQuery:
         assert result[0].edge_id == 1
 
     def test_returned_list_is_independent_copy(self, speed_event):
-        """Modifying the returned list does not corrupt internal state."""
+        #Modifying the returned list does not corrupt internal state
         mgr = FloodScheduleManager([speed_event])
         result = mgr.get_events_at_tick(3)
         result.clear()
