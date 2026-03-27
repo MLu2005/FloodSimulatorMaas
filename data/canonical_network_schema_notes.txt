@@ -1,0 +1,463 @@
+CANONICAL NETWORK SCHEMA NOTES
+Project: Modular Flood Evacuation Simulation Engine
+Dataset: Maastricht road network (OpenStreetMap via OSMnx)
+
+PURPOSE
+This file documents the current canonical network tables:
+- canonical_nodes.parquet
+- canonical_edges.parquet
+
+It explains:
+- what each column means
+- whether the column comes directly from OpenStreetMap / OSMnx
+- whether it was derived or imputed during preprocessing
+- why it is useful for the simulation baseline
+
+IMPORTANT REPOSITORY DECISION
+Do NOT keep only the canonical files and delete everything else blindly.
+
+Recommended structure:
+1. Keep the scripts:
+   - download_network.py
+   - inspect_network.py
+   - build_canonical_network.py
+   - inspect_canonical_network.py
+
+2. Keep the canonical outputs as the main simulation-ready dataset:
+   - canonical_nodes.parquet
+   - canonical_edges.parquet
+
+3. Raw exported files:
+   - maastricht_nodes.parquet
+   - maastricht_edges.parquet
+   These are useful for debugging and traceability, but they do not need to be treated as the main dataset.
+   You may keep them for now.
+   Later, if you want less clutter, move them into:
+   data/raw/
+   or
+   data/intermediate/
+
+4. Keep:
+   - maastricht_network_preview.png
+   because it is a useful quick visual check.
+
+SHORT RECOMMENDATION
+Right now:
+- KEEP canonical files as the primary working dataset.
+- KEEP the earlier raw/intermediate files for traceability.
+- DO NOT use the raw exported parquet files as the basis of the simulation.
+- Later, reorganize raw outputs into a separate folder instead of deleting them.
+
+======================================================================
+CANONICAL NODES TABLE
+======================================================================
+
+Column: node_id
+Meaning:
+- Unique node identifier for the simulation network.
+Source:
+- Directly from OSM / OSMnx.
+How obtained:
+- From the node index/column 'osmid' after resetting index.
+Transformation:
+- Renamed from 'osmid' to 'node_id'.
+Why it matters:
+- Stable node key for routing, topology, exits, and agent positions.
+
+Column: x
+Meaning:
+- Projected x coordinate of the node.
+Source:
+- Directly from OSMnx projected graph.
+How obtained:
+- From node GeoDataFrame after graph projection.
+Transformation:
+- None beyond graph projection.
+Why it matters:
+- Needed for spatial analysis, plotting, exit selection, and later distance-based logic.
+
+Column: y
+Meaning:
+- Projected y coordinate of the node.
+Source:
+- Directly from OSMnx projected graph.
+How obtained:
+- From node GeoDataFrame after graph projection.
+Transformation:
+- None beyond graph projection.
+Why it matters:
+- Same as x; used in spatial processing and visualization.
+
+Column: street_count
+Meaning:
+- Approximate number of street segments incident to the node.
+Source:
+- Directly from OSMnx.
+How obtained:
+- Included by OSMnx in the node table.
+Transformation:
+- None.
+Why it matters:
+- Useful for identifying intersections, junction complexity, and possibly important routing nodes.
+
+Column: geometry
+Meaning:
+- Geometry representation of the node.
+Source:
+- Directly from OSMnx / GeoPandas.
+How obtained:
+- Node geometry after graph projection.
+Transformation:
+- Sanitized for parquet export.
+Important note:
+- In the current workflow this field is stored in a parquet-safe object form rather than a clean GeoParquet geometry.
+Why it matters:
+- Useful for later visualization and spatial joins, but not yet ideal in storage format.
+
+======================================================================
+CANONICAL EDGES TABLE
+======================================================================
+
+Column: edge_id
+Meaning:
+- Unique internal edge identifier for the canonical edge table.
+Source:
+- Derived.
+How obtained:
+- Assigned sequentially during canonical build.
+Transformation:
+- New column created in preprocessing.
+Why it matters:
+- Simple stable internal ID for simulation logic, queue states, hazard overlays, and metrics.
+
+Column: u
+Meaning:
+- Start node ID of the directed edge.
+Source:
+- Directly from OSMnx edge MultiIndex.
+How obtained:
+- Recovered by resetting the edge GeoDataFrame index.
+Transformation:
+- None after reset.
+Why it matters:
+- Essential for topology, routing, adjacency, and graph reconstruction.
+
+Column: v
+Meaning:
+- End node ID of the directed edge.
+Source:
+- Directly from OSMnx edge MultiIndex.
+How obtained:
+- Recovered by resetting the edge GeoDataFrame index.
+Transformation:
+- None after reset.
+Why it matters:
+- Essential for topology, routing, adjacency, and graph reconstruction.
+
+Column: key
+Meaning:
+- Parallel-edge key between the same u and v nodes.
+Source:
+- Directly from OSMnx edge MultiIndex.
+How obtained:
+- Recovered by resetting the edge GeoDataFrame index.
+Transformation:
+- None after reset.
+Why it matters:
+- Important when multiple directed edges exist between the same node pair.
+
+Column: osmid
+Meaning:
+- Original OpenStreetMap way identifier or identifiers.
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Useful for traceability back to OSM and for debugging or re-linking to original map data.
+
+Column: highway
+Meaning:
+- OSM road type classification.
+Examples:
+- residential
+- tertiary
+- secondary
+- primary
+- living_street
+- motorway
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to scalar/string form; list-like values preserved as string if needed.
+Why it matters:
+- Core feature for estimating default speed, capacity, and road importance.
+
+Column: name
+Meaning:
+- Street or road name.
+Source:
+- Directly from OSM when available.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Mostly useful for debugging, map inspection, and human-readable outputs.
+
+Column: oneway
+Meaning:
+- Whether the road segment is one-way in the network representation.
+Source:
+- Directly from OSMnx / OSM interpretation.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- None.
+Why it matters:
+- Critical for routing correctness and later intervention logic such as contraflow.
+
+Column: reversed
+Meaning:
+- Flag related to how OSMnx represented reverse direction on duplicated edges.
+Source:
+- OSMnx-generated attribute.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Helpful for debugging bidirectional road representation.
+Important note:
+- This is not currently a core simulation field, but can remain for traceability.
+
+Column: length
+Meaning:
+- Edge length in meters.
+Source:
+- Directly from OSMnx.
+How obtained:
+- Edge attribute after graph projection.
+Transformation:
+- None.
+Why it matters:
+- Fundamental for free-flow time, movement, and future hazard exposure calculations.
+
+Column: maxspeed
+Meaning:
+- Raw speed-limit information from OSM.
+Source:
+- Directly from OSM when available.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Used as the primary input for estimated edge speed.
+
+Column: speed_kph
+Meaning:
+- Estimated operational speed in kilometers per hour.
+Source:
+- Derived / imputed.
+How obtained:
+- First tries to parse raw maxspeed.
+- If maxspeed is missing or not parseable, falls back to heuristics based on highway class.
+Examples of current defaults:
+- motorway -> 100
+- trunk -> 80
+- primary -> 50
+- secondary -> 50
+- tertiary -> 40
+- residential -> 30
+- living_street -> 15
+Why it matters:
+- Needed to compute initial free-flow travel times and route weights.
+
+Column: lanes
+Meaning:
+- Raw lane-count information from OSM, when available.
+Source:
+- Directly from OSM when available.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Input for estimating edge capacity.
+
+Column: lanes_est
+Meaning:
+- Estimated lane count used by the current baseline.
+Source:
+- Derived / imputed.
+How obtained:
+- If raw lanes is present and parseable, use it.
+- Otherwise estimate based on highway class.
+Current rough logic:
+- motorway / trunk / primary -> 2
+- most others -> 1
+Why it matters:
+- Used in the initial capacity heuristic.
+Important note:
+- This is a baseline approximation only, not a calibrated truth.
+
+Column: capacity_veh_per_hour
+Meaning:
+- Estimated edge service capacity in vehicles per hour.
+Source:
+- Derived / imputed.
+How obtained:
+- lane estimate multiplied by class-based per-lane capacity heuristic.
+Current rough base values:
+- motorway: 1800 per lane
+- trunk / primary: 1400 per lane
+- secondary: 1200 per lane
+- tertiary: 1000 per lane
+- others: 600 per lane
+Why it matters:
+- Baseline capacity model for congestion and queueing logic.
+Important note:
+- This is an initial research heuristic and will likely be refined later.
+
+Column: bridge
+Meaning:
+- OSM bridge tag, if present.
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Potentially important later for flood vulnerability or critical-infrastructure analysis.
+
+Column: tunnel
+Meaning:
+- OSM tunnel tag, if present.
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Potentially important later for hazard behavior or access restrictions.
+
+Column: junction
+Meaning:
+- OSM junction tag, if present.
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- May help identify roundabouts and special junction structures later.
+
+Column: access
+Meaning:
+- OSM access restriction tag, if present.
+Source:
+- Directly from OSM.
+How obtained:
+- Edge attribute from OSMnx.
+Transformation:
+- Normalized to parquet-safe string form.
+Why it matters:
+- Could matter later when filtering roads or handling emergency-only access.
+
+Column: ff_time_sec
+Meaning:
+- Estimated free-flow travel time in seconds.
+Source:
+- Derived.
+How obtained:
+- Computed from:
+  length / speed_kph
+  with unit conversion from km/h to m/s
+Formula:
+- ff_time_sec = length / (speed_kph * 1000 / 3600)
+Why it matters:
+- One of the most important baseline routing weights for Phase A.
+
+Column: geometry
+Meaning:
+- Geometry representation of the edge polyline.
+Source:
+- Directly from OSMnx / GeoPandas.
+How obtained:
+- Edge geometry after graph projection.
+Transformation:
+- Sanitized for parquet export.
+Important note:
+- Currently stored in a parquet-safe object form, not yet an ideal GIS-native storage form.
+Why it matters:
+- Important later for visualization, hazard overlays, and spatial analytics.
+
+======================================================================
+WHAT IS DIRECTLY FROM OSM / OSMNX VS DERIVED
+======================================================================
+
+Mostly direct from OSM / OSMnx:
+- node_id (renamed from osmid)
+- x
+- y
+- street_count
+- geometry
+- u
+- v
+- key
+- osmid
+- highway
+- name
+- oneway
+- reversed
+- length
+- maxspeed
+- lanes
+- bridge
+- tunnel
+- junction
+- access
+
+Derived / imputed during preprocessing:
+- edge_id
+- speed_kph
+- lanes_est
+- capacity_veh_per_hour
+- ff_time_sec
+
+======================================================================
+CURRENT LIMITATIONS
+======================================================================
+
+1. Geometry storage
+Current parquet export sanitizes geometry into a generic object-safe form.
+This is acceptable for now, but later it should be replaced by a cleaner GIS-aware storage approach.
+
+2. Speed imputation
+The current speed defaults are baseline heuristics, not calibrated traffic-engineering values.
+
+3. Capacity imputation
+The current capacity values are rough class-based estimates and should be treated as a first simulation baseline only.
+
+4. Raw vs canonical distinction
+The canonical dataset is the correct working dataset for simulation.
+The raw OSM exports should remain only for traceability and debugging.
+
+======================================================================
+RECOMMENDED NEXT STEP
+======================================================================
+
+The next best step is:
+- define realistic exit nodes / exit corridors
+- connect them conceptually to a super-sink
+- run first shortest-path tests on the canonical network
+
+That is the clean transition from data preparation into actual simulation foundation.

@@ -1,0 +1,123 @@
+{
+  "dataset_name": "maastricht_prototype_v1",
+  "description": "Prototype evacuation preprocessing package for Maastricht custom study area",
+  "coordinate_reference_system": "EPSG:32631",
+  "source": {
+    "road_network": "OpenStreetMap via OSMnx",
+    "water_features": "OpenStreetMap via OSMnx features"
+  },
+  "study_area": {
+    "type": "custom polygon",
+    "polygon_coords_lon_lat": [
+      [
+        5.62,
+        50.888
+      ],
+      [
+        5.64,
+        50.894
+      ],
+      [
+        5.684,
+        50.892
+      ],
+      [
+        5.724,
+        50.882
+      ],
+      [
+        5.737,
+        50.846
+      ],
+      [
+        5.735,
+        50.812
+      ],
+      [
+        5.72,
+        50.795
+      ],
+      [
+        5.704,
+        50.789
+      ],
+      [
+        5.688,
+        50.793
+      ],
+      [
+        5.67,
+        50.801
+      ],
+      [
+        5.648,
+        50.812
+      ],
+      [
+        5.632,
+        50.832
+      ],
+      [
+        5.62,
+        50.85
+      ],
+      [
+        5.62,
+        50.888
+      ]
+    ],
+    "polygon_file": "prototype_area_v1.geojson"
+  },
+  "network_summary": {
+    "node_count": 4369,
+    "edge_count": 10581
+  },
+  "canonical_contract": {
+    "node_file": "canonical_nodes.parquet",
+    "edge_file": "canonical_edges.parquet"
+  },
+  "auxiliary_layers": {
+    "water_file": "prototype_water_projected.parquet",
+    "crossings_file": "road_water_crossings.parquet",
+    "topological_intersections_file": "topological_intersections.parquet"
+  },
+  "imputation_rules": {
+    "speed": {
+      "motorway": 100.0,
+      "trunk": 80.0,
+      "primary": 50.0,
+      "secondary": 50.0,
+      "tertiary": 40.0,
+      "living_street": 15.0,
+      "residential": 30.0,
+      "unclassified": 30.0,
+      "default": 30.0
+    },
+    "lanes": {
+      "motorway": 2,
+      "trunk": 2,
+      "primary": 2,
+      "secondary": 1,
+      "tertiary": 1,
+      "default": 1
+    },
+    "capacity_veh_per_hour_per_lane": {
+      "motorway": 1800,
+      "trunk_or_primary": 1400,
+      "secondary": 1200,
+      "tertiary": 1000,
+      "default": 600
+    },
+    "storage_capacity_rule": "floor(length_m / 7.5) * lanes_est",
+    "service_capacity_rule": "capacity_veh_per_hour / 3600"
+  },
+  "notes": [
+    "bridge/tunnel/junction raw OSM tags are retained but not treated as complete ground truth",
+    "water crossings and topological intersections are stored as separate auxiliary layers",
+    "AHN/elevation should be added later as a separate overlay layer, not embedded into canonical graph core"
+  ],
+  "file_hashes": {
+    "canonical_nodes_sha256": "3ebfa04f18829c13b48cd989637cb0eeabf8c5454869d509d7d876ab1720117a",
+    "canonical_edges_sha256": "8623826e20d06ab78b4ff691f1a4d95e9e54de0cbc4e2e09a6be8a9bcb83b941"
+  }
+}

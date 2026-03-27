@@ -1,0 +1,14 @@
+CLEAN FINAL CORE SUMMARY
+
+nodes_source=nodes.parquet
+edges_source=edges.parquet
+crossings_source=road_water_crossings_agg.parquet
+topological_nodes_source=topological_nodes.parquet
+
+nodes_rows=4369
+edges_rows=10581
+major_intersection_nodes=607
+bridge_osm_edges=129
+tunnel_osm_edges=59
+crosses_water_edges=69
+water_count_gt_1=39

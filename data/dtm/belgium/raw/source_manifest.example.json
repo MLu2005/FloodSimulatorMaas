@@ -1,0 +1,15 @@
+{
+  "flanders": [
+    {
+      "url": "https://example.org/flanders_dtm_tile_1.tif",
+      "filename": "flanders_dtm_tile_1.tif"
+    }
+  ],
+  "wallonia": [
+    {
+      "url": "https://example.org/wallonia_mnt_tile_1.tif",
+      "filename": "wallonia_mnt_tile_1.tif"
+    }
+  ]
+}
+

@@ -1,0 +1,428 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+ACTIVE_PIPELINE = {
+    "detect_road_water_crossings.py",
+    "detect_topological_intersections.py",
+    "sync_authoritative_core.py",
+    "rebuild_clean_final_core.py",
+    "qa_check_data_consistency.py",
+    "rebuild_all_data.py",
+    "maintenance_cleanup_pass.py",
+}
+
+MOVE_TO_LEGACY = {
+    "build_canonical_network.py",
+    "download_network.py",
+    "enrich_canonical_edges.py",
+    "extract_prototype_water.py",
+    "finalize_data_package.py",
+    "inspect_canonical_network.py",
+    "inspect_network.py",
+    "rebuild_prototype_canonical.py",
+    "repair_bridge_tunnel_from_osm.py",
+    "restore_raw_bridge_tunnel.py",
+    "write_data_dictionary.py",
+    "write_preprocessing_manifest.py",
+}
+
+STRAY_ROOT_SCRIPTS = {
+    "repair_bridge_tunnel_from_osm.py",
+    "restore_raw_bridge_tunnel.py",
+    "rebuild_all_data.py",
+    "werwerRebuild_all_data.py",
+}
+
+
+def log(msg: str) -> None:
+    print(msg)
+
+
+def require_columns(df: pd.DataFrame, required: list[str], name: str) -> None:
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        raise RuntimeError(f"{name} missing required columns: {missing}")
+
+
+def osm_tag_to_bool(value: Any) -> bool:
+    if value is None:
+        return False
+    try:
+        if pd.isna(value):
+            return False
+    except Exception:
+        pass
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    text = str(value).strip().lower()
+    if text in {"", "none", "nan", "null", "no", "false", "0"}:
+        return False
+    if text in {"yes", "true", "1"}:
+        return True
+    return True
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def timestamp() -> str:
+    return datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
+def safe_move(path: Path, target_dir: Path, dry_run: bool) -> Path:
+    target = target_dir / f"{path.name}__{timestamp()}"
+    log(f"[MOVE] {path} -> {target}")
+    if not dry_run:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(path), str(target))
+    return target
+
+
+def move_plain(path: Path, target_dir: Path, dry_run: bool) -> Path:
+    target = target_dir / path.name
+    if target.exists():
+        target = target_dir / f"{path.stem}__{timestamp()}{path.suffix}"
+    log(f"[MOVE] {path} -> {target}")
+    if not dry_run:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(path), str(target))
+    return target
+
+
+def write_text(path: Path, text: str, dry_run: bool) -> None:
+    log(f"[WRITE] {path}")
+    if not dry_run:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def refresh_helper_columns(core_dir: Path, layers_dir: Path, dry_run: bool) -> dict[str, int]:
+    edges_path = core_dir / "edges.parquet"
+    nodes_path = core_dir / "nodes.parquet"
+    topo_nodes_path = layers_dir / "topological_nodes.parquet"
+
+    edges = pd.read_parquet(edges_path).copy()
+    nodes = pd.read_parquet(nodes_path).copy()
+    topo_nodes = pd.read_parquet(topo_nodes_path).copy()
+
+    require_columns(edges, ["edge_id", "bridge", "tunnel"], "edges")
+    require_columns(nodes, ["node_id"], "nodes")
+    require_columns(topo_nodes, ["node_id", "node_class"], "topological_nodes")
+
+    edges["has_bridge_tag"] = edges["bridge"].apply(osm_tag_to_bool)
+    edges["has_tunnel_tag"] = edges["tunnel"].apply(osm_tag_to_bool)
+
+    topo_lookup = (
+        topo_nodes[["node_id", "node_class"]]
+        .drop_duplicates(subset=["node_id"])
+        .set_index("node_id")["node_class"]
+        .to_dict()
+    )
+    nodes["node_class"] = nodes["node_id"].map(topo_lookup)
+    nodes["is_intersection"] = nodes["node_class"].isin(["intersection", "major_intersection"])
+    nodes["is_major_intersection"] = nodes["node_class"].eq("major_intersection")
+
+    if not dry_run:
+        edges.to_parquet(edges_path)
+        nodes.to_parquet(nodes_path)
+
+    return {
+        "bridge_tag_edges": int(edges["has_bridge_tag"].sum()),
+        "tunnel_tag_edges": int(edges["has_tunnel_tag"].sum()),
+        "major_intersection_nodes": int(nodes["is_major_intersection"].sum()),
+        "intersection_nodes": int(nodes["is_intersection"].sum()),
+    }
+
+
+def refresh_manifest(project_root: Path, dry_run: bool) -> dict[str, Any]:
+    core_dir = project_root / "data" / "core"
+    layers_dir = project_root / "data" / "layers"
+    manifest_path = core_dir / "preprocessing_manifest.json"
+
+    edges = pd.read_parquet(core_dir / "edges.parquet")
+    nodes = pd.read_parquet(core_dir / "nodes.parquet")
+    edges_clean = pd.read_parquet(core_dir / "edges_clean.parquet")
+    nodes_clean = pd.read_parquet(core_dir / "nodes_clean.parquet")
+    crossings = pd.read_parquet(layers_dir / "road_water_crossings.parquet")
+    crossings_agg = pd.read_parquet(layers_dir / "road_water_crossings_agg.parquet")
+    topo_nodes = pd.read_parquet(layers_dir / "topological_nodes.parquet")
+
+    manifest = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "core": {
+            "nodes_rows": int(len(nodes)),
+            "edges_rows": int(len(edges)),
+            "nodes_clean_rows": int(len(nodes_clean)),
+            "edges_clean_rows": int(len(edges_clean)),
+        },
+        "layers": {
+            "water_crossing_relations": int(len(crossings)),
+            "water_crossing_edges": int(crossings_agg["crosses_water_bool"].sum()),
+            "water_crossing_count_gt_1": int((crossings_agg["crosses_water_count_raw"] > 1).sum()),
+            "topology_counts": {
+                "intersection": int((topo_nodes["node_class"] == "intersection").sum()),
+                "major_intersection": int((topo_nodes["node_class"] == "major_intersection").sum()),
+                "connector": int((topo_nodes["node_class"] == "connector").sum()),
+                "endpoint": int((topo_nodes["node_class"] == "endpoint").sum()),
+            },
+        },
+        "semantics": {
+            "bridge_osm_edges": int(edges_clean["bridge_osm_bool"].sum()),
+            "tunnel_osm_edges": int(edges_clean["tunnel_osm_bool"].sum()),
+            "crosses_water_edges": int(edges_clean["crosses_water_bool"].sum()),
+            "water_count_gt_1": int((edges_clean["crosses_water_count_raw"] > 1).sum()),
+        },
+    }
+
+    if not dry_run:
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    else:
+        log(f"[WRITE] {manifest_path}")
+    return manifest
+
+
+def refresh_dictionary(project_root: Path, dry_run: bool) -> Path:
+    path = project_root / "data" / "core" / "data_dictionary.txt"
+    text = """CORE DATA DICTIONARY
+
+AUTHORITATIVE CORE
+- nodes.parquet: authoritative node table for the cleaned road-network baseline
+- edges.parquet: authoritative edge table for the cleaned road-network baseline
+- study_area.geojson: study area geometry
+- preprocessing_manifest.json: current counts and rebuild metadata
+
+CORE NODES IMPORTANT COLUMNS
+- node_id: unique node identifier
+- x, y: projected coordinates
+- geometry: node geometry
+- street_count: street count aligned to current topology layer
+- node_class: endpoint / connector / intersection / major_intersection
+- is_intersection: helper boolean derived from node_class
+- is_major_intersection: helper boolean derived from node_class
+
+CORE EDGES IMPORTANT COLUMNS
+- edge_id: unique edge identifier
+- u, v: source and target node ids
+- osmid: original OSM way id or ids
+- highway: OSM highway classification
+- length: edge length
+- bridge: raw OSM bridge tag value
+- tunnel: raw OSM tunnel tag value
+- has_bridge_tag: helper boolean derived from bridge
+- has_tunnel_tag: helper boolean derived from tunnel
+- water_crossing_count: helper count synchronized from layers/road_water_crossings_agg.parquet
+- is_water_crossing_candidate: helper boolean synchronized from layers/road_water_crossings_agg.parquet
+
+CONVENIENCE / QA TABLES
+- nodes_clean.parquet: derived cleaned node view for QA / downstream convenience
+- edges_clean.parquet: derived cleaned edge view for QA / downstream convenience
+
+CLEAN EDGE SEMANTICS
+- bridge_osm_raw / tunnel_osm_raw: raw OSM bridge/tunnel semantics copied into edges_clean
+- bridge_osm_bool / tunnel_osm_bool: normalized booleans derived from raw OSM values
+- crosses_water_count_raw / crosses_water_bool: synchronized water crossing aggregate
+- structure_semantics: none / bridge_over_water / bridge_nonwater / water_crossing_unmapped
+- model_bridge_flag / model_tunnel_flag: model-facing helper flags separate from raw OSM semantics
+
+LAYERS
+- water.parquet: water geometry layer
+- road_water_crossings.parquet: raw edge-water crossing relations
+- road_water_crossings_agg.parquet: aggregated crossing counts per edge
+- topological_nodes.parquet: topology classification layer for nodes
+- topological_intersections.parquet: subset/view of topological intersection nodes
+"""
+    write_text(path, text, dry_run)
+    return path
+
+
+def compact_archives(project_root: Path, dry_run: bool) -> tuple[int, int, Path]:
+    archive_dir = project_root / "data" / "archive"
+    backups_dir = archive_dir / "backups"
+    compact_dir = archive_dir / "backups_compacted"
+    index_path = archive_dir / "ARCHIVE_INDEX.md"
+
+    kept = 0
+    moved = 0
+    if backups_dir.exists():
+        seen: dict[str, Path] = {}
+        for f in sorted(p for p in backups_dir.iterdir() if p.is_file()):
+            digest = sha256_file(f)
+            if digest in seen:
+                target = compact_dir / f.name
+                log(f"[MOVE] {f} -> {target}")
+                if not dry_run:
+                    compact_dir.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(f), str(target))
+                moved += 1
+            else:
+                seen[digest] = f
+                kept += 1
+
+    index = "\n".join([
+        "# Archive Index",
+        "",
+        f"Generated at: {datetime.now().isoformat(timespec='seconds')}",
+        "",
+        f"- unique backup files kept in archive/backups: {kept}",
+        f"- duplicate backup files moved to archive/backups_compacted: {moved}",
+        "",
+        "Working data:",
+        "- data/core",
+        "- data/layers",
+        "",
+        "Archive areas:",
+        "- data/archive/backups",
+        "- data/archive/backups_compacted",
+        "- data/archive/deprecated",
+        "- data/archive/cleanup_holding",
+        "",
+    ])
+    write_text(index_path, index, dry_run)
+    return kept, moved, index_path
+
+
+def cleanup_working_set(project_root: Path, dry_run: bool) -> dict[str, list[str]]:
+    data_dir = project_root / "data"
+    src_dir = project_root / "src"
+    flood_dir = src_dir / "flood_evac"
+    cleanup_holding = data_dir / "archive" / "cleanup_holding"
+
+    moved: list[str] = []
+    removed: list[str] = []
+
+    notes = data_dir / "canonical_network_schema_notes.txt"
+    if notes.exists():
+        moved.append(str(safe_move(notes, cleanup_holding, dry_run)))
+
+    cache_dir = flood_dir / "cache"
+    if cache_dir.exists():
+        log(f"[REMOVE] {cache_dir}")
+        if not dry_run:
+            shutil.rmtree(cache_dir)
+        removed.append(str(cache_dir))
+
+    processed_dir = data_dir / "processed"
+    if processed_dir.exists():
+        for child in list(processed_dir.iterdir()):
+            moved.append(str(safe_move(child, cleanup_holding, dry_run)))
+        if not dry_run:
+            processed_dir.mkdir(parents=True, exist_ok=True)
+
+    for name in STRAY_ROOT_SCRIPTS:
+        stray = src_dir / name
+        if stray.exists():
+            moved.append(str(safe_move(stray, cleanup_holding, dry_run)))
+
+    legacy_dir = flood_dir / "maintenance_legacy"
+    for name in MOVE_TO_LEGACY:
+        p = flood_dir / name
+        if p.exists():
+            moved.append(str(move_plain(p, legacy_dir, dry_run)))
+
+    readme_path = flood_dir / "README_ACTIVE_PIPELINE.md"
+    readme = "\n".join([
+        "# Active Pipeline",
+        "",
+        "Use these scripts as the active working pipeline:",
+        "- detect_road_water_crossings.py",
+        "- detect_topological_intersections.py",
+        "- sync_authoritative_core.py",
+        "- rebuild_clean_final_core.py",
+        "- qa_check_data_consistency.py",
+        "- rebuild_all_data.py",
+        "- maintenance_cleanup_pass.py",
+        "",
+        "Scripts moved to maintenance_legacy are not part of the normal day-to-day rebuild path.",
+        "",
+        "Authoritative data:",
+        "- data/core",
+        "- data/layers",
+        "",
+        "Convenience / QA views:",
+        "- data/core/nodes_clean.parquet",
+        "- data/core/edges_clean.parquet",
+        "",
+    ])
+    write_text(readme_path, readme, dry_run)
+
+    return {"moved": moved, "removed": removed}
+
+
+def write_report(project_root: Path, helper_stats: dict[str, int], manifest: dict[str, Any], cleanup: dict[str, list[str]], compact: tuple[int, int, Path], dry_run: bool) -> Path:
+    path = project_root / "data" / "processed" / "maintenance_cleanup_report.txt"
+    kept, moved, index_path = compact
+    lines = [
+        "MAINTENANCE CLEANUP REPORT",
+        "",
+        f"generated_at={datetime.now().isoformat(timespec='seconds')}",
+        f"dry_run={dry_run}",
+        "",
+        "HELPER COLUMN STATS",
+    ]
+    for k, v in helper_stats.items():
+        lines.append(f"{k}={v}")
+    lines += [
+        "",
+        "MANIFEST SEMANTICS",
+        f"bridge_osm_edges={manifest['semantics']['bridge_osm_edges']}",
+        f"tunnel_osm_edges={manifest['semantics']['tunnel_osm_edges']}",
+        f"crosses_water_edges={manifest['semantics']['crosses_water_edges']}",
+        f"water_count_gt_1={manifest['semantics']['water_count_gt_1']}",
+        "",
+        "ARCHIVE",
+        f"unique_backup_files_kept={kept}",
+        f"duplicate_backup_files_moved={moved}",
+        f"archive_index={index_path}",
+        "",
+        "MOVED ITEMS",
+    ]
+    lines.extend(cleanup["moved"] or ["<none>"])
+    lines += ["", "REMOVED ITEMS"]
+    lines.extend(cleanup["removed"] or ["<none>"])
+    write_text(path, "\n".join(lines), dry_run)
+    return path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="One-shot maintenance and cleanup pass for the project.")
+    parser.add_argument("--project-root", default=None, help="Path to project root. Defaults to auto-detect from script location.")
+    parser.add_argument("--apply", action="store_true", help="Apply changes. Without this flag, the script runs in dry-run mode.")
+    args = parser.parse_args()
+
+    project_root = Path(args.project_root).resolve() if args.project_root else Path(__file__).resolve().parents[2]
+    dry_run = not args.apply
+
+    log(f"[INFO] Project root: {project_root}")
+    log(f"[INFO] Mode: {'DRY RUN' if dry_run else 'APPLY'}")
+
+    helper_stats = refresh_helper_columns(project_root / "data" / "core", project_root / "data" / "layers", dry_run)
+    manifest = refresh_manifest(project_root, dry_run)
+    dictionary_path = refresh_dictionary(project_root, dry_run)
+    compact = compact_archives(project_root, dry_run)
+    cleanup = cleanup_working_set(project_root, dry_run)
+    report = write_report(project_root, helper_stats, manifest, cleanup, compact, dry_run)
+
+    log("[OK] Maintenance pass completed.")
+    log(f"[OK] Updated data dictionary: {dictionary_path}")
+    log(f"[OK] Wrote archive index: {compact[2]}")
+    log(f"[OK] Wrote cleanup report: {report}")
+
+
+if __name__ == "__main__":
+    main()

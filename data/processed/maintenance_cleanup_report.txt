@@ -1,0 +1,44 @@
+MAINTENANCE CLEANUP REPORT
+
+mode=APPLY
+
+HELPER COLUMN STATS
+bridge_tag_edges=129
+tunnel_tag_edges=59
+major_intersection_nodes=607
+intersection_nodes=3680
+
+MANIFEST SEMANTICS
+bridge_osm_edges=129
+tunnel_osm_edges=59
+crosses_water_edges=69
+water_count_gt_1=39
+
+ARCHIVE
+unique_backup_files_kept=4
+duplicate_backup_files_moved=0
+older_surplus_backup_files_moved=2
+archive_index=C:\Users\Dell\IdeaProjects\untitled\data\archive\ARCHIVE_INDEX.md
+
+DATA MOVED
+<none>
+
+DATA REMOVED
+<none>
+
+CODE MOVED
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\inspect_canonical_network.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\repair_bridge_tunnel_from_osm.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\write_preprocessing_manifest.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\extract_prototype_water.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\finalize_data_package.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\inspect_network.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\write_data_dictionary.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\rebuild_prototype_canonical.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\restore_raw_bridge_tunnel.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\build_canonical_network.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\download_network.py
+C:\Users\Dell\IdeaProjects\untitled\src\flood_evac\maintenance_legacy\enrich_canonical_edges.py
+
+CODE REMOVED
+<none>
