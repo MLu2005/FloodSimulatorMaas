@@ -13,6 +13,21 @@ This engine simulates the movement of boundedly rational, heterogeneous evacuee 
 - **Pluggable Routing Policies:** Strategy-pattern routing (Static, Adaptive, and Congestion-Aware) mapped precisely to agent behavior configurations.
 - **Batch Experiment Runner:** Automates evaluations and outputs cross-simulation metrics (clearance time, agent exposure, bottleneck analysis).
 
+## Geographic Stochastic Flooding & Terrain Topology
+
+The engine utilizes high-resolution terrain data (AHN4 Dutch elevation data) to geographically model flood susceptibility. Rather than relying on arbitrary random failures, the **Stochastic Flood Generator** targets low-elevation roads and intersections nearest to water bodies, generating realistic, localized systemic failures.
+
+Below are visualizations of the merged terrain pipeline output applied to the Maastricht canonical road graph:
+
+<p align="center">
+  <img src="docs/assets/terrain_1.jpeg" width="45%" alt="Merged Terrain Node Elevation" />
+  <img src="docs/assets/terrain_3.jpeg" width="45%" alt="Merged Terrain Edge Slope" />
+</p>
+<p align="center">
+  <img src="docs/assets/terrain_2.jpeg" width="45%" alt="Merged Terrain Edge Slope (Alternative)" />
+  <img src="docs/assets/terrain_4.jpeg" width="45%" alt="Merged Terrain Edge Mean Elevation" />
+</p>
+
 ## Project Architecture
 
 The core prototype is located in `src/flood_evac/` and divided into specialized modular subsystems:
