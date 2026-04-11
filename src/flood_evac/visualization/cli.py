@@ -6,6 +6,7 @@ from pathlib import Path
 from .godot_launcher import build_godot_viewer_command, launch_godot_viewer
 from .native.prepare import prepare_native_scene_from_bundle
 from .plots import render_evacuation_curve
+from .presentation.workflow import initialize_presentation_bundle
 from .replay.workflow import run_replay_export_from_scenario
 from .scene_builder.workflow import initialize_scene_bundle_from_replay
 
@@ -101,6 +102,28 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Static scene generator label to record in the manifest",
     )
 
+    presentation_parser = subparsers.add_parser(
+        "init-presentation-bundle",
+        help="Create a presentation bundle that links a replay bundle and a scene bundle",
+    )
+    presentation_parser.add_argument("--replay-bundle", required=True, help="Path to replay bundle directory")
+    presentation_parser.add_argument("--scene-bundle", required=True, help="Path to scene bundle directory")
+    presentation_parser.add_argument(
+        "--output-root",
+        default="outputs/presentations",
+        help="Base directory where the presentation bundle folder will be created",
+    )
+    presentation_parser.add_argument(
+        "--presentation-id",
+        default=None,
+        help="Optional presentation identifier (defaults to <scenario_id>_unity)",
+    )
+    presentation_parser.add_argument(
+        "--renderer-target",
+        default="unity",
+        help="Renderer target label to record in the manifest",
+    )
+
     godot_parser = subparsers.add_parser(
         "launch-godot-viewer",
         help="Launch the Godot replay viewer for a bundle",
@@ -180,6 +203,21 @@ def main(argv: list[str] | None = None) -> None:
         print(f"[OK] road bindings: {result.manifest.road_binding_count}", flush=True)
         print(f"[OK] node bindings: {result.manifest.node_binding_count}", flush=True)
         print("[OK] static scene mesh pending: static_scene.glb not generated yet", flush=True)
+        return
+
+    if args.command == "init-presentation-bundle":
+        result = initialize_presentation_bundle(
+            args.replay_bundle,
+            args.scene_bundle,
+            output_root=args.output_root,
+            presentation_id=args.presentation_id,
+            renderer_target=args.renderer_target,
+        )
+        print(f"[OK] presentation bundle: {result.output_dir}", flush=True)
+        print(f"[OK] presentation id: {result.presentation_id}", flush=True)
+        print(f"[OK] renderer target: {result.manifest.renderer_target}", flush=True)
+        print(f"[OK] replay bundle: {result.manifest.replay_bundle_dir}", flush=True)
+        print(f"[OK] scene bundle: {result.manifest.scene_bundle_dir}", flush=True)
         return
 
     if args.command == "launch-godot-viewer":
