@@ -37,8 +37,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _run_single(config_path: str) -> None:
     """Load up a single scenario YAML and let the engine rip."""
-    from flood_evac.config.loader import ScenarioLoader
-    from flood_evac.experiment.factory import build_simulation
+    from src.flood_evac.config.loader import ScenarioLoader
+    from src.flood_evac.experiment.factory import build_simulation
 
     config = ScenarioLoader.load(Path(config_path))
     engine = build_simulation(config, seed=config.seed)
@@ -60,9 +60,9 @@ def _run_experiment(experiment_path: str) -> None:
     """Load an experiment YAML, patch the configs, and run the whole batch."""
     import yaml
 
-    from flood_evac.config.experiment import ExperimentConfig
-    from flood_evac.config.loader import ScenarioLoader
-    from flood_evac.experiment.runner import ExperimentRunner
+    from src.flood_evac.config.experiment import ExperimentConfig
+    from src.flood_evac.config.loader import ScenarioLoader
+    from src.flood_evac.experiment.runner import ExperimentRunner
 
     with open(experiment_path, "r") as handle:
         raw = yaml.safe_load(handle)
