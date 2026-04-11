@@ -7,6 +7,7 @@ from .godot_launcher import build_godot_viewer_command, launch_godot_viewer
 from .native.prepare import prepare_native_scene_from_bundle
 from .plots import render_evacuation_curve
 from .replay.workflow import run_replay_export_from_scenario
+from .scene_builder.workflow import initialize_scene_bundle_from_replay
 
 
 def _repo_root() -> Path:
@@ -79,6 +80,27 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Optional path to write native_scene.json (defaults inside bundle dir)",
     )
 
+    scene_parser = subparsers.add_parser(
+        "init-scene-bundle",
+        help="Create a presentation scene bundle scaffold from a replay bundle",
+    )
+    scene_parser.add_argument("--bundle", required=True, help="Path to replay bundle directory")
+    scene_parser.add_argument(
+        "--output-root",
+        default="outputs/scenes",
+        help="Base directory where the scene bundle folder will be created",
+    )
+    scene_parser.add_argument(
+        "--scene-id",
+        default=None,
+        help="Optional scene bundle identifier (defaults to <scenario_id>_scene)",
+    )
+    scene_parser.add_argument(
+        "--generator",
+        default="osm2world",
+        help="Static scene generator label to record in the manifest",
+    )
+
     godot_parser = subparsers.add_parser(
         "launch-godot-viewer",
         help="Launch the Godot replay viewer for a bundle",
@@ -143,6 +165,21 @@ def main(argv: list[str] | None = None) -> None:
             output_path=Path(args.output) if args.output else None,
         )
         print(f"[OK] native scene: {output_path}", flush=True)
+        return
+
+    if args.command == "init-scene-bundle":
+        result = initialize_scene_bundle_from_replay(
+            args.bundle,
+            output_root=args.output_root,
+            scene_id=args.scene_id,
+            generator=args.generator,
+        )
+        print(f"[OK] scene bundle: {result.output_dir}", flush=True)
+        print(f"[OK] scene id: {result.scene_id}", flush=True)
+        print(f"[OK] generator: {result.manifest.generator}", flush=True)
+        print(f"[OK] road bindings: {result.manifest.road_binding_count}", flush=True)
+        print(f"[OK] node bindings: {result.manifest.node_binding_count}", flush=True)
+        print("[OK] static scene mesh pending: static_scene.glb not generated yet", flush=True)
         return
 
     if args.command == "launch-godot-viewer":
