@@ -57,7 +57,7 @@ Characteristics:
 
 Renderer:
 
-- Unity is the leading candidate
+- Godot is the long-term target
 
 Purpose:
 
@@ -88,8 +88,8 @@ Characteristics:
 ### What Third-Party Tools Can Do
 
 - `OSM2World`: generate static city mesh from OSM
-- `glTFast`: import `.glb/.gltf` into Unity
-- Unity packages: rendering/runtime infrastructure only
+- Godot import pipeline or glTF import tools: bring static scene assets into the renderer
+- optional engine packages: rendering/runtime infrastructure only
 
 Third-party tools must not become the main product surface.
 They are build-time or engine-level infrastructure.
@@ -194,7 +194,7 @@ Responsibilities:
 ### Milestone C
 
 - build a small-district scene with OSM2World
-- import it into Unity
+- import it into Godot
 - bind a handful of edges and nodes
 - play packet movement on top of that scene
 
@@ -210,6 +210,7 @@ Responsibilities:
 The current recommended direction is:
 
 - keep Godot for debug replay
-- build the presentation track around Unity
+- treat the Unity work as an archived spike/reference path
+- build the presentation track around Godot
 - use OSM2World for static city generation
 - keep all runtime logic and interfaces under our own control
