@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from flood_evac.models.data import SimulationResult, TickSnapshot
     from flood_evac.network.state import NetworkState
     from flood_evac.routing.policy import RoutingPolicy
+    from flood_evac.visualization.replay.recorder import ReplayRecorder
 
 
 class SimulationEngine:
@@ -78,6 +79,7 @@ class SimulationEngine:
         movement_engine: "MovementEngine",
         exit_node_ids: list[int],
         intervention_schedule: dict[int, "InterventionConfig"] | None = None,
+        replay_recorder: "ReplayRecorder" | None = None,
     ) -> None:
         self.config = config
         self.network_state = network_state
@@ -89,6 +91,7 @@ class SimulationEngine:
         self.intervention_schedule: dict[int, "InterventionConfig"] = (
             intervention_schedule if intervention_schedule is not None else {}
         )
+        self.replay_recorder = replay_recorder
 
         # Starts at -1; first step() increments to 0
         self.current_tick: int = -1
@@ -135,6 +138,14 @@ class SimulationEngine:
 
         # Phase 8) Metrics
         snapshot = self._collect_metrics(tick)
+
+        if self.replay_recorder is not None:
+            self.replay_recorder.record_tick(
+                tick=tick,
+                network_state=self.network_state,
+                movement_engine=self.movement_engine,
+                demand_layer=self.demand_layer,
+            )
 
         # Phase 9) Sync + Trapped Detection
         # (MovementEngine.step() already calls _sync_network_state, but we

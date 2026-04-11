@@ -13,9 +13,14 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from flood_evac.config.models import ScenarioConfig
     from flood_evac.engine.simulation import SimulationEngine
+    from flood_evac.visualization.replay.recorder import ReplayRecorder
 
 
-def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
+def build_simulation(
+    config: "ScenarioConfig",
+    seed: int,
+    replay_recorder: "ReplayRecorder" | None = None,
+) -> "SimulationEngine":
     """
     Builds the whole SimulationEngine stack from the ground up
 
@@ -77,6 +82,7 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
         movement_engine=movement_engine,
         exit_node_ids=config.network.exit_node_ids,
         intervention_schedule=config.intervention_schedule,
+        replay_recorder=replay_recorder,
     )
 
 
