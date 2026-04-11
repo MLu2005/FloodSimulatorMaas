@@ -21,6 +21,8 @@ shadow_enabled = true
 
 [node name="Roads" type="MultiMeshInstance3D" parent="."]
 
+[node name="Nodes" type="MultiMeshInstance3D" parent="."]
+
 [node name="Packets" type="MultiMeshInstance3D" parent="."]
 
 [node name="EventMarkers" type="Node3D" parent="."]
@@ -89,7 +91,7 @@ offset_top = 12.0
 offset_right = 320.0
 offset_bottom = 224.0
 theme_override_font_sizes/font_size = 16
-text = "Road colors\nDark: default\nAmber: occupancy\nRed: queue\nBlue: degraded\nMaroon: closed\n\nPacket colors\nBlue: at node\nAmber: transit\nOrange-red: queue\nGreen: evacuated\nDark red: trapped\n\nClick a road to inspect it"
+text = "Road colors\nDark: default\nAmber: occupancy\nRed: queue\nBlue: degraded\nMaroon: closed\n\nMap markers\nSlate: node markers\nYellow: selected edge\n\nPacket colors\nBlue: at node\nAmber: transit\nOrange-red: queue\nGreen: evacuated\nDark red: trapped\n\nClick a road to inspect it"
 
 [node name="EventPanel" type="PanelContainer" parent="CanvasLayer"]
 offset_left = 1120.0

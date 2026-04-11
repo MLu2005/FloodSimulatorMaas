@@ -1,17 +1,32 @@
 extends Node3D
 
-const ROAD_THICKNESS := 0.18
+const ROAD_THICKNESS := 0.35
+const ROAD_SURFACE_Y := 0.10
+const NODE_SURFACE_Y := 0.22
 const PACKET_BASE_SIZE := 1.4
 const PACKET_HIDDEN_Y := -5000.0
+const PACKET_ELEVATION_Y := 1.15
+const PACKET_LATERAL_SPACING := 1.65
+const PACKET_QUEUE_SPACING := 4.0
 const PLAYBACK_TICK_INTERVAL_SEC := 0.25
 const EVENT_MARKER_HEIGHT := 5.0
 const EVENT_MARKER_RADIUS := 1.5
+const ROAD_WIDTH_MIN := 2.6
+const ROAD_WIDTH_PER_LANE := 2.1
+const ROAD_WIDTH_MAX := 7.5
+const ROAD_PICK_WIDTH_MIN := 6.5
+const ROAD_PICK_WIDTH_PER_LANE := 3.6
+const ROAD_PICK_WIDTH_MAX := 15.0
+const NODE_SIZE_MIN := 0.75
+const NODE_SIZE_MAX := 1.65
 
 const DEFAULT_ROAD_COLOR := Color(0.16, 0.18, 0.20, 1.0)
 const OCCUPIED_ROAD_COLOR := Color(0.95, 0.66, 0.20, 1.0)
 const QUEUED_ROAD_COLOR := Color(0.86, 0.25, 0.19, 1.0)
 const DEGRADED_ROAD_COLOR := Color(0.23, 0.56, 0.84, 1.0)
 const CLOSED_ROAD_COLOR := Color(0.42, 0.10, 0.10, 1.0)
+const NODE_COLOR := Color(0.38, 0.42, 0.48, 0.72)
+const MAP_BACKGROUND_COLOR := Color(0.90, 0.92, 0.95, 1.0)
 
 const HAZARD_EVENT_COLOR := Color(0.88, 0.26, 0.23, 1.0)
 const INTERVENTION_EVENT_COLOR := Color(0.16, 0.65, 0.91, 1.0)
@@ -27,7 +42,9 @@ const STATUS_COLORS := {
 const PLAYBACK_SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0]
 
 @onready var _camera: Camera3D = $Camera3D
+@onready var _world_environment: WorldEnvironment = $WorldEnvironment
 @onready var _roads: MultiMeshInstance3D = $Roads
+@onready var _nodes: MultiMeshInstance3D = $Nodes
 @onready var _packets: MultiMeshInstance3D = $Packets
 @onready var _event_markers_root: Node3D = $EventMarkers
 @onready var _selected_edge_mesh: MeshInstance3D = $SelectedEdge
@@ -52,6 +69,7 @@ var _edge_frames_by_tick: Dictionary = {}
 var _packet_frames_by_tick: Dictionary = {}
 
 var _node_positions: Dictionary = {}
+var _node_degree_by_id: Dictionary = {}
 var _edge_records_by_id: Dictionary = {}
 var _edge_instance_by_id: Dictionary = {}
 var _edge_history_by_id: Dictionary = {}
@@ -67,6 +85,7 @@ var _selected_edge_id: int = -1
 var _playing: bool = true
 var _playback_accumulator: float = 0.0
 var _playback_speed_index: int = 2
+var _camera_focus: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -90,8 +109,10 @@ func _ready() -> void:
 	_tick_duration_sec = float(_manifest.get("tick_duration_sec", 5.0))
 	_max_tick = int(_manifest.get("max_tick", 0))
 
+	_configure_environment()
 	_build_static_lookups()
 	_build_roads()
+	_build_nodes()
 	_build_packets()
 	_build_selected_edge_highlight()
 	_build_event_markers()
@@ -145,16 +166,24 @@ func _wire_ui() -> void:
 
 func _build_static_lookups() -> void:
 	_node_positions.clear()
+	_node_degree_by_id.clear()
 	for node in _native_scene.get("nodes", []):
-		_node_positions[int(node["node_id"])] = Vector3(
+		var node_id: int = int(node["node_id"])
+		_node_positions[node_id] = Vector3(
 			float(node["world_x"]),
 			float(node["world_y"]),
 			float(node["world_z"])
 		)
+		_node_degree_by_id[node_id] = 0
 
 	_edge_records_by_id.clear()
 	for edge in _native_scene.get("edges", []):
-		_edge_records_by_id[int(edge["edge_id"])] = edge
+		var edge_id: int = int(edge["edge_id"])
+		_edge_records_by_id[edge_id] = edge
+		var from_node: int = int(edge["u"])
+		var to_node: int = int(edge["v"])
+		_node_degree_by_id[from_node] = int(_node_degree_by_id.get(from_node, 0)) + 1
+		_node_degree_by_id[to_node] = int(_node_degree_by_id.get(to_node, 0)) + 1
 
 	_build_edge_history()
 	_build_edge_events()
@@ -179,16 +208,45 @@ func _build_roads() -> void:
 		var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
 		var direction := end - start
 		var length: float = max(direction.length(), 0.001)
-		var width: float = max(3.2, float(edge.get("lanes_est", 1.0)) * 3.0)
+		var width: float = _road_visual_width(edge)
 		var rotation_y: float = atan2(direction.x, direction.z)
 		var basis := Basis(Vector3.UP, rotation_y).scaled(Vector3(width, ROAD_THICKNESS, length))
-		var transform := Transform3D(basis, start.lerp(end, 0.5))
+		var transform := Transform3D(basis, start.lerp(end, 0.5) + Vector3(0.0, ROAD_SURFACE_Y, 0.0))
 
 		multimesh.set_instance_transform(index, transform)
 		multimesh.set_instance_color(index, DEFAULT_ROAD_COLOR)
 		_edge_instance_by_id[int(edge["edge_id"])] = index
 
 	_roads.multimesh = multimesh
+	_roads.material_override = _make_unshaded_vertex_material()
+
+
+func _build_nodes() -> void:
+	var node_ids := _node_positions.keys()
+	node_ids.sort()
+
+	var node_mesh := CylinderMesh.new()
+	node_mesh.top_radius = 0.5
+	node_mesh.bottom_radius = 0.5
+	node_mesh.height = 1.0
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.mesh = node_mesh
+	multimesh.instance_count = node_ids.size()
+	multimesh.visible_instance_count = node_ids.size()
+
+	for index in range(node_ids.size()):
+		var node_id: int = int(node_ids[index])
+		var position: Vector3 = _node_positions[node_id] + Vector3(0.0, NODE_SURFACE_Y, 0.0)
+		var node_size: float = _node_visual_size(node_id)
+		var basis := Basis.IDENTITY.scaled(Vector3(node_size, 0.14, node_size))
+		multimesh.set_instance_transform(index, Transform3D(basis, position))
+		multimesh.set_instance_color(index, NODE_COLOR)
+
+	_nodes.multimesh = multimesh
+	_nodes.material_override = _make_unshaded_vertex_material(true)
 
 
 func _build_packets() -> void:
@@ -219,6 +277,7 @@ func _build_packets() -> void:
 		multimesh.set_instance_color(index, Color(1, 1, 1, 1))
 
 	_packets.multimesh = multimesh
+	_packets.material_override = _make_unshaded_vertex_material()
 
 
 func _build_selected_edge_highlight() -> void:
@@ -228,10 +287,13 @@ func _build_selected_edge_highlight() -> void:
 	_selected_edge_mesh.visible = false
 
 	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.albedo_color = Color(1.0, 0.95, 0.30, 0.9)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.emission_enabled = true
 	material.emission = Color(1.0, 0.92, 0.22, 1.0)
 	material.emission_energy_multiplier = 1.4
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_selected_edge_mesh.material_override = material
 
 
@@ -291,6 +353,7 @@ func _build_event_markers() -> void:
 		marker.visible = false
 		marker.position = _resolve_event_position(event)
 		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		material.albedo_color = _event_color_for(event)
 		material.emission_enabled = true
 		material.emission = _event_color_for(event)
@@ -306,9 +369,13 @@ func _configure_camera() -> void:
 	var depth: float = float(bounds.get("depth", 1000.0))
 	var largest_span: float = max(width, depth)
 
-	_camera.position = Vector3(0.0, largest_span * 0.65 + 80.0, largest_span * 0.50 + 80.0)
-	_camera.look_at(Vector3.ZERO, Vector3.UP)
-	_camera.far = max(20000.0, largest_span * 4.0)
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	_camera.size = max(300.0, largest_span * 0.58)
+	_camera_focus = Vector3.ZERO
+	_camera.position = Vector3(0.0, largest_span * 1.18 + 140.0, largest_span * 0.10 + 36.0)
+	_camera.look_at(_camera_focus, Vector3.UP)
+	_camera.near = 0.1
+	_camera.far = max(20000.0, largest_span * 8.0)
 
 
 func _render_tick(tick: int) -> void:
@@ -384,6 +451,7 @@ func _resolve_packet_position(frame: Dictionary) -> Vector3:
 	var status: String = str(frame.get("status", "AT_NODE"))
 	var node_id_variant: Variant = frame.get("current_node_id", null)
 	var edge_id_variant: Variant = frame.get("edge_id", null)
+	var agent_id: int = int(frame.get("agent_id", -1))
 
 	if status == "IN_TRANSIT" and edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
 		var edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
@@ -392,18 +460,19 @@ func _resolve_packet_position(frame: Dictionary) -> Vector3:
 		var remaining_ticks: float = float(frame.get("remaining_ticks", 0.0))
 		var estimated_total_ticks: float = max(1.0, ceil(float(edge.get("ff_time_sec", _tick_duration_sec)) / _tick_duration_sec))
 		var progress: float = clamp(1.0 - (remaining_ticks / estimated_total_ticks), 0.0, 1.0)
-		return start.lerp(end, progress) + Vector3(0.0, 1.2, 0.0)
+		return start.lerp(end, progress) + _packet_lateral_offset(start, end, agent_id) + Vector3(0.0, PACKET_ELEVATION_Y, 0.0)
 
 	if edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
 		var queued_edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
-		return Vector3(
-			float(queued_edge["end_x"]),
-			float(queued_edge["end_y"]) + 1.2,
-			float(queued_edge["end_z"])
-		)
+		var queue_start := Vector3(float(queued_edge["start_x"]), float(queued_edge["start_y"]), float(queued_edge["start_z"]))
+		var queue_end := Vector3(float(queued_edge["end_x"]), float(queued_edge["end_y"]), float(queued_edge["end_z"]))
+		var queue_direction := (queue_end - queue_start).normalized()
+		var queue_index: int = _positive_mod(agent_id, 5)
+		var queue_offset := (-queue_direction * float(queue_index) * PACKET_QUEUE_SPACING)
+		return queue_end + queue_offset + _packet_lateral_offset(queue_start, queue_end, agent_id) + Vector3(0.0, PACKET_ELEVATION_Y, 0.0)
 
 	if node_id_variant != null and _node_positions.has(int(node_id_variant)):
-		return _node_positions[int(node_id_variant)] + Vector3(0.0, 1.2, 0.0)
+		return _node_positions[int(node_id_variant)] + _packet_node_offset(agent_id) + Vector3(0.0, PACKET_ELEVATION_Y, 0.0)
 
 	return Vector3(0.0, PACKET_HIDDEN_Y, 0.0)
 
@@ -414,7 +483,7 @@ func _resolve_event_position(event: Dictionary) -> Vector3:
 		var edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
 		return Vector3(
 			(float(edge["start_x"]) + float(edge["end_x"])) * 0.5,
-			EVENT_MARKER_HEIGHT * 0.5 + 0.8,
+			EVENT_MARKER_HEIGHT * 0.5 + 1.4,
 			(float(edge["start_z"]) + float(edge["end_z"])) * 0.5
 		)
 
@@ -424,9 +493,9 @@ func _resolve_event_position(event: Dictionary) -> Vector3:
 		var base_position: Vector3 = _node_positions[int(from_node_variant)]
 		if to_node_variant != null and _node_positions.has(int(to_node_variant)):
 			base_position = base_position.lerp(_node_positions[int(to_node_variant)], 0.5)
-		return base_position + Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 0.8, 0.0)
+		return base_position + Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 1.4, 0.0)
 
-	return Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 0.8, 0.0)
+	return Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 1.4, 0.0)
 
 
 func _event_color_for(event: Dictionary) -> Color:
@@ -543,10 +612,10 @@ func _update_selected_edge_highlight() -> void:
 	var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
 	var direction := end - start
 	var length: float = max(direction.length(), 0.001)
-	var width: float = max(4.0, float(edge.get("lanes_est", 1.0)) * 3.2) + 1.4
+	var width: float = _road_visual_width(edge) + 1.8
 	var rotation_y: float = atan2(direction.x, direction.z)
 	var basis := Basis(Vector3.UP, rotation_y).scaled(Vector3(width, ROAD_THICKNESS * 2.8, length + 0.6))
-	var transform := Transform3D(basis, start.lerp(end, 0.5) + Vector3(0.0, 0.25, 0.0))
+	var transform := Transform3D(basis, start.lerp(end, 0.5) + Vector3(0.0, ROAD_SURFACE_Y + 0.22, 0.0))
 	_selected_edge_mesh.transform = transform
 	_selected_edge_mesh.visible = true
 
@@ -603,7 +672,7 @@ func _pick_edge_at_ground_point(point: Vector3) -> int:
 		var edge: Dictionary = _edge_records_by_id[edge_id]
 		var start := Vector3(float(edge["start_x"]), 0.0, float(edge["start_z"]))
 		var end := Vector3(float(edge["end_x"]), 0.0, float(edge["end_z"]))
-		var lane_width: float = max(4.5, float(edge.get("lanes_est", 1.0)) * 3.5)
+		var lane_width: float = _road_pick_width(edge)
 		var distance: float = _distance_point_to_segment_xz(point, start, end)
 		if distance <= lane_width and distance < best_distance:
 			best_distance = distance
@@ -665,6 +734,64 @@ func _on_timeline_slider_changed(value: float) -> void:
 
 func _playback_speed() -> float:
 	return float(PLAYBACK_SPEEDS[_playback_speed_index])
+
+
+func _configure_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = MAP_BACKGROUND_COLOR
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(1.0, 1.0, 1.0, 1.0)
+	environment.ambient_light_energy = 1.0
+	_world_environment.environment = environment
+
+
+func _make_unshaded_vertex_material(transparent: bool = false) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if transparent:
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return material
+
+
+func _road_visual_width(edge: Dictionary) -> float:
+	var lane_estimate: float = max(1.0, float(edge.get("lanes_est", 1.0)))
+	return clamp(lane_estimate * ROAD_WIDTH_PER_LANE, ROAD_WIDTH_MIN, ROAD_WIDTH_MAX)
+
+
+func _road_pick_width(edge: Dictionary) -> float:
+	var lane_estimate: float = max(1.0, float(edge.get("lanes_est", 1.0)))
+	return clamp(lane_estimate * ROAD_PICK_WIDTH_PER_LANE, ROAD_PICK_WIDTH_MIN, ROAD_PICK_WIDTH_MAX)
+
+
+func _node_visual_size(node_id: int) -> float:
+	var degree: int = int(_node_degree_by_id.get(node_id, 0))
+	return clamp(0.70 + float(degree) * 0.12, NODE_SIZE_MIN, NODE_SIZE_MAX)
+
+
+func _packet_lateral_offset(start: Vector3, end: Vector3, agent_id: int) -> Vector3:
+	var edge_direction := end - start
+	edge_direction.y = 0.0
+	if edge_direction.length() <= 0.001:
+		return Vector3.ZERO
+
+	var lateral := Vector3(-edge_direction.z, 0.0, edge_direction.x).normalized()
+	var lateral_slot: int = _positive_mod(agent_id, 3) - 1
+	return lateral * float(lateral_slot) * PACKET_LATERAL_SPACING
+
+
+func _packet_node_offset(agent_id: int) -> Vector3:
+	var ring_slot: int = _positive_mod(agent_id, 6)
+	var radius: float = 1.1 + float(_positive_mod(agent_id, 3)) * 0.45
+	var angle: float = (TAU / 6.0) * float(ring_slot)
+	return Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+
+
+func _positive_mod(value: int, divisor: int) -> int:
+	return int(((value % divisor) + divisor) % divisor)
 
 
 func _resolve_bundle_dir() -> String:
