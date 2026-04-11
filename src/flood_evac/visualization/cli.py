@@ -9,6 +9,23 @@ from .plots import render_evacuation_curve
 from .replay.workflow import run_replay_export_from_scenario
 
 
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parents[3]
+
+
+def _default_demo_config() -> Path:
+    return _repo_root() / "scenarios" / "visualization_demo.yaml"
+
+
+def _print_export_summary(export_result) -> None:
+    result = export_result.simulation_result
+    print(f"[OK] replay bundle: {export_result.output_dir}", flush=True)
+    print(f"[OK] scenario: {export_result.scenario_id}", flush=True)
+    print(f"[OK] evacuated: {result.total_evacuated}", flush=True)
+    print(f"[OK] trapped: {result.total_trapped}", flush=True)
+    print(f"[OK] clearance_time: {result.clearance_time}", flush=True)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Visualization CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -23,6 +40,32 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-root",
         default="outputs/replay",
         help="Base directory where the replay run folder will be created",
+    )
+
+    demo_parser = subparsers.add_parser(
+        "demo-viewer",
+        help="Export the demo replay bundle and open it in the Godot viewer",
+    )
+    demo_parser.add_argument(
+        "--config",
+        default=str(_default_demo_config()),
+        help="Path to scenario YAML (defaults to scenarios/visualization_demo.yaml)",
+    )
+    demo_parser.add_argument(
+        "--output-root",
+        default="outputs/replay",
+        help="Base directory where the replay run folder will be created",
+    )
+    demo_parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="Run the viewer in headless mode",
+    )
+    demo_parser.add_argument(
+        "--quit-after",
+        type=int,
+        default=None,
+        help="Quit Godot after N iterations (useful with --headless)",
     )
 
     native_parser = subparsers.add_parser(
@@ -62,7 +105,7 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "plot-evacuation-curve":
         output_path = render_evacuation_curve(args.tick_series, args.output)
-        print(f"[OK] wrote {output_path}")
+        print(f"[OK] wrote {output_path}", flush=True)
         return
 
     if args.command == "export-replay":
@@ -70,12 +113,28 @@ def main(argv: list[str] | None = None) -> None:
             args.config,
             output_root=args.output_root,
         )
-        result = export_result.simulation_result
-        print(f"[OK] replay bundle: {export_result.output_dir}")
-        print(f"[OK] scenario: {export_result.scenario_id}")
-        print(f"[OK] evacuated: {result.total_evacuated}")
-        print(f"[OK] trapped: {result.total_trapped}")
-        print(f"[OK] clearance_time: {result.clearance_time}")
+        _print_export_summary(export_result)
+        return
+
+    if args.command == "demo-viewer":
+        export_result = run_replay_export_from_scenario(
+            args.config,
+            output_root=args.output_root,
+        )
+        _print_export_summary(export_result)
+        command = build_godot_viewer_command(
+            export_result.output_dir,
+            headless=args.headless,
+            quit_after=args.quit_after,
+        )
+        print("[OK] launching Godot:", flush=True)
+        print(" ".join(command), flush=True)
+        launch_godot_viewer(
+            export_result.output_dir,
+            headless=args.headless,
+            quit_after=args.quit_after,
+            wait=True,
+        )
         return
 
     if args.command == "prepare-native-scene":
@@ -83,7 +142,7 @@ def main(argv: list[str] | None = None) -> None:
             args.bundle,
             output_path=Path(args.output) if args.output else None,
         )
-        print(f"[OK] native scene: {output_path}")
+        print(f"[OK] native scene: {output_path}", flush=True)
         return
 
     if args.command == "launch-godot-viewer":
@@ -92,8 +151,8 @@ def main(argv: list[str] | None = None) -> None:
             headless=args.headless,
             quit_after=args.quit_after,
         )
-        print("[OK] launching Godot:")
-        print(" ".join(command))
+        print("[OK] launching Godot:", flush=True)
+        print(" ".join(command), flush=True)
         launch_godot_viewer(
             args.bundle,
             headless=args.headless,

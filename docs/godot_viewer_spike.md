@@ -59,6 +59,22 @@ $env:PYTHONPATH='src'
 py -m flood_evac.visualization.cli launch-godot-viewer --bundle outputs/replay/run_YYYYMMDD_HHMMSS
 ```
 
+## One-Command Demo
+
+To export the demo scenario and launch the viewer in one step:
+
+```powershell
+$env:PYTHONPATH='src'
+py -m flood_evac.visualization.cli demo-viewer
+```
+
+This command accepts the same viewer flags when needed:
+
+```powershell
+$env:PYTHONPATH='src'
+py -m flood_evac.visualization.cli demo-viewer --headless --quit-after 1
+```
+
 ## Headless Verification
 
 This is useful to verify the loader path without opening the full window:
