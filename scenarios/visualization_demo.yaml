@@ -1,0 +1,64 @@
+# Visualization-focused replay scenario
+# Designed to produce a small but meaningful replay bundle for renderer work.
+
+network:
+  edges_path: "data/processed/canonical_edges.parquet"
+  nodes_path: "data/processed/canonical_nodes.parquet"
+  exit_node_ids:
+    - 41943488
+
+demand:
+  entries:
+    - origin_node_id: 2297990
+      num_vehicles: 1
+      departure_tick: 0
+    - origin_node_id: 2297990
+      num_vehicles: 1
+      departure_tick: 2
+    - origin_node_id: 41944486
+      num_vehicles: 1
+      departure_tick: 3
+    - origin_node_id: 41944486
+      num_vehicles: 1
+      departure_tick: 5
+    - origin_node_id: 41942213
+      num_vehicles: 1
+      departure_tick: 6
+    - origin_node_id: 41942213
+      num_vehicles: 1
+      departure_tick: 8
+
+hazard:
+  events:
+    - edge_id: 307
+      tick: 4
+      impact: "speed_reduction"
+      factor: 0.4
+    - edge_id: 360
+      tick: 8
+      impact: "capacity_reduction"
+      factor: 0.5
+
+routing:
+  strategy: "static"
+  reroute_interval: 10
+
+simulation:
+  tick_duration_sec: 5.0
+  max_ticks: 120
+
+seed: 42
+
+behavior:
+  mode: "homogeneous"
+  compliance_rate: 1.0
+  departure_delay_distribution: "none"
+  departure_delay_max_ticks: 0
+  information_access: 1.0
+  rerouting_willingness: 1.0
+
+interventions:
+  capacity_additions: []
+  emergency_links: []
+  contraflow_edges: []
+  closures: []

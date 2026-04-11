@@ -66,6 +66,8 @@ Bundle-level metadata:
 - tick duration
 - max tick
 - coordinate system
+- frame encoding metadata
+- record counts
 - capability flags
 - relative file paths
 
@@ -158,7 +160,15 @@ Target record shape:
 - `capacity_multiplier`
 - `is_closed`
 
-In the current milestone this file may be empty because the engine does not yet record historical edge state snapshots.
+Encoding rule:
+
+- this file is sparse by tick
+- omitted edges for a given tick imply default dynamic state:
+  - `occupancy = 0`
+  - `queue_count = 0`
+  - `speed_multiplier = 1.0`
+  - `capacity_multiplier = 1.0`
+  - `is_closed = false`
 
 ### `packet_state_frames.json`
 

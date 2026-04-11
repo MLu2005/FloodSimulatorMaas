@@ -38,6 +38,14 @@ class ReplayRecorder:
         frames: list[EdgeStateFrameRecord] = []
 
         for edge_key, state in sorted(network_state._states.items()):
+            if (
+                state.occupancy == 0
+                and state.queue_count == 0
+                and state.speed_multiplier == 1.0
+                and state.capacity_multiplier == 1.0
+            ):
+                continue
+
             edge_id = self._edge_ids.get_edge_id(edge_key)
             frames.append(
                 EdgeStateFrameRecord(

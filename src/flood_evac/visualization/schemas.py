@@ -57,6 +57,14 @@ class VisualizationManifest:
     tick_duration_sec: float
     max_tick: int
     coordinate_system: str = "projected_xy_meters"
+    edge_state_encoding: str = "sparse_tick_records"
+    packet_state_encoding: str = "full_tick_records"
+    node_count: int = 0
+    edge_count: int = 0
+    tick_count: int = 0
+    timeline_event_count: int = 0
+    edge_frame_count: int = 0
+    packet_frame_count: int = 0
     capabilities: VisualizationCapabilities = field(default_factory=VisualizationCapabilities)
     artifacts: VisualizationArtifacts = field(default_factory=VisualizationArtifacts)
 

@@ -134,6 +134,14 @@ def test_export_visualization_bundle_writes_foundation_files(tmp_path):
     manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
     assert manifest["protocol_version"] == "0.1.0"
     assert manifest["max_tick"] == 1
+    assert manifest["edge_state_encoding"] == "sparse_tick_records"
+    assert manifest["packet_state_encoding"] == "full_tick_records"
+    assert manifest["node_count"] == 3
+    assert manifest["edge_count"] == 3
+    assert manifest["tick_count"] == 2
+    assert manifest["timeline_event_count"] == 6
+    assert manifest["edge_frame_count"] == 0
+    assert manifest["packet_frame_count"] == 0
     assert manifest["capabilities"]["edge_state_frames"] is False
     assert manifest["capabilities"]["packet_state_frames"] is False
 
@@ -203,6 +211,8 @@ def test_export_visualization_bundle_marks_dynamic_capabilities_when_frames_are_
     manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
     assert manifest["capabilities"]["edge_state_frames"] is True
     assert manifest["capabilities"]["packet_state_frames"] is True
+    assert manifest["edge_frame_count"] == 1
+    assert manifest["packet_frame_count"] == 1
 
     edge_frames = json.loads(paths["edge_state_frames"].read_text(encoding="utf-8"))
     packet_frames = json.loads(paths["packet_state_frames"].read_text(encoding="utf-8"))
