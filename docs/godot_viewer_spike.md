@@ -82,9 +82,12 @@ The script prints a summary when bundle loading succeeds.
 - packets are rendered as spheres
 - road colors react to current edge state
 - packet colors react to packet status
+- hazard/intervention markers appear on affected edges
+- current and upcoming events are listed in the side panel
 - playback loops automatically
 - `Space` toggles play/pause
 - `Left` and `Right` step the timeline when paused
+- on-screen controls provide play/pause, stepping, timeline scrubbing, and speed changes
 
 ## Known Limits
 

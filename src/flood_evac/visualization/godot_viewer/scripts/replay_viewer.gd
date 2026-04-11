@@ -4,12 +4,17 @@ const ROAD_THICKNESS := 0.18
 const PACKET_BASE_SIZE := 1.4
 const PACKET_HIDDEN_Y := -5000.0
 const PLAYBACK_TICK_INTERVAL_SEC := 0.25
+const EVENT_MARKER_HEIGHT := 5.0
+const EVENT_MARKER_RADIUS := 1.5
 
 const DEFAULT_ROAD_COLOR := Color(0.16, 0.18, 0.20, 1.0)
 const OCCUPIED_ROAD_COLOR := Color(0.95, 0.66, 0.20, 1.0)
 const QUEUED_ROAD_COLOR := Color(0.86, 0.25, 0.19, 1.0)
 const DEGRADED_ROAD_COLOR := Color(0.23, 0.56, 0.84, 1.0)
 const CLOSED_ROAD_COLOR := Color(0.42, 0.10, 0.10, 1.0)
+
+const HAZARD_EVENT_COLOR := Color(0.88, 0.26, 0.23, 1.0)
+const INTERVENTION_EVENT_COLOR := Color(0.16, 0.65, 0.91, 1.0)
 
 const STATUS_COLORS := {
 	"AT_NODE": Color(0.29, 0.75, 1.0, 1.0),
@@ -19,15 +24,28 @@ const STATUS_COLORS := {
 	"TRAPPED": Color(0.72, 0.22, 0.22, 1.0),
 }
 
+const PLAYBACK_SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0]
+
 @onready var _camera: Camera3D = $Camera3D
 @onready var _roads: MultiMeshInstance3D = $Roads
 @onready var _packets: MultiMeshInstance3D = $Packets
+@onready var _event_markers_root: Node3D = $EventMarkers
 @onready var _status_label: Label = $CanvasLayer/StatusLabel
+@onready var _event_label: Label = $CanvasLayer/EventPanel/EventLabel
+@onready var _play_pause_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/PlayPauseButton
+@onready var _step_back_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/StepBackButton
+@onready var _step_forward_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/StepForwardButton
+@onready var _tick_value_label: Label = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/TickValueLabel
+@onready var _speed_down_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/SpeedDownButton
+@onready var _playback_speed_label: Label = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/PlaybackSpeedLabel
+@onready var _speed_up_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/SpeedUpButton
+@onready var _timeline_slider: HSlider = $CanvasLayer/PlaybackPanel/PlaybackVBox/TimelineSlider
 
 var _bundle_dir: String = ""
 var _manifest: Dictionary = {}
 var _native_scene: Dictionary = {}
 var _tick_metrics: Array = []
+var _timeline_events: Array = []
 var _edge_frames_by_tick: Dictionary = {}
 var _packet_frames_by_tick: Dictionary = {}
 
@@ -36,12 +54,14 @@ var _edge_records_by_id: Dictionary = {}
 var _edge_instance_by_id: Dictionary = {}
 var _agent_ids: Array = []
 var _agent_instance_by_id: Dictionary = {}
+var _event_markers: Array[Node3D] = []
 
-var _tick_duration_sec := 5.0
-var _max_tick := 0
-var _current_tick := 0
-var _playing := true
-var _playback_accumulator := 0.0
+var _tick_duration_sec: float = 5.0
+var _max_tick: int = 0
+var _current_tick: int = 0
+var _playing: bool = true
+var _playback_accumulator: float = 0.0
+var _playback_speed_index: int = 2
 
 
 func _ready() -> void:
@@ -50,7 +70,7 @@ func _ready() -> void:
 		_fail_with_message("No replay bundle found. Pass -- --bundle <path> or export one first.")
 		return
 
-	var native_scene_path := _bundle_dir.path_join("native_scene.json")
+	var native_scene_path: String = _bundle_dir.path_join("native_scene.json")
 	if not FileAccess.file_exists(native_scene_path):
 		_fail_with_message("Missing native_scene.json. Run prepare-native-scene first for bundle: %s" % _bundle_dir)
 		return
@@ -58,6 +78,7 @@ func _ready() -> void:
 	_manifest = _load_json(_bundle_dir.path_join("manifest.json"))
 	_native_scene = _load_json(native_scene_path)
 	_tick_metrics = _load_json(_bundle_dir.path_join("tick_metrics.json"))
+	_timeline_events = _load_json(_bundle_dir.path_join("timeline_events.json"))
 	_edge_frames_by_tick = _index_by_tick(_load_json(_bundle_dir.path_join("edge_state_frames.json")))
 	_packet_frames_by_tick = _index_by_tick(_load_json(_bundle_dir.path_join("packet_state_frames.json")))
 
@@ -67,7 +88,9 @@ func _ready() -> void:
 	_build_static_lookups()
 	_build_roads()
 	_build_packets()
+	_build_event_markers()
 	_configure_camera()
+	_wire_ui()
 	_render_tick(0)
 
 	print("[viewer] loaded bundle=%s scenario=%s edges=%d packets=%d max_tick=%d" % [
@@ -84,21 +107,32 @@ func _process(delta: float) -> void:
 		return
 
 	_playback_accumulator += delta
-	if _playback_accumulator >= PLAYBACK_TICK_INTERVAL_SEC:
+	if _playback_accumulator >= PLAYBACK_TICK_INTERVAL_SEC / _playback_speed():
 		_playback_accumulator = 0.0
 		_render_tick((_current_tick + 1) % max(1, _max_tick + 1))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		_playing = not _playing
-		_update_status_label()
+		_toggle_playback()
 	elif event.is_action_pressed("ui_right"):
 		_playing = false
 		_render_tick(min(_current_tick + 1, _max_tick))
 	elif event.is_action_pressed("ui_left"):
 		_playing = false
 		_render_tick(max(_current_tick - 1, 0))
+
+
+func _wire_ui() -> void:
+	_play_pause_button.pressed.connect(_toggle_playback)
+	_step_back_button.pressed.connect(_step_back)
+	_step_forward_button.pressed.connect(_step_forward)
+	_speed_down_button.pressed.connect(_decrease_speed)
+	_speed_up_button.pressed.connect(_increase_speed)
+	_timeline_slider.min_value = 0.0
+	_timeline_slider.max_value = float(_max_tick)
+	_timeline_slider.step = 1.0
+	_timeline_slider.value_changed.connect(_on_timeline_slider_changed)
 
 
 func _build_static_lookups() -> void:
@@ -135,7 +169,7 @@ func _build_roads() -> void:
 		var direction := end - start
 		var length: float = max(direction.length(), 0.001)
 		var width: float = max(3.2, float(edge.get("lanes_est", 1.0)) * 3.0)
-		var rotation_y := atan2(direction.x, direction.z)
+		var rotation_y: float = atan2(direction.x, direction.z)
 		var basis := Basis(Vector3.UP, rotation_y).scaled(Vector3(width, ROAD_THICKNESS, length))
 		var transform := Transform3D(basis, start.lerp(end, 0.5))
 
@@ -168,7 +202,7 @@ func _build_packets() -> void:
 	multimesh.visible_instance_count = _agent_ids.size()
 
 	for index in range(_agent_ids.size()):
-		var agent_id := int(_agent_ids[index])
+		var agent_id: int = int(_agent_ids[index])
 		_agent_instance_by_id[agent_id] = index
 		multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY, Vector3(0.0, PACKET_HIDDEN_Y, 0.0)))
 		multimesh.set_instance_color(index, Color(1, 1, 1, 1))
@@ -176,10 +210,35 @@ func _build_packets() -> void:
 	_packets.multimesh = multimesh
 
 
+func _build_event_markers() -> void:
+	for child in _event_markers_root.get_children():
+		child.queue_free()
+	_event_markers.clear()
+
+	var marker_mesh := CylinderMesh.new()
+	marker_mesh.top_radius = EVENT_MARKER_RADIUS
+	marker_mesh.bottom_radius = EVENT_MARKER_RADIUS * 0.72
+	marker_mesh.height = EVENT_MARKER_HEIGHT
+
+	for event in _timeline_events:
+		var marker := MeshInstance3D.new()
+		marker.mesh = marker_mesh
+		marker.visible = false
+		marker.position = _resolve_event_position(event)
+		var material := StandardMaterial3D.new()
+		material.albedo_color = _event_color_for(event)
+		material.emission_enabled = true
+		material.emission = _event_color_for(event)
+		material.emission_energy_multiplier = 1.2
+		marker.material_override = material
+		_event_markers_root.add_child(marker)
+		_event_markers.append(marker)
+
+
 func _configure_camera() -> void:
 	var bounds: Dictionary = _native_scene.get("bounds", {})
-	var width := float(bounds.get("width", 1000.0))
-	var depth := float(bounds.get("depth", 1000.0))
+	var width: float = float(bounds.get("width", 1000.0))
+	var depth: float = float(bounds.get("depth", 1000.0))
 	var largest_span: float = max(width, depth)
 
 	_camera.position = Vector3(0.0, largest_span * 0.65 + 80.0, largest_span * 0.50 + 80.0)
@@ -191,7 +250,10 @@ func _render_tick(tick: int) -> void:
 	_current_tick = tick
 	_update_road_colors(tick)
 	_update_packet_instances(tick)
+	_update_event_markers(tick)
 	_update_status_label()
+	_update_playback_controls()
+	_update_event_label()
 
 
 func _update_road_colors(tick: int) -> void:
@@ -203,7 +265,7 @@ func _update_road_colors(tick: int) -> void:
 		multimesh.set_instance_color(int(_edge_instance_by_id[edge_id]), DEFAULT_ROAD_COLOR)
 
 	for frame in _edge_frames_by_tick.get(tick, []):
-		var edge_id := int(frame["edge_id"])
+		var edge_id: int = int(frame["edge_id"])
 		if not _edge_instance_by_id.has(edge_id):
 			continue
 
@@ -225,18 +287,18 @@ func _update_packet_instances(tick: int) -> void:
 	if multimesh == null:
 		return
 
-	for agent_id in _agent_ids:
-		var hidden_index := int(_agent_instance_by_id[int(agent_id)])
+	for agent_id_variant in _agent_ids:
+		var hidden_index: int = int(_agent_instance_by_id[int(agent_id_variant)])
 		multimesh.set_instance_transform(hidden_index, Transform3D(Basis.IDENTITY, Vector3(0.0, PACKET_HIDDEN_Y, 0.0)))
 
 	for frame in _packet_frames_by_tick.get(tick, []):
-		var agent_id := int(frame["agent_id"])
+		var agent_id: int = int(frame["agent_id"])
 		if not _agent_instance_by_id.has(agent_id):
 			continue
 
-		var instance_index := int(_agent_instance_by_id[agent_id])
-		var status := str(frame.get("status", "AT_NODE"))
-		var position := _resolve_packet_position(frame)
+		var instance_index: int = int(_agent_instance_by_id[agent_id])
+		var status: String = str(frame.get("status", "AT_NODE"))
+		var position: Vector3 = _resolve_packet_position(frame)
 		var size_scale: float = PACKET_BASE_SIZE + min(float(frame.get("num_vehicles", 1)) - 1.0, 4.0) * 0.20
 		var basis := Basis.IDENTITY.scaled(Vector3(size_scale, size_scale, size_scale))
 
@@ -244,16 +306,23 @@ func _update_packet_instances(tick: int) -> void:
 		multimesh.set_instance_color(instance_index, STATUS_COLORS.get(status, Color(0.85, 0.85, 0.85, 1.0)))
 
 
+func _update_event_markers(tick: int) -> void:
+	for index in range(_event_markers.size()):
+		var marker: Node3D = _event_markers[index]
+		var event: Dictionary = _timeline_events[index]
+		marker.visible = int(event.get("tick", 0)) <= tick
+
+
 func _resolve_packet_position(frame: Dictionary) -> Vector3:
-	var status := str(frame.get("status", "AT_NODE"))
-	var node_id_variant = frame.get("current_node_id", null)
-	var edge_id_variant = frame.get("edge_id", null)
+	var status: String = str(frame.get("status", "AT_NODE"))
+	var node_id_variant: Variant = frame.get("current_node_id", null)
+	var edge_id_variant: Variant = frame.get("edge_id", null)
 
 	if status == "IN_TRANSIT" and edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
 		var edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
 		var start := Vector3(float(edge["start_x"]), float(edge["start_y"]), float(edge["start_z"]))
 		var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
-		var remaining_ticks := float(frame.get("remaining_ticks", 0.0))
+		var remaining_ticks: float = float(frame.get("remaining_ticks", 0.0))
 		var estimated_total_ticks: float = max(1.0, ceil(float(edge.get("ff_time_sec", _tick_duration_sec)) / _tick_duration_sec))
 		var progress: float = clamp(1.0 - (remaining_ticks / estimated_total_ticks), 0.0, 1.0)
 		return start.lerp(end, progress) + Vector3(0.0, 1.2, 0.0)
@@ -272,20 +341,78 @@ func _resolve_packet_position(frame: Dictionary) -> Vector3:
 	return Vector3(0.0, PACKET_HIDDEN_Y, 0.0)
 
 
+func _resolve_event_position(event: Dictionary) -> Vector3:
+	var edge_id_variant: Variant = event.get("edge_id", null)
+	if edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
+		var edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
+		return Vector3(
+			(float(edge["start_x"]) + float(edge["end_x"])) * 0.5,
+			EVENT_MARKER_HEIGHT * 0.5 + 0.8,
+			(float(edge["start_z"]) + float(edge["end_z"])) * 0.5
+		)
+
+	var from_node_variant: Variant = event.get("from_node", null)
+	var to_node_variant: Variant = event.get("to_node", null)
+	if from_node_variant != null and _node_positions.has(int(from_node_variant)):
+		var base_position: Vector3 = _node_positions[int(from_node_variant)]
+		if to_node_variant != null and _node_positions.has(int(to_node_variant)):
+			base_position = base_position.lerp(_node_positions[int(to_node_variant)], 0.5)
+		return base_position + Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 0.8, 0.0)
+
+	return Vector3(0.0, EVENT_MARKER_HEIGHT * 0.5 + 0.8, 0.0)
+
+
+func _event_color_for(event: Dictionary) -> Color:
+	var source: String = str(event.get("source", "hazard"))
+	if source == "intervention":
+		return INTERVENTION_EVENT_COLOR
+	return HAZARD_EVENT_COLOR
+
+
 func _update_status_label() -> void:
-	var metric := _metric_for_tick(_current_tick)
-	var play_state := "playing" if _playing else "paused"
-	var scenario := str(_manifest.get("scenario_id", "unknown"))
-	_status_label.text = "Scenario: %s\nBundle: %s\nTick: %d / %d (%s)\nActive: %s  Evacuated: %s  Trapped: %s" % [
+	var metric: Dictionary = _metric_for_tick(_current_tick)
+	var play_state: String = "playing" if _playing else "paused"
+	var scenario: String = str(_manifest.get("scenario_id", "unknown"))
+	_status_label.text = "Scenario: %s\nBundle: %s\nTick: %d / %d (%s)\nTime: %.1fs\nActive: %s  Evacuated: %s  Trapped: %s" % [
 		scenario,
 		_bundle_dir.get_file(),
 		_current_tick,
 		_max_tick,
 		play_state,
+		float(_current_tick) * _tick_duration_sec,
 		str(metric.get("active_agents", "-")),
 		str(metric.get("evacuated", "-")),
 		str(metric.get("trapped", "-")),
 	]
+
+
+func _update_playback_controls() -> void:
+	_play_pause_button.text = "Pause" if _playing else "Play"
+	_tick_value_label.text = "Tick %d / %d | %.1fs" % [
+		_current_tick,
+		_max_tick,
+		float(_current_tick) * _tick_duration_sec,
+	]
+	_playback_speed_label.text = "%.2fx" % _playback_speed()
+	_timeline_slider.set_value_no_signal(float(_current_tick))
+
+
+func _update_event_label() -> void:
+	var active_lines: Array[String] = []
+	var upcoming_lines: Array[String] = []
+
+	for event_variant in _timeline_events:
+		var event: Dictionary = event_variant
+		var event_tick: int = int(event.get("tick", 0))
+		var prefix: String = "[%d] %s" % [event_tick, str(event.get("label", str(event.get("event_type", "event"))))]
+		if event_tick <= _current_tick:
+			active_lines.append(prefix)
+		elif upcoming_lines.size() < 5:
+			upcoming_lines.append(prefix)
+
+	var active_text: String = "Active events\n" + ("\n".join(active_lines) if not active_lines.is_empty() else "none")
+	var upcoming_text: String = "Upcoming events\n" + ("\n".join(upcoming_lines) if not upcoming_lines.is_empty() else "none")
+	_event_label.text = active_text + "\n\n" + upcoming_text
 
 
 func _metric_for_tick(tick: int) -> Dictionary:
@@ -294,8 +421,43 @@ func _metric_for_tick(tick: int) -> Dictionary:
 	return {}
 
 
+func _toggle_playback() -> void:
+	_playing = not _playing
+	_update_playback_controls()
+	_update_status_label()
+
+
+func _step_back() -> void:
+	_playing = false
+	_render_tick(max(_current_tick - 1, 0))
+
+
+func _step_forward() -> void:
+	_playing = false
+	_render_tick(min(_current_tick + 1, _max_tick))
+
+
+func _decrease_speed() -> void:
+	_playback_speed_index = max(0, _playback_speed_index - 1)
+	_update_playback_controls()
+
+
+func _increase_speed() -> void:
+	_playback_speed_index = min(PLAYBACK_SPEEDS.size() - 1, _playback_speed_index + 1)
+	_update_playback_controls()
+
+
+func _on_timeline_slider_changed(value: float) -> void:
+	_playing = false
+	_render_tick(int(value))
+
+
+func _playback_speed() -> float:
+	return float(PLAYBACK_SPEEDS[_playback_speed_index])
+
+
 func _resolve_bundle_dir() -> String:
-	var from_args := _get_user_arg_value("--bundle")
+	var from_args: String = _get_user_arg_value("--bundle")
 	if not from_args.is_empty():
 		return _resolve_path_to_absolute(from_args)
 
@@ -303,7 +465,7 @@ func _resolve_bundle_dir() -> String:
 
 
 func _find_latest_replay_bundle() -> String:
-	var replay_root := _repo_root().path_join("outputs").path_join("replay")
+	var replay_root: String = _repo_root().path_join("outputs").path_join("replay")
 	var dir := DirAccess.open(replay_root)
 	if dir == null:
 		return ""
@@ -311,7 +473,7 @@ func _find_latest_replay_bundle() -> String:
 	var candidates: Array[String] = []
 	dir.list_dir_begin()
 	while true:
-		var entry := dir.get_next()
+		var entry: String = dir.get_next()
 		if entry.is_empty():
 			break
 		if dir.current_is_dir() and entry.begins_with("run_"):
@@ -326,8 +488,8 @@ func _find_latest_replay_bundle() -> String:
 
 
 func _repo_root() -> String:
-	var absolute_res := ProjectSettings.globalize_path("res://").trim_suffix("/")
-	var repo_root := absolute_res
+	var absolute_res: String = ProjectSettings.globalize_path("res://").trim_suffix("/")
+	var repo_root: String = absolute_res
 	for _i in range(4):
 		repo_root = repo_root.get_base_dir()
 	return repo_root
@@ -340,7 +502,7 @@ func _resolve_path_to_absolute(path_value: String) -> String:
 
 
 func _get_user_arg_value(flag: String) -> String:
-	var user_args := OS.get_cmdline_user_args()
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
 	for index in range(user_args.size() - 1):
 		if user_args[index] == flag:
 			return str(user_args[index + 1])
@@ -349,8 +511,9 @@ func _get_user_arg_value(flag: String) -> String:
 
 func _index_by_tick(records: Array) -> Dictionary:
 	var indexed := {}
-	for record in records:
-		var tick := int(record["tick"])
+	for record_variant in records:
+		var record: Dictionary = record_variant
+		var tick: int = int(record["tick"])
 		if not indexed.has(tick):
 			indexed[tick] = []
 		indexed[tick].append(record)

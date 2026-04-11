@@ -23,6 +23,8 @@ shadow_enabled = true
 
 [node name="Packets" type="MultiMeshInstance3D" parent="."]
 
+[node name="EventMarkers" type="Node3D" parent="."]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
@@ -32,3 +34,71 @@ offset_right = 900.0
 offset_bottom = 160.0
 theme_override_font_sizes/font_size = 18
 text = "Loading replay bundle..."
+
+[node name="PlaybackPanel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 168.0
+offset_right = 780.0
+offset_bottom = 266.0
+
+[node name="PlaybackVBox" type="VBoxContainer" parent="CanvasLayer/PlaybackPanel"]
+
+[node name="ControlsHBox" type="HBoxContainer" parent="CanvasLayer/PlaybackPanel/PlaybackVBox"]
+
+[node name="PlayPauseButton" type="Button" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = "Pause"
+
+[node name="StepBackButton" type="Button" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = "<"
+
+[node name="StepForwardButton" type="Button" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = ">"
+
+[node name="TickValueLabel" type="Label" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+size_flags_horizontal = 3
+text = "Tick 0 / 0"
+
+[node name="SpeedDownButton" type="Button" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = "-"
+
+[node name="PlaybackSpeedLabel" type="Label" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = "1.0x"
+
+[node name="SpeedUpButton" type="Button" parent="CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox"]
+text = "+"
+
+[node name="TimelineSlider" type="HSlider" parent="CanvasLayer/PlaybackPanel/PlaybackVBox"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+step = 1.0
+value = 0.0
+
+[node name="LegendPanel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 276.0
+offset_right = 360.0
+offset_bottom = 476.0
+
+[node name="LegendLabel" type="Label" parent="CanvasLayer/LegendPanel"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 320.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 16
+text = "Road colors\nDark: default\nAmber: occupancy\nRed: queue\nBlue: degraded\nMaroon: closed\n\nPacket colors\nBlue: at node\nAmber: transit\nOrange-red: queue\nGreen: evacuated\nDark red: trapped"
+
+[node name="EventPanel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 1120.0
+offset_top = 24.0
+offset_right = 1570.0
+offset_bottom = 360.0
+
+[node name="EventLabel" type="Label" parent="CanvasLayer/EventPanel"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 420.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+text = "Events"
