@@ -101,6 +101,7 @@ powershell -ExecutionPolicy Bypass -File .\src\flood_evac\visualization\unity_vi
 ```
 
 This copies the version-controlled Unity bootstrap scripts into the new Unity project.
+If Unity Hub creates the actual project one level deeper, pass that real project root instead.
 
 ## Open The Project And Wire The Bootstrap
 
@@ -111,10 +112,10 @@ Then:
 1. create an empty GameObject in the scene
 2. name it `PresentationBootstrap`
 3. add the `PresentationBootstrap` MonoBehaviour
-4. set `Presentation Manifest Path` to:
+4. make sure this file exists:
 
 ```text
-C:\Users\Dell\IdeaProjects\untitled\outputs\presentations\visualization_demo_unity\presentation_manifest.json
+Assets\StreamingAssets\presentation_manifest_path.txt
 ```
 
 5. press Play

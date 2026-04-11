@@ -94,7 +94,7 @@ The first Unity milestone should do exactly this:
 
 1. open a simple Unity scene
 2. attach a bootstrap MonoBehaviour
-3. point it at `presentation_manifest.json`
+3. let it read `Assets/StreamingAssets/presentation_manifest_path.txt`
 4. log successful loading of:
    - presentation manifest
    - scene manifest

@@ -27,5 +27,6 @@ def test_unity_bootstrap_mentions_presentation_manifest_entrypoint() -> None:
     bootstrap_source = bootstrap_path.read_text(encoding="utf-8")
 
     assert "presentationManifestPath" in bootstrap_source
+    assert "presentationManifestFileName" in bootstrap_source
     assert "PresentationManifestDto" in bootstrap_source
     assert "SceneRoadBindingDto" in bootstrap_source

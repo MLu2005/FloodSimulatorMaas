@@ -30,4 +30,13 @@ def test_unity_setup_script_copies_scaffold_into_project(tmp_path) -> None:
     assert "[OK] Unity project scaffold copied" in completed.stdout
     assert (project_root / "Assets" / "Scripts" / "Bootstrap" / "PresentationBootstrap.cs").exists()
     assert (project_root / "Assets" / "Scripts" / "Contracts" / "PresentationContracts.cs").exists()
+    assert (project_root / "Assets" / "StreamingAssets" / "presentation_manifest_path.txt").exists()
     assert (project_root / "Assets" / "StreamingAssets" / "presentation_manifest_path.example.txt").exists()
+
+    manifest_path_content = (
+        project_root / "Assets" / "StreamingAssets" / "presentation_manifest_path.txt"
+    ).read_text(encoding="utf-8").strip()
+    assert manifest_path_content.endswith(
+        r"outputs\presentations\visualization_demo_unity\presentation_manifest.json"
+    )
+    assert "untitled" in manifest_path_content

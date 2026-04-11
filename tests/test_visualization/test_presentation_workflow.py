@@ -34,6 +34,5 @@ def test_initialize_presentation_bundle_writes_manifest(tmp_path) -> None:
 
     assert result.presentation_id == "visualization_demo_unity"
     assert manifest["renderer_target"] == "unity"
-    assert manifest["replay_bundle_dir"] == str(replay_bundle)
-    assert manifest["scene_bundle_dir"] == str(scene_bundle)
-
+    assert manifest["replay_bundle_dir"] == str(replay_bundle.resolve())
+    assert manifest["scene_bundle_dir"] == str(scene_bundle.resolve())

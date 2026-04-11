@@ -20,6 +20,10 @@ Expected runtime entry file:
 
 Expected first input:
 
+- `Assets/StreamingAssets/presentation_manifest_path.txt`
+
+That file should contain the absolute path to:
+
 - `outputs/presentations/<presentation_id>/presentation_manifest.json`
 
 See also:

@@ -23,9 +23,10 @@ def initialize_presentation_bundle(
     presentation_id: str | None = None,
     renderer_target: str = "unity",
 ) -> PresentationBundleInitResult:
-    replay_bundle = ReplayBundle.load(replay_bundle_dir)
-    scene_bundle_dir = Path(scene_bundle_dir)
-    output_root = Path(output_root)
+    replay_bundle_path = Path(replay_bundle_dir).resolve()
+    replay_bundle = ReplayBundle.load(replay_bundle_path)
+    scene_bundle_dir = Path(scene_bundle_dir).resolve()
+    output_root = Path(output_root).resolve()
 
     resolved_presentation_id = presentation_id or f"{replay_bundle.scenario_id}_{renderer_target}"
     output_dir = output_root / resolved_presentation_id
@@ -36,7 +37,7 @@ def initialize_presentation_bundle(
         presentation_id=resolved_presentation_id,
         renderer_target=renderer_target,
         scene_bundle_dir=str(scene_bundle_dir),
-        replay_bundle_dir=str(Path(replay_bundle_dir)),
+        replay_bundle_dir=str(replay_bundle_path),
     )
 
     manifest_path = output_dir / "presentation_manifest.json"
