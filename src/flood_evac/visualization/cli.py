@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from .godot_launcher import build_godot_viewer_command, launch_godot_viewer
 from .native.prepare import prepare_native_scene_from_bundle
 from .plots import render_evacuation_curve
 from .replay.workflow import run_replay_export_from_scenario
@@ -33,6 +34,23 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output",
         default=None,
         help="Optional path to write native_scene.json (defaults inside bundle dir)",
+    )
+
+    godot_parser = subparsers.add_parser(
+        "launch-godot-viewer",
+        help="Launch the Godot replay viewer for a bundle",
+    )
+    godot_parser.add_argument("--bundle", required=True, help="Path to replay bundle directory")
+    godot_parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="Run the viewer in headless mode",
+    )
+    godot_parser.add_argument(
+        "--quit-after",
+        type=int,
+        default=None,
+        help="Quit Godot after N iterations (useful with --headless)",
     )
 
     return parser
@@ -66,6 +84,22 @@ def main(argv: list[str] | None = None) -> None:
             output_path=Path(args.output) if args.output else None,
         )
         print(f"[OK] native scene: {output_path}")
+        return
+
+    if args.command == "launch-godot-viewer":
+        command = build_godot_viewer_command(
+            args.bundle,
+            headless=args.headless,
+            quit_after=args.quit_after,
+        )
+        print("[OK] launching Godot:")
+        print(" ".join(command))
+        launch_godot_viewer(
+            args.bundle,
+            headless=args.headless,
+            quit_after=args.quit_after,
+            wait=True,
+        )
         return
 
     raise ValueError(f"Unknown command: {args.command}")

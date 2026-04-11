@@ -1,0 +1,375 @@
+extends Node3D
+
+const ROAD_THICKNESS := 0.18
+const PACKET_BASE_SIZE := 1.4
+const PACKET_HIDDEN_Y := -5000.0
+const PLAYBACK_TICK_INTERVAL_SEC := 0.25
+
+const DEFAULT_ROAD_COLOR := Color(0.16, 0.18, 0.20, 1.0)
+const OCCUPIED_ROAD_COLOR := Color(0.95, 0.66, 0.20, 1.0)
+const QUEUED_ROAD_COLOR := Color(0.86, 0.25, 0.19, 1.0)
+const DEGRADED_ROAD_COLOR := Color(0.23, 0.56, 0.84, 1.0)
+const CLOSED_ROAD_COLOR := Color(0.42, 0.10, 0.10, 1.0)
+
+const STATUS_COLORS := {
+	"AT_NODE": Color(0.29, 0.75, 1.0, 1.0),
+	"IN_TRANSIT": Color(0.96, 0.69, 0.23, 1.0),
+	"IN_QUEUE": Color(0.89, 0.32, 0.19, 1.0),
+	"EVACUATED": Color(0.30, 0.80, 0.49, 1.0),
+	"TRAPPED": Color(0.72, 0.22, 0.22, 1.0),
+}
+
+@onready var _camera: Camera3D = $Camera3D
+@onready var _roads: MultiMeshInstance3D = $Roads
+@onready var _packets: MultiMeshInstance3D = $Packets
+@onready var _status_label: Label = $CanvasLayer/StatusLabel
+
+var _bundle_dir: String = ""
+var _manifest: Dictionary = {}
+var _native_scene: Dictionary = {}
+var _tick_metrics: Array = []
+var _edge_frames_by_tick: Dictionary = {}
+var _packet_frames_by_tick: Dictionary = {}
+
+var _node_positions: Dictionary = {}
+var _edge_records_by_id: Dictionary = {}
+var _edge_instance_by_id: Dictionary = {}
+var _agent_ids: Array = []
+var _agent_instance_by_id: Dictionary = {}
+
+var _tick_duration_sec := 5.0
+var _max_tick := 0
+var _current_tick := 0
+var _playing := true
+var _playback_accumulator := 0.0
+
+
+func _ready() -> void:
+	_bundle_dir = _resolve_bundle_dir()
+	if _bundle_dir.is_empty():
+		_fail_with_message("No replay bundle found. Pass -- --bundle <path> or export one first.")
+		return
+
+	var native_scene_path := _bundle_dir.path_join("native_scene.json")
+	if not FileAccess.file_exists(native_scene_path):
+		_fail_with_message("Missing native_scene.json. Run prepare-native-scene first for bundle: %s" % _bundle_dir)
+		return
+
+	_manifest = _load_json(_bundle_dir.path_join("manifest.json"))
+	_native_scene = _load_json(native_scene_path)
+	_tick_metrics = _load_json(_bundle_dir.path_join("tick_metrics.json"))
+	_edge_frames_by_tick = _index_by_tick(_load_json(_bundle_dir.path_join("edge_state_frames.json")))
+	_packet_frames_by_tick = _index_by_tick(_load_json(_bundle_dir.path_join("packet_state_frames.json")))
+
+	_tick_duration_sec = float(_manifest.get("tick_duration_sec", 5.0))
+	_max_tick = int(_manifest.get("max_tick", 0))
+
+	_build_static_lookups()
+	_build_roads()
+	_build_packets()
+	_configure_camera()
+	_render_tick(0)
+
+	print("[viewer] loaded bundle=%s scenario=%s edges=%d packets=%d max_tick=%d" % [
+		_bundle_dir,
+		str(_manifest.get("scenario_id", "unknown")),
+		_edge_records_by_id.size(),
+		_agent_ids.size(),
+		_max_tick,
+	])
+
+
+func _process(delta: float) -> void:
+	if not _playing:
+		return
+
+	_playback_accumulator += delta
+	if _playback_accumulator >= PLAYBACK_TICK_INTERVAL_SEC:
+		_playback_accumulator = 0.0
+		_render_tick((_current_tick + 1) % max(1, _max_tick + 1))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		_playing = not _playing
+		_update_status_label()
+	elif event.is_action_pressed("ui_right"):
+		_playing = false
+		_render_tick(min(_current_tick + 1, _max_tick))
+	elif event.is_action_pressed("ui_left"):
+		_playing = false
+		_render_tick(max(_current_tick - 1, 0))
+
+
+func _build_static_lookups() -> void:
+	_node_positions.clear()
+	for node in _native_scene.get("nodes", []):
+		_node_positions[int(node["node_id"])] = Vector3(
+			float(node["world_x"]),
+			float(node["world_y"]),
+			float(node["world_z"])
+		)
+
+	_edge_records_by_id.clear()
+	for edge in _native_scene.get("edges", []):
+		_edge_records_by_id[int(edge["edge_id"])] = edge
+
+
+func _build_roads() -> void:
+	var edges: Array = _native_scene.get("edges", [])
+	var road_mesh := BoxMesh.new()
+	road_mesh.size = Vector3(1.0, 1.0, 1.0)
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.mesh = road_mesh
+	multimesh.instance_count = edges.size()
+	multimesh.visible_instance_count = edges.size()
+
+	_edge_instance_by_id.clear()
+	for index in range(edges.size()):
+		var edge: Dictionary = edges[index]
+		var start := Vector3(float(edge["start_x"]), float(edge["start_y"]), float(edge["start_z"]))
+		var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
+		var direction := end - start
+		var length: float = max(direction.length(), 0.001)
+		var width: float = max(3.2, float(edge.get("lanes_est", 1.0)) * 3.0)
+		var rotation_y := atan2(direction.x, direction.z)
+		var basis := Basis(Vector3.UP, rotation_y).scaled(Vector3(width, ROAD_THICKNESS, length))
+		var transform := Transform3D(basis, start.lerp(end, 0.5))
+
+		multimesh.set_instance_transform(index, transform)
+		multimesh.set_instance_color(index, DEFAULT_ROAD_COLOR)
+		_edge_instance_by_id[int(edge["edge_id"])] = index
+
+	_roads.multimesh = multimesh
+
+
+func _build_packets() -> void:
+	var unique_ids := {}
+	for frame_list in _packet_frames_by_tick.values():
+		for frame in frame_list:
+			unique_ids[int(frame["agent_id"])] = true
+
+	_agent_ids = unique_ids.keys()
+	_agent_ids.sort()
+	_agent_instance_by_id.clear()
+
+	var packet_mesh := SphereMesh.new()
+	packet_mesh.radius = 0.5
+	packet_mesh.height = 1.0
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.mesh = packet_mesh
+	multimesh.instance_count = _agent_ids.size()
+	multimesh.visible_instance_count = _agent_ids.size()
+
+	for index in range(_agent_ids.size()):
+		var agent_id := int(_agent_ids[index])
+		_agent_instance_by_id[agent_id] = index
+		multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY, Vector3(0.0, PACKET_HIDDEN_Y, 0.0)))
+		multimesh.set_instance_color(index, Color(1, 1, 1, 1))
+
+	_packets.multimesh = multimesh
+
+
+func _configure_camera() -> void:
+	var bounds: Dictionary = _native_scene.get("bounds", {})
+	var width := float(bounds.get("width", 1000.0))
+	var depth := float(bounds.get("depth", 1000.0))
+	var largest_span: float = max(width, depth)
+
+	_camera.position = Vector3(0.0, largest_span * 0.65 + 80.0, largest_span * 0.50 + 80.0)
+	_camera.look_at(Vector3.ZERO, Vector3.UP)
+	_camera.far = max(20000.0, largest_span * 4.0)
+
+
+func _render_tick(tick: int) -> void:
+	_current_tick = tick
+	_update_road_colors(tick)
+	_update_packet_instances(tick)
+	_update_status_label()
+
+
+func _update_road_colors(tick: int) -> void:
+	var multimesh := _roads.multimesh
+	if multimesh == null:
+		return
+
+	for edge_id in _edge_instance_by_id.keys():
+		multimesh.set_instance_color(int(_edge_instance_by_id[edge_id]), DEFAULT_ROAD_COLOR)
+
+	for frame in _edge_frames_by_tick.get(tick, []):
+		var edge_id := int(frame["edge_id"])
+		if not _edge_instance_by_id.has(edge_id):
+			continue
+
+		var color := DEFAULT_ROAD_COLOR
+		if bool(frame.get("is_closed", false)):
+			color = CLOSED_ROAD_COLOR
+		elif int(frame.get("queue_count", 0)) > 0:
+			color = QUEUED_ROAD_COLOR
+		elif float(frame.get("speed_multiplier", 1.0)) < 1.0 or float(frame.get("capacity_multiplier", 1.0)) < 1.0:
+			color = DEGRADED_ROAD_COLOR
+		elif int(frame.get("occupancy", 0)) > 0:
+			color = OCCUPIED_ROAD_COLOR
+
+		multimesh.set_instance_color(int(_edge_instance_by_id[edge_id]), color)
+
+
+func _update_packet_instances(tick: int) -> void:
+	var multimesh := _packets.multimesh
+	if multimesh == null:
+		return
+
+	for agent_id in _agent_ids:
+		var hidden_index := int(_agent_instance_by_id[int(agent_id)])
+		multimesh.set_instance_transform(hidden_index, Transform3D(Basis.IDENTITY, Vector3(0.0, PACKET_HIDDEN_Y, 0.0)))
+
+	for frame in _packet_frames_by_tick.get(tick, []):
+		var agent_id := int(frame["agent_id"])
+		if not _agent_instance_by_id.has(agent_id):
+			continue
+
+		var instance_index := int(_agent_instance_by_id[agent_id])
+		var status := str(frame.get("status", "AT_NODE"))
+		var position := _resolve_packet_position(frame)
+		var size_scale: float = PACKET_BASE_SIZE + min(float(frame.get("num_vehicles", 1)) - 1.0, 4.0) * 0.20
+		var basis := Basis.IDENTITY.scaled(Vector3(size_scale, size_scale, size_scale))
+
+		multimesh.set_instance_transform(instance_index, Transform3D(basis, position))
+		multimesh.set_instance_color(instance_index, STATUS_COLORS.get(status, Color(0.85, 0.85, 0.85, 1.0)))
+
+
+func _resolve_packet_position(frame: Dictionary) -> Vector3:
+	var status := str(frame.get("status", "AT_NODE"))
+	var node_id_variant = frame.get("current_node_id", null)
+	var edge_id_variant = frame.get("edge_id", null)
+
+	if status == "IN_TRANSIT" and edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
+		var edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
+		var start := Vector3(float(edge["start_x"]), float(edge["start_y"]), float(edge["start_z"]))
+		var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
+		var remaining_ticks := float(frame.get("remaining_ticks", 0.0))
+		var estimated_total_ticks: float = max(1.0, ceil(float(edge.get("ff_time_sec", _tick_duration_sec)) / _tick_duration_sec))
+		var progress: float = clamp(1.0 - (remaining_ticks / estimated_total_ticks), 0.0, 1.0)
+		return start.lerp(end, progress) + Vector3(0.0, 1.2, 0.0)
+
+	if edge_id_variant != null and _edge_records_by_id.has(int(edge_id_variant)):
+		var queued_edge: Dictionary = _edge_records_by_id[int(edge_id_variant)]
+		return Vector3(
+			float(queued_edge["end_x"]),
+			float(queued_edge["end_y"]) + 1.2,
+			float(queued_edge["end_z"])
+		)
+
+	if node_id_variant != null and _node_positions.has(int(node_id_variant)):
+		return _node_positions[int(node_id_variant)] + Vector3(0.0, 1.2, 0.0)
+
+	return Vector3(0.0, PACKET_HIDDEN_Y, 0.0)
+
+
+func _update_status_label() -> void:
+	var metric := _metric_for_tick(_current_tick)
+	var play_state := "playing" if _playing else "paused"
+	var scenario := str(_manifest.get("scenario_id", "unknown"))
+	_status_label.text = "Scenario: %s\nBundle: %s\nTick: %d / %d (%s)\nActive: %s  Evacuated: %s  Trapped: %s" % [
+		scenario,
+		_bundle_dir.get_file(),
+		_current_tick,
+		_max_tick,
+		play_state,
+		str(metric.get("active_agents", "-")),
+		str(metric.get("evacuated", "-")),
+		str(metric.get("trapped", "-")),
+	]
+
+
+func _metric_for_tick(tick: int) -> Dictionary:
+	if tick >= 0 and tick < _tick_metrics.size():
+		return _tick_metrics[tick]
+	return {}
+
+
+func _resolve_bundle_dir() -> String:
+	var from_args := _get_user_arg_value("--bundle")
+	if not from_args.is_empty():
+		return _resolve_path_to_absolute(from_args)
+
+	return _find_latest_replay_bundle()
+
+
+func _find_latest_replay_bundle() -> String:
+	var replay_root := _repo_root().path_join("outputs").path_join("replay")
+	var dir := DirAccess.open(replay_root)
+	if dir == null:
+		return ""
+
+	var candidates: Array[String] = []
+	dir.list_dir_begin()
+	while true:
+		var entry := dir.get_next()
+		if entry.is_empty():
+			break
+		if dir.current_is_dir() and entry.begins_with("run_"):
+			candidates.append(entry)
+	dir.list_dir_end()
+
+	if candidates.is_empty():
+		return ""
+
+	candidates.sort()
+	return replay_root.path_join(candidates[-1])
+
+
+func _repo_root() -> String:
+	var absolute_res := ProjectSettings.globalize_path("res://").trim_suffix("/")
+	var repo_root := absolute_res
+	for _i in range(4):
+		repo_root = repo_root.get_base_dir()
+	return repo_root
+
+
+func _resolve_path_to_absolute(path_value: String) -> String:
+	if path_value.is_absolute_path():
+		return path_value
+	return _repo_root().path_join(path_value)
+
+
+func _get_user_arg_value(flag: String) -> String:
+	var user_args := OS.get_cmdline_user_args()
+	for index in range(user_args.size() - 1):
+		if user_args[index] == flag:
+			return str(user_args[index + 1])
+	return ""
+
+
+func _index_by_tick(records: Array) -> Dictionary:
+	var indexed := {}
+	for record in records:
+		var tick := int(record["tick"])
+		if not indexed.has(tick):
+			indexed[tick] = []
+		indexed[tick].append(record)
+	return indexed
+
+
+func _load_json(path: String) -> Variant:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Failed to open JSON file: %s" % path)
+		return {}
+
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed == null:
+		push_error("Failed to parse JSON file: %s" % path)
+		return {}
+	return parsed
+
+
+func _fail_with_message(message: String) -> void:
+	_status_label.text = message
+	push_error(message)
