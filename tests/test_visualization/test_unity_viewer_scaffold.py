@@ -13,6 +13,7 @@ def test_unity_viewer_scaffold_contains_bootstrap_and_contracts() -> None:
         root / "Assets" / "Scripts" / "Contracts" / "SceneContracts.cs",
         root / "Assets" / "Scripts" / "Contracts" / "ReplayContracts.cs",
         root / "Assets" / "Scripts" / "Runtime" / "JsonFileLoader.cs",
+        root / "Assets" / "Scripts" / "Runtime" / "PresentationDebugPreview.cs",
         root / "Assets" / "Scripts" / "Runtime" / "PresentationPathResolver.cs",
     ]
 
@@ -28,5 +29,7 @@ def test_unity_bootstrap_mentions_presentation_manifest_entrypoint() -> None:
 
     assert "presentationManifestPath" in bootstrap_source
     assert "presentationManifestFileName" in bootstrap_source
+    assert "buildDebugPreview" in bootstrap_source
     assert "PresentationManifestDto" in bootstrap_source
     assert "SceneRoadBindingDto" in bootstrap_source
+    assert "TimelineEventDto" in bootstrap_source

@@ -13,6 +13,9 @@ namespace FloodEvac.Visualization.UnityViewer.Bootstrap
         [SerializeField]
         private string presentationManifestFileName = "presentation_manifest_path.txt";
 
+        [SerializeField]
+        private bool buildDebugPreview = true;
+
         private void Start()
         {
             var resolvedManifestPath = ResolvePresentationManifestPath();
@@ -35,11 +38,25 @@ namespace FloodEvac.Visualization.UnityViewer.Bootstrap
             var nodeBindings = JsonFileLoader.LoadArray<SceneNodeBindingDto>(
                 PresentationPathResolver.ResolveNodeBindingsPath(presentation)
             );
+            var timelineEvents = JsonFileLoader.LoadArray<TimelineEventDto>(
+                PresentationPathResolver.ResolveTimelineEventsPath(presentation, replayManifest)
+            );
+
+            if (buildDebugPreview)
+            {
+                var preview = GetComponent<PresentationDebugPreview>();
+                if (preview == null)
+                {
+                    preview = gameObject.AddComponent<PresentationDebugPreview>();
+                }
+
+                preview.Build(roadBindings, nodeBindings, timelineEvents);
+            }
 
             Debug.Log(
                 $"Loaded presentation={presentation.presentation_id} renderer={presentation.renderer_target} " +
                 $"scene={sceneManifest.scene_id} roads={roadBindings.Length} nodes={nodeBindings.Length} " +
-                $"scenario={replayManifest.scenario_id} maxTick={replayManifest.max_tick} " +
+                $"events={timelineEvents.Length} scenario={replayManifest.scenario_id} maxTick={replayManifest.max_tick} " +
                 $"manifest={resolvedManifestPath}"
             );
         }

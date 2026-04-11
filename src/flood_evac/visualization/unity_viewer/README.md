@@ -13,6 +13,7 @@ Current status:
 - Python-side replay, scene, and presentation manifests already exist
 - Unity Editor project files are not generated here yet
 - the C# loader scripts are provided as the first bootstrap layer
+- the bootstrap can build a minimal in-editor debug preview from road, node, and event bindings
 
 Expected runtime entry file:
 
@@ -25,6 +26,12 @@ Expected first input:
 That file should contain the absolute path to:
 
 - `outputs/presentations/<presentation_id>/presentation_manifest.json`
+
+First runtime result:
+
+- on Play, Unity loads the presentation, scene, and replay manifests
+- it renders a top-down debug preview with road centerlines, node markers, and event markers
+- it frames the main camera automatically around the loaded map
 
 See also:
 

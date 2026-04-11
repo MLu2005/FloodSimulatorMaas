@@ -103,6 +103,7 @@ The first Unity milestone should do exactly this:
    - replay manifest
    - timeline data
 5. draw a minimal debug preview:
+   - top-down framed main camera
    - road centerlines
    - node markers
    - event markers

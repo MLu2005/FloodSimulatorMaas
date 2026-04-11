@@ -24,5 +24,10 @@ namespace FloodEvac.Visualization.UnityViewer.Runtime
         {
             return Path.Combine(manifest.replay_bundle_dir, manifest.artifacts.replay_manifest);
         }
+
+        public static string ResolveTimelineEventsPath(PresentationManifestDto manifest, ReplayManifestDto replayManifest)
+        {
+            return Path.Combine(manifest.replay_bundle_dir, replayManifest.artifacts.timeline_events);
+        }
     }
 }
