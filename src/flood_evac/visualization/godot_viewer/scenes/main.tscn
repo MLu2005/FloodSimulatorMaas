@@ -25,6 +25,9 @@ shadow_enabled = true
 
 [node name="EventMarkers" type="Node3D" parent="."]
 
+[node name="SelectedEdge" type="MeshInstance3D" parent="."]
+visible = false
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
@@ -78,15 +81,15 @@ value = 0.0
 offset_left = 24.0
 offset_top = 276.0
 offset_right = 360.0
-offset_bottom = 476.0
+offset_bottom = 520.0
 
 [node name="LegendLabel" type="Label" parent="CanvasLayer/LegendPanel"]
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 320.0
-offset_bottom = 180.0
+offset_bottom = 224.0
 theme_override_font_sizes/font_size = 16
-text = "Road colors\nDark: default\nAmber: occupancy\nRed: queue\nBlue: degraded\nMaroon: closed\n\nPacket colors\nBlue: at node\nAmber: transit\nOrange-red: queue\nGreen: evacuated\nDark red: trapped"
+text = "Road colors\nDark: default\nAmber: occupancy\nRed: queue\nBlue: degraded\nMaroon: closed\n\nPacket colors\nBlue: at node\nAmber: transit\nOrange-red: queue\nGreen: evacuated\nDark red: trapped\n\nClick a road to inspect it"
 
 [node name="EventPanel" type="PanelContainer" parent="CanvasLayer"]
 offset_left = 1120.0
@@ -102,3 +105,18 @@ offset_bottom = 320.0
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 text = "Events"
+
+[node name="InspectorPanel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 1120.0
+offset_top = 380.0
+offset_right = 1570.0
+offset_bottom = 820.0
+
+[node name="InspectorLabel" type="Label" parent="CanvasLayer/InspectorPanel"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 420.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+text = "Edge inspector"

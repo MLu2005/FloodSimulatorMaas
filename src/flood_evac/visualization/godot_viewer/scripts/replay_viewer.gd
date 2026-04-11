@@ -30,8 +30,10 @@ const PLAYBACK_SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0]
 @onready var _roads: MultiMeshInstance3D = $Roads
 @onready var _packets: MultiMeshInstance3D = $Packets
 @onready var _event_markers_root: Node3D = $EventMarkers
+@onready var _selected_edge_mesh: MeshInstance3D = $SelectedEdge
 @onready var _status_label: Label = $CanvasLayer/StatusLabel
 @onready var _event_label: Label = $CanvasLayer/EventPanel/EventLabel
+@onready var _inspector_label: Label = $CanvasLayer/InspectorPanel/InspectorLabel
 @onready var _play_pause_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/PlayPauseButton
 @onready var _step_back_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/StepBackButton
 @onready var _step_forward_button: Button = $CanvasLayer/PlaybackPanel/PlaybackVBox/ControlsHBox/StepForwardButton
@@ -52,6 +54,8 @@ var _packet_frames_by_tick: Dictionary = {}
 var _node_positions: Dictionary = {}
 var _edge_records_by_id: Dictionary = {}
 var _edge_instance_by_id: Dictionary = {}
+var _edge_history_by_id: Dictionary = {}
+var _edge_events_by_id: Dictionary = {}
 var _agent_ids: Array = []
 var _agent_instance_by_id: Dictionary = {}
 var _event_markers: Array[Node3D] = []
@@ -59,6 +63,7 @@ var _event_markers: Array[Node3D] = []
 var _tick_duration_sec: float = 5.0
 var _max_tick: int = 0
 var _current_tick: int = 0
+var _selected_edge_id: int = -1
 var _playing: bool = true
 var _playback_accumulator: float = 0.0
 var _playback_speed_index: int = 2
@@ -88,6 +93,7 @@ func _ready() -> void:
 	_build_static_lookups()
 	_build_roads()
 	_build_packets()
+	_build_selected_edge_highlight()
 	_build_event_markers()
 	_configure_camera()
 	_wire_ui()
@@ -113,7 +119,9 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_handle_mouse_selection(event.position)
+	elif event.is_action_pressed("ui_accept"):
 		_toggle_playback()
 	elif event.is_action_pressed("ui_right"):
 		_playing = false
@@ -147,6 +155,9 @@ func _build_static_lookups() -> void:
 	_edge_records_by_id.clear()
 	for edge in _native_scene.get("edges", []):
 		_edge_records_by_id[int(edge["edge_id"])] = edge
+
+	_build_edge_history()
+	_build_edge_events()
 
 
 func _build_roads() -> void:
@@ -210,6 +221,60 @@ func _build_packets() -> void:
 	_packets.multimesh = multimesh
 
 
+func _build_selected_edge_highlight() -> void:
+	var highlight_mesh := BoxMesh.new()
+	highlight_mesh.size = Vector3(1.0, 1.0, 1.0)
+	_selected_edge_mesh.mesh = highlight_mesh
+	_selected_edge_mesh.visible = false
+
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(1.0, 0.95, 0.30, 0.9)
+	material.emission_enabled = true
+	material.emission = Color(1.0, 0.92, 0.22, 1.0)
+	material.emission_energy_multiplier = 1.4
+	_selected_edge_mesh.material_override = material
+
+
+func _build_edge_history() -> void:
+	_edge_history_by_id.clear()
+	for edge_id_variant in _edge_records_by_id.keys():
+		var edge_id: int = int(edge_id_variant)
+		_edge_history_by_id[edge_id] = {
+			"max_occupancy": 0,
+			"max_queue": 0,
+			"first_non_default_tick": null,
+			"last_non_default_tick": null,
+		}
+
+	for tick_variant in _edge_frames_by_tick.keys():
+		var tick: int = int(tick_variant)
+		for frame_variant in _edge_frames_by_tick[tick]:
+			var frame: Dictionary = frame_variant
+			var edge_id: int = int(frame["edge_id"])
+			if not _edge_history_by_id.has(edge_id):
+				continue
+
+			var history: Dictionary = _edge_history_by_id[edge_id]
+			history["max_occupancy"] = max(int(history["max_occupancy"]), int(frame.get("occupancy", 0)))
+			history["max_queue"] = max(int(history["max_queue"]), int(frame.get("queue_count", 0)))
+			if history["first_non_default_tick"] == null:
+				history["first_non_default_tick"] = tick
+			history["last_non_default_tick"] = tick
+
+
+func _build_edge_events() -> void:
+	_edge_events_by_id.clear()
+	for event_variant in _timeline_events:
+		var event: Dictionary = event_variant
+		var edge_id_variant: Variant = event.get("edge_id", null)
+		if edge_id_variant == null:
+			continue
+		var edge_id: int = int(edge_id_variant)
+		if not _edge_events_by_id.has(edge_id):
+			_edge_events_by_id[edge_id] = []
+		_edge_events_by_id[edge_id].append(event)
+
+
 func _build_event_markers() -> void:
 	for child in _event_markers_root.get_children():
 		child.queue_free()
@@ -251,9 +316,11 @@ func _render_tick(tick: int) -> void:
 	_update_road_colors(tick)
 	_update_packet_instances(tick)
 	_update_event_markers(tick)
+	_update_selected_edge_highlight()
 	_update_status_label()
 	_update_playback_controls()
 	_update_event_label()
+	_update_inspector_label()
 
 
 func _update_road_colors(tick: int) -> void:
@@ -413,6 +480,150 @@ func _update_event_label() -> void:
 	var active_text: String = "Active events\n" + ("\n".join(active_lines) if not active_lines.is_empty() else "none")
 	var upcoming_text: String = "Upcoming events\n" + ("\n".join(upcoming_lines) if not upcoming_lines.is_empty() else "none")
 	_event_label.text = active_text + "\n\n" + upcoming_text
+
+
+func _update_inspector_label() -> void:
+	if _selected_edge_id < 0:
+		_inspector_label.text = "Edge inspector\n\nClick a road segment to inspect it."
+		return
+
+	if not _edge_records_by_id.has(_selected_edge_id):
+		_inspector_label.text = "Edge inspector\n\nSelected edge is not available."
+		return
+
+	var edge: Dictionary = _edge_records_by_id[_selected_edge_id]
+	var state: Dictionary = _edge_state_for_tick(_selected_edge_id, _current_tick)
+	var history: Dictionary = _edge_history_by_id.get(_selected_edge_id, {})
+	var events: Array = _edge_events_by_id.get(_selected_edge_id, [])
+	var event_lines: Array[String] = []
+	for event_variant in events:
+		var event: Dictionary = event_variant
+		event_lines.append("[%d] %s" % [
+			int(event.get("tick", 0)),
+			str(event.get("label", str(event.get("event_type", "event")))),
+		])
+
+	var first_tick_text: String = "none"
+	if history.get("first_non_default_tick", null) != null:
+		first_tick_text = str(history["first_non_default_tick"])
+	var last_tick_text: String = "none"
+	if history.get("last_non_default_tick", null) != null:
+		last_tick_text = str(history["last_non_default_tick"])
+
+	_inspector_label.text = "Edge inspector\n\nEdge %d\nu -> v: %d -> %d (key %d)\nLength: %.1fm\nLanes: %.1f\nSpeed: %.1f kph\nCapacity: %.1f veh/h\n\nCurrent tick %d\nOccupancy: %d\nQueue: %d\nSpeed x: %.2f\nCapacity x: %.2f\nClosed: %s\n\nHistory\nMax occupancy: %d\nMax queue: %d\nFirst non-default tick: %s\nLast non-default tick: %s\n\nEvents\n%s" % [
+		_selected_edge_id,
+		int(edge["u"]),
+		int(edge["v"]),
+		int(edge["key"]),
+		float(edge["length_m"]),
+		float(edge["lanes_est"]),
+		float(edge["speed_kph"]),
+		float(edge["capacity_veh_per_hour"]),
+		_current_tick,
+		int(state["occupancy"]),
+		int(state["queue_count"]),
+		float(state["speed_multiplier"]),
+		float(state["capacity_multiplier"]),
+		"yes" if bool(state["is_closed"]) else "no",
+		int(history.get("max_occupancy", 0)),
+		int(history.get("max_queue", 0)),
+		first_tick_text,
+		last_tick_text,
+		"\n".join(event_lines) if not event_lines.is_empty() else "none",
+	]
+
+
+func _update_selected_edge_highlight() -> void:
+	if _selected_edge_id < 0 or not _edge_records_by_id.has(_selected_edge_id):
+		_selected_edge_mesh.visible = false
+		return
+
+	var edge: Dictionary = _edge_records_by_id[_selected_edge_id]
+	var start := Vector3(float(edge["start_x"]), float(edge["start_y"]), float(edge["start_z"]))
+	var end := Vector3(float(edge["end_x"]), float(edge["end_y"]), float(edge["end_z"]))
+	var direction := end - start
+	var length: float = max(direction.length(), 0.001)
+	var width: float = max(4.0, float(edge.get("lanes_est", 1.0)) * 3.2) + 1.4
+	var rotation_y: float = atan2(direction.x, direction.z)
+	var basis := Basis(Vector3.UP, rotation_y).scaled(Vector3(width, ROAD_THICKNESS * 2.8, length + 0.6))
+	var transform := Transform3D(basis, start.lerp(end, 0.5) + Vector3(0.0, 0.25, 0.0))
+	_selected_edge_mesh.transform = transform
+	_selected_edge_mesh.visible = true
+
+
+func _edge_state_for_tick(edge_id: int, tick: int) -> Dictionary:
+	var default_state: Dictionary = {
+		"occupancy": 0,
+		"queue_count": 0,
+		"speed_multiplier": 1.0,
+		"capacity_multiplier": 1.0,
+		"is_closed": false,
+	}
+	for frame_variant in _edge_frames_by_tick.get(tick, []):
+		var frame: Dictionary = frame_variant
+		if int(frame["edge_id"]) == edge_id:
+			return frame
+	return default_state
+
+
+func _handle_mouse_selection(screen_position: Vector2) -> void:
+	var ground_point_variant: Variant = _screen_to_ground(screen_position)
+	if ground_point_variant == null:
+		return
+
+	var ground_point: Vector3 = ground_point_variant
+	var picked_edge_id: int = _pick_edge_at_ground_point(ground_point)
+	if picked_edge_id >= 0:
+		_selected_edge_id = picked_edge_id
+	else:
+		_selected_edge_id = -1
+	_update_selected_edge_highlight()
+	_update_inspector_label()
+
+
+func _screen_to_ground(screen_position: Vector2) -> Variant:
+	var ray_origin: Vector3 = _camera.project_ray_origin(screen_position)
+	var ray_direction: Vector3 = _camera.project_ray_normal(screen_position)
+	if abs(ray_direction.y) < 0.0001:
+		return null
+
+	var distance_to_plane: float = -ray_origin.y / ray_direction.y
+	if distance_to_plane < 0.0:
+		return null
+
+	return ray_origin + ray_direction * distance_to_plane
+
+
+func _pick_edge_at_ground_point(point: Vector3) -> int:
+	var best_edge_id: int = -1
+	var best_distance: float = INF
+
+	for edge_id_variant in _edge_records_by_id.keys():
+		var edge_id: int = int(edge_id_variant)
+		var edge: Dictionary = _edge_records_by_id[edge_id]
+		var start := Vector3(float(edge["start_x"]), 0.0, float(edge["start_z"]))
+		var end := Vector3(float(edge["end_x"]), 0.0, float(edge["end_z"]))
+		var lane_width: float = max(4.5, float(edge.get("lanes_est", 1.0)) * 3.5)
+		var distance: float = _distance_point_to_segment_xz(point, start, end)
+		if distance <= lane_width and distance < best_distance:
+			best_distance = distance
+			best_edge_id = edge_id
+
+	return best_edge_id
+
+
+func _distance_point_to_segment_xz(point: Vector3, start: Vector3, end: Vector3) -> float:
+	var point_2d := Vector2(point.x, point.z)
+	var start_2d := Vector2(start.x, start.z)
+	var end_2d := Vector2(end.x, end.z)
+	var segment := end_2d - start_2d
+	var segment_length_squared: float = segment.length_squared()
+	if segment_length_squared <= 0.0001:
+		return point_2d.distance_to(start_2d)
+
+	var t: float = clamp((point_2d - start_2d).dot(segment) / segment_length_squared, 0.0, 1.0)
+	var projection := start_2d + segment * t
+	return point_2d.distance_to(projection)
 
 
 func _metric_for_tick(tick: int) -> Dictionary:
