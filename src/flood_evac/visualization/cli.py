@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
+from .native.prepare import prepare_native_scene_from_bundle
 from .plots import render_evacuation_curve
 from .replay.workflow import run_replay_export_from_scenario
 
@@ -20,6 +22,17 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-root",
         default="outputs/replay",
         help="Base directory where the replay run folder will be created",
+    )
+
+    native_parser = subparsers.add_parser(
+        "prepare-native-scene",
+        help="Convert a replay bundle into a renderer-friendly native scene file",
+    )
+    native_parser.add_argument("--bundle", required=True, help="Path to replay bundle directory")
+    native_parser.add_argument(
+        "--output",
+        default=None,
+        help="Optional path to write native_scene.json (defaults inside bundle dir)",
     )
 
     return parser
@@ -45,6 +58,14 @@ def main(argv: list[str] | None = None) -> None:
         print(f"[OK] evacuated: {result.total_evacuated}")
         print(f"[OK] trapped: {result.total_trapped}")
         print(f"[OK] clearance_time: {result.clearance_time}")
+        return
+
+    if args.command == "prepare-native-scene":
+        output_path = prepare_native_scene_from_bundle(
+            args.bundle,
+            output_path=Path(args.output) if args.output else None,
+        )
+        print(f"[OK] native scene: {output_path}")
         return
 
     raise ValueError(f"Unknown command: {args.command}")
