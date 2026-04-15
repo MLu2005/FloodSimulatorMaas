@@ -95,8 +95,43 @@
 
 ## Traceability
 
-(Filled by roadmapper — REQ-ID → Phase mapping)
-
 | REQ-ID | Phase | Status |
 |--------|-------|--------|
-| (pending roadmap) | | |
+| PER-01 | Phase 14 | Pending |
+| PER-02 | Phase 14 | Pending |
+| PER-03 | Phase 14 | Pending |
+| PER-04 | Phase 14 | Pending |
+| PER-05 | Phase 14 | Pending |
+| TRK-01 | Phase 15 | Pending |
+| TRK-02 | Phase 15 | Pending |
+| TRK-03 | Phase 15 | Pending |
+| TRK-04 | Phase 15 | Pending |
+| STO-01 | Phase 16 | Pending |
+| STO-02 | Phase 16 | Pending |
+| STO-03 | Phase 16 | Pending |
+| STO-04 | Phase 16 | Pending |
+| AMB-01 | Phase 17 | Pending |
+| AMB-02 | Phase 17 | Pending |
+| AMB-03 | Phase 17 | Pending |
+| SWP-01 | Phase 18 | Pending |
+| SWP-02 | Phase 18 | Pending |
+| SWP-03 | Phase 18 | Pending |
+| VIZ-01 | Phase 19 | Pending |
+| VIZ-02 | Phase 19 | Pending |
+| VIZ-03 | Phase 19 | Pending |
+| VIZ-04 | Phase 19 | Pending |
+| VIZ-05 | Phase 19 | Pending |
+| PLT-01 | Phase 20 | Pending |
+| PLT-02 | Phase 20 | Pending |
+| PLT-03 | Phase 20 | Pending |
+| PLT-04 | Phase 20 | Pending |
+| PLT-05 | Phase 20 | Pending |
+| VAL-01 | Phase 21 | Pending |
+| VAL-02 | Phase 21 | Pending |
+| VAL-03 | Phase 21 | Pending |
+| ANA-01 | Phase 22 | Pending |
+| ANA-02 | Phase 22 | Pending |
+| ANA-03 | Phase 22 | Pending |
+| RPT-01 | Phase 23 | Pending |
+| RPT-02 | Phase 23 | Pending |
+| RPT-03 | Phase 23 | Pending |
