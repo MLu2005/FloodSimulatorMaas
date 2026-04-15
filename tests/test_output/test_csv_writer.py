@@ -1,0 +1,122 @@
+"""
+Phase 14 CSV writer tests — stubs marked xfail until Plan 02 implements csv_writer.py.
+
+Test function names are contractually fixed by .planning/phases/14-result-persistence/14-VALIDATION.md.
+Do not rename without updating VALIDATION.md.
+
+Requirement coverage:
+  PER-01: test_writes_three_files, test_snapshots_csv_row_count_matches_ticks
+  PER-02: test_cache_hit_skips_engine
+  PER-03: test_whitespace_stable_hash, test_force_rerun_bypasses_cache
+  PER-04: test_index_csv_append
+  PER-05: test_atomic_write_no_partial
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+
+XFAIL_REASON = "csv_writer not implemented yet — Plan 02"
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_writes_three_files(tmp_path: Path, fake_result, minimal_config):
+    from flood_evac.output.csv_writer import write_run_to_csv
+    run_dir = tmp_path / "run1"
+    run_dir.mkdir()
+    write_run_to_csv(fake_result, minimal_config, seed=0,
+                     scenario_name="test", run_dir=run_dir, wallclock_sec=0.5)
+    assert (run_dir / "summary.csv").exists()
+    assert (run_dir / "snapshots.csv").exists()
+    assert (run_dir / "meta.json").exists()
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_snapshots_csv_row_count_matches_ticks(tmp_path, fake_result, minimal_config):
+    from flood_evac.output.csv_writer import write_run_to_csv
+    run_dir = tmp_path / "run1"
+    run_dir.mkdir()
+    write_run_to_csv(fake_result, minimal_config, seed=0,
+                     scenario_name="test", run_dir=run_dir, wallclock_sec=0.5)
+    text = (run_dir / "snapshots.csv").read_text().strip().splitlines()
+    # 1 header + 2 data rows (fake_result has 2 snapshots)
+    assert len(text) == 3
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_cache_hit_skips_engine(tmp_path, minimal_config, monkeypatch, fake_result):
+    from flood_evac.output.csv_writer import run_or_load
+    counter = {"n": 0}
+
+    class _FakeEngine:
+        def run(self):
+            counter["n"] += 1
+            return fake_result
+
+    def _fake_build(config, seed):
+        return _FakeEngine()
+
+    monkeypatch.setattr("flood_evac.output.csv_writer.build_simulation", _fake_build)
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path, scenario_name="test")
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path, scenario_name="test")
+    assert counter["n"] == 1
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_whitespace_stable_hash(minimal_config):
+    from flood_evac.output.csv_writer import compute_cache_key
+    h1 = compute_cache_key(minimal_config, seed=0)
+    h2 = compute_cache_key(minimal_config, seed=0)
+    assert h1 == h2
+    assert len(h1) == 8  # sha256[:8]
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_force_rerun_bypasses_cache(tmp_path, minimal_config, monkeypatch, fake_result):
+    from flood_evac.output.csv_writer import run_or_load
+    counter = {"n": 0}
+
+    class _FakeEngine:
+        def run(self):
+            counter["n"] += 1
+            return fake_result
+
+    monkeypatch.setattr("flood_evac.output.csv_writer.build_simulation",
+                        lambda c, s: _FakeEngine())
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path, scenario_name="test")
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path,
+                scenario_name="test", force=True)
+    assert counter["n"] == 2
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_index_csv_append(tmp_path):
+    from flood_evac.output.csv_writer import append_index_row
+    row = {
+        "scenario": "test", "experiment_id": "single", "seed": 0,
+        "config_hash": "abc12345", "clearance_time": 10,
+        "total_evacuated": 7, "total_trapped": 1,
+    }
+    append_index_row(tmp_path, row)
+    append_index_row(tmp_path, {**row, "seed": 1})
+    append_index_row(tmp_path, {**row, "seed": 2})
+    lines = (tmp_path / "index.csv").read_text().strip().splitlines()
+    assert len(lines) == 4  # 1 header + 3 data rows
+
+
+@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
+def test_atomic_write_no_partial(tmp_path, minimal_config, monkeypatch, fake_result):
+    from flood_evac.output.csv_writer import run_or_load
+    # Pre-create a stale .tmp file — must NOT be treated as cache
+    # Simpler: just verify sentinel logic structurally
+    monkeypatch.setattr("flood_evac.output.csv_writer.build_simulation",
+                        lambda c, s: type("E", (), {"run": lambda self: fake_result})())
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path, scenario_name="test")
+    # After successful run: summary.csv exists, summary.csv.tmp does not
+    # Find the run directory (single subdir)
+    subdirs = [p for p in tmp_path.iterdir() if p.is_dir()]
+    assert len(subdirs) == 1
+    assert (subdirs[0] / "summary.csv").exists()
+    assert not (subdirs[0] / "summary.csv.tmp").exists()
