@@ -35,6 +35,10 @@ The engine must correctly simulate the movement of boundedly rational, heterogen
 
 (See Current Milestone section below — v2.0 Phase 2 requirements)
 
+### Validated in Phase 14 (result-persistence)
+
+- ✓ Per-run CSV result persistence with cache-on-rerun — `flood_evac.output.csv_writer` writes `summary.csv`, `snapshots.csv`, `meta.json` atomically; `run_or_load` caches on `summary.csv` sentinel; `--force-rerun` flag bypasses cache (PER-01..PER-05)
+
 ## Current Milestone: v2.0 Phase 2
 
 **Goal:** Deliver the full Phase 2 research package: result persistence, per-agent travel-time tracking, expanded stochastic flood models, scenario-sweep harness, visualization integration, pilot runs, validation, quantitative analysis, and final report.
@@ -97,4 +101,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-15 — v2.0 Phase 2 milestone started*
+*Last updated: 2026-04-16 — Phase 14 (result-persistence) complete*
