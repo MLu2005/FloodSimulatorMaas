@@ -110,3 +110,36 @@ def test_atomic_write_no_partial(tmp_path, minimal_config, monkeypatch, fake_res
     assert len(subdirs) == 1
     assert (subdirs[0] / "summary.csv").exists()
     assert not (subdirs[0] / "summary.csv.tmp").exists()
+
+
+def test_experiment_runner_writes_index_csv(tmp_path, minimal_config, monkeypatch, fake_result):
+    """PER-04: ExperimentRunner appends one index row per seed per override."""
+    from flood_evac.experiment.runner import ExperimentRunner
+
+    class _FakeEngine:
+        def run(self):
+            return fake_result
+
+    monkeypatch.setattr(
+        "flood_evac.output.csv_writer.build_simulation",
+        lambda config, seed: _FakeEngine(),
+    )
+
+    runner = ExperimentRunner(
+        minimal_config,
+        num_seeds=2,
+        scenario_name="test",
+        results_dir=tmp_path,
+    )
+    runner.run_experiment("rq_test", [{"params": {}, "config_patch": {}}])
+
+    index_path = tmp_path / "index.csv"
+    assert index_path.exists()
+    lines = index_path.read_text().strip().splitlines()
+    # 1 header + 2 data rows (num_seeds=2, one override)
+    assert len(lines) == 3
+    header = lines[0].split(",")
+    assert "experiment_id" in header
+    exp_col = header.index("experiment_id")
+    for data_line in lines[1:]:
+        assert data_line.split(",")[exp_col] == "rq_test"
