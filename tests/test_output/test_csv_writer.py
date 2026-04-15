@@ -143,3 +143,59 @@ def test_experiment_runner_writes_index_csv(tmp_path, minimal_config, monkeypatc
     exp_col = header.index("experiment_id")
     for data_line in lines[1:]:
         assert data_line.split(",")[exp_col] == "rq_test"
+
+
+def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result):
+    """End-to-end: argv -> main -> _run_single -> run_or_load -> disk; second call is cache-hit.
+
+    Covers PER-01 (three files), PER-02 (cache hit), PER-04 (index row per invocation).
+    """
+    import yaml
+    from flood_evac.__main__ import main
+
+    # Write the minimal_config to a scenario YAML that ScenarioLoader can load
+    scenario_dict = minimal_config.model_dump()
+    scenario_path = tmp_path / "smoke_scenario.yaml"
+    scenario_path.write_text(yaml.safe_dump(scenario_dict))
+
+    # Run the CLI from inside tmp_path so Path("results") resolves there
+    monkeypatch.chdir(tmp_path)
+
+    counter = {"n": 0}
+
+    class _FakeEngine:
+        def run(self):
+            counter["n"] += 1
+            return fake_result
+
+    monkeypatch.setattr(
+        "flood_evac.output.csv_writer.build_simulation",
+        lambda config, seed: _FakeEngine(),
+    )
+
+    # First invocation — should run engine and write results
+    main(["--config", str(scenario_path)])
+    # Second invocation — should be cache hit
+    main(["--config", str(scenario_path)])
+
+    # Cache-hit assertion
+    assert counter["n"] == 1, "Second CLI call should not re-invoke engine"
+
+    # PER-01: three-file presence
+    results_dir = tmp_path / "results"
+    assert results_dir.exists()
+    subdirs = [p for p in results_dir.iterdir() if p.is_dir()]
+    assert len(subdirs) == 1, f"Expected 1 run dir, got {len(subdirs)}: {subdirs}"
+    run_dir = subdirs[0]
+    assert (run_dir / "summary.csv").exists()
+    assert (run_dir / "snapshots.csv").exists()
+    assert (run_dir / "meta.json").exists()
+    # D-10: agents.csv is RESERVED but NOT written in Phase 14
+    assert not (run_dir / "agents.csv").exists(), \
+        "agents.csv is Phase 15 — must not be written in Phase 14"
+
+    # PER-04: index.csv gets one row per CLI invocation (append-always, D-06)
+    index_path = results_dir / "index.csv"
+    assert index_path.exists()
+    lines = index_path.read_text().strip().splitlines()
+    assert len(lines) == 3, f"Expected header + 2 rows, got {len(lines)}"
