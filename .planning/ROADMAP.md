@@ -57,7 +57,7 @@
 **Plans**: 4 plans
   - [x] 14-01-test-scaffolding-PLAN.md — .gitignore + tests/test_output/ scaffolding with 7 xfail stubs
   - [x] 14-02-csv-writer-PLAN.md — flood_evac.output.csv_writer core module (run_or_load, write, load, cache key, atomic writes, index helpers)
-  - [ ] 14-03-runner-cli-wiring-PLAN.md — ExperimentRunner + __main__ CLI wiring with --force-rerun flag + per-seed index.csv append
+  - [x] 14-03-runner-cli-wiring-PLAN.md — ExperimentRunner + __main__ CLI wiring with --force-rerun flag + per-seed index.csv append
   - [ ] 14-04-smoke-validation-PLAN.md — end-to-end CLI smoke test + VALIDATION.md finalization
 
 ### Phase 15: Per-Agent Tracking

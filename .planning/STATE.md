@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Phase 2 Milestone
 status: executing
-last_updated: "2026-04-15T10:36:00.000Z"
+last_updated: "2026-04-15T12:13:28.673Z"
 last_activity: 2026-04-15
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State: Flood Evacuation Simulation Engine
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-04-15)
 ## Current Position
 
 Phase: 14 (result-persistence) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-04-15
 
@@ -45,6 +45,8 @@ Last activity: 2026-04-15
 - [14-01] SimulationConfig field is max_ticks (not num_ticks) — plan template had typo; source is authoritative
 - [14-02] build_simulation imported at module level in csv_writer.py — monkeypatch.setattr requires module-level name binding; lazy imports inside function bodies are NOT patchable via module attribute
 - [14-02] SCHEMA_VERSION = 1; atomic writes via .tmp + os.replace; cache sentinel is summary.csv presence
+- [14-03] test_runner.py monkeypatches updated from run_single_simulation to csv_writer.build_simulation after seed loop changed to call csv_writer._run_or_load
+- [14-03] CLI dispatch tests updated to assert_called_once_with(path, force=False) after main() gained force= kwarg threading
 
 ### Open Blockers
 
@@ -60,7 +62,13 @@ Last activity: 2026-04-15
   - 1 task, 3 files, commit: e437225
   - Stopped at: Completed 14-02-csv-writer-PLAN.md
 
+- 2026-04-15: Completed 14-03-runner-cli-wiring-PLAN.md
+  - Wired csv_writer into ExperimentRunner and __main__ CLI
+  - Added --force-rerun flag, experiment_id="single" sentinel, scenario_name threading
+  - 3 tasks, 5 files, commits: 92666bb, f42d1e8, 9f93928
+  - PER-04 fully delivered: 18 tests passing across test_output/+test_cli/+test_experiment/
+  - Stopped at: Completed 14-03-runner-cli-wiring-PLAN.md
+
 ### Next Session Should
 
-- Execute 14-03-runner-cli-wiring-PLAN.md (wire run_or_load into ExperimentRunner and __main__)
-- append_index_row is ready to be called; PER-04 lands in Plan 03
+- Execute 14-04-smoke-validation-PLAN.md (run against real scenario YAML, verify results/ files on disk)
