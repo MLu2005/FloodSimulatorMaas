@@ -62,7 +62,7 @@ def test_config_flag_dispatches_to_run_single(tmp_path):
         from flood_evac.__main__ import main
 
         main(argv=["--config", str(scenario)])
-        mock_run.assert_called_once_with(str(scenario))
+        mock_run.assert_called_once_with(str(scenario), force=False)
 
 
 def test_experiment_flag_dispatches_to_run_experiment(tmp_path):
@@ -74,7 +74,7 @@ def test_experiment_flag_dispatches_to_run_experiment(tmp_path):
         from flood_evac.__main__ import main
 
         main(argv=["--experiment", str(experiment)])
-        mock_run.assert_called_once_with(str(experiment))
+        mock_run.assert_called_once_with(str(experiment), force=False)
 
 
 def test_experiment_config_validates_minimal_yaml(tmp_path):
