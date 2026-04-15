@@ -1,5 +1,5 @@
 """
-Phase 14 CSV writer tests — stubs marked xfail until Plan 02 implements csv_writer.py.
+Phase 14 CSV writer tests — all tests pass after Plan 02 implements csv_writer.py.
 
 Test function names are contractually fixed by .planning/phases/14-result-persistence/14-VALIDATION.md.
 Do not rename without updating VALIDATION.md.
@@ -18,10 +18,6 @@ from pathlib import Path
 import pytest
 
 
-XFAIL_REASON = "csv_writer not implemented yet — Plan 02"
-
-
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_writes_three_files(tmp_path: Path, fake_result, minimal_config):
     from flood_evac.output.csv_writer import write_run_to_csv
     run_dir = tmp_path / "run1"
@@ -33,7 +29,6 @@ def test_writes_three_files(tmp_path: Path, fake_result, minimal_config):
     assert (run_dir / "meta.json").exists()
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_snapshots_csv_row_count_matches_ticks(tmp_path, fake_result, minimal_config):
     from flood_evac.output.csv_writer import write_run_to_csv
     run_dir = tmp_path / "run1"
@@ -45,7 +40,6 @@ def test_snapshots_csv_row_count_matches_ticks(tmp_path, fake_result, minimal_co
     assert len(text) == 3
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_cache_hit_skips_engine(tmp_path, minimal_config, monkeypatch, fake_result):
     from flood_evac.output.csv_writer import run_or_load
     counter = {"n": 0}
@@ -64,7 +58,6 @@ def test_cache_hit_skips_engine(tmp_path, minimal_config, monkeypatch, fake_resu
     assert counter["n"] == 1
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_whitespace_stable_hash(minimal_config):
     from flood_evac.output.csv_writer import compute_cache_key
     h1 = compute_cache_key(minimal_config, seed=0)
@@ -73,7 +66,6 @@ def test_whitespace_stable_hash(minimal_config):
     assert len(h1) == 8  # sha256[:8]
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_force_rerun_bypasses_cache(tmp_path, minimal_config, monkeypatch, fake_result):
     from flood_evac.output.csv_writer import run_or_load
     counter = {"n": 0}
@@ -91,7 +83,6 @@ def test_force_rerun_bypasses_cache(tmp_path, minimal_config, monkeypatch, fake_
     assert counter["n"] == 2
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_index_csv_append(tmp_path):
     from flood_evac.output.csv_writer import append_index_row
     row = {
@@ -106,7 +97,6 @@ def test_index_csv_append(tmp_path):
     assert len(lines) == 4  # 1 header + 3 data rows
 
 
-@pytest.mark.xfail(reason=XFAIL_REASON, strict=False)
 def test_atomic_write_no_partial(tmp_path, minimal_config, monkeypatch, fake_result):
     from flood_evac.output.csv_writer import run_or_load
     # Pre-create a stale .tmp file — must NOT be treated as cache
