@@ -10,11 +10,11 @@
 
 ### Result Persistence (OMAR)
 
-- [ ] **PER-01** — Every simulation run writes its `SimulationResult` to a per-run CSV directory (`results/<scenario>__seed<N>__<config_hash8>/`) containing `summary.csv`, `snapshots.csv`, and `meta.json` capturing the full `ScenarioConfig` dump plus git SHA and timestamp.
-- [ ] **PER-02** — A `run_or_load(config, seed, results_dir, force=False)` API skips engine execution and returns the cached `SimulationResult` when `summary.csv` already exists for the same canonical-config hash + seed.
-- [ ] **PER-03** — Cache key derives from `sha256(canonical_pydantic_config_dump + seed)[:8]` so YAML whitespace/key-order changes do not invalidate cache; a `--force-rerun` CLI flag bypasses cache.
-- [ ] **PER-04** — `ExperimentRunner.run_experiment` writes one row per seed to `results/index.csv` (scenario, experiment_id, seed, config_hash, clearance_time, total_evacuated, total_trapped) for batch comparison.
-- [ ] **PER-05** — Atomic writes (`*.tmp` + rename) so an interrupted run cannot leave a corrupted cached file that future runs would trust.
+- [x] **PER-01** — Every simulation run writes its `SimulationResult` to a per-run CSV directory (`results/<scenario>__seed<N>__<config_hash8>/`) containing `summary.csv`, `snapshots.csv`, and `meta.json` capturing the full `ScenarioConfig` dump plus git SHA and timestamp.
+- [x] **PER-02** — A `run_or_load(config, seed, results_dir, force=False)` API skips engine execution and returns the cached `SimulationResult` when `summary.csv` already exists for the same canonical-config hash + seed.
+- [x] **PER-03** — Cache key derives from `sha256(canonical_pydantic_config_dump + seed)[:8]` so YAML whitespace/key-order changes do not invalidate cache; a `--force-rerun` CLI flag bypasses cache.
+- [x] **PER-04** — `ExperimentRunner.run_experiment` writes one row per seed to `results/index.csv` (scenario, experiment_id, seed, config_hash, clearance_time, total_evacuated, total_trapped) for batch comparison.
+- [x] **PER-05** — Atomic writes (`*.tmp` + rename) so an interrupted run cannot leave a corrupted cached file that future runs would trust.
 
 ### Per-Agent Tracking (OMAR)
 
@@ -97,11 +97,11 @@
 
 | REQ-ID | Phase | Status |
 |--------|-------|--------|
-| PER-01 | Phase 14 | Pending |
-| PER-02 | Phase 14 | Pending |
-| PER-03 | Phase 14 | Pending |
-| PER-04 | Phase 14 | Pending |
-| PER-05 | Phase 14 | Pending |
+| PER-01 | Phase 14 | Complete |
+| PER-02 | Phase 14 | Complete |
+| PER-03 | Phase 14 | Complete |
+| PER-04 | Phase 14 | Complete |
+| PER-05 | Phase 14 | Complete |
 | TRK-01 | Phase 15 | Pending |
 | TRK-02 | Phase 15 | Pending |
 | TRK-03 | Phase 15 | Pending |
