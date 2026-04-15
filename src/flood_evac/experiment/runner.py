@@ -2,8 +2,8 @@
 The Experiment Runner
 
 This handles the automated batch execution for the core research questions
-It takes a base configuration, sweeps through predefined parameter sets (like 
-routing strategies or compliance levels), and runs multiple stochastic seeds 
+It takes a base configuration, sweeps through predefined parameter sets (like
+routing strategies or compliance levels), and runs multiple stochastic seeds
 for each combination to get statistically significant results
 
 The 5 mandated experiments:
@@ -80,7 +80,12 @@ def run_or_load(
     scenario_name: str = "unknown",
     force: bool = False,
 ) -> "SimulationResult":
-    """Thin wrapper defaulting results_dir to Path('results'). Delegates to csv_writer."""
+    """Thin wrapper defaulting results_dir to Path('results'). Delegates to csv_writer.
+
+    D-02: runner-layer wrapper per CONTEXT.md. Callers (ExperimentRunner, George's sweep
+    harness) use this instead of csv_writer.run_or_load directly so they get the sensible
+    default for results_dir without coupling to the output package's path conventions.
+    """
     from flood_evac.output.csv_writer import run_or_load as _run_or_load
     if results_dir is None:
         results_dir = Path("results")
@@ -172,17 +177,18 @@ class ExperimentRunner:
         all_results = []
         parameter_sets = []
 
+        from flood_evac.output.csv_writer import (
+            run_or_load as _run_or_load,
+            append_index_row as _append_index_row,
+            compute_cache_key as _compute_cache_key,
+        )
+
         for override in overrides:
             config = self._patch_config(override.get("config_patch", {}))
             parameter_sets.append(override.get("params", {}))
             for seed in range(self._num_seeds):
                 # Patch seed into config (matches run_single_simulation behavior)
                 patched_config = config.model_copy(update={"seed": seed})
-                from flood_evac.output.csv_writer import (
-                    run_or_load as _run_or_load,
-                    append_index_row as _append_index_row,
-                    compute_cache_key as _compute_cache_key,
-                )
                 result = _run_or_load(
                     patched_config, seed, self._results_dir,
                     self._scenario_name, force=self._force,
