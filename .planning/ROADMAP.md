@@ -56,7 +56,7 @@
   5. An interrupted write leaves no corrupt cached file (`.tmp` rename pattern verified)
 **Plans**: 4 plans
   - [x] 14-01-test-scaffolding-PLAN.md — .gitignore + tests/test_output/ scaffolding with 7 xfail stubs
-  - [ ] 14-02-csv-writer-PLAN.md — flood_evac.output.csv_writer core module (run_or_load, write, load, cache key, atomic writes, index helpers)
+  - [x] 14-02-csv-writer-PLAN.md — flood_evac.output.csv_writer core module (run_or_load, write, load, cache key, atomic writes, index helpers)
   - [ ] 14-03-runner-cli-wiring-PLAN.md — ExperimentRunner + __main__ CLI wiring with --force-rerun flag + per-seed index.csv append
   - [ ] 14-04-smoke-validation-PLAN.md — end-to-end CLI smoke test + VALIDATION.md finalization
 
@@ -183,7 +183,7 @@
 | 11. CLI and Packaging | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 12. Verification Artifacts | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 13. Intervention and Behavior Fixes | v1.0 | 1/1 | Complete | 2026-03-27 |
-| 14. Result Persistence | v2.0 | 1/4 | In Progress|  |
+| 14. Result Persistence | v2.0 | 2/4 | In Progress|  |
 | 15. Per-Agent Tracking | v2.0 | 0/? | Not started | - |
 | 16. Stochastic Hazards | v2.0 | 0/? | Not started | - |
 | 17. Scenario Configs — Ambulance + Stochastic YAMLs | v2.0 | 0/? | Not started | - |
