@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import statistics
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -72,6 +73,22 @@ def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationRes
     return engine.run()
 
 
+def run_or_load(
+    config: "ScenarioConfig",
+    seed: int,
+    results_dir: "Path | None" = None,
+    scenario_name: str = "unknown",
+    force: bool = False,
+) -> "SimulationResult":
+    """Thin wrapper defaulting results_dir to Path('results'). Delegates to csv_writer."""
+    from flood_evac.output.csv_writer import run_or_load as _run_or_load
+    if results_dir is None:
+        results_dir = Path("results")
+    # Patch seed into config for this run (matches run_single_simulation's behavior)
+    patched = config.model_copy(update={"seed": seed})
+    return _run_or_load(patched, seed, results_dir, scenario_name, force=force)
+
+
 class ExperimentRunner:
     """
     The orchestrator that runs massive batches of experiments
@@ -108,9 +125,19 @@ class ExperimentRunner:
         ],
     }
 
-    def __init__(self, base_config: "ScenarioConfig", num_seeds: int = 5) -> None:
+    def __init__(
+        self,
+        base_config: "ScenarioConfig",
+        num_seeds: int = 5,
+        scenario_name: str = "unknown",
+        results_dir: "Path | None" = None,
+        force: bool = False,
+    ) -> None:
         self._base_config = base_config
         self._num_seeds = num_seeds
+        self._scenario_name = scenario_name
+        self._results_dir = Path("results") if results_dir is None else results_dir
+        self._force = force
 
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
         """
@@ -149,7 +176,26 @@ class ExperimentRunner:
             config = self._patch_config(override.get("config_patch", {}))
             parameter_sets.append(override.get("params", {}))
             for seed in range(self._num_seeds):
-                result = run_single_simulation(config, seed)
+                # Patch seed into config (matches run_single_simulation behavior)
+                patched_config = config.model_copy(update={"seed": seed})
+                from flood_evac.output.csv_writer import (
+                    run_or_load as _run_or_load,
+                    append_index_row as _append_index_row,
+                    compute_cache_key as _compute_cache_key,
+                )
+                result = _run_or_load(
+                    patched_config, seed, self._results_dir,
+                    self._scenario_name, force=self._force,
+                )
+                _append_index_row(self._results_dir, {
+                    "scenario": self._scenario_name,
+                    "experiment_id": experiment_id,
+                    "seed": seed,
+                    "config_hash": _compute_cache_key(patched_config, seed),
+                    "clearance_time": "" if result.clearance_time is None else result.clearance_time,
+                    "total_evacuated": result.total_evacuated,
+                    "total_trapped": result.total_trapped,
+                })
                 all_results.append(result)
 
         num_runs = len(all_results)

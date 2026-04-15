@@ -81,26 +81,26 @@ def test_run_all_returns_five_experiments(monkeypatch):
         assert res.experiment_id == key
 
 
-def test_run_experiment_aggregates_over_seeds(monkeypatch):
+def test_run_experiment_aggregates_over_seeds(monkeypatch, tmp_path):
     #OUT-03: run_experiment runs num_seeds times and returns aggregated metrics
     from flood_evac.models.data import SimulationResult
 
-    def fake_run_single(config, seed):
-        # Returns a SimulationResult with known values
-        return SimulationResult(
-            snapshots=[],
-            clearance_time=10,
-            total_evacuated=1,
-            total_trapped=0,
-        )
+    class _FakeEngine:
+        def run(self):
+            return SimulationResult(
+                snapshots=[],
+                clearance_time=10,
+                total_evacuated=1,
+                total_trapped=0,
+            )
 
     monkeypatch.setattr(
-        "flood_evac.experiment.runner.run_single_simulation",
-        fake_run_single,
+        "flood_evac.output.csv_writer.build_simulation",
+        lambda config, seed: _FakeEngine(),
     )
 
     cfg = make_minimal_scenario()
-    runner = ExperimentRunner(cfg, num_seeds=3)
+    runner = ExperimentRunner(cfg, num_seeds=3, results_dir=tmp_path)
     overrides = [{"params": {}, "config_patch": {}}]
     result = runner.run_experiment("rq1_baseline", overrides)
 
@@ -110,25 +110,26 @@ def test_run_experiment_aggregates_over_seeds(monkeypatch):
     assert result.mean_clearance_time == 10.0
 
 
-def test_experiment_result_mean_clearance_none_when_no_clearance(monkeypatch):
+def test_experiment_result_mean_clearance_none_when_no_clearance(monkeypatch, tmp_path):
     #OUT-03: mean_clearance_time is None when no runs had clearance
     from flood_evac.models.data import SimulationResult
 
-    def fake_run_single(config, seed):
-        return SimulationResult(
-            snapshots=[],
-            clearance_time=None,
-            total_evacuated=0,
-            total_trapped=1,
-        )
+    class _FakeEngine:
+        def run(self):
+            return SimulationResult(
+                snapshots=[],
+                clearance_time=None,
+                total_evacuated=0,
+                total_trapped=1,
+            )
 
     monkeypatch.setattr(
-        "flood_evac.experiment.runner.run_single_simulation",
-        fake_run_single,
+        "flood_evac.output.csv_writer.build_simulation",
+        lambda config, seed: _FakeEngine(),
     )
 
     cfg = make_minimal_scenario()
-    runner = ExperimentRunner(cfg, num_seeds=2)
+    runner = ExperimentRunner(cfg, num_seeds=2, results_dir=tmp_path)
     result = runner.run_experiment("rq4_intervention", [{"params": {}, "config_patch": {}}])
 
     assert result.mean_clearance_time is None
