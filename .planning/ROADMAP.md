@@ -1,6 +1,6 @@
 # Roadmap: Flood Evacuation Simulation Engine
 
-**Updated:** 2026-04-15
+**Updated:** 2026-04-16
 
 ## Milestones
 
@@ -70,7 +70,10 @@
   2. `agents.csv` contains one row per agent with all `AgentResult` fields (agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks)
   3. `mean_travel_time` in `summary.csv` is recomputed from real per-agent arrival data, not the v1 approximation
   4. Trapped agents appear in `agents.csv` with status=TRAPPED and null arrival_tick
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 15-01-PLAN.md — Wave 0 xfail test scaffolding (14 stubs across 4 test files for TRK-01..TRK-04)
+  - [ ] 15-02-PLAN.md — Agent.arrival_tick + AgentResult dataclass + per_agent in MetricsCollector + real mean_travel_time
+  - [ ] 15-03-PLAN.md — agents.csv write/load in csv_writer.py + SCHEMA_VERSION bump to 2 + smoke test update
 
 ### Phase 16: Stochastic Hazards
 **Owner**: LARS
@@ -184,7 +187,7 @@
 | 12. Verification Artifacts | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 13. Intervention and Behavior Fixes | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 14. Result Persistence | v2.0 | 4/4 | Complete    | 2026-04-15 |
-| 15. Per-Agent Tracking | v2.0 | 0/? | Not started | - |
+| 15. Per-Agent Tracking | v2.0 | 0/3 | Not started | - |
 | 16. Stochastic Hazards | v2.0 | 0/? | Not started | - |
 | 17. Scenario Configs — Ambulance + Stochastic YAMLs | v2.0 | 0/? | Not started | - |
 | 18. Scenario Sweep Harness | v2.0 | 0/? | Not started | - |
@@ -196,4 +199,4 @@
 
 ---
 *Roadmap created: 2026-03-24*
-*Last updated: 2026-04-15*
+*Last updated: 2026-04-16*
