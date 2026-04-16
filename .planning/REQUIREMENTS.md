@@ -18,10 +18,10 @@
 
 ### Per-Agent Tracking (OMAR)
 
-- [ ] **TRK-01** — `Agent` records `arrival_tick` when it transitions to `EVACUATED` and the engine retains the original `departure_tick` (post-delay) so per-agent travel time is computable.
-- [ ] **TRK-02** — `SimulationResult` exposes a `per_agent: list[AgentResult]` field with `agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks`.
-- [ ] **TRK-03** — Per-run CSV directory adds `agents.csv` (one row per agent) populated from `per_agent`, fully aligned with the `AgentResult` schema.
-- [ ] **TRK-04** — `MetricsCollector.build_result()` recomputes `mean_travel_time` from real per-agent arrival data instead of the v1 `(clearance - mean_departure) * tick_dur` approximation.
+- [x] **TRK-01** — `Agent` records `arrival_tick` when it transitions to `EVACUATED` and the engine retains the original `departure_tick` (post-delay) so per-agent travel time is computable.
+- [x] **TRK-02** — `SimulationResult` exposes a `per_agent: list[AgentResult]` field with `agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks`.
+- [x] **TRK-03** — Per-run CSV directory adds `agents.csv` (one row per agent) populated from `per_agent`, fully aligned with the `AgentResult` schema.
+- [x] **TRK-04** — `MetricsCollector.build_result()` recomputes `mean_travel_time` from real per-agent arrival data instead of the v1 `(clearance - mean_departure) * tick_dur` approximation.
 
 ### Stochastic Hazards (LARS)
 
@@ -102,10 +102,10 @@
 | PER-03 | Phase 14 | Complete |
 | PER-04 | Phase 14 | Complete |
 | PER-05 | Phase 14 | Complete |
-| TRK-01 | Phase 15 | Pending |
-| TRK-02 | Phase 15 | Pending |
-| TRK-03 | Phase 15 | Pending |
-| TRK-04 | Phase 15 | Pending |
+| TRK-01 | Phase 15 | Complete |
+| TRK-02 | Phase 15 | Complete |
+| TRK-03 | Phase 15 | Complete |
+| TRK-04 | Phase 15 | Complete |
 | STO-01 | Phase 16 | Pending |
 | STO-02 | Phase 16 | Pending |
 | STO-03 | Phase 16 | Pending |

@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Phase 2 Milestone
-status: verifying
-last_updated: "2026-04-15T22:12:26.051Z"
-last_activity: 2026-04-15
+status: executing
+last_updated: "2026-04-16T20:43:46.499Z"
+last_activity: 2026-04-16
 progress:
   total_phases: 10
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 7
+  completed_plans: 5
 ---
 
 # Project State: Flood Evacuation Simulation Engine
@@ -20,14 +20,14 @@ See: .planning/PROJECT.md (updated 2026-04-15)
 
 **Core value:** Correctly simulate boundedly rational, heterogeneous evacuee agents through a queue-based road network under stochastic flood disruption to evaluate routing strategies and interventions across five experimental scenarios.
 
-**Current focus:** Phase 14 — result-persistence
+**Current focus:** Phase 15 — per-agent-tracking
 
 ## Current Position
 
-Phase: 15
-Plan: Not started
-Status: Ready for verification
-Last activity: 2026-04-15
+Phase: 15 (per-agent-tracking) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
+Last activity: 2026-04-16
 
 ## Accumulated Context
 
@@ -49,6 +49,7 @@ Last activity: 2026-04-15
 - [14-03] CLI dispatch tests updated to assert_called_once_with(path, force=False) after main() gained force= kwarg threading
 - [14-04] Smoke test passed immediately (GREEN) — Plan 03 implementation was already correct; no Green-phase code changes needed; confirms TDD validates existing integration
 - [14-04] VALIDATION.md committed to main branch (not worktree) since .planning/ is only tracked in main — follows prior plan conventions
+- [15-01] xfail strict=True stubs require positive assertion direction — test_trapped_agent_has_no_arrival_tick fixed to assert hasattr first, avoiding XPASS on missing field
 
 ### Open Blockers
 
@@ -78,6 +79,15 @@ Last activity: 2026-04-15
   - Phase 14 (result-persistence) fully complete: PER-01..PER-05 all satisfied
   - Stopped at: Completed 14-04-smoke-validation-PLAN.md
 
+### Last Session (continued)
+
+- 2026-04-16: Completed 15-01-PLAN.md (Wave 0 xfail test scaffolding)
+  - Created tests/test_models/test_agent_result.py (4 xfail stubs, TRK-01 + TRK-02)
+  - Appended 10 xfail stubs across test_movement.py, test_metrics.py, test_csv_writer.py (TRK-01/02/03/04)
+  - 2 tasks, 4 files, commits: a3a0c51, 86316a5
+  - Full suite: 217 passed, 14 xfailed — zero regressions
+  - Stopped at: Completed 15-01-PLAN.md
+
 ### Next Session Should
 
-- Phase 14 is complete. Run /gsd:verify-work on Phase 14 to confirm all 9 tests pass and requirements are satisfied before proceeding to Phase 15 (per-agent tracking).
+- Execute 15-02-PLAN.md: implement Agent.arrival_tick + AgentResult dataclass in data.py (turn RED stubs GREEN for TRK-01 + TRK-02)
