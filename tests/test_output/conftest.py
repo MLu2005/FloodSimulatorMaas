@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from flood_evac.config.models import ScenarioConfig
-from flood_evac.models.data import SimulationResult, TickSnapshot
+from flood_evac.models.data import AgentResult, PacketStatus, SimulationResult, TickSnapshot
 
 
 @pytest.fixture
@@ -60,4 +60,16 @@ def fake_result() -> SimulationResult:
         mean_travel_time=12.5,
         bottleneck_edges=[3, 1, 4],
         agent_exposure={0: 2},
+        per_agent=[
+            AgentResult(
+                agent_id=0, origin_node=0, departure_tick=0, arrival_tick=1,
+                status=PacketStatus.EVACUATED, route_length_m=100.0,
+                travel_time_sec=5.0, exposure_ticks=2,
+            ),
+            AgentResult(
+                agent_id=1, origin_node=0, departure_tick=0, arrival_tick=None,
+                status=PacketStatus.TRAPPED, route_length_m=0.0,
+                travel_time_sec=None, exposure_ticks=0,
+            ),
+        ],
     )
