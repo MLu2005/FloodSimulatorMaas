@@ -1,5 +1,8 @@
 
 
+import pytest
+
+
 def test_movement_engine_initializes(movement_engine, network_state):
     # The fixture initializes MovementEngine properly
     assert len(movement_engine.transit_list) == len(network_state._states)
@@ -89,13 +92,42 @@ def test_spillback_blocks_entry(movement_engine):
 
 def test_state_sync(movement_engine, network_state):
     from flood_evac.models.data import Agent
-    
+
     edge_0_1 = (0, 1, 0)
     agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=3, departure_tick=0, route=[1, 2])
     movement_engine.queue_list[edge_0_1].append(agent)
-    
+
     movement_engine._sync_network_state()
-    
+
     state = network_state.get_edge_state(0, 1, 0)
     assert state.occupancy == 3
     assert state.queue_count == 3
+
+
+@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
+def test_arrival_tick_set_on_evacuated(movement_engine):
+    """TRK-01: arrival_tick is recorded when agent transitions to EVACUATED."""
+    from flood_evac.models.data import Agent, PacketStatus
+    # Agent on edge 1->2 with route [1, 2]. Node 2 is exit.
+    agent = Agent(agent_id=10, origin_node_id=1, num_vehicles=1, departure_tick=0, route=[1, 2])
+    agent.current_node_id = 1
+    edge_1_2 = (1, 2, 0)
+    movement_engine.queue_list[edge_1_2].append(agent)
+    movement_engine.flow_credits[edge_1_2] = 100.0
+    # Process queues twice (service rate 0.5/tick, need 2 ticks for 1 vehicle)
+    movement_engine._process_queues()
+    movement_engine._process_queues()
+    assert agent.status == PacketStatus.EVACUATED
+    assert agent.arrival_tick is not None
+    assert isinstance(agent.arrival_tick, int)
+
+
+@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
+def test_trapped_agent_has_no_arrival_tick():
+    """TRK-01: TRAPPED agents retain arrival_tick = None (field must exist on Agent)."""
+    from flood_evac.models.data import Agent, PacketStatus
+    agent = Agent(agent_id=20, origin_node_id=0, num_vehicles=1, departure_tick=0)
+    agent.status = PacketStatus.TRAPPED
+    # After Phase 15: arrival_tick field must exist and be None for TRAPPED agents
+    assert hasattr(agent, "arrival_tick"), "Agent must have arrival_tick field (Phase 15)"
+    assert agent.arrival_tick is None
