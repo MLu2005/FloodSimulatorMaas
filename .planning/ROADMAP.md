@@ -31,7 +31,7 @@
 ### v2.0 Phase 2 Milestone
 
 - [x] **Phase 14: Result Persistence** — Every simulation run writes structured CSVs; cache-on-rerun skips redundant execution
-- [ ] **Phase 15: Per-Agent Tracking** — Engine records per-agent travel time; agents.csv output enables downstream viz and analysis
+- [x] **Phase 15: Per-Agent Tracking** — Engine records per-agent travel time; agents.csv output enables downstream viz and analysis (completed 2026-04-17)
 - [ ] **Phase 16: Stochastic Hazards** — Three pluggable flood models (lowest-point, source-propagation, rainfall) behind existing factory
 - [ ] **Phase 17: Scenario Configs — Ambulance + Stochastic YAMLs** — Ambulance agent type with priority routing; three new stochastic scenario YAMLs
 - [ ] **Phase 18: Scenario Sweep Harness** — sweep.yaml-driven multi-scenario runner producing sweep_summary.csv; reuses PER layer
@@ -72,8 +72,8 @@
   4. Trapped agents appear in `agents.csv` with status=TRAPPED and null arrival_tick
 **Plans**: 3 plans
   - [x] 15-01-PLAN.md — Wave 0 xfail test scaffolding (14 stubs across 4 test files for TRK-01..TRK-04)
-  - [ ] 15-02-PLAN.md — Agent.arrival_tick + AgentResult dataclass + per_agent in MetricsCollector + real mean_travel_time
-  - [ ] 15-03-PLAN.md — agents.csv write/load in csv_writer.py + SCHEMA_VERSION bump to 2 + smoke test update
+  - [x] 15-02-PLAN.md — Agent.arrival_tick + AgentResult dataclass + per_agent in MetricsCollector + real mean_travel_time
+  - [x] 15-03-PLAN.md — agents.csv write/load in csv_writer.py + SCHEMA_VERSION bump to 2 + smoke test update
 
 ### Phase 16: Stochastic Hazards
 **Owner**: LARS
@@ -187,7 +187,7 @@
 | 12. Verification Artifacts | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 13. Intervention and Behavior Fixes | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 14. Result Persistence | v2.0 | 4/4 | Complete    | 2026-04-15 |
-| 15. Per-Agent Tracking | v2.0 | 1/3 | In Progress|  |
+| 15. Per-Agent Tracking | v2.0 | 3/3 | Complete   | 2026-04-17 |
 | 16. Stochastic Hazards | v2.0 | 0/? | Not started | - |
 | 17. Scenario Configs — Ambulance + Stochastic YAMLs | v2.0 | 0/? | Not started | - |
 | 18. Scenario Sweep Harness | v2.0 | 0/? | Not started | - |

@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Phase 2 Milestone
-status: executing
-last_updated: "2026-04-16T20:43:46.499Z"
-last_activity: 2026-04-16
+status: verifying
+last_updated: "2026-04-17T09:04:11.819Z"
+last_activity: 2026-04-17
 progress:
   total_phases: 10
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 7
-  completed_plans: 5
+  completed_plans: 7
 ---
 
 # Project State: Flood Evacuation Simulation Engine
@@ -20,13 +20,13 @@ See: .planning/PROJECT.md (updated 2026-04-15)
 
 **Core value:** Correctly simulate boundedly rational, heterogeneous evacuee agents through a queue-based road network under stochastic flood disruption to evaluate routing strategies and interventions across five experimental scenarios.
 
-**Current focus:** Phase 15 — per-agent-tracking
+**Current focus:** Phase 15 — per-agent-tracking COMPLETE
 
 ## Current Position
 
-Phase: 15 (per-agent-tracking) — EXECUTING
-Plan: 2 of 3
-Status: Ready to execute
+Phase: 15 (per-agent-tracking) — COMPLETE
+Plan: 3 of 3
+Status: Phase complete — all TRK-01..TRK-04 requirements satisfied; 231 tests pass
 Last activity: 2026-04-16
 
 ## Accumulated Context
@@ -50,6 +50,7 @@ Last activity: 2026-04-16
 - [14-04] Smoke test passed immediately (GREEN) — Plan 03 implementation was already correct; no Green-phase code changes needed; confirms TDD validates existing integration
 - [14-04] VALIDATION.md committed to main branch (not worktree) since .planning/ is only tracked in main — follows prior plan conventions
 - [15-01] xfail strict=True stubs require positive assertion direction — test_trapped_agent_has_no_arrival_tick fixed to assert hasattr first, avoiding XPASS on missing field
+- [15-03] SCHEMA_VERSION bumped from 1 to 2 (D-10 commitment from Phase 14); agents.csv written atomically in every run; v1 backward compatibility via if-exists guard; xfail removals included in Task 1 commit alongside csv_writer changes to prevent XPASS(strict) failures
 
 ### Open Blockers
 
@@ -88,6 +89,14 @@ Last activity: 2026-04-16
   - Full suite: 217 passed, 14 xfailed — zero regressions
   - Stopped at: Completed 15-01-PLAN.md
 
+- 2026-04-16: Completed 15-03-PLAN.md (agents.csv persistence)
+  - Added _AGENT_COLS; agents.csv written atomically in write_run_to_csv; loaded in load_run_from_csv with v1 backward compatibility
+  - SCHEMA_VERSION bumped from 1 to 2; smoke test updated to 4-file presence check
+  - 2 tasks, 2 files, commits: ba687fb, 921e467
+  - Full suite: 231 passed, 0 xfailed — TRK-01..TRK-04 all complete
+  - Stopped at: Completed 15-03-PLAN.md
+
 ### Next Session Should
 
-- Execute 15-02-PLAN.md: implement Agent.arrival_tick + AgentResult dataclass in data.py (turn RED stubs GREEN for TRK-01 + TRK-02)
+- Phase 15 (per-agent-tracking) is fully complete — no remaining plans
+- Await team execution of other v2.0 phases (16: Stochastic Hazards, 17: Scenario YAMLs, etc.)
