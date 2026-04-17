@@ -190,7 +190,6 @@ def test_agent_exposure_on_flooded_edge():
     assert any(ticks > 0 for ticks in result.agent_exposure.values())
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_per_agent_list_populated_after_build_result():
     """TRK-02: build_result() populates SimulationResult.per_agent with AgentResult objects."""
     canonical = make_2node_network()
@@ -202,7 +201,6 @@ def test_per_agent_list_populated_after_build_result():
     assert len(result.per_agent) > 0
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_trapped_in_per_agent():
     """TRK-02: TRAPPED agents appear in per_agent with arrival_tick=None."""
     canonical = make_2node_network()
@@ -215,7 +213,6 @@ def test_trapped_in_per_agent():
     assert len(trapped) > 0
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_mean_travel_time_real_not_approximation():
     """TRK-04: mean_travel_time is computed from real per-agent arrival data."""
     from flood_evac.models.data import AgentResult
@@ -234,7 +231,6 @@ def test_mean_travel_time_real_not_approximation():
         assert abs(result.mean_travel_time - expected_mean) < 0.01
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_mean_travel_time_none_when_zero_evacuated():
     """TRK-04: mean_travel_time is None when no agents evacuated."""
     canonical = make_2node_network()

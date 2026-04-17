@@ -104,7 +104,7 @@ class MetricsCollector:
         Returns:
             The final, calculated SimulationResult
         """
-        from flood_evac.models.data import PacketStatus, SimulationResult
+        from flood_evac.models.data import AgentResult, PacketStatus, SimulationResult
 
         agents = demand_layer.all_agents
 
@@ -120,17 +120,47 @@ class MetricsCollector:
         total_evacuated = sum(1 for a in agents if a.status == PacketStatus.EVACUATED)
         total_trapped = sum(1 for a in agents if a.status == PacketStatus.TRAPPED)
 
-        # Mean travel time: average ticks from actual departure to evacuation
-        # Approximated as: if clearance_tick is known, use it as a proxy.
-        # Precise per-agent tracking would require recording departure tick separately.
-        mean_travel_time: float | None = None
-        if total_evacuated > 0 and clearance_tick is not None:
-            # Average departure tick (base + delay)
-            avg_departure = sum(
-                a.departure_tick + a.departure_delay for a in agents
-            ) / total
-            travel_ticks = clearance_tick - avg_departure
-            mean_travel_time = max(0.0, travel_ticks * self._config.tick_duration_sec)
+        # Build per-agent result list (TRK-02)
+        per_agent: list[AgentResult] = []
+        for a in agents:
+            # route_length_m: sum of length_m for each edge in agent's planned route
+            route_length = 0.0
+            graph = network_state._canonical.graph
+            for i in range(len(a.route) - 1):
+                u, v = a.route[i], a.route[i + 1]
+                edata = graph.get_edge_data(u, v, 0)
+                if edata:
+                    route_length += edata.get("length_m", 0.0)
+
+            # travel_time_sec: (arrival_tick - effective_departure) * tick_duration_sec
+            travel_time: float | None = None
+            if a.status == PacketStatus.EVACUATED and getattr(a, "arrival_tick", None) is not None:
+                effective_departure = a.departure_tick + getattr(a, "departure_delay", 0)
+                travel_time = (a.arrival_tick - effective_departure) * self._config.tick_duration_sec
+
+            per_agent.append(AgentResult(
+                agent_id=a.agent_id,
+                origin_node=a.origin_node_id,
+                departure_tick=a.departure_tick,
+                arrival_tick=getattr(a, "arrival_tick", None),
+                status=a.status,
+                route_length_m=route_length,
+                travel_time_sec=travel_time,
+                exposure_ticks=self._agent_exposure.get(a.agent_id, 0),
+            ))
+
+        # Mean travel time from real per-agent arrival data (TRK-04)
+        # Replaces v1 approximation: (clearance - avg_departure) * tick_dur
+        evacuated_times = [
+            ar.travel_time_sec
+            for ar in per_agent
+            if ar.travel_time_sec is not None
+        ]
+        mean_travel_time: float | None = (
+            sum(evacuated_times) / len(evacuated_times)
+            if evacuated_times
+            else None
+        )
 
         # Bottleneck edges: sorted by max queue count descending → return edge_ids
         bottleneck_edges: list[int] = []
@@ -156,4 +186,5 @@ class MetricsCollector:
             mean_travel_time=mean_travel_time,
             bottleneck_edges=bottleneck_edges,
             agent_exposure=dict(self._agent_exposure),
+            per_agent=per_agent,
         )

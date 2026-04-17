@@ -128,7 +128,7 @@ class SimulationEngine:
         self._route_activated_agents(newly_activated)
 
         # Phase 7) Movement
-        self.movement_engine.step()
+        self.movement_engine.step(self.current_tick)
 
         # Phase 7.5) Record metrics (before snapshot so queue counts are captured)
         self._metrics_collector.record_tick(tick, self.movement_engine, self.network_state)

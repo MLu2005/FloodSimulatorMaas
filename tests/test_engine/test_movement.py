@@ -48,12 +48,12 @@ def test_service_rate_limit(movement_engine):
     movement_engine.queue_list[edge_1_2].append(agent)
     
     # Tick 1: adds 0.5 flow credits not enough to move an agent
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=0)
     assert len(movement_engine.queue_list[edge_1_2]) == 1
     assert movement_engine.flow_credits[edge_1_2] == 0.5
-    
+
     # Tick 2: adds 0.5 -> 1.0 flow credits, enough to move agent, reaches evacuated
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=1)
     from flood_evac.models.data import PacketStatus
     assert len(movement_engine.queue_list[edge_1_2]) == 0
     assert movement_engine.flow_credits[edge_1_2] == 0.0
@@ -81,7 +81,7 @@ def test_spillback_blocks_entry(movement_engine):
     movement_engine.flow_credits[edge_0_1] = 100.0
     
     # Process queues:  should prevent agent from leaving 0->1
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=0)
     
     assert len(movement_engine.queue_list[edge_0_1]) == 1
     assert movement_engine.queue_list[edge_0_1][0] == agent
@@ -104,7 +104,6 @@ def test_state_sync(movement_engine, network_state):
     assert state.queue_count == 3
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_arrival_tick_set_on_evacuated(movement_engine):
     """TRK-01: arrival_tick is recorded when agent transitions to EVACUATED."""
     from flood_evac.models.data import Agent, PacketStatus
@@ -114,15 +113,13 @@ def test_arrival_tick_set_on_evacuated(movement_engine):
     edge_1_2 = (1, 2, 0)
     movement_engine.queue_list[edge_1_2].append(agent)
     movement_engine.flow_credits[edge_1_2] = 100.0
-    # Process queues twice (service rate 0.5/tick, need 2 ticks for 1 vehicle)
-    movement_engine._process_queues()
-    movement_engine._process_queues()
+    # Process queues with tick parameter now required
+    movement_engine._process_queues(tick=5)
     assert agent.status == PacketStatus.EVACUATED
     assert agent.arrival_tick is not None
     assert isinstance(agent.arrival_tick, int)
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_trapped_agent_has_no_arrival_tick():
     """TRK-01: TRAPPED agents retain arrival_tick = None (field must exist on Agent)."""
     from flood_evac.models.data import Agent, PacketStatus
