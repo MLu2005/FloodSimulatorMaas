@@ -3,8 +3,8 @@
 Phase 14 implementation: see .planning/phases/14-result-persistence/14-CONTEXT.md for
 locked decisions D-01..D-10. Stdlib only — no pandas, no new deps (D-09).
 
-Forward hook (Phase 15 — D-10): `agents.csv` is RESERVED in the run directory
-but NOT written here. Planned columns: agent_id, origin_node, departure_tick,
+Phase 15: agents.csv added (TRK-03). SCHEMA_VERSION bumped to 2.
+Per-agent tracking columns: agent_id, origin_node, departure_tick,
 arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks.
 
 Caveat (RESEARCH.md Pitfall 4): absolute paths from ScenarioLoader land in the
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 # csv_writer is never imported by the experiment package itself.
 from flood_evac.experiment.factory import build_simulation  # noqa: E402
 
-SCHEMA_VERSION: int = 1
+SCHEMA_VERSION: int = 2
 
 _SUMMARY_COLS = [
     "scenario", "seed", "config_hash", "schema_version",
@@ -50,6 +50,10 @@ _SNAPSHOT_COLS = [
 _INDEX_COLS = [
     "scenario", "experiment_id", "seed", "config_hash",
     "clearance_time", "total_evacuated", "total_trapped",
+]
+_AGENT_COLS = [
+    "agent_id", "origin_node", "departure_tick", "arrival_tick",
+    "status", "route_length_m", "travel_time_sec", "exposure_ticks",
 ]
 
 
@@ -160,9 +164,22 @@ def write_run_to_csv(
     }
     _write_atomic(run_dir / "meta.json", json.dumps(meta, indent=2, default=str))
 
-    # NOTE (D-10): agents.csv reserved for Phase 15. Do NOT write here.
-    # Planned columns: agent_id, origin_node, departure_tick, arrival_tick,
-    #                  status, route_length_m, travel_time_sec, exposure_ticks.
+    # agents.csv — 1 row per agent (Phase 15 TRK-03)
+    agent_buf = io.StringIO()
+    w = csv.DictWriter(agent_buf, fieldnames=_AGENT_COLS)
+    w.writeheader()
+    for ar in result.per_agent:
+        w.writerow({
+            "agent_id": ar.agent_id,
+            "origin_node": ar.origin_node,
+            "departure_tick": ar.departure_tick,
+            "arrival_tick": "" if ar.arrival_tick is None else ar.arrival_tick,
+            "status": ar.status.name,
+            "route_length_m": ar.route_length_m,
+            "travel_time_sec": "" if ar.travel_time_sec is None else ar.travel_time_sec,
+            "exposure_ticks": ar.exposure_ticks,
+        })
+    _write_atomic(run_dir / "agents.csv", agent_buf.getvalue())
 
     return run_dir
 
@@ -173,7 +190,7 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
 
     Emits a UserWarning if the cached schema_version differs from SCHEMA_VERSION (D-05).
     """
-    from flood_evac.models.data import SimulationResult, TickSnapshot
+    from flood_evac.models.data import AgentResult, PacketStatus, SimulationResult, TickSnapshot
     run_dir = Path(run_dir)
 
     with open(run_dir / "summary.csv", newline="") as f:
@@ -207,6 +224,23 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
         meta = json.loads(meta_path.read_text())
         agent_exposure = {int(k): int(v) for k, v in meta.get("agent_exposure", {}).items()}
 
+    # agents.csv — Phase 15 (TRK-03). Gracefully handle v1 caches with no agents.csv.
+    per_agent: list[AgentResult] = []
+    agents_path = run_dir / "agents.csv"
+    if agents_path.exists():
+        with open(agents_path, newline="") as f:
+            for row in csv.DictReader(f):
+                per_agent.append(AgentResult(
+                    agent_id=int(row["agent_id"]),
+                    origin_node=int(row["origin_node"]),
+                    departure_tick=int(row["departure_tick"]),
+                    arrival_tick=int(row["arrival_tick"]) if row["arrival_tick"] != "" else None,
+                    status=PacketStatus[row["status"]],
+                    route_length_m=float(row["route_length_m"]),
+                    travel_time_sec=float(row["travel_time_sec"]) if row["travel_time_sec"] != "" else None,
+                    exposure_ticks=int(row["exposure_ticks"]),
+                ))
+
     clearance = summary_row["clearance_time"]
     mtt = summary_row["mean_travel_time"]
     return SimulationResult(
@@ -217,6 +251,7 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
         mean_travel_time=float(mtt) if mtt not in ("", None) else None,
         bottleneck_edges=_parse_bottlenecks(summary_row["top_bottleneck_edges"]),
         agent_exposure=agent_exposure,
+        per_agent=per_agent,
     )
 
 

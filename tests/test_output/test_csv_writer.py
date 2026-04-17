@@ -201,7 +201,6 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
     assert len(lines) == 3, f"Expected header + 2 rows, got {len(lines)}"
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_agents_csv_written(tmp_path, fake_result, minimal_config):
     """TRK-03: write_run_to_csv produces agents.csv in run_dir."""
     from flood_evac.output.csv_writer import write_run_to_csv
@@ -212,7 +211,6 @@ def test_agents_csv_written(tmp_path, fake_result, minimal_config):
     assert (run_dir / "agents.csv").exists()
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_agents_csv_row_count(tmp_path, fake_result, minimal_config):
     """TRK-03: agents.csv has one row per agent in per_agent."""
     from flood_evac.output.csv_writer import write_run_to_csv
@@ -225,7 +223,6 @@ def test_agents_csv_row_count(tmp_path, fake_result, minimal_config):
     assert len(lines) == 1 + len(fake_result.per_agent)
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_agents_csv_load_roundtrip(tmp_path, fake_result, minimal_config):
     """TRK-03: load_run_from_csv reconstructs per_agent from agents.csv."""
     from flood_evac.output.csv_writer import write_run_to_csv, load_run_from_csv
@@ -238,7 +235,6 @@ def test_agents_csv_load_roundtrip(tmp_path, fake_result, minimal_config):
     assert len(loaded.per_agent) == len(fake_result.per_agent)
 
 
-@pytest.mark.xfail(reason="Phase 15 not yet implemented", strict=True)
 def test_v1_cache_no_agents_csv(tmp_path, fake_result, minimal_config):
     """TRK-03: Loading a v1 run dir (no agents.csv) returns per_agent=[]."""
     from flood_evac.output.csv_writer import write_run_to_csv, load_run_from_csv
