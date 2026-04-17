@@ -187,7 +187,7 @@
 | 12. Verification Artifacts | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 13. Intervention and Behavior Fixes | v1.0 | 1/1 | Complete | 2026-03-27 |
 | 14. Result Persistence | v2.0 | 4/4 | Complete    | 2026-04-15 |
-| 15. Per-Agent Tracking | v2.0 | 3/3 | Complete   | 2026-04-17 |
+| 15. Per-Agent Tracking | v2.0 | 3/3 | Complete    | 2026-04-17 |
 | 16. Stochastic Hazards | v2.0 | 0/? | Not started | - |
 | 17. Scenario Configs — Ambulance + Stochastic YAMLs | v2.0 | 0/? | Not started | - |
 | 18. Scenario Sweep Harness | v2.0 | 0/? | Not started | - |
