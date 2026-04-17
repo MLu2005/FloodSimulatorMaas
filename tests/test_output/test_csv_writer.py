@@ -181,7 +181,7 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
     # Cache-hit assertion
     assert counter["n"] == 1, "Second CLI call should not re-invoke engine"
 
-    # PER-01: three-file presence
+    # PER-01 + TRK-03: four-file presence
     results_dir = tmp_path / "results"
     assert results_dir.exists()
     subdirs = [p for p in results_dir.iterdir() if p.is_dir()]
@@ -190,9 +190,14 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
     assert (run_dir / "summary.csv").exists()
     assert (run_dir / "snapshots.csv").exists()
     assert (run_dir / "meta.json").exists()
-    # D-10: agents.csv is RESERVED but NOT written in Phase 14
-    assert not (run_dir / "agents.csv").exists(), \
-        "agents.csv is Phase 15 — must not be written in Phase 14"
+    # Phase 15 (TRK-03): agents.csv is now written in every run
+    assert (run_dir / "agents.csv").exists(), \
+        "agents.csv must be written after Phase 15 TRK-03"
+    # agents.csv should have header + agent rows
+    agent_lines = (run_dir / "agents.csv").read_text().strip().splitlines()
+    assert len(agent_lines) >= 2, \
+        f"agents.csv should have header + at least 1 data row, got {len(agent_lines)} lines"
+    assert "agent_id" in agent_lines[0], "agents.csv header must contain agent_id column"
 
     # PER-04: index.csv gets one row per CLI invocation (append-always, D-06)
     index_path = results_dir / "index.csv"
