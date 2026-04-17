@@ -39,6 +39,11 @@ The engine must correctly simulate the movement of boundedly rational, heterogen
 
 - ✓ Per-run CSV result persistence with cache-on-rerun — `flood_evac.output.csv_writer` writes `summary.csv`, `snapshots.csv`, `meta.json` atomically; `run_or_load` caches on `summary.csv` sentinel; `--force-rerun` flag bypasses cache (PER-01..PER-05)
 
+### Validated in Phase 15 (per-agent-tracking)
+
+- ✓ Per-agent travel-time tracker — `Agent.arrival_tick` recorded at EVACUATED transitions; `AgentResult` dataclass (8 fields) built by `MetricsCollector.build_result()`; `SimulationResult.per_agent` populated every run; `mean_travel_time` computed from real per-agent data (TRK-01, TRK-02, TRK-04)
+- ✓ Per-agent CSV persistence — `csv_writer` writes `agents.csv` atomically (1 row/agent); `load_run_from_csv` reconstructs `per_agent`; v1 caches (no `agents.csv`) return `per_agent=[]` gracefully; `SCHEMA_VERSION` bumped to 2 (TRK-03)
+
 ## Current Milestone: v2.0 Phase 2
 
 **Goal:** Deliver the full Phase 2 research package: result persistence, per-agent travel-time tracking, expanded stochastic flood models, scenario-sweep harness, visualization integration, pilot runs, validation, quantitative analysis, and final report.
@@ -101,4 +106,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-16 — Phase 14 (result-persistence) complete*
+*Last updated: 2026-04-17 — Phase 15 (per-agent-tracking) complete*
