@@ -1,9 +1,8 @@
 """
 The Experiment Runner
 
-This handles the automated batch execution for the core research questions
-It takes a base configuration, sweeps through predefined parameter sets (like 
-routing strategies or compliance levels), and runs multiple stochastic seeds 
+This handles the automated execution for the core research questions
+It takes a base configuration, searches through predefined parameter sets, and runs multiple stochastic seeds
 for each combination to get statistically significant results
 
 The 5 mandated experiments:
@@ -21,6 +20,7 @@ from __future__ import annotations
 
 import statistics
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 @dataclass
 class ExperimentResult:
     """
-    The rolled-up results from one completed experiment batch
+    The results from one completed experiment batch
 
     Fields:
         experiment_id: Which RQ this was
@@ -56,7 +56,7 @@ class ExperimentResult:
 
 def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationResult":
     """
-    Fire up the factory and run a single simulation instance
+    Run a single simulation instance
 
     Args:
         config: The exact configuration describing this specific run
@@ -72,12 +72,32 @@ def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationRes
     return engine.run()
 
 
+def run_or_load(
+    config: "ScenarioConfig",
+    seed: int,
+    results_dir: "Path | None" = None,
+    scenario_name: str = "unknown",
+    force: bool = False,
+) -> "SimulationResult":
+    """Wrapper around csv_writer.run_or_load that defaults results_dir to Path('results').
+
+    We use this instead of calling csv_writer.run_or_load directly since it gives us
+    a default for results_dir without needing to know the output package's path conventions.
+    """
+    from flood_evac.output.csv_writer import run_or_load as _run_or_load
+    if results_dir is None:
+        results_dir = Path("results")
+    # Patch seed into config for this run (matches run_single_simulation's behavior)
+    patched = config.model_copy(update={"seed": seed})
+    return _run_or_load(patched, seed, results_dir, scenario_name, force=force)
+
+
 class ExperimentRunner:
     """
-    The orchestrator that runs massive batches of experiments
+    The class that runs massive batches of experiments
 
     Args:
-        base_config: The default "vanilla" scenario configs. We patch this for experiments
+        base_config: The default scenario configs. We patch this for experiments
         num_seeds: How many parallel universes (stochastic runs) to test per parameter combo
     """
 
@@ -108,19 +128,29 @@ class ExperimentRunner:
         ],
     }
 
-    def __init__(self, base_config: "ScenarioConfig", num_seeds: int = 5) -> None:
+    def __init__(
+        self,
+        base_config: "ScenarioConfig",
+        num_seeds: int = 5,
+        scenario_name: str = "unknown",
+        results_dir: "Path | None" = None,
+        force: bool = False,
+    ) -> None:
         self._base_config = base_config
         self._num_seeds = num_seeds
+        self._scenario_name = scenario_name
+        self._results_dir = Path("results") if results_dir is None else results_dir
+        self._force = force
 
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
         """
-        Takes a base config and deeply merges our experiment overrides into it
+        Takes a base config and merges our experiment overrides into it
 
         Args:
             config_patch: A dictionary of the exact settings we want to forcefully overwrite
 
         Returns:
-            A shiny new patched `ScenarioConfig` ready for the engine
+            A new patched `ScenarioConfig` ready for the engine
         """
         base_dict = self._base_config.model_dump()
         for key, value in config_patch.items():
@@ -145,11 +175,31 @@ class ExperimentRunner:
         all_results = []
         parameter_sets = []
 
+        from flood_evac.output.csv_writer import (
+            run_or_load as _run_or_load,
+            append_index_row as _append_index_row,
+            compute_cache_key as _compute_cache_key,
+        )
+
         for override in overrides:
             config = self._patch_config(override.get("config_patch", {}))
             parameter_sets.append(override.get("params", {}))
             for seed in range(self._num_seeds):
-                result = run_single_simulation(config, seed)
+                # Patch seed into config (matches run_single_simulation behavior)
+                patched_config = config.model_copy(update={"seed": seed})
+                result = _run_or_load(
+                    patched_config, seed, self._results_dir,
+                    self._scenario_name, force=self._force,
+                )
+                _append_index_row(self._results_dir, {
+                    "scenario": self._scenario_name,
+                    "experiment_id": experiment_id,
+                    "seed": seed,
+                    "config_hash": _compute_cache_key(patched_config, seed),
+                    "clearance_time": "" if result.clearance_time is None else result.clearance_time,
+                    "total_evacuated": result.total_evacuated,
+                    "total_trapped": result.total_trapped,
+                })
                 all_results.append(result)
 
         num_runs = len(all_results)

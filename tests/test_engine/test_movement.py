@@ -1,5 +1,8 @@
 
 
+import pytest
+
+
 def test_movement_engine_initializes(movement_engine, network_state):
     # The fixture initializes MovementEngine properly
     assert len(movement_engine.transit_list) == len(network_state._states)
@@ -45,12 +48,12 @@ def test_service_rate_limit(movement_engine):
     movement_engine.queue_list[edge_1_2].append(agent)
     
     # Tick 1: adds 0.5 flow credits not enough to move an agent
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=0)
     assert len(movement_engine.queue_list[edge_1_2]) == 1
     assert movement_engine.flow_credits[edge_1_2] == 0.5
-    
+
     # Tick 2: adds 0.5 -> 1.0 flow credits, enough to move agent, reaches evacuated
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=1)
     from flood_evac.models.data import PacketStatus
     assert len(movement_engine.queue_list[edge_1_2]) == 0
     assert movement_engine.flow_credits[edge_1_2] == 0.0
@@ -78,7 +81,7 @@ def test_spillback_blocks_entry(movement_engine):
     movement_engine.flow_credits[edge_0_1] = 100.0
     
     # Process queues:  should prevent agent from leaving 0->1
-    movement_engine._process_queues()
+    movement_engine._process_queues(tick=0)
     
     assert len(movement_engine.queue_list[edge_0_1]) == 1
     assert movement_engine.queue_list[edge_0_1][0] == agent
@@ -89,13 +92,37 @@ def test_spillback_blocks_entry(movement_engine):
 
 def test_state_sync(movement_engine, network_state):
     from flood_evac.models.data import Agent
-    
+
     edge_0_1 = (0, 1, 0)
     agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=3, departure_tick=0, route=[1, 2])
     movement_engine.queue_list[edge_0_1].append(agent)
-    
+
     movement_engine._sync_network_state()
-    
+
     state = network_state.get_edge_state(0, 1, 0)
     assert state.occupancy == 3
     assert state.queue_count == 3
+
+
+def test_arrival_tick_set_on_evacuated(movement_engine):
+    """arrival_tick is recorded when agent transitions to EVACUATED."""
+    from flood_evac.models.data import Agent, PacketStatus
+    # Agent on edge 1->2 with route [1, 2]. Node 2 is exit.
+    agent = Agent(agent_id=10, origin_node_id=1, num_vehicles=1, departure_tick=0, route=[1, 2])
+    agent.current_node_id = 1
+    edge_1_2 = (1, 2, 0)
+    movement_engine.queue_list[edge_1_2].append(agent)
+    movement_engine.flow_credits[edge_1_2] = 100.0
+    movement_engine._process_queues(tick=5)
+    assert agent.status == PacketStatus.EVACUATED
+    assert agent.arrival_tick is not None
+    assert isinstance(agent.arrival_tick, int)
+
+
+def test_trapped_agent_has_no_arrival_tick():
+    """TRAPPED agents retain arrival_tick = None (field must exist on Agent)."""
+    from flood_evac.models.data import Agent, PacketStatus
+    agent = Agent(agent_id=20, origin_node_id=0, num_vehicles=1, departure_tick=0)
+    agent.status = PacketStatus.TRAPPED
+    assert hasattr(agent, "arrival_tick"), "Agent must have arrival_tick field"
+    assert agent.arrival_tick is None

@@ -94,7 +94,7 @@ class SimulationEngine:
         self.current_tick: int = -1
         self._snapshots: list["TickSnapshot"] = []
 
-        # Metrics collector for OUT-02 (mean_travel_time, bottleneck_edges)
+        # Metrics collector for run-level outputs (mean_travel_time, bottleneck_edges, per_agent)
         from flood_evac.engine.metrics import MetricsCollector
         self._metrics_collector = MetricsCollector(config)
 
@@ -128,7 +128,7 @@ class SimulationEngine:
         self._route_activated_agents(newly_activated)
 
         # Phase 7) Movement
-        self.movement_engine.step()
+        self.movement_engine.step(self.current_tick)
 
         # Phase 7.5) Record metrics (before snapshot so queue counts are captured)
         self._metrics_collector.record_tick(tick, self.movement_engine, self.network_state)
