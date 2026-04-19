@@ -84,7 +84,7 @@ class MovementEngine:
                     new_t_list.append((agent, remaining))
             self.transit_list[edge_key] = new_t_list
 
-    def _process_queues(self) -> None:
+    def _process_queues(self, tick: int = 0) -> None:
         """
         Process the intersection queues and let agents move to their next edge
         
@@ -151,8 +151,10 @@ class MovementEngine:
                             self.add_agent_to_edge(agent, target_key)
                         else:
                             agent.status = PacketStatus.EVACUATED
+                            agent.arrival_tick = tick
                     else:
                         agent.status = PacketStatus.EVACUATED
+                        agent.arrival_tick = tick
                 else:
                     # Blocked by spillback
                     break
@@ -165,8 +167,8 @@ class MovementEngine:
             self.network.set_occupancy(*edge_key, t_count + q_count)
             self.network.set_queue_count(*edge_key, q_count)
 
-    def step(self) -> None:
+    def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick
         self._advance_transit()
-        self._process_queues()
+        self._process_queues(tick)
         self._sync_network_state()

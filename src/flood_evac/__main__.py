@@ -37,12 +37,23 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _run_single(config_path: str) -> None:
     """Load up a single scenario YAML and let the engine rip."""
+    import time
+
     from flood_evac.config.loader import ScenarioLoader
     from flood_evac.experiment.factory import build_simulation
+    from flood_evac.output.csv_writer import write_run_to_csv
 
     config = ScenarioLoader.load(Path(config_path))
+    scenario_name = Path(config_path).stem
+    t0 = time.time()
     engine = build_simulation(config, seed=config.seed)
     result = engine.run()
+    wallclock = time.time() - t0
+
+    run_dir = write_run_to_csv(
+        result, config.simulation, config.seed, scenario_name,
+        Path("results") / scenario_name, wallclock,
+    )
 
     print("=" * 60)
     print("Simulation complete")
@@ -53,6 +64,7 @@ def _run_single(config_path: str) -> None:
         print(f"  Mean travel time: {result.mean_travel_time:.1f}s")
     if result.bottleneck_edges:
         print(f"  Top bottleneck edges: {result.bottleneck_edges[:5]}")
+    print(f"  Results saved  : {run_dir}")
     print("=" * 60)
 
 

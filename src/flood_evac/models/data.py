@@ -86,6 +86,7 @@ class Agent:
     status: PacketStatus = PacketStatus.WAITING
     current_node_id: int | None = None
     route: list[int] = field(default_factory=list)
+    arrival_tick: int | None = None
 
 
 @dataclass
@@ -106,6 +107,20 @@ class TickSnapshot:
 
 
 @dataclass
+class AgentResult:
+    """Per-agent outcome recorded after simulation completes."""
+
+    agent_id: int
+    origin_node: int
+    departure_tick: int
+    arrival_tick: int | None
+    status: PacketStatus
+    route_length_m: float
+    travel_time_sec: float | None
+    exposure_ticks: int
+
+
+@dataclass
 class SimulationResult:
     """Full output of a completed simulation run
 
@@ -123,3 +138,4 @@ class SimulationResult:
     mean_travel_time: float | None = None
     bottleneck_edges: list[int] = field(default_factory=list)
     agent_exposure: dict[int, int] = field(default_factory=dict)
+    per_agent: list["AgentResult"] = field(default_factory=list)
