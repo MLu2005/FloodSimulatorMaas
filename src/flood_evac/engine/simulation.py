@@ -94,7 +94,7 @@ class SimulationEngine:
         self.current_tick: int = -1
         self._snapshots: list["TickSnapshot"] = []
 
-        # Metrics collector for OUT-02 (mean_travel_time, bottleneck_edges)
+        # Metrics collector for run-level outputs (mean_travel_time, bottleneck_edges, per_agent)
         from flood_evac.engine.metrics import MetricsCollector
         self._metrics_collector = MetricsCollector(config)
 

@@ -1,4 +1,4 @@
-"""Phase 15 Wave 0: tests for TRK-01 (Agent.arrival_tick) and TRK-02 (AgentResult dataclass)."""
+"""Tests for Agent.arrival_tick tracking and the AgentResult dataclass."""
 
 import pytest
 
@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_agent_has_arrival_tick_field():
-    """TRK-01: Agent dataclass has arrival_tick: int | None = None."""
+    """Agent dataclass has arrival_tick: int | None = None."""
     from flood_evac.models.data import Agent
     a = Agent(agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0)
     assert hasattr(a, "arrival_tick")
@@ -23,7 +23,7 @@ def test_agent_has_arrival_tick_field():
 
 
 def test_agent_result_dataclass_has_8_fields():
-    """TRK-02: AgentResult has agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks."""
+    """AgentResult has agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks."""
     from flood_evac.models.data import AgentResult, PacketStatus
     ar = AgentResult(
         agent_id=1, origin_node=0, departure_tick=5, arrival_tick=10,
@@ -41,7 +41,7 @@ def test_agent_result_dataclass_has_8_fields():
 
 
 def test_agent_result_trapped_has_none_arrival():
-    """TRK-02: TRAPPED agents have arrival_tick=None, travel_time_sec=None."""
+    """TRAPPED agents have arrival_tick=None and travel_time_sec=None."""
     from flood_evac.models.data import AgentResult, PacketStatus
     ar = AgentResult(
         agent_id=2, origin_node=0, departure_tick=3, arrival_tick=None,
@@ -54,7 +54,7 @@ def test_agent_result_trapped_has_none_arrival():
 
 
 def test_simulation_result_has_per_agent_field():
-    """TRK-02: SimulationResult has per_agent: list[AgentResult] defaulting to []."""
+    """SimulationResult has per_agent: list[AgentResult] defaulting to []."""
     from flood_evac.models.data import SimulationResult
     r = SimulationResult()
     assert hasattr(r, "per_agent")

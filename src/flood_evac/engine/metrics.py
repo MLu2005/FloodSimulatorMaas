@@ -120,7 +120,7 @@ class MetricsCollector:
         total_evacuated = sum(1 for a in agents if a.status == PacketStatus.EVACUATED)
         total_trapped = sum(1 for a in agents if a.status == PacketStatus.TRAPPED)
 
-        # Build per-agent result list (TRK-02)
+        # Build per-agent result list
         per_agent: list[AgentResult] = []
         for a in agents:
             # route_length_m: sum of length_m for each edge in agent's planned route
@@ -149,8 +149,7 @@ class MetricsCollector:
                 exposure_ticks=self._agent_exposure.get(a.agent_id, 0),
             ))
 
-        # Mean travel time from real per-agent arrival data (TRK-04)
-        # Replaces v1 approximation: (clearance - avg_departure) * tick_dur
+        # Mean travel time computed from per-agent arrival ticks
         evacuated_times = [
             ar.travel_time_sec
             for ar in per_agent

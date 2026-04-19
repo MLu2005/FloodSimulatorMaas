@@ -1,4 +1,4 @@
-"""Shared fixtures for Phase 14 output layer tests."""
+"""Shared fixtures for output layer tests."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,8 +11,8 @@ from flood_evac.models.data import AgentResult, PacketStatus, SimulationResult, 
 
 @pytest.fixture
 def minimal_config(tmp_path: Path) -> ScenarioConfig:
-    """Smallest valid ScenarioConfig for hash-determinism and roundtrip tests."""
-    # Dummy parquet paths — we never actually load the network in these tests
+    """Smallest valid ScenarioConfig for testing. Network paths are fake, never loaded."""
+    # empty parquet files — the network is never actually read in these tests
     edges = tmp_path / "edges.parquet"
     nodes = tmp_path / "nodes.parquet"
     edges.write_bytes(b"")
@@ -46,7 +46,7 @@ def minimal_config(tmp_path: Path) -> ScenarioConfig:
 
 @pytest.fixture
 def fake_result() -> SimulationResult:
-    """Hand-crafted SimulationResult for write/load roundtrip testing."""
+    """Fake SimulationResult used to test writing and loading from CSV."""
     return SimulationResult(
         snapshots=[
             TickSnapshot(tick=0, waiting=5, at_node=2, in_transit=1,

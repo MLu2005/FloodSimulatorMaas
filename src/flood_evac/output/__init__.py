@@ -1,7 +1,8 @@
-"""Phase 14: Result persistence layer for the flood evacuation simulation engine.
+"""
+Persistence layer for simulation results.
 
-Owns CSV/JSON serialization of SimulationResult to disk, cache-on-rerun logic,
-and atomic writes. Stdlib-only — no pandas. See .planning/phases/14-result-persistence/.
+Writes SimulationResult to disk as CSV/JSON files, with cache on rerun logic
+so repeated runs with identical configs skip the engine entirely
 """
 from flood_evac.output.csv_writer import (
     SCHEMA_VERSION,

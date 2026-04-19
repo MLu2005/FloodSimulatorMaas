@@ -1,9 +1,8 @@
 """
 The Experiment Runner
 
-This handles the automated batch execution for the core research questions
-It takes a base configuration, sweeps through predefined parameter sets (like
-routing strategies or compliance levels), and runs multiple stochastic seeds
+This handles the automated execution for the core research questions
+It takes a base configuration, searches through predefined parameter sets, and runs multiple stochastic seeds
 for each combination to get statistically significant results
 
 The 5 mandated experiments:
@@ -32,7 +31,7 @@ if TYPE_CHECKING:
 @dataclass
 class ExperimentResult:
     """
-    The rolled-up results from one completed experiment batch
+    The results from one completed experiment batch
 
     Fields:
         experiment_id: Which RQ this was
@@ -57,7 +56,7 @@ class ExperimentResult:
 
 def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationResult":
     """
-    Fire up the factory and run a single simulation instance
+    Run a single simulation instance
 
     Args:
         config: The exact configuration describing this specific run
@@ -80,11 +79,10 @@ def run_or_load(
     scenario_name: str = "unknown",
     force: bool = False,
 ) -> "SimulationResult":
-    """Thin wrapper defaulting results_dir to Path('results'). Delegates to csv_writer.
+    """Wrapper around csv_writer.run_or_load that defaults results_dir to Path('results').
 
-    D-02: runner-layer wrapper per CONTEXT.md. Callers (ExperimentRunner, George's sweep
-    harness) use this instead of csv_writer.run_or_load directly so they get the sensible
-    default for results_dir without coupling to the output package's path conventions.
+    We use this instead of calling csv_writer.run_or_load directly since it gives us
+    a default for results_dir without needing to know the output package's path conventions.
     """
     from flood_evac.output.csv_writer import run_or_load as _run_or_load
     if results_dir is None:
@@ -96,10 +94,10 @@ def run_or_load(
 
 class ExperimentRunner:
     """
-    The orchestrator that runs massive batches of experiments
+    The class that runs massive batches of experiments
 
     Args:
-        base_config: The default "vanilla" scenario configs. We patch this for experiments
+        base_config: The default scenario configs. We patch this for experiments
         num_seeds: How many parallel universes (stochastic runs) to test per parameter combo
     """
 
@@ -146,13 +144,13 @@ class ExperimentRunner:
 
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
         """
-        Takes a base config and deeply merges our experiment overrides into it
+        Takes a base config and merges our experiment overrides into it
 
         Args:
             config_patch: A dictionary of the exact settings we want to forcefully overwrite
 
         Returns:
-            A shiny new patched `ScenarioConfig` ready for the engine
+            A new patched `ScenarioConfig` ready for the engine
         """
         base_dict = self._base_config.model_dump()
         for key, value in config_patch.items():

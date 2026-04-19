@@ -1,16 +1,4 @@
-"""Per-run CSV + meta.json persistence with cache-on-rerun.
-
-Phase 14 implementation: see .planning/phases/14-result-persistence/14-CONTEXT.md for
-locked decisions D-01..D-10. Stdlib only — no pandas, no new deps (D-09).
-
-Phase 15: agents.csv added (TRK-03). SCHEMA_VERSION bumped to 2.
-Per-agent tracking columns: agent_id, origin_node, departure_tick,
-arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks.
-
-Caveat (RESEARCH.md Pitfall 4): absolute paths from ScenarioLoader land in the
-config dump and therefore in the cache hash. This is deterministic on a single
-machine but not cross-machine portable. Acceptable for single-machine academic use.
-"""
+"""Per-run CSV and meta.json persistence with cache on rerun logic."""
 from __future__ import annotations
 
 import csv
@@ -33,7 +21,7 @@ if TYPE_CHECKING:
 #   monkeypatch.setattr("flood_evac.output.csv_writer.build_simulation", fake_fn)
 # Using lazy-style module-level import avoids circular import issues since
 # csv_writer is never imported by the experiment package itself.
-from flood_evac.experiment.factory import build_simulation  # noqa: E402
+from flood_evac.experiment.factory import build_simulation 
 
 SCHEMA_VERSION: int = 2
 
@@ -57,21 +45,20 @@ _AGENT_COLS = [
 ]
 
 
-# ---------- cache key (D-03) ----------
+# cache key
 def compute_cache_key(config: "ScenarioConfig", seed: int) -> str:
-    """sha256 of canonical config dump + seed, truncated to 8 chars.
-
-    Canonical = json.dumps(config.model_dump(), sort_keys=True). Whitespace
-    and key-order changes in the source YAML do not invalidate the cache.
+    """
+    Uses json.dumps with sort_keys=True so whitespace and key-order
+    differences in the source YAML don't produce different hashes
     """
     canonical = json.dumps(config.model_dump(), sort_keys=True, default=str)
     payload = canonical + str(seed)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
 
 
-# ---------- atomic write helper (D-07) ----------
+# atomic write
 def _write_atomic(path: Path, content: str) -> None:
-    """Write content to path atomically via .tmp + os.replace()."""
+    """Write content to path atomically via a .tmp file and os.replace()."""
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(content, encoding="utf-8")
     os.replace(str(tmp), str(path))
@@ -90,18 +77,18 @@ def _git_sha() -> str:
 
 
 def _serialize_bottlenecks(edges: list[int]) -> str:
-    """Serialize top 5 bottleneck edges as semicolon-separated string (Pitfall 7)."""
+    """Serialize top 5 bottleneck edges as a semicolon separated string"""
     return ";".join(str(e) for e in edges[:5])
 
 
 def _parse_bottlenecks(s: str) -> list[int]:
-    """Inverse of _serialize_bottlenecks."""
+    """Inverse of _serialize_bottlenecks"""
     if not s:
         return []
     return [int(x) for x in s.split(";") if x]
 
 
-# ---------- write_run_to_csv (D-04, PER-01) ----------
+#  write_run_to_csv 
 def write_run_to_csv(
     result: "SimulationResult",
     config: "ScenarioConfig",
@@ -110,17 +97,17 @@ def write_run_to_csv(
     run_dir: Path,
     wallclock_sec: float,
 ) -> Path:
-    """Write summary.csv, snapshots.csv, meta.json to run_dir. Returns run_dir.
+    """Write summary.csv, snapshots.csv, agents.csv, and meta.json to run_dir. Returns run_dir.
 
-    All writes are atomic (.tmp + os.replace per D-07 / PER-05). Creates run_dir
-    if it does not exist (Pitfall 6).
+    All writes are atomic (written to a .tmp file first, then renamed). Creates
+    run_dir if it does not exist.
     """
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
 
     config_hash = compute_cache_key(config, seed)
 
-    # summary.csv — 1 data row
+    # summary.csv, 1 data row
     summary_buf = io.StringIO()
     w = csv.DictWriter(summary_buf, fieldnames=_SUMMARY_COLS)
     w.writeheader()
@@ -139,7 +126,7 @@ def write_run_to_csv(
     })
     _write_atomic(run_dir / "summary.csv", summary_buf.getvalue())
 
-    # snapshots.csv — 1 row per tick
+    # snapshots.csv, 1 row per tick
     snap_buf = io.StringIO()
     w = csv.DictWriter(snap_buf, fieldnames=_SNAPSHOT_COLS)
     w.writeheader()
@@ -151,7 +138,7 @@ def write_run_to_csv(
         })
     _write_atomic(run_dir / "snapshots.csv", snap_buf.getvalue())
 
-    # meta.json — full ScenarioConfig dump + git SHA + timestamp
+    # meta.json, full ScenarioConfig dump + git SHA + timestamp
     meta = {
         "config": config.model_dump(),
         "git_sha": _git_sha(),
@@ -164,7 +151,7 @@ def write_run_to_csv(
     }
     _write_atomic(run_dir / "meta.json", json.dumps(meta, indent=2, default=str))
 
-    # agents.csv — 1 row per agent (Phase 15 TRK-03)
+    # agents.csv, 1 row per agent
     agent_buf = io.StringIO()
     w = csv.DictWriter(agent_buf, fieldnames=_AGENT_COLS)
     w.writeheader()
@@ -184,11 +171,12 @@ def write_run_to_csv(
     return run_dir
 
 
-# ---------- load_run_from_csv (PER-02 cache hit) ----------
+# load_run_from_csv
 def load_run_from_csv(run_dir: Path) -> "SimulationResult":
-    """Reconstruct SimulationResult from summary.csv + snapshots.csv.
+    """Reconstruct a SimulationResult from the CSV files in run_dir.
 
-    Emits a UserWarning if the cached schema_version differs from SCHEMA_VERSION (D-05).
+    Gives a UserWarning if the cached schema_version differs from SCHEMA_VERSION,
+    which means the results may be stale and should be re-run.
     """
     from flood_evac.models.data import AgentResult, PacketStatus, SimulationResult, TickSnapshot
     run_dir = Path(run_dir)
@@ -200,7 +188,7 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
     if v != SCHEMA_VERSION:
         warnings.warn(
             f"Cache schema v{v} != current v{SCHEMA_VERSION}. "
-            "Results may be stale — re-run with --force-rerun.",
+            "Results may be stale, re-run with --force-rerun.",
             UserWarning, stacklevel=2,
         )
 
@@ -217,14 +205,14 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
                 trapped=int(row["trapped"]),
             ))
 
-    # agent_exposure lives in meta.json
+    # agent_exposure in meta.json
     agent_exposure: dict[int, int] = {}
     meta_path = run_dir / "meta.json"
     if meta_path.exists():
         meta = json.loads(meta_path.read_text())
         agent_exposure = {int(k): int(v) for k, v in meta.get("agent_exposure", {}).items()}
 
-    # agents.csv — Phase 15 (TRK-03). Gracefully handle v1 caches with no agents.csv.
+    # agents.csv, handle older run dirs that predate per-agent tracking
     per_agent: list[AgentResult] = []
     agents_path = run_dir / "agents.csv"
     if agents_path.exists():
@@ -255,7 +243,7 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
     )
 
 
-# ---------- run_or_load (PER-02, PER-03 force, D-08) ----------
+# run_or_load 
 def run_or_load(
     config: "ScenarioConfig",
     seed: int,
@@ -263,8 +251,10 @@ def run_or_load(
     scenario_name: str,
     force: bool = False,
 ) -> "SimulationResult":
-    """Cache-or-execute: return cached SimulationResult if summary.csv exists,
-    else run engine, persist, and return fresh result. Wallclock measured here.
+    """Return a cached SimulationResult if one exists, otherwise run the engine and copy it.
+
+    summary.csv passes force=True to bypass the cache and always re-run. Wallclock time is measured here and
+    saved with the results
     """
     results_dir = Path(results_dir)
     config_hash = compute_cache_key(config, seed)
@@ -283,14 +273,14 @@ def run_or_load(
     return result
 
 
-# ---------- index.csv helpers (PER-04, D-06) ----------
+# index.csv helpers
 def append_index_row(results_dir: Path, row: dict) -> None:
-    """Append a single row to results/index.csv. Creates file + header on first call."""
+    """Append a single row to results/index.csv. Creates the file and header on first call."""
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     index_path = results_dir / "index.csv"
 
-    # Header decision is size-based (Pitfall 2 safer pattern)
+    # Only write the header when the file is brand new (check by size and not by existence)
     write_header = True
     if index_path.exists() and index_path.stat().st_size > 0:
         write_header = False
@@ -306,7 +296,7 @@ def append_index_row(results_dir: Path, row: dict) -> None:
 
 
 def load_index(results_dir: Path) -> list[dict]:
-    """Read index.csv, deduplicating by (scenario, seed, config_hash) (D-06)."""
+    """Read index.csv, deduplicating by (scenario, seed, config_hash)"""
     results_dir = Path(results_dir)
     index_path = results_dir / "index.csv"
     if not index_path.exists():

@@ -1,4 +1,4 @@
-"""Tests for MetricsCollector (OUT-01, OUT-02) and SimulationResult population."""
+"""Tests for MetricsCollector and SimulationResult population."""
 import pytest
 import networkx as nx
 from unittest.mock import MagicMock
@@ -15,10 +15,10 @@ from flood_evac.network.state import NetworkState
 from flood_evac.routing.static import StaticRouter
 
 
-# ── Helpers ──────────────────────────────────────────────────────────────────
+# helpers
 
 def make_2node_network():
-    #A to B where B is an exit, high capacity so agent clears in a couple ticks
+    # node 0 goes to node 1 (exit), high capacity so agent gets out fast
     g = nx.MultiDiGraph()
     g.add_node(0, is_exit=False)
     g.add_node(1, is_exit=True)
@@ -33,7 +33,7 @@ def make_2node_network():
 
 
 def make_engine(canonical, agents=None):
-    #build a minimal SimulationEngine from a canonical networ
+    # build a minimal simulation engine from a fake network
     cfg = SimulationConfig(tick_duration_sec=5.0, max_ticks=20)
     ns = NetworkState(canonical)
     schedule = FloodScheduleManager([])
@@ -56,7 +56,7 @@ def make_engine(canonical, agents=None):
 # tests
 
 def test_tick_snapshots_collected_per_tick():
-    #OUT-01: result.snapshots has one entry per executed tick
+    # result.snapshots has one entry per executed tick
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -68,7 +68,7 @@ def test_tick_snapshots_collected_per_tick():
 
 
 def test_snapshot_fields_are_non_negative():
-   #)UT-01: all count fields in every snapshot are non negative integers
+    # all count fields in every snapshot are non-negative integers
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -82,25 +82,25 @@ def test_snapshot_fields_are_non_negative():
 
 
 def test_clearance_time_none_when_no_evacuations():
-    #OUT-02: clearance_time is none when no agents evacuated
+    # clearance_time is None when no agents were evacuated
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
-    #No agents means no complete, clearance_time may be none
+    # no agents in demand layer, so clearance_time can be None or int
     assert result.clearance_time is None or isinstance(result.clearance_time, int)
 
 
 def test_mean_travel_time_none_when_no_evacuations():
-    #OUT-02: mean_travel_time is none when no agents evacuated
+    # mean_travel_time is None when no agents were evacuated
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
-    # No agents in demand layer means no evacuations
+    # no agents means no evacuations, so mean_travel_time must be None
     assert result.mean_travel_time is None
 
 
 def test_bottleneck_edges_is_list_of_ints():
-    #OUT-02: bottleneck_edges is a list of integer edge IDs
+    # bottleneck_edges is a list of integer edge IDs
     canonical = make_2node_network()
     engine = make_engine(canonical)
     result = engine.run()
@@ -110,7 +110,7 @@ def test_bottleneck_edges_is_list_of_ints():
 
 
 def test_bottleneck_edges_populated_under_congestion(make_3node_graph, test_config):
-    #OUT-02: bottleneck_edges reflects real queue pressure on the bottleneck edge
+    # bottleneck_edges reflects real queue pressure on the bottleneck edge
     from flood_evac.config.models import DemandConfig, DemandEntry
 
     canonical = make_3node_graph()
@@ -143,7 +143,7 @@ def test_bottleneck_edges_populated_under_congestion(make_3node_graph, test_conf
 
 
 def test_agent_exposure_on_flooded_edge():
-    #OUT-02: SimulationResult exposes per agent flooded/edge exposure
+    # SimulationResult records per-agent exposure to flooded edges
     from flood_evac.config.models import DemandConfig, DemandEntry, FloodEvent, ImpactType
 
     g = nx.MultiDiGraph()
@@ -191,7 +191,7 @@ def test_agent_exposure_on_flooded_edge():
 
 
 def test_per_agent_list_populated_after_build_result():
-    """TRK-02: build_result() populates SimulationResult.per_agent with AgentResult objects."""
+    """build_result() populates SimulationResult.per_agent with AgentResult objects."""
     canonical = make_2node_network()
     agents = [Agent(agent_id=0, origin_node_id=0, num_vehicles=1, departure_tick=0)]
     agents[0].status = PacketStatus.EVACUATED
@@ -202,7 +202,7 @@ def test_per_agent_list_populated_after_build_result():
 
 
 def test_trapped_in_per_agent():
-    """TRK-02: TRAPPED agents appear in per_agent with arrival_tick=None."""
+    """TRAPPED agents appear in per_agent with arrival_tick=None."""
     canonical = make_2node_network()
     agents = [Agent(agent_id=0, origin_node_id=0, num_vehicles=1, departure_tick=0)]
     agents[0].status = PacketStatus.TRAPPED
@@ -214,8 +214,7 @@ def test_trapped_in_per_agent():
 
 
 def test_mean_travel_time_real_not_approximation():
-    """TRK-04: mean_travel_time is computed from real per-agent arrival data."""
-    from flood_evac.models.data import AgentResult
+    """mean_travel_time is computed from real per-agent arrival data."""
     canonical = make_2node_network()
     agents = [
         Agent(agent_id=0, origin_node_id=0, num_vehicles=1, departure_tick=0),
@@ -223,7 +222,7 @@ def test_mean_travel_time_real_not_approximation():
     ]
     engine = make_engine(canonical, agents=agents)
     result = engine.run()
-    # After TRK-04: mean_travel_time should be based on per_agent travel_time_sec values
+    # mean_travel_time must match the average of per_agent travel_time_sec values
     assert hasattr(result, "per_agent")
     evacuated_times = [ar.travel_time_sec for ar in result.per_agent if ar.travel_time_sec is not None]
     if evacuated_times:
@@ -232,7 +231,7 @@ def test_mean_travel_time_real_not_approximation():
 
 
 def test_mean_travel_time_none_when_zero_evacuated():
-    """TRK-04: mean_travel_time is None when no agents evacuated."""
+    """mean_travel_time is None when no agents were evacuated."""
     canonical = make_2node_network()
     agents = [Agent(agent_id=0, origin_node_id=0, num_vehicles=1, departure_tick=0)]
     agents[0].status = PacketStatus.TRAPPED
