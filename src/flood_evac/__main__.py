@@ -51,7 +51,7 @@ def _run_single(config_path: str) -> None:
     wallclock = time.time() - t0
 
     run_dir = write_run_to_csv(
-        result, config.simulation, config.seed, scenario_name,
+        result, config, config.seed, scenario_name,
         Path("results") / scenario_name, wallclock,
     )
 

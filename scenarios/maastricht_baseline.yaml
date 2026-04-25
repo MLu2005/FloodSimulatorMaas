@@ -1,46 +1,46 @@
 # Maastricht Baseline Evacuation Scenario
 # Load with: ScenarioLoader.load(Path("scenarios/maastricht_baseline.yaml"))
-# All node/edge IDs refer to the canonical Maastricht OSM network (canonical_edges.parquet,
-# canonical_nodes.parquet in data/processed/). Edge IDs are 0-indexed integers (0..9455)
+# All node/edge IDs refer to the authoritative Maastricht core network
+# (edges.parquet and nodes.parquet in data/core/). Edge IDs are 0-indexed integers (0..10580)
 
 network:
-  # Path to canonical edges parquet. Relative to project root
-  edges_path: "data/processed/canonical_edges.parquet"
-  # Path to canonical nodes parquet. Relative to project root
-  nodes_path: "data/processed/canonical_nodes.parquet"
+  # Path to authoritative core edges parquet. Relative to project root
+  edges_path: "data/core/edges.parquet"
+  # Path to authoritative core nodes parquet. Relative to project root
+  nodes_path: "data/core/nodes.parquet"
   # OSM node IDs that serve as evacuation exits (network boundary nodes)
   # Vehicles are considered evacuated when they reach any exit node
-  # Cross-validated against the graph can be found in SimulationEngine.run()
+  # Cross-validated against the graph before the run starts
   exit_node_ids:
-    - 29386384    # Motorway A2 north exit
-    - 1487457910  # Arterial exit east
+    - 240893552   # Northern boundary exit in authoritative core
+    - 41958960    # Eastern boundary exit in authoritative core
 
 demand:
   # List of demand entries. Each entry creates one Packet at departure_tick
   # num_vehicles > 1 creates a grouped-vehicle packet, which is more efficient to simulate but less granular. Choose based on fidelity vs performance
   entries:
-    - origin_node_id: 29376327  # City center, Vrijthof area
+    - origin_node_id: 41972353  # City center, Vrijthof area
       num_vehicles: 50          # Number of vehicle units in this packet (>= 1)
       departure_tick: 0         # Tick at which this packet departs (>= 0)
-    - origin_node_id: 29367793  # Residential district, Wyck
+    - origin_node_id: 41973626  # Residential district, Wyck
       num_vehicles: 30          # Number of vehicle units in this packet (>= 1)
       departure_tick: 10        # Departs 50 seconds into simulation (10 * 5s tick)
-    - origin_node_id: 29395820  # South district, Mariaberg
+    - origin_node_id: 41955050  # South district, Mariaberg
       num_vehicles: 20          # Number of vehicle units in this packet (>= 1)
       departure_tick: 0         # Tick at which this packet departs (>= 0)
 
 hazard:
   # Flood events applied to the network at specific ticks. Each event affects one edge and can reduce speed, capacity, or close the edge
   events:
-    - edge_id: 42              # Canonical edge index (0..9455)
+    - edge_id: 42              # Core edge index (0..10580)
       tick: 100                # Tick at which the event takes effect
       impact: "speed_reduction"  # "speed_reduction" , "capacity_reduction" , "closed"
       factor: 0.5              # Multiplier in [0.0, 1.0]; for "closed" this is ignored
-    - edge_id: 99              # Canonical edge index (0..9455)
+    - edge_id: 99              # Core edge index (0..10580)
       tick: 200                # Tick at which the event takes effect
       impact: "capacity_reduction"  # "speed_reduction" , "capacity_reduction" , "closed"
       factor: 0.3              # Multiplier in [0.0, 1.0]; for "closed" this is ignored
-    - edge_id: 150             # Canonical edge index (0..9455)
+    - edge_id: 150             # Core edge index (0..10580)
       tick: 300                # Tick at which the event takes effect
       impact: "closed"         # "speed_reduction" , "capacity_reduction" , "closed"
       factor: 0.0              # Ignored for "closed"

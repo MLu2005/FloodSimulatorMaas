@@ -169,7 +169,7 @@ class TestPathResolution:
         #Returned config has network.edges_path as an absolute path string
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
-        assert config.network.edges_path.startswith("/"), (
+        assert Path(config.network.edges_path).is_absolute(), (
             f"edges_path should be absolute, got: {config.network.edges_path!r}"
         )
 
@@ -177,7 +177,7 @@ class TestPathResolution:
         #Returned config has network.nodes_path as an absolute path string
         path = tmp_yaml_file(_MINIMAL_YAML)
         config = ScenarioLoader.load(path)
-        assert config.network.nodes_path.startswith("/"), (
+        assert Path(config.network.nodes_path).is_absolute(), (
             f"nodes_path should be absolute, got: {config.network.nodes_path!r}"
         )
 

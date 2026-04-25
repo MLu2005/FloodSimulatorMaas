@@ -5,8 +5,8 @@ All models use extra="forbid" to reject unknown keys, ensuring YAML files do not
 silently pass with typos or deprecated fields. This module is the single source
 of truth for configuration data contracts
 
-TODO (for later): cross-validation of exit_node_ids against the canonical network graph
-is performed in SimulationEngine.run(), not here
+TODO (for later): cross-validation of scenario node IDs against the canonical
+network graph is performed in the simulation factory, not here
 """
 from enum import Enum
 from typing import Literal
@@ -35,8 +35,8 @@ class NetworkConfig(BaseModel):
 
     edges_path and nodes_path are stored as str here and resolved to absolute
     Path objects by ScenarioLoader before returning to callers. exit_node_ids
-    are not validated against the canonical network here — that cross-validation
-    happens in SimulationEngine.run()
+    are not validated against the canonical network here - that cross-validation
+    happens in the simulation factory
     """
 
     model_config = ConfigDict(extra="forbid")

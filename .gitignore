@@ -1,0 +1,13 @@
+.venv/
+.venv-codex/
+.tmp/
+.pytest-tmp-*/
+pytest_tmp_*/
+scratch_pytest_probe/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+results/
+outputs/
+.idea/

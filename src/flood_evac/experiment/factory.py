@@ -39,6 +39,9 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
         nodes_path=config.network.nodes_path,
         edges_path=config.network.edges_path,
     )
+    canonical.validate_exits(config.network.exit_node_ids)
+    origin_node_ids = [entry.origin_node_id for entry in config.demand.entries]
+    canonical.validate_origins(origin_node_ids)
 
     # 2) Build mutable network state
     network_state = NetworkState(canonical)
