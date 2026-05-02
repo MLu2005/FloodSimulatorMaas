@@ -84,12 +84,12 @@ class MovementEngine:
                     new_t_list.append((agent, remaining))
             self.transit_list[edge_key] = new_t_list
 
-    def _process_queues(self, tick: int) -> None:
+    def _process_queues(self, tick: int = 0) -> None:
         """
         Process the intersection queues and let agents move to their next edge
-
-        We accumulate "flow credits" based on the edge's capacity. When enough
-        credits build up, we let vehicles through—as long as the next edge isn't
+        
+        We accumulate "flow credits" based on the edge's capacity. When enough 
+        credits build up, we let vehicles through—as long as the next edge isn't 
         already backed up with a traffic jam (spillback)
         """
         from flood_evac.models.data import PacketStatus
@@ -167,7 +167,7 @@ class MovementEngine:
             self.network.set_occupancy(*edge_key, t_count + q_count)
             self.network.set_queue_count(*edge_key, q_count)
 
-    def step(self, tick: int) -> None:
+    def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick
         self._advance_transit()
         self._process_queues(tick)

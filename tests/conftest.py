@@ -8,6 +8,8 @@ where file I/O is involved.
 Future additions: fixtures for network, demand, routing, and simulation tests.
 """
 import textwrap
+import re
+import uuid
 from pathlib import Path
 
 import pytest
@@ -37,6 +39,15 @@ def valid_scenario_dict() -> dict:
             ]
         },
     }
+
+
+@pytest.fixture
+def tmp_path(request) -> Path:
+    """Project-local replacement for pytest's tmp_path on locked-down Windows temp dirs."""
+    safe_name = re.sub(r"[^A-Za-z0-9_.-]", "_", request.node.name)[:48]
+    path = Path.cwd() / ".tmp" / "test_runs" / f"{safe_name}-{uuid.uuid4().hex}"
+    path.mkdir(parents=True, exist_ok=False)
+    return path
 
 
 @pytest.fixture

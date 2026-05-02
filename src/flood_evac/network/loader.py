@@ -20,7 +20,7 @@ import pandas as pd
 class NetworkLoadError(Exception):
     """Raised when the canonical network cannot be loaded or validated
 
-    Covers: missing parquet files, schema mismatch, exit node validation
+    Covers: missing parquet files, schema mismatch, scenario node validation
     failures. Callers catch this single exception type for all network
     loading errors
     """
@@ -123,7 +123,7 @@ class CanonicalNetwork:
            (in_degree > 0); nodes with no incoming edges cannot be reached
            by any evacuee
 
-        Called by SimulationEngine.run() before starting the tick loop
+        Called by the simulation factory before starting the tick loop
         Not called during CanonicalNetwork construction -- exit validation
         requires the scenario config which arrives separately
 
@@ -143,4 +143,20 @@ class CanonicalNetwork:
         if unreachable:
             raise NetworkLoadError(
                 f"Exit nodes unreachable (no incoming edges): {unreachable}"
+            )
+
+    def validate_origins(self, origin_node_ids: list[int]) -> None:
+        """Validate that all demand origins exist in the loaded graph.
+
+        Args:
+            origin_node_ids: List of demand origin node IDs from the scenario
+
+        Raises:
+            NetworkLoadError: If any origin node is missing from the graph
+        """
+        G = self._graph
+        missing = [nid for nid in origin_node_ids if nid not in G.nodes()]
+        if missing:
+            raise NetworkLoadError(
+                f"Demand origin nodes not found in graph: {missing}"
             )

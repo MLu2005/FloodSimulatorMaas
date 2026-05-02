@@ -1,20 +1,13 @@
-# Python
+.venv/
+.venv-codex/
+.tmp/
+.pytest-tmp-*/
+pytest_tmp_*/
+scratch_pytest_probe/
+.pytest_cache/
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
-.pytest_cache/
-
-# OS / editors
-.DS_Store
+results/
+outputs/
 .idea/
-
-# Phase 14: simulation outputs
-# results/ is gitignored by default; results/checked_in/ is carved out so
-# team members can commit baseline runs for reproducibility (D-01).
-# NOTE: git does not propagate negation through an ignored parent directory.
-# We ignore results/* instead of results/ so that the negation of
-# results/checked_in/ can take effect.
-results/*
-!results/checked_in/
-!results/checked_in/**

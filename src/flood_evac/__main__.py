@@ -32,39 +32,28 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="EXPERIMENT_YAML",
         help="Path to experiment YAML for a batch experiment run",
     )
-    parser.add_argument(
-        "--force-rerun",
-        action="store_true",
-        default=False,
-        help="Bypass cache and re-run the engine even if cached results exist",
-    )
     return parser
 
 
-def _run_single(config_path: str, force: bool = False) -> None:
-    """Load a single scenario YAML and run-or-load via the persistence layer."""
+def _run_single(config_path: str) -> None:
+    """Load up a single scenario YAML and let the engine rip."""
+    import time
+
     from flood_evac.config.loader import ScenarioLoader
-    from flood_evac.output.csv_writer import (
-        run_or_load, append_index_row, compute_cache_key,
-    )
+    from flood_evac.experiment.factory import build_simulation
+    from flood_evac.output.csv_writer import write_run_to_csv
 
     config = ScenarioLoader.load(Path(config_path))
     scenario_name = Path(config_path).stem
-    results_dir = Path("results")
+    t0 = time.time()
+    engine = build_simulation(config, seed=config.seed)
+    result = engine.run()
+    wallclock = time.time() - t0
 
-    result = run_or_load(
-        config, seed=config.seed, results_dir=results_dir,
-        scenario_name=scenario_name, force=force,
+    run_dir = write_run_to_csv(
+        result, config, config.seed, scenario_name,
+        Path("results") / scenario_name, wallclock,
     )
-    append_index_row(results_dir, {
-        "scenario": scenario_name,
-        "experiment_id": "single",
-        "seed": config.seed,
-        "config_hash": compute_cache_key(config, config.seed),
-        "clearance_time": "" if result.clearance_time is None else result.clearance_time,
-        "total_evacuated": result.total_evacuated,
-        "total_trapped": result.total_trapped,
-    })
 
     print("=" * 60)
     print("Simulation complete")
@@ -75,11 +64,12 @@ def _run_single(config_path: str, force: bool = False) -> None:
         print(f"  Mean travel time: {result.mean_travel_time:.1f}s")
     if result.bottleneck_edges:
         print(f"  Top bottleneck edges: {result.bottleneck_edges[:5]}")
+    print(f"  Results saved  : {run_dir}")
     print("=" * 60)
 
 
-def _run_experiment(experiment_path: str, force: bool = False) -> None:
-    """Load an experiment YAML, patch configs, and run the whole batch."""
+def _run_experiment(experiment_path: str) -> None:
+    """Load an experiment YAML, patch the configs, and run the whole batch."""
     import yaml
 
     from flood_evac.config.experiment import ExperimentConfig
@@ -91,15 +81,7 @@ def _run_experiment(experiment_path: str, force: bool = False) -> None:
     exp_config = ExperimentConfig.model_validate(raw)
 
     base_config = ScenarioLoader.load(Path(exp_config.scenario))
-    scenario_name = Path(exp_config.scenario).stem
-
-    runner = ExperimentRunner(
-        base_config,
-        num_seeds=exp_config.num_seeds,
-        scenario_name=scenario_name,
-        results_dir=Path("results"),
-        force=force,
-    )
+    runner = ExperimentRunner(base_config, num_seeds=exp_config.num_seeds)
 
     print("=" * 60)
     print(
@@ -123,9 +105,9 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.config:
-        _run_single(args.config, force=args.force_rerun)
+        _run_single(args.config)
     else:
-        _run_experiment(args.experiment, force=args.force_rerun)
+        _run_experiment(args.experiment)
 
 
 if __name__ == "__main__":

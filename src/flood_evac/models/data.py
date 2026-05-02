@@ -108,18 +108,7 @@ class TickSnapshot:
 
 @dataclass
 class AgentResult:
-    """Per-agent outcome record for post-run analysis and agents.csv export.
-
-    Fields:
-        agent_id: Unique agent identifier
-        origin_node: Starting node ID
-        departure_tick: Base departure tick (before delay)
-        arrival_tick: Tick when agent reached exit (None if TRAPPED)
-        status: Terminal status (EVACUATED or TRAPPED)
-        route_length_m: Total planned route length in meters
-        travel_time_sec: Wall-clock travel time in seconds (None if TRAPPED)
-        exposure_ticks: Number of ticks spent on flood-affected edges
-    """
+    """Per-agent outcome recorded after simulation completes."""
 
     agent_id: int
     origin_node: int
@@ -149,4 +138,4 @@ class SimulationResult:
     mean_travel_time: float | None = None
     bottleneck_edges: list[int] = field(default_factory=list)
     agent_exposure: dict[int, int] = field(default_factory=dict)
-    per_agent: list[AgentResult] = field(default_factory=list)
+    per_agent: list["AgentResult"] = field(default_factory=list)

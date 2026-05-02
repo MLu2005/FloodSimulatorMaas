@@ -166,3 +166,26 @@ class TestExitValidation:
         error_msg = str(exc_info.value)
         for nid in bad_ids:
             assert str(nid) in error_msg
+
+
+class TestOriginValidation:
+    """Tests for demand origin validation on CanonicalNetwork."""
+
+    def test_validate_origins_valid_node(self, canonical_network):
+        """A node present in the graph passes validation without raising."""
+        valid_node = next(iter(canonical_network.graph.nodes()))
+        canonical_network.validate_origins([valid_node])
+
+    def test_validate_origins_missing_node(self, canonical_network):
+        """A missing demand origin raises NetworkLoadError."""
+        with pytest.raises(NetworkLoadError, match="Demand origin nodes not found"):
+            canonical_network.validate_origins([999999999])
+
+    def test_validate_origins_lists_all_invalid(self, canonical_network):
+        """Multiple missing demand origins are all listed in one error."""
+        bad_ids = [111111111, 222222222, 333333333]
+        with pytest.raises(NetworkLoadError) as exc_info:
+            canonical_network.validate_origins(bad_ids)
+        error_msg = str(exc_info.value)
+        for nid in bad_ids:
+            assert str(nid) in error_msg

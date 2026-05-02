@@ -132,7 +132,7 @@ def test_experiment_runner_writes_index_csv(tmp_path, minimal_config, monkeypatc
 
 
 def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result):
-    """Full run from CLI args to disk. Second call must use cache and not run engine again."""
+    """Full run from CLI args to disk using the simple single-run CLI path."""
     import yaml
     from flood_evac.__main__ import main
 
@@ -152,16 +152,15 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
             return fake_result
 
     monkeypatch.setattr(
-        "flood_evac.output.csv_writer.build_simulation",
+        "flood_evac.experiment.factory.build_simulation",
         lambda config, seed: _FakeEngine(),
     )
 
-    # First invocation — should run engine and write results
+    # Each invocation runs the engine and rewrites the scenario result directory.
     main(["--config", str(scenario_path)])
-    # Second invocation — should be cache hit
     main(["--config", str(scenario_path)])
 
-    assert counter["n"] == 1, "Second CLI call should not re-invoke engine"
+    assert counter["n"] == 2
 
     # Verify all four output files were written
     results_dir = tmp_path / "results"
@@ -179,11 +178,6 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
         f"agents.csv should have header + at least 1 data row, got {len(agent_lines)} lines"
     assert "agent_id" in agent_lines[0], "agents.csv header must contain agent_id column"
 
-    # index.csv gets one row per CLI invocation (append-on-each-call)
-    index_path = results_dir / "index.csv"
-    assert index_path.exists()
-    lines = index_path.read_text().strip().splitlines()
-    assert len(lines) == 3, f"Expected header + 2 rows, got {len(lines)}"
 
 
 def test_agents_csv_written(tmp_path, fake_result, minimal_config):
