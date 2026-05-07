@@ -10,6 +10,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
+from flood_evac.models.data import PacketStatus
+
 if TYPE_CHECKING:
     from flood_evac.models.data import Agent
     from flood_evac.network.state import NetworkState
@@ -33,7 +35,8 @@ class MovementEngine:
         self.transit_list: dict[tuple[int, int, int], list[tuple["Agent", float]]] = {}
         self.queue_list: dict[tuple[int, int, int], list["Agent"]] = {}
         self.flow_credits: dict[tuple[int, int, int], float] = {}
-        
+        self._transit_total_ticks: dict[tuple[int, tuple[int, int, int]], float] = {}
+
         # Initialize lists for all edges
         for edge_key in network._states.keys():
             self.transit_list[edge_key] = []
@@ -48,8 +51,6 @@ class MovementEngine:
         it'll take them to drive the length of the edge based on speed limits 
         and any flood-related speed reductions
         """
-        from flood_evac.models.data import PacketStatus
-
         agent.status = PacketStatus.IN_TRANSIT
         
         # Look up edge static properties
@@ -68,10 +69,10 @@ class MovementEngine:
         transit_ticks = math.ceil(effective_transit_sec / self.config.tick_duration_sec)
         
         self.transit_list[edge_key].append((agent, float(transit_ticks)))
-        
+        self._transit_total_ticks[(agent.agent_id, edge_key)] = max(float(transit_ticks), 1.0)
+
     def _advance_transit(self) -> None:
        #Tick down the transit timer for everyone currently driving. Once they finish the drive, dump them into the edge's queue
-        from flood_evac.models.data import PacketStatus
         
         for edge_key, t_list in self.transit_list.items():
             new_t_list: list[tuple["Agent", float]] = []
@@ -80,6 +81,8 @@ class MovementEngine:
                 if remaining <= 0.0:
                     agent.status = PacketStatus.IN_QUEUE
                     self.queue_list[edge_key].append(agent)
+                    self._transit_total_ticks.pop((agent.agent_id, edge_key), None)
+
                 else:
                     new_t_list.append((agent, remaining))
             self.transit_list[edge_key] = new_t_list
@@ -92,7 +95,6 @@ class MovementEngine:
         credits build up, we let vehicles through—as long as the next edge isn't 
         already backed up with a traffic jam (spillback)
         """
-        from flood_evac.models.data import PacketStatus
         
         for edge_key, q_list in list(self.queue_list.items()):
             # Calculate service rate per tick
@@ -172,3 +174,46 @@ class MovementEngine:
         self._advance_transit()
         self._process_queues(tick)
         self._sync_network_state()
+
+    def snapshot_agent_positions(self, agents) -> list[dict]:
+        rows = []
+        seen = set()
+
+        for edge_key, transit_agents in self.transit_list.items():
+            u, v, key = edge_key
+            for agent, remaining in transit_agents:
+                total = self._transit_total_ticks.get((agent.agent_id, edge_key), remaining)
+                progress = 1.0 - (max(remaining, 0.0) / max(total, 1.0))
+                rows.append({
+                    "agent_id": agent.agent_id,
+                    "status": agent.status.name,
+                    "node_id": None,
+                    "edge": {"u": u, "v": v, "key": key},
+                    "progress": progress,
+                })
+                seen.add(agent.agent_id)
+
+        for edge_key, queued_agents in self.queue_list.items():
+            u, v, key = edge_key
+            for agent in queued_agents:
+                rows.append({
+                    "agent_id": agent.agent_id,
+                    "status": agent.status.name,
+                    "node_id": v,
+                    "edge": {"u": u, "v": v, "key": key},
+                    "progress": 1.0,
+                })
+                seen.add(agent.agent_id)
+
+        for agent in agents:
+            if agent.agent_id in seen:
+                continue
+            rows.append({
+                "agent_id": agent.agent_id,
+                "status": agent.status.name,
+                "node_id": agent.current_node_id or agent.origin_node_id,
+                "edge": None,
+                "progress": None,
+            })
+
+        return rows

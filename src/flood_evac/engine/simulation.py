@@ -97,6 +97,7 @@ class SimulationEngine:
         # Metrics collector for run-level outputs (mean_travel_time, bottleneck_edges, per_agent)
         from flood_evac.engine.metrics import MetricsCollector
         self._metrics_collector = MetricsCollector(config)
+        self.godot_frames: list[dict] = []
 
     # Public API
 
@@ -106,7 +107,6 @@ class SimulationEngine:
         TickSnapshot
             Counts and metrics for the tick that just completed
         """
-        from flood_evac.models.data import TickSnapshot
 
         # Phase 1) Time Advance
         self.current_tick += 1
@@ -140,6 +140,13 @@ class SimulationEngine:
         # (MovementEngine.step() already calls _sync_network_state, but we
         # detect trapped agents here after movement has settled for this tick)
         self._detect_trapped()
+
+        self.godot_frames.append({
+            "tick": tick,
+            "agents": self.movement_engine.snapshot_agent_positions(
+                self.demand_layer.all_agents
+            ),
+        })
 
         self._snapshots.append(snapshot)
         return snapshot

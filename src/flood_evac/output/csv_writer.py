@@ -13,6 +13,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from flood_evac.output.godot_json import (
+    write_agent_positions_godot_json,
+    write_network_godot_json,
+)
+
 if TYPE_CHECKING:
     from flood_evac.config.models import ScenarioConfig
     from flood_evac.models.data import SimulationResult
@@ -21,7 +26,7 @@ if TYPE_CHECKING:
 #   monkeypatch.setattr("flood_evac.output.csv_writer.build_simulation", fake_fn)
 # Using lazy-style module-level import avoids circular import issues since
 # csv_writer is never imported by the experiment package itself.
-from flood_evac.experiment.factory import build_simulation 
+from flood_evac.experiment.factory import build_simulation
 
 SCHEMA_VERSION: int = 2
 
@@ -244,6 +249,26 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
 
 
 # run_or_load 
+def _write_godot_outputs(engine, run_dir: Path) -> None:
+    frames = getattr(engine, "godot_frames", None)
+    network_state = getattr(engine, "network_state", None)
+    canonical = getattr(network_state, "_canonical", None)
+    graph = getattr(canonical, "graph", None)
+
+    if frames is None or graph is None:
+        return
+
+    network_payload = write_network_godot_json(
+        graph,
+        run_dir / "network_godot.json",
+    )
+    write_agent_positions_godot_json(
+        frames,
+        network_payload,
+        run_dir / "agent_positions_godot.json",
+    )
+
+
 def run_or_load(
     config: "ScenarioConfig",
     seed: int,
@@ -267,9 +292,11 @@ def run_or_load(
     t0 = time.time()
     engine = build_simulation(config, seed)
     result = engine.run()
+
     wallclock = time.time() - t0
 
     write_run_to_csv(result, config, seed, scenario_name, run_dir, wallclock)
+    _write_godot_outputs(engine, run_dir)
     return result
 
 
