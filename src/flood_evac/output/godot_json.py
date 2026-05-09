@@ -1,22 +1,27 @@
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 from typing import Any
 
+from pyproj import Transformer
 
-def to_godot_point(source_x: float, source_y: float, origin_x: float, origin_y: float, scale: float) -> dict:
+
+def _latlon_transformer(source_crs: str) -> Transformer:
+    return Transformer.from_crs(source_crs, "EPSG:4326", always_xy=True)
+
+
+def to_latlon_point(source_x: float, source_y: float, transformer: Transformer) -> dict:
+    longitude, latitude = transformer.transform(source_x, source_y)
     return {
-        "x": (source_x - origin_x) * scale,
-        "y": 0.0,
-        "z": -(source_y - origin_y) * scale,
+        "latitude": latitude,
+        "longitude": longitude,
     }
 
 
 def interpolate(points: list[dict], progress: float) -> dict:
     if not points:
-        return {"x": 0.0, "y": 0.0, "z": 0.0}
+        return {"latitude": None, "longitude": None}
     if len(points) == 1:
         return points[0]
 
@@ -28,16 +33,9 @@ def interpolate(points: list[dict], progress: float) -> dict:
     a = points[i]
     b = points[i + 1]
     return {
-        "x": a["x"] + (b["x"] - a["x"]) * t,
-        "y": 0.0,
-        "z": a["z"] + (b["z"] - a["z"]) * t,
+        "latitude": a["latitude"] + (b["latitude"] - a["latitude"]) * t,
+        "longitude": a["longitude"] + (b["longitude"] - a["longitude"]) * t,
     }
-
-
-def rotation_y_between(a: dict, b: dict) -> float:
-    dx = b["x"] - a["x"]
-    dz = b["z"] - a["z"]
-    return math.atan2(dx, dz)
 
 
 def write_godot_json(payload: dict[str, Any], path: Path) -> Path:
@@ -46,7 +44,8 @@ def write_godot_json(payload: dict[str, Any], path: Path) -> Path:
     return path
 
 
-def write_network_godot_json(graph, path: Path, scale: float = 0.1) -> dict:
+def write_network_godot_json(graph, path: Path, source_crs: str = "EPSG:32631") -> dict:
+    transformer = _latlon_transformer(source_crs)
     raw_nodes = {}
 
     for node_id, attrs in graph.nodes(data=True):
@@ -64,11 +63,8 @@ def write_network_godot_json(graph, path: Path, scale: float = 0.1) -> dict:
 
         raw_nodes[int(node_id)] = (float(source_x), float(source_y))
 
-    origin_x = min(x for x, _ in raw_nodes.values())
-    origin_y = min(y for _, y in raw_nodes.values())
-
     nodes = {
-        str(node_id): to_godot_point(x, y, origin_x, origin_y, scale)
+        str(node_id): to_latlon_point(x, y, transformer)
         for node_id, (x, y) in raw_nodes.items()
     }
 
@@ -78,7 +74,7 @@ def write_network_godot_json(graph, path: Path, scale: float = 0.1) -> dict:
 
         if geom is not None and hasattr(geom, "coords"):
             points = [
-                to_godot_point(float(coord[0]), float(coord[1]), origin_x, origin_y, scale)
+                to_latlon_point(float(coord[0]), float(coord[1]), transformer)
                 for coord in geom.coords
             ]
         else:
@@ -93,11 +89,12 @@ def write_network_godot_json(graph, path: Path, scale: float = 0.1) -> dict:
         })
 
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "coordinate_system": {
-            "godot_axes": {"x": "east", "y": "up", "z": "south"},
-            "origin": {"source_x": origin_x, "source_y": origin_y},
-            "scale": scale,
+            "type": "geographic",
+            "crs": "EPSG:4326",
+            "source_crs": source_crs,
+            "units": "decimal_degrees",
         },
         "nodes": nodes,
         "edges": edges,
@@ -113,7 +110,7 @@ def _edge_lookup(network_payload: dict) -> dict[tuple[int, int, int], dict]:
     }
 
 
-def _agent_point(agent: dict, network_payload: dict, edges_by_key: dict[tuple[int, int, int], dict]) -> tuple[dict, float]:
+def _agent_point(agent: dict, network_payload: dict, edges_by_key: dict[tuple[int, int, int], dict]) -> dict:
     nodes = network_payload.get("nodes", {})
     edge_ref = agent.get("edge")
 
@@ -123,14 +120,13 @@ def _agent_point(agent: dict, network_payload: dict, edges_by_key: dict[tuple[in
         if edge is not None:
             points = edge.get("points", [])
             point = interpolate(points, float(agent["progress"]))
-            rotation_y = rotation_y_between(points[0], points[-1]) if len(points) > 1 else 0.0
-            return point, rotation_y
+            return point
 
     node_id = agent.get("node_id")
     if node_id is not None and str(node_id) in nodes:
-        return nodes[str(node_id)], 0.0
+        return nodes[str(node_id)]
 
-    return {"x": 0.0, "y": 0.0, "z": 0.0}, 0.0
+    return {"latitude": None, "longitude": None}
 
 
 def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, path: Path) -> Path:
@@ -140,13 +136,11 @@ def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, 
     for frame in frames:
         agents = []
         for agent in frame.get("agents", []):
-            point, rotation_y = _agent_point(agent, network_payload, edges_by_key)
+            point = _agent_point(agent, network_payload, edges_by_key)
             agents.append({
                 **agent,
-                "x": point["x"],
-                "y": point["y"],
-                "z": point["z"],
-                "rotation_y": rotation_y,
+                "latitude": point["latitude"],
+                "longitude": point["longitude"],
             })
 
         converted_frames.append({
@@ -155,6 +149,7 @@ def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, 
         })
 
     return write_godot_json({
-        "schema_version": 1,
+        "schema_version": 2,
+        "coordinate_system": network_payload.get("coordinate_system"),
         "frames": converted_frames,
     }, path)
