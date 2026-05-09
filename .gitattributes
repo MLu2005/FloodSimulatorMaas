@@ -1,1 +1,2 @@
 /data/raw/gtfs-nl.zip filter=lfs diff=lfs merge=lfs -text
+/visualization/godot/maastricht3d/limburg.glb filter=lfs diff=lfs merge=lfs -text

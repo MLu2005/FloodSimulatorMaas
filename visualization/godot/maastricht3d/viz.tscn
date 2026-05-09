@@ -1,0 +1,187 @@
+[gd_scene load_steps=10 format=3 uid="uid://clt4w4ibdih8t"]
+
+[ext_resource type="PackedScene" uid="uid://dohmq65gwcw01" path="res://limburg.glb" id="1_eyth3"]
+[ext_resource type="Script" uid="uid://c0meiw566c6ub" path="res://scripts/camera_controller.gd" id="2_6st14"]
+[ext_resource type="Script" uid="uid://bnxvpj0ipniv4" path="res://scripts/file_choose.gd" id="3_6st14"]
+[ext_resource type="Script" uid="uid://bkaihgf2k031n" path="res://scripts/import_panel.gd" id="3_be0ck"]
+[ext_resource type="PackedScene" uid="uid://c78mxygygari8" path="res://sphere.tscn" id="4_w20uw"]
+[ext_resource type="Script" uid="uid://cf1wsvycgori6" path="res://scripts/agent_visualizer.gd" id="5_sntc5"]
+[ext_resource type="Script" uid="uid://y4eh5x63fhqp" path="res://scripts/status_graph.gd" id="7_0stla"]
+
+[sub_resource type="Sky" id="Sky_eyth3"]
+
+[sub_resource type="Environment" id="Environment_eyth3"]
+background_mode = 2
+sky = SubResource("Sky_eyth3")
+
+[node name="Visualization" type="Node3D"]
+
+[node name="limburg" parent="." instance=ExtResource("1_eyth3")]
+
+[node name="Plane" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.3126526, 0)
+size = Vector3(100000, 1, 100000)
+
+[node name="Callibrate2_50_861954,5_662723" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5104.0522, -0.00048828125, -2881.801)
+visible = false
+
+[node name="Callibrate1_50_827232,5_777071" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2934.0867, -0.00024414063, 984.43744)
+visible = false
+
+[node name="CameraController" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2988.5508, 0, -1217.2642)
+script = ExtResource("2_6st14")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController"]
+fov = 45.0
+far = 40000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_eyth3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+
+[node name="AgentVisualizer" type="Node3D" parent="." node_paths=PackedStringArray("point_1", "point_2")]
+script = ExtResource("5_sntc5")
+agent_scene = ExtResource("4_w20uw")
+point_1 = NodePath("../Callibrate1_50_827232,5_777071")
+point_2 = NodePath("../Callibrate2_50_861954,5_662723")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel2" type="Panel" parent="CanvasLayer" node_paths=PackedStringArray("file_chooser", "import_button", "import_status_label", "play_pause_button", "simulation_slider", "agent_visualizer", "simulation_info_label", "status_graph")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -334.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = 439.0
+grow_horizontal = 0
+script = ExtResource("3_be0ck")
+file_chooser = NodePath("FileChoose")
+import_button = NodePath("ImportBtn")
+import_status_label = NodePath("ImportStatusLabel")
+play_pause_button = NodePath("PlayPauseBtn")
+simulation_slider = NodePath("SimulationSlider")
+agent_visualizer = NodePath("../../AgentVisualizer")
+simulation_info_label = NodePath("SimulationInfoLabel")
+status_graph = NodePath("StatusGraph")
+
+[node name="SettingsLabel" type="Label" parent="CanvasLayer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -141.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "  Settings"
+
+[node name="ImportBtn" type="Button" parent="CanvasLayer/Panel2"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 60.0
+offset_right = 301.0
+offset_bottom = 91.0
+text = "Import"
+
+[node name="ImportStatusLabel" type="Label" parent="CanvasLayer/Panel2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -146.0
+offset_top = 98.0
+offset_right = 1.0
+offset_bottom = 121.0
+grow_horizontal = 2
+text = "Import status"
+
+[node name="FileChoose" type="Control" parent="CanvasLayer/Panel2"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_6st14")
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Panel2/FileChoose"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 25.0
+offset_right = 302.0
+offset_bottom = 56.0
+editable = false
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel2/FileChoose"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 61.0
+offset_right = 78.0
+offset_bottom = 92.0
+text = "Browse
+"
+
+[node name="FileDialog" type="FileDialog" parent="CanvasLayer/Panel2/FileChoose"]
+
+[node name="SimulationSlider" type="HSlider" parent="CanvasLayer/Panel2"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 133.0
+offset_right = 299.0
+offset_bottom = 149.0
+
+[node name="PlayPauseBtn" type="Button" parent="CanvasLayer/Panel2"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 125.0
+offset_right = 59.0
+offset_bottom = 156.0
+text = "PLAY"
+
+[node name="SimulationInfoLabel" type="RichTextLabel" parent="CanvasLayer/Panel2"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 160.0
+offset_right = 302.0
+offset_bottom = 306.0
+text = "asdf asdf asd
+
+
+
+asdfkjh
+
+asdfkljhasdf
+
+
+asdfkljh"
+
+[node name="StatusGraph" type="Control" parent="CanvasLayer/Panel2"]
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 331.0
+offset_right = 297.0
+offset_bottom = 419.0
+script = ExtResource("7_0stla")
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 328.0
+offset_bottom = 149.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 324.0
+offset_bottom = 144.0
+text = "Instructions:
+
+Move with WASD
+Use right mouse button to look around
+Use scroll wheel to zoom"
