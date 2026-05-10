@@ -16,6 +16,8 @@ from flood_evac.routing.policy import RoutingPolicy
 from flood_evac.routing.static import StaticRouter
 from flood_evac.routing.adaptive import AdaptiveRouter
 from flood_evac.routing.congestion import CongestionAwareRouter
+from flood_evac.routing.suboptimal import KShortestPathRouter
+
 
 if TYPE_CHECKING:
     from flood_evac.config.models import RoutingConfig
@@ -48,5 +50,9 @@ def build_router(
             congestion_weight=config.congestion_weight,
             tick_duration_sec=tick_duration_sec,
         )
+# Written by Alexander
+    elif config.strategy == "suboptimal":
+        return KShortestPathRouter(k_paths=config.k_paths)
+ # End of Written by Alexander
     else:
         raise ValueError(f"Unknown routing strategy: {config.strategy!r}")

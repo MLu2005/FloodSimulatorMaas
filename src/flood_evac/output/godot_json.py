@@ -128,6 +128,17 @@ def _agent_point(agent: dict, network_payload: dict, edges_by_key: dict[tuple[in
 
     return {"latitude": None, "longitude": None}
 
+# Written by Alexander
+def _ambulance_point(ambulance: dict, network_payload: dict, edges_by_key: dict[tuple[int, int, int], dict]) -> dict:
+    """Convert ambulance position to lat/lon"""
+    nodes = network_payload.get("nodes", {})
+    
+    node_id = ambulance.get("node_id")
+    if node_id is not None and str(node_id) in nodes:
+        return nodes[str(node_id)]
+    
+    return {"latitude": None, "longitude": None}
+# End of Written by Alexander
 
 def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, path: Path) -> Path:
     edges_by_key = _edge_lookup(network_payload)
@@ -142,10 +153,24 @@ def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, 
                 "latitude": point["latitude"],
                 "longitude": point["longitude"],
             })
-
+        
+        # Written by Alexander - Include ambulance positions in frames
+        ambulances = []
+        for ambulance in frame.get("ambulances", []):
+            point = _ambulance_point(ambulance, network_payload, edges_by_key)
+            ambulances.append({
+                **ambulance,
+                "latitude": point["latitude"],
+                "longitude": point["longitude"],
+            })
+        # End of Written by Alexander
+        
         converted_frames.append({
             **frame,
             "agents": agents,
+            # Written by Alexander
+            "ambulances": ambulances,
+            # End of Written by Alexander
         })
 
     return write_godot_json({

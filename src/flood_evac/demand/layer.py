@@ -12,10 +12,9 @@ It hooks into almost everything:
 - The routing layers read agents' personal behavior quirks (compliance, information access)
 """
 from __future__ import annotations
-
+from typing import Literal
 import math
 import random
-
 from flood_evac.config.models import BehaviorConfig, DemandConfig
 from flood_evac.models.data import Agent, PacketStatus
 
@@ -27,7 +26,6 @@ VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
     PacketStatus.EVACUATED:  frozenset(),
     PacketStatus.TRAPPED:    frozenset(),
 }
-
 
 def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     """
@@ -42,8 +40,7 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
         rng: The seeded random generator so agent behavior is consistently distinct
 
     Returns:
-        A dictionary containing their generated personality traits: 
-        delay, compliance, info access, and willingness to reroute
+        A dictionary containing their generated personality traits
     """
     if behavior.mode == "homogeneous":
         delay = 0
@@ -54,6 +51,15 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
             "compliance_rate": behavior.compliance_rate,
             "information_access": behavior.information_access,
             "rerouting_willingness": behavior.rerouting_willingness,
+            # Written by Alexander
+            "vehicle_type": "car",
+            "risk_tolerance": behavior.risk_tolerance_baseline,
+            "max_flood_depth_crossable": behavior.max_flood_depth_crossable_baseline,
+            "evacuation_order_adherence": behavior.evacuation_order_adherence_baseline,
+            "local_knowledge": behavior.local_knowledge_baseline,
+            "panic_level": behavior.panic_level_baseline,
+            "household_size": 1,
+        # End of Written by Alexander
         }
 
     # Heterogeneous mode: stochastic sampling
@@ -70,13 +76,84 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
         departure_delay = int(max(0, min(max_delay, round(raw))))
 
     def _clamp_uniform(baseline: float) -> float:
+        """Sample uniformly around baseline, clamped to [0.0, 1.0]"""
         return max(0.0, min(1.0, rng.uniform(0.0, baseline * 2.0)))
 
+# Written by Alexander
+
+    def _sample_vehicle_type() -> Literal["car", "truck", "bus", "emergency"]:
+        """Sample vehicle type from the configured distribution"""
+        dist = behavior.vehicle_type_distribution
+        roll = rng.random()
+        cumulative = 0.0
+        for vtype, fraction in dist.items():
+            cumulative += fraction
+            if roll < cumulative:
+                return vtype
+        return "car"
+
+    def _sample_household_size() -> int:
+        """Sample household size from the configured distribution"""
+        dist = behavior.household_size_distribution
+        roll = rng.random()
+        cumulative = 0.0
+        for size, fraction in dist.items():
+            cumulative += fraction
+            if roll < cumulative:
+                return size
+        return 1
+
+    def _compute_panic_level(household_size: int) -> float:
+        """Compute panic_level based on household composition"""
+        base_panic = behavior.panic_level_baseline
+        
+        if household_size == 1:
+            modifier = behavior.panic_modifier_solo
+        elif household_size >= behavior.family_with_children_threshold:
+            modifier = behavior.panic_modifier_family_with_children
+        elif household_size == behavior.elderly_couple_threshold:
+            modifier = behavior.panic_modifier_elderly_couple
+        else:
+            modifier = 0.0
+        
+        return max(0.0, min(1.0, base_panic + modifier))
+
+    # Sample household_size FIRST (needed for panic_level calculation)
+    household_size: int = _sample_household_size()
+    
+    # Compute panic_level based on household composition
+    panic_level: float = _compute_panic_level(household_size)
+    
+    # Sample vehicle type
+    vehicle_type: Literal["car", "truck", "bus", "emergency"] = _sample_vehicle_type()
+
+    # Vehicle-type dependent flood depth crossing ability
+    default_flood_depths = {
+        "car": 0.3,
+        "truck": 0.5,
+        "bus": 0.4,
+        "emergency": 1.0,
+    }
+    # End of Written by Alexander
+    
     return {
         "departure_delay": departure_delay,
         "compliance_rate": _clamp_uniform(behavior.compliance_rate),
         "information_access": _clamp_uniform(behavior.information_access),
         "rerouting_willingness": _clamp_uniform(behavior.rerouting_willingness),
+        "vehicle_type": vehicle_type,
+        "risk_tolerance": _clamp_uniform(behavior.risk_tolerance_baseline),
+        "max_flood_depth_crossable": max(
+            0.0, 
+            min(1.5, rng.uniform(
+                behavior.max_flood_depth_crossable_baseline * 0.7,
+                behavior.max_flood_depth_crossable_baseline * 1.3
+            ))
+        ),
+        "evacuation_order_adherence": _clamp_uniform(behavior.evacuation_order_adherence_baseline),
+        "local_knowledge": _clamp_uniform(behavior.local_knowledge_baseline),
+        "panic_level": panic_level,  # DEPENDENT ON household_size
+        "household_size": household_size,
     }
 
 
@@ -214,3 +291,5 @@ class DemandLayer:
     def packets_by_status(self, *statuses: PacketStatus) -> list[Agent]:
         """Deprecated: use agents_by_status."""
         return self.agents_by_status(*statuses)
+
+#Written by Alexander

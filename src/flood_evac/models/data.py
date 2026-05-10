@@ -5,6 +5,8 @@ Uses only the Python standard library
 """
 from dataclasses import dataclass, field
 from enum import Enum, auto
+from typing import Literal
+
 
 
 class PacketStatus(Enum):
@@ -79,10 +81,21 @@ class Agent:
     origin_node_id: int
     num_vehicles: int
     departure_tick: int
+
     departure_delay: int = 0
     compliance_rate: float = 1.0
     information_access: float = 1.0
     rerouting_willingness: float = 1.0
+
+# Written by Alexadner
+    vehicle_type: Literal["car", "truck", "bus", "emergency"] = "car"
+    risk_tolerance: float = 0.5
+    max_flood_depth_crossable: float = 0.3
+    evacuation_order_adherence: float = 1.0
+    local_knowledge: float = 0.3
+    panic_level: float = 0.2
+    household_size: int = 1
+#End of Written by Alexadner    
     status: PacketStatus = PacketStatus.WAITING
     current_node_id: int | None = None
     route: list[int] = field(default_factory=list)
@@ -139,3 +152,81 @@ class SimulationResult:
     bottleneck_edges: list[int] = field(default_factory=list)
     agent_exposure: dict[int, int] = field(default_factory=dict)
     per_agent: list["AgentResult"] = field(default_factory=list)
+
+
+
+# #Written by Alexander 
+
+class AgentStatus(Enum):
+    """Lifecycle state of an agent (evacuee or ambulance)
+
+    For regular agents:
+    - WAITING     -> AT_NODE: departure_tick has been reached; agent placed at origin node
+    - AT_NODE     -> IN_TRANSIT: agent begins traversing an outgoing edge
+    - IN_TRANSIT  -> IN_QUEUE: destination edge is at capacity; agent queues at edge exit
+    - IN_TRANSIT  -> EVACUATED: agent reaches an exit node while traversing
+    - IN_QUEUE    -> IN_TRANSIT: queue clears; agent resumes movement
+    - IN_QUEUE    -> EVACUATED: exit node is reachable from queue position
+    - any non-terminal -> TRAPPED: no feasible path to any exit node exists
+
+    For ambulances:
+    - IDLE        -> MOVING: ambulance begins moving toward a trapped agent
+    - MOVING      -> EVACUATING: ambulance reaches trapped agent and begins evacuation
+    - EVACUATING  -> MOVING: evacuation complete, ambulance returns to idle
+    - any status  -> TRAPPED: ambulance gets trapped (rare, p=0.15)
+
+    Terminal states: EVACUATED (regular agent), TRAPPED
+    """
+
+    WAITING = auto()
+    AT_NODE = auto()
+    IN_TRANSIT = auto()
+    IN_QUEUE = auto()
+    EVACUATED = auto()
+    TRAPPED = auto()
+
+
+
+# Written by Alexander 
+
+class AmbulanceStatus(Enum):
+    """Lifecycle state of an ambulance
+
+    - IDLE: waiting at a node, ready to respond
+    - MOVING: traveling toward a trapped agent
+    - EVACUATING: evacuating a trapped agent to safety
+    - TRAPPED: ambulance itself is trapped (rare, p=0.15)
+    """
+
+    IDLE = auto()
+    MOVING = auto()
+    EVACUATING = auto()
+    TRAPPED = auto()
+
+
+
+# Written by Alexander
+
+@dataclass
+class Ambulance:
+    """An ambulance that evacuates trapped agents
+
+    The ambulance is a special agent that can be dispatched to rescue
+    agents marked as TRAPPED. It moves through the network like a regular
+    vehicle but has special behavior for picking up and evacuating trapped agents.
+
+    Fields:
+        ambulance_id: Unique identifier
+        node_id: Current position (None until deployed)
+        status: Current lifecycle state (IDLE, MOVING, EVACUATING, TRAPPED)
+        target_agent_id: ID of the trapped agent being evacuated (None if idle)
+        evacuation_progress: Progress toward completing evacuation (0.0 to 1.0)
+        route: Current route as list of node IDs
+    """
+
+    ambulance_id: int
+    node_id: int | None = None
+    status: AmbulanceStatus = AmbulanceStatus.IDLE
+    target_agent_id: int | None = None
+    evacuation_progress: float = 0.0
+    route: list[int] = field(default_factory=list)

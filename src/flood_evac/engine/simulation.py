@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from flood_evac.models.data import SimulationResult, TickSnapshot
     from flood_evac.network.state import NetworkState
     from flood_evac.routing.policy import RoutingPolicy
+    from flood_evac.ambulance.manager import AmbulanceManager
 
 
 class SimulationEngine:
@@ -78,6 +79,7 @@ class SimulationEngine:
         movement_engine: "MovementEngine",
         exit_node_ids: list[int],
         intervention_schedule: dict[int, "InterventionConfig"] | None = None,
+        ambulance_manager: AmbulanceManager | None = None,
     ) -> None:
         self.config = config
         self.network_state = network_state
@@ -99,6 +101,9 @@ class SimulationEngine:
         self._metrics_collector = MetricsCollector(config)
         self.godot_frames: list[dict] = []
 
+        # Written by Alexander - Ambulance manager for trapped agent evacuation
+        self.ambulance_manager = ambulance_manager
+        # End of Written by Alexander
     # Public API
 
     def step(self) -> "TickSnapshot":
@@ -136,16 +141,37 @@ class SimulationEngine:
         # Phase 8) Metrics
         snapshot = self._collect_metrics(tick)
 
-        # Phase 9) Sync + Trapped Detection
+         # Phase 9) Sync + Trapped Detection
         # (MovementEngine.step() already calls _sync_network_state, but we
         # detect trapped agents here after movement has settled for this tick)
         self._detect_trapped()
 
+        # Written by Alexander
+        if self.ambulance_manager is not None:
+            self.ambulance_manager.step(tick)
+
+        agents_snapshot = self.movement_engine.snapshot_agent_positions(
+            self.demand_layer.all_agents
+        )
+        
+        # Collect ambulance positions if available
+        ambulances_snapshot = []
+        if self.ambulance_manager is not None:
+            for ambulance in self.ambulance_manager.ambulances:
+                ambulances_snapshot.append({
+                    "agent_id": ambulance.ambulance_id,
+                    "status": "AMBULANCE_" + ambulance.status.name,
+                    "node_id": ambulance.node_id,
+                    "edge": None,
+                    "progress": None,
+                })
+        # End of Written by Alexander
         self.godot_frames.append({
             "tick": tick,
-            "agents": self.movement_engine.snapshot_agent_positions(
-                self.demand_layer.all_agents
-            ),
+            "agents": agents_snapshot,
+            # Written by Alexander
+            "ambulances": ambulances_snapshot,
+            # End of Writteb by Alexander
         })
 
         self._snapshots.append(snapshot)

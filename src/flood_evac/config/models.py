@@ -139,15 +139,24 @@ class RoutingConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    strategy: Literal["static", "adaptive", "congestion_aware"] = Field(
+    strategy: Literal["static", "adaptive", "congestion_aware", "suboptimal"] = Field(
         default="static",
-        description="Routing strategy: 'static' pre-computes routes once; 'adaptive' recomputes periodically; 'congestion_aware' factors in live congestion",
+        description="Routing strategy: 'static' pre-computes routes once; 'adaptive' recomputes periodically; 'congestion_aware' factors in live congestion; 'suboptimal' uses K-shortest paths with behavioral bias",
     )
     reroute_interval: int = Field(
         default=10,
         gt=0,
         description="Ticks between route recomputation (AdaptiveRouter only)",
     )
+    
+    # Written by Alexander
+    k_paths: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+        description="Number of candidate paths for suboptimal routing strategy (K-Shortest Paths)",
+    )
+    
     congestion_weight: float = Field(
         default=0.5,
         ge=0.0,
@@ -217,7 +226,89 @@ class BehaviorConfig(BaseModel):
         le=1.0,
         description="Probability that an agent accepts a reroute suggestion",
     )
-
+    
+    # Written by Alexander
+    vehicle_type_distribution: dict[str, float] = Field(
+        default_factory=lambda: {"car": 0.85, "truck": 0.05, "bus": 0.05, "emergency": 0.05},
+        description="Population fractions for each vehicle type",
+    )
+    
+    risk_tolerance_baseline: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description="Baseline risk tolerance for agents [0.0-1.0]",
+    )
+    
+    max_flood_depth_crossable_baseline: float = Field(
+        default=0.3,
+        ge=0.0,
+        le=1.5,
+        description="Baseline maximum flood depth crossable in meters [0.0-1.5]",
+    )
+    
+    evacuation_order_adherence_baseline: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=1.0,
+        description="Baseline compliance with mandatory evacuation orders [0.0-1.0]",
+    )
+    
+    local_knowledge_baseline: float = Field(
+        default=0.3,
+        ge=0.0,
+        le=1.0,
+        description="Baseline knowledge of alternative routes [0.0-1.0]",
+    )
+    
+    panic_level_baseline: float = Field(
+        default=0.2,
+        ge=0.0,
+        le=1.0,
+        description="Baseline panic level [0.0-1.0] (modified by household composition)",
+    )
+    
+    household_size_distribution: dict[int, float] = Field(
+        default_factory=lambda: {1: 0.30, 2: 0.35, 3: 0.15, 4: 0.12, 5: 0.05, 6: 0.03},
+        description="Population fractions for each household size (1-10)",
+    )
+    
+    panic_modifier_solo: float = Field(
+        default=-0.1,
+        ge=-0.5,
+        le=0.5,
+        description="Panic level adjustment for solo evacuees (negative = less panic)",
+    )
+    
+    panic_modifier_family_with_children: float = Field(
+        default=0.3,
+        ge=-0.5,
+        le=0.5,
+        description="Panic level adjustment for families with children (positive = more panic)",
+    )
+    
+    panic_modifier_elderly_couple: float = Field(
+        default=0.1,
+        ge=-0.5,
+        le=0.5,
+        description="Panic level adjustment for elderly couples (positive = more panic)",
+    )
+    
+    
+    family_with_children_threshold: int = Field(
+        default=3,
+        ge=2,
+        le=10,
+        description="Minimum household size to be considered a family with children for panic modifier",
+    )
+    
+    elderly_couple_threshold: int = Field(
+        default=2,
+        ge=2,
+        le=10,
+        description="Household size that could be an elderly couple for panic modifier",
+    )
+# End of Written by Alexander
 
 class CapacityAddition(BaseModel):
     """A structural capacity boost applied to a specific edge
@@ -271,6 +362,50 @@ class InterventionConfig(BaseModel):
     )
 
 
+# Written by Alexander 
+class AmbulanceConfig(BaseModel):
+    """Ambulance deployment configuration
+
+    Defines how ambulances are deployed in the simulation to rescue trapped agents.
+    Each ambulance starts at a specified node and responds to trapped agents.
+
+    Fields:
+        num_ambulances: Number of ambulances to deploy
+        initial_node_ids: List of node IDs where ambulances are initially positioned
+        evacuation_ticks: Number of ticks required to evacuate one agent (default 10)
+        trap_probability: Probability that an ambulance gets trapped (default 0.15)
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    num_ambulances: int = Field(
+        default=1,
+        ge=0,
+        description="Number of ambulances to deploy (minimum 0)",
+    )
+    initial_node_ids: list[int] = Field(
+        default_factory=list,
+        description="Node IDs where ambulances are initially positioned",
+    )
+    evacuation_ticks: int = Field(
+        default=10,
+        gt=0,
+        description="Number of ticks required to evacuate one trapped agent",
+    )
+    trap_probability: float = Field(
+        default=0.15,
+        ge=0.0,
+        le=1.0,
+        description="Probability that an ambulance gets trapped while responding",
+    )
+    flood_speed_multiplier: float = Field(
+        default=0.3,
+        ge=0.0,
+        le=1.0,
+        description="Speed multiplier for ambulances on flooded roads (default 0.3)",
+    )
+# End of Written by Alexander
+
 class ScenarioConfig(BaseModel):
     """Root configuration object loaded by ScenarioLoader
 
@@ -293,4 +428,10 @@ class ScenarioConfig(BaseModel):
     intervention_schedule: dict[int, InterventionConfig] = Field(
         default_factory=dict,
         description="Operational interventions triggered at specific ticks",
+    )
+    
+    # Written by Alexander
+    ambulance: "AmbulanceConfig" = Field(
+        default_factory=lambda: AmbulanceConfig(),
+        description="Ambulance deployment configuration",
     )
