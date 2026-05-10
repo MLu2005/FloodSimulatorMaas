@@ -16,14 +16,14 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from flood_evac.ahn4.augment import (
+from flood_evac.elevation.ahn4.augment import (
     TARGET_CRS,
     augment_nodes_and_edges,
     compute_aoi_bounds_28992,
     filter_tiles_for_aoi,
     load_graph_data,
 )
-from flood_evac.ahn4.pdok import download_tile_if_needed, fetch_and_parse_dtm_catalog
+from flood_evac.elevation.ahn4.pdok import download_tile_if_needed, fetch_and_parse_dtm_catalog
 
 
 def parse_args() -> argparse.Namespace:

@@ -12,26 +12,26 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 import pandas as pd
 
-from flood_evac.ahn4.augment import (
+from flood_evac.elevation.ahn4.augment import (
     TARGET_CRS,
     compute_aoi_bounds_28992,
     load_graph_data,
 )
-from flood_evac.terrain.belgium import (
+from flood_evac.elevation.belgium import (
     download_belgium_manifest,
     download_belgium_official_sources_for_aoi,
     prepare_belgium_sources,
 )
-from flood_evac.terrain.diagnostics import make_source_validation_plot
-from flood_evac.terrain.dutch import prepare_ahn_sources
-from flood_evac.terrain.merge import build_merged_terrain, open_merged_datasets
-from flood_evac.terrain.sampling import sample_graph_from_merged_raster
-from flood_evac.terrain.types import RasterSource
+from flood_evac.elevation.diagnostics import make_source_validation_plot
+from flood_evac.elevation.dutch import prepare_ahn_sources
+from flood_evac.elevation.merge import build_merged_terrain, open_merged_datasets
+from flood_evac.elevation.sampling import sample_graph_from_merged_raster
+from flood_evac.elevation.types import RasterSource
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build merged terrain (AHN + Belgium DTM/MNT) and sample graph elevations."
+        description="Build merged elevation (AHN + Belgium DTM/MNT) and sample graph elevations."
     )
     parser.add_argument("--nodes", default="data/core/nodes.parquet")
     parser.add_argument("--edges", default="data/core/edges.parquet")
@@ -165,14 +165,14 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, object]:
     ahn_cons = [s for s in consolidated if s.source_group == "ahn"]
     be_cons = [s for s in consolidated if s.source_group != "ahn"]
 
-    print("[INFO] Building merged terrain raster...")
+    print("[INFO] Building merged elevation raster...")
     merge_meta = build_merged_terrain(
         ahn_sources=ahn_cons,
         belgium_sources=be_cons,
         index_dir=index_dir,
     )
 
-    print("[INFO] Sampling graph from merged terrain...")
+    print("[INFO] Sampling graph from merged elevation...")
     terrain_ds, source_ds = open_merged_datasets(index_dir)
     try:
         nodes_aug, edges_aug, sample_meta = sample_graph_from_merged_raster(

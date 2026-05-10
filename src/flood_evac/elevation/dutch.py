@@ -4,9 +4,9 @@ from pathlib import Path
 
 import rasterio
 
-from flood_evac.ahn4.augment import filter_tiles_for_aoi
-from flood_evac.ahn4.pdok import download_tile_if_needed, fetch_and_parse_dtm_catalog
-from flood_evac.terrain.types import RasterSource
+from flood_evac.elevation.ahn4.augment import filter_tiles_for_aoi
+from flood_evac.elevation.ahn4.pdok import download_tile_if_needed, fetch_and_parse_dtm_catalog
+from flood_evac.elevation.types import RasterSource
 
 
 def prepare_ahn_sources(

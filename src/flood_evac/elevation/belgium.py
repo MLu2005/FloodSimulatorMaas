@@ -9,7 +9,7 @@ import requests
 from pyproj import CRS, Transformer
 from shapely.geometry import box
 
-from flood_evac.terrain.types import RasterSource
+from flood_evac.elevation.types import RasterSource
 
 FLANDERS_WCS_URL = "https://geo.api.vlaanderen.be/dhmv/wcs"
 FLANDERS_WCS_COVERAGE = "DHMVII_DTM_1m"

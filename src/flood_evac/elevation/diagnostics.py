@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from flood_evac.ahn4.augment import GraphData
+from flood_evac.elevation.ahn4.augment import GraphData
 
 
 def make_source_validation_plot(

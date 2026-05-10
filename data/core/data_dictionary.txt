@@ -51,9 +51,9 @@ OPTIONAL AHN4 DTM AUGMENTATION OUTPUTS
 - data/dtm/ahn4/output/edges_with_ahn.parquet: edges plus z_mean, z_min, z_max, slope
 - data/dtm/ahn4/output/validation_report.json: CRS/AOI/tile/sample validation summary
 
-OPTIONAL MERGED TERRAIN OUTPUTS (AHN + BELGIUM DTM/MNT)
-- data/dtm/terrain_merged/index/terrain_merged.tif: merged terrain raster in EPSG:28992
+OPTIONAL MERGED ELEVATION OUTPUTS (AHN + BELGIUM DTM/MNT)
+- data/dtm/terrain_merged/index/terrain_merged.tif: merged elevation raster in EPSG:28992
 - data/dtm/terrain_merged/index/terrain_source_map.tif: source map raster (0 unresolved, 1 AHN, 2 Belgium)
 - data/dtm/terrain_merged/output/nodes_with_terrain_merged.parquet: nodes plus z and z_source
 - data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet: edges plus z_mean, z_min, z_max, slope, z_source_mode
-- data/dtm/terrain_merged/output/validation_report.json: merged pipeline summary and diagnostics
+- data/dtm/terrain_merged/output/validation_report.json: merged elevation pipeline summary and diagnostics

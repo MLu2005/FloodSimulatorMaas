@@ -1,13 +1,13 @@
-# Belgian Terrain Inputs
+# Belgian Elevation Inputs
 
-Place official Belgian terrain-model rasters here.
+Place official Belgian terrain/elevation-model rasters here.
 
 Supported layout:
 
 - `data/dtm/belgium/raw/flanders/*.tif` for DHMV II DTM (Flanders/Brussels)
 - `data/dtm/belgium/raw/wallonia/*.tif` for Wallonia MNT 2021-2022
 
-The merged terrain pipeline scans these folders recursively and selects only rasters
+The merged elevation pipeline scans these folders recursively and selects only rasters
 intersecting the graph AOI.
 
 Automatic download:

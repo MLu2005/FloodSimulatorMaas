@@ -9,7 +9,7 @@ import pandas as pd
 import rasterio
 from rasterio.windows import Window
 
-from flood_evac.ahn4.augment import GraphData, densify_line_points
+from flood_evac.elevation.ahn4.augment import GraphData, densify_line_points
 
 
 def _valid(v: float, nodata: float | None) -> bool:

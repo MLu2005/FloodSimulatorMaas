@@ -11,7 +11,7 @@ from rasterio.io import MemoryFile
 from rasterio.merge import merge
 from rasterio.vrt import WarpedVRT
 
-from flood_evac.terrain.types import RasterSource
+from flood_evac.elevation.types import RasterSource
 
 TARGET_CRS = "EPSG:28992"
 MERGED_NODATA = -9999.0
