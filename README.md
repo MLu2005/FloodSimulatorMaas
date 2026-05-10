@@ -13,11 +13,11 @@ This engine simulates the movement of boundedly rational, heterogeneous evacuee 
 - **Pluggable Routing Policies:** Strategy-pattern routing (Static, Adaptive, and Congestion-Aware) mapped precisely to agent behavior configurations.
 - **Batch Experiment Runner:** Automates evaluations and outputs cross-simulation metrics (clearance time, agent exposure, bottleneck analysis).
 
-## Geographic Stochastic Flooding & Terrain Topology
+## Geographic Stochastic Flooding & Elevation Topology
 
-The engine utilizes high-resolution terrain data (AHN4 Dutch elevation data) to geographically model flood susceptibility. Rather than relying on arbitrary random failures, the **Stochastic Flood Generator** targets low-elevation roads and intersections nearest to water bodies, generating realistic, localized systemic failures.
+The engine utilizes high-resolution elevation data (Dutch AHN4 plus Belgian DTM/MNT inputs where available) to geographically model flood susceptibility. Rather than relying on arbitrary random failures, the **Stochastic Flood Generator** targets low-elevation roads and intersections nearest to water bodies, generating realistic, localized systemic failures.
 
-Below are visualizations of the merged terrain pipeline output applied to the Maastricht canonical road graph:
+Below are visualizations of the merged elevation pipeline output applied to the Maastricht canonical road graph:
 
 <p align="center">
   <img src="docs/assets/terrain_1.jpeg" width="45%" alt="Merged Terrain Node Elevation" />
@@ -32,12 +32,14 @@ Below are visualizations of the merged terrain pipeline output applied to the Ma
 
 The core prototype is located in `src/flood_evac/` and divided into specialized modular subsystems:
 - `config/`: Configuration parsing and domain models.
+- `elevation/`: AHN4 + Belgian DTM/MNT ingestion, raster merging, and graph elevation augmentation.
 - `network/`: Immutable canonical graph compilation and runtime mutable state overlays.
 - `hazard/`: Translates stochastic flood events into active network disruptions.
 - `demand/`: Transforms origin demand into boundedly rational active agents.
 - `routing/`: Core logic for `RoutingPolicy` implementations.
 - `engine/`: The 9-phase tick loop and movement engine.
 - `experiment/`: Batch execution and metrics mapping.
+- `risk_models/`: Three-stage flood-risk model family: static susceptibility, scenario network impact, and external validation.
 
 ## Testing & Validation
 
@@ -47,6 +49,10 @@ To run the test suite locally:
 ```bash
 pytest
 ```
+
+## Active Pipeline Map
+
+See `docs/ACTIVE_PIPELINE.md` for the current data rebuild, elevation, and risk-model hierarchy.
 
 ## Running the Simulation
 

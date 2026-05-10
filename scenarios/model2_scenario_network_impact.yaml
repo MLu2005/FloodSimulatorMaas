@@ -1,0 +1,56 @@
+model_name: model2_scenario_network_impact
+model_version: 2.0.0
+output_dir: data/models/model2_scenario_network_impact
+selected_scenarios:
+  - low_river
+  - medium_river
+  - extreme_river
+  - canal_local
+  - combined_high_water
+export_geojson: true
+export_preview_png: true
+deterministic_seed: 42
+scenarios:
+  low_river:
+    activation_mode: binary_threshold
+    source_types: [river]
+    activation_distance_m: 90.0
+    activation_susceptibility_threshold: 0.4
+    propagation_mode: threshold_cascade
+    max_propagation_steps: 4
+    propagation_attenuation: 0.85
+    edge_degraded_threshold: 0.32
+    edge_closed_threshold: 0.65
+  medium_river:
+    activation_mode: weighted_seed
+    source_types: [river, canal]
+    activation_distance_m: 140.0
+    weighted_seed_threshold: 0.42
+    propagation_mode: attenuated_diffusion
+    max_propagation_steps: 6
+    propagation_attenuation: 0.8
+  extreme_river:
+    activation_mode: weighted_seed
+    source_types: [river, canal, natural_water]
+    activation_distance_m: 220.0
+    weighted_seed_threshold: 0.35
+    propagation_mode: attenuated_diffusion
+    max_propagation_steps: 9
+    propagation_attenuation: 0.88
+  canal_local:
+    activation_mode: binary_threshold
+    source_types: [canal]
+    activation_distance_m: 80.0
+    activation_susceptibility_threshold: 0.5
+    propagation_mode: threshold_cascade
+    max_propagation_steps: 3
+    propagation_attenuation: 0.72
+  combined_high_water:
+    activation_mode: weighted_seed
+    source_types: [river, canal, natural_water]
+    activation_distance_m: 180.0
+    weighted_seed_threshold: 0.38
+    propagation_mode: attenuated_diffusion
+    max_propagation_steps: 8
+    propagation_attenuation: 0.84
+
