@@ -47,9 +47,19 @@ LAYERS
 - topological_intersections.parquet: subset/view of topological intersection nodes
 
 OPTIONAL AHN4 DTM AUGMENTATION OUTPUTS
+- data/dtm/ahn4/README.md: AHN4 DTM folder layout and generation notes
+- data/dtm/ahn4/index/: generated PDOK AHN4 DTM catalog metadata
+- data/dtm/ahn4/tiles/: generated/downloaded AHN4 DTM raster tiles for the graph AOI
 - data/dtm/ahn4/output/nodes_with_ahn.parquet: nodes plus z (meters NAP)
 - data/dtm/ahn4/output/edges_with_ahn.parquet: edges plus z_mean, z_min, z_max, slope
 - data/dtm/ahn4/output/validation_report.json: CRS/AOI/tile/sample validation summary
+
+OPTIONAL BELGIAN DTM/MNT INPUTS
+- data/dtm/belgium/README.md: Belgian DTM/MNT folder layout and generation notes
+- data/dtm/belgium/raw/: manually supplied official Belgian elevation rasters
+- data/dtm/belgium/index/: generated selection/download metadata for Belgian sources
+- data/dtm/belgium/tiles/: selected/copied/downloaded Belgian rasters for the graph AOI
+- data/dtm/belgium/output/: reserved for Belgian-only derived outputs
 
 OPTIONAL MERGED ELEVATION OUTPUTS (AHN + BELGIUM DTM/MNT)
 - data/dtm/terrain_merged/index/terrain_merged.tif: merged elevation raster in EPSG:28992

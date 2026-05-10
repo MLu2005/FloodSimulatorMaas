@@ -41,6 +41,13 @@ Expected final elevation outputs:
 - `data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet`
 - `data/dtm/terrain_merged/output/validation_report.json`
 
+Belgian source folders:
+
+- `data/dtm/belgium/raw/`
+- `data/dtm/belgium/index/`
+- `data/dtm/belgium/tiles/`
+- `data/dtm/belgium/output/`
+
 `elevation/ahn4/` contains the Dutch AHN4 source implementation used by the
 merged elevation pipeline. There is no separate top-level AHN4 implementation;
 AHN4 now lives under the elevation hierarchy.
@@ -53,6 +60,8 @@ python -m flood_evac.elevation.ahn4.pipeline
 
 AHN4-only outputs:
 
+- `data/dtm/ahn4/index/`
+- `data/dtm/ahn4/tiles/`
 - `data/dtm/ahn4/output/nodes_with_ahn.parquet`
 - `data/dtm/ahn4/output/edges_with_ahn.parquet`
 

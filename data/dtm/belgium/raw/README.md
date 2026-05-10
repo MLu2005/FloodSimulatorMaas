@@ -1,4 +1,4 @@
-# Belgian Elevation Inputs
+# Belgian Raw Elevation Inputs
 
 Place official Belgian terrain/elevation-model rasters here.
 
