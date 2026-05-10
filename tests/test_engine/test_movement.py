@@ -36,6 +36,19 @@ def test_advance_transit_time(movement_engine):
     assert len(movement_engine.transit_list[edge_0_1]) == 0
     assert len(movement_engine.queue_list[edge_0_1]) == 1
 
+
+def test_closed_edge_entry_marks_agent_trapped(movement_engine, network_state):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    network_state.set_speed_multiplier(0, 1, 0, 0.0)
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0, route=[0, 1])
+
+    movement_engine.add_agent_to_edge(agent, edge_0_1)
+
+    assert agent.status == PacketStatus.TRAPPED
+    assert movement_engine.transit_list[edge_0_1] == []
+
 def test_service_rate_limit(movement_engine):
     from flood_evac.models.data import Agent
     

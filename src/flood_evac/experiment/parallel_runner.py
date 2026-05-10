@@ -128,6 +128,7 @@ def run_scenarios(
     results_dir: Path | str = Path("results"),
     force: bool = False,
     summary_path: Path | str | None = None,
+    progress: bool = False,
 ) -> list[ScenarioRunSummary]:
     """Run scenario files, optionally in parallel, and write a summary CSV."""
     jobs = build_jobs(scenario_paths, num_seeds)
@@ -139,21 +140,58 @@ def run_scenarios(
     worker_count = max(1, worker_count)
 
     if worker_count == 1:
-        rows = [_run_one(job, str(results_dir), force) for job in jobs]
+        rows = _run_jobs_serial(jobs, results_dir, force, progress)
     else:
         rows = []
-        with ProcessPoolExecutor(max_workers=worker_count) as executor:
-            futures = [
-                executor.submit(_run_one, job, str(results_dir), force)
-                for job in jobs
-            ]
-            for future in as_completed(futures):
-                rows.append(future.result())
+        try:
+            with ProcessPoolExecutor(max_workers=worker_count) as executor:
+                futures = [
+                    executor.submit(_run_one, job, str(results_dir), force)
+                    for job in jobs
+                ]
+                for future in as_completed(futures):
+                    row = future.result()
+                    rows.append(row)
+                    if progress:
+                        print(_format_row(row), flush=True)
+        except OSError as exc:
+            if progress:
+                print(
+                    f"Parallel execution unavailable ({type(exc).__name__}: {exc}); "
+                    "falling back to serial.",
+                    flush=True,
+                )
+            rows = _run_jobs_serial(jobs, results_dir, force, progress)
 
     rows.sort(key=lambda row: (row.scenario, row.seed))
     output_path = Path(summary_path) if summary_path is not None else results_dir / "scenario_runs_summary.csv"
     write_summary_csv(rows, output_path)
     return rows
+
+
+def _run_jobs_serial(
+    jobs: list[ScenarioRunJob],
+    results_dir: Path,
+    force: bool,
+    progress: bool,
+) -> list[ScenarioRunSummary]:
+    """Run jobs in-process, optionally printing one line per completed job."""
+    rows = []
+    for job in jobs:
+        row = _run_one(job, str(results_dir), force)
+        rows.append(row)
+        if progress:
+            print(_format_row(row), flush=True)
+    return rows
+
+
+def _format_row(row: ScenarioRunSummary) -> str:
+    """Return one compact progress/summary line for a completed job."""
+    return (
+        f"{row.status:6} {row.scenario} seed={row.seed} "
+        f"evacuated={row.total_evacuated} trapped={row.total_trapped} "
+        f"clearance={row.clearance_time}"
+    )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -181,18 +219,13 @@ def main(argv: list[str] | None = None) -> None:
         results_dir=args.results_dir,
         force=args.force,
         summary_path=args.summary,
+        progress=True,
     )
     ok_count = sum(1 for row in rows if row.status == "ok")
     failed_count = len(rows) - ok_count
     summary_path = args.summary or str(Path(args.results_dir) / "scenario_runs_summary.csv")
     print(f"Completed {ok_count} run(s), failed {failed_count}.")
     print(f"Summary saved: {summary_path}")
-    for row in rows:
-        print(
-            f"{row.status:6} {row.scenario} seed={row.seed} "
-            f"evacuated={row.total_evacuated} trapped={row.total_trapped} "
-            f"clearance={row.clearance_time}"
-        )
 
 
 if __name__ == "__main__":

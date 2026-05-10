@@ -1,33 +1,75 @@
-# Routing comparison: static routes under medium stochastic flooding.
-
 version: 1
 network:
-  edges_path: "data/core/edges.parquet"
-  nodes_path: "data/core/nodes.parquet"
-  exit_node_ids: [240893552, 41958960]
+  edges_path: data/core/edges.parquet
+  nodes_path: data/core/nodes.parquet
+  exit_node_ids:
+  - 240893552
+  - 41958960
 demand:
   entries:
-    - {origin_node_id: 41972353, num_vehicles: 50, departure_tick: 0}
-    - {origin_node_id: 41973626, num_vehicles: 30, departure_tick: 10}
-    - {origin_node_id: 41955050, num_vehicles: 20, departure_tick: 0}
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41955050
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41955050
+    num_vehicles: 1
+    departure_tick: 0
 hazard:
-  events: []
-  stochastic:
-    severity_level: 0.20
-    susceptibility_source: "data/layers/water.parquet"
-    num_seeds: 10
+  events:
+  - edge_id: 42
+    tick: 100
+    impact: speed_reduction
+    factor: 0.5
+  - edge_id: 99
+    tick: 200
+    impact: capacity_reduction
+    factor: 0.3
+  - edge_id: 150
+    tick: 300
+    impact: closed
+    factor: 0.0
+  stochastic: null
 routing:
-  strategy: "static"
+  strategy: static
   reroute_interval: 10
   congestion_weight: 0.5
-simulation: {tick_duration_sec: 5.0, max_ticks: 3600}
+simulation:
+  tick_duration_sec: 5.0
+  max_ticks: 900
 seed: 42
 behavior:
-  mode: "homogeneous"
+  mode: homogeneous
   compliance_rate: 1.0
-  departure_delay_distribution: "none"
+  departure_delay_distribution: none
   departure_delay_max_ticks: 0
   information_access: 1.0
   rerouting_willingness: 1.0
-interventions: {capacity_additions: [], emergency_links: [], contraflow_edges: [], closures: []}
+interventions:
+  capacity_additions: []
+  emergency_links: []
+  contraflow_edges: []
+  closures: []
 intervention_schedule: {}

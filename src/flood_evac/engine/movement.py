@@ -60,10 +60,13 @@ class MovementEngine:
         
         # Look up edge dynamic properties
         state = self.network.get_edge_state(u, v, key)
-        if state.speed_multiplier == 0.0:
-            effective_transit_sec = math.inf
-        else:
-            effective_transit_sec = ff_time_sec / state.speed_multiplier
+        if state.speed_multiplier == 0.0 or not math.isfinite(ff_time_sec):
+            agent.status = PacketStatus.TRAPPED
+            return
+        effective_transit_sec = ff_time_sec / state.speed_multiplier
+        if not math.isfinite(effective_transit_sec):
+            agent.status = PacketStatus.TRAPPED
+            return
             
         # Calculate ticks
         transit_ticks = math.ceil(effective_transit_sec / self.config.tick_duration_sec)

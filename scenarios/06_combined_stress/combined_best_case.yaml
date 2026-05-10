@@ -1,34 +1,67 @@
-# Combined scenario: mild hazard, informed behavior, congestion-aware routing, and capacity support.
-
 version: 1
 network:
-  edges_path: "data/core/edges.parquet"
-  nodes_path: "data/core/nodes.parquet"
-  exit_node_ids: [240893552, 41958960]
+  edges_path: data/core/edges.parquet
+  nodes_path: data/core/nodes.parquet
+  exit_node_ids:
+  - 240893552
+  - 41958960
 demand:
   entries:
-    - {origin_node_id: 41972353, num_vehicles: 50, departure_tick: 0}
-    - {origin_node_id: 41973626, num_vehicles: 30, departure_tick: 10}
-    - {origin_node_id: 41955050, num_vehicles: 20, departure_tick: 0}
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41972353
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41973626
+    num_vehicles: 1
+    departure_tick: 10
+  - origin_node_id: 41955050
+    num_vehicles: 1
+    departure_tick: 0
+  - origin_node_id: 41955050
+    num_vehicles: 1
+    departure_tick: 0
 hazard:
   events: []
   stochastic:
     severity_level: 0.05
-    susceptibility_source: "data/layers/water.parquet"
+    susceptibility_source: data/layers/water.parquet
     num_seeds: 10
-routing: {strategy: "congestion_aware", reroute_interval: 10, congestion_weight: 0.5}
-simulation: {tick_duration_sec: 5.0, max_ticks: 3600}
+routing:
+  strategy: congestion_aware
+  reroute_interval: 10
+  congestion_weight: 0.5
+simulation:
+  tick_duration_sec: 5.0
+  max_ticks: 900
 seed: 42
 behavior:
-  mode: "heterogeneous"
-  compliance_rate: 0.90
-  departure_delay_distribution: "uniform"
+  mode: homogeneous
+  compliance_rate: 0.9
+  departure_delay_distribution: uniform
   departure_delay_max_ticks: 120
   information_access: 1.0
-  rerouting_willingness: 0.90
+  rerouting_willingness: 1.0
 interventions:
   capacity_additions:
-    - {edge_id: 99, capacity_factor: 1.5}
+  - edge_id: 99
+    capacity_factor: 1.5
   emergency_links: []
   contraflow_edges: []
   closures: []
