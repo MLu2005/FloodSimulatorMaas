@@ -96,13 +96,3 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
         intervention_schedule=config.intervention_schedule,
         ambulance_manager=ambulance_manager,  # End of Written by Alexander
     )
-
-
-def _build_router(config: "ScenarioConfig"):
-    """
-    Helper to spin up the correct router class based on the config
-
-    Just delegates down to the routing factory with the right simulation parameters
-    """
-    from flood_evac.routing.factory import build_router
-    return build_router(config.routing, tick_duration_sec=config.simulation.tick_duration_sec)

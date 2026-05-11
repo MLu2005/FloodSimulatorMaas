@@ -209,10 +209,7 @@ class SimulationEngine:
         We offload the actual querying to the FloodScheduleManager so the engine 
         doesn't have to map out the flood schema itself
         """
-        # The hazard schedule operates on the hazard-layer NetworkState
-        # (flood_evac.hazard.state.NetworkState). The movement engine and
-        # routing use the network-layer NetworkState (flood_evac.network.state)
-        # We mirror flood events into the network-layer NetworkState so that
+        # Apply scheduled flood events to the network-layer NetworkState so
         # routing cost functions see closed/slowed edges correctly.
         events = self.hazard_schedule.get_events_at_tick(tick)
         for event in events:

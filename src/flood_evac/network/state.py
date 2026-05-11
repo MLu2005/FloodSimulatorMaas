@@ -229,8 +229,6 @@ class NetworkState:
         config:
             InterventionConfig from scenario YAML. All lists may be empty
         """
-        from flood_evac.config.models import InterventionConfig 
-        
         for link in getattr(config, "emergency_links", []):
             self._canonical.graph.add_edge(
                 link.from_node, 

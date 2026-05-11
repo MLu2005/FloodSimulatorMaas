@@ -48,34 +48,6 @@ def test_experiment_result_dataclass():
     assert isinstance(result.results, list)
 
 
-def test_run_all_returns_five_experiments(monkeypatch):
-    # run_all() returns a dict with all 5 experiment keys
-
-    def fake_run_experiment(self, experiment_id, overrides):
-        return ExperimentResult(
-            experiment_id=experiment_id,
-            num_runs=len(overrides),
-            results=[],
-            mean_clearance_time=None,
-            mean_evacuated=0.0,
-            mean_trapped=0.0,
-            std_clearance_time=None,
-            parameter_sets=[o["params"] for o in overrides],
-        )
-
-    monkeypatch.setattr(ExperimentRunner, "run_experiment", fake_run_experiment)
-
-    cfg = make_minimal_scenario()
-    runner = ExperimentRunner(cfg, num_seeds=1)
-    all_results = runner.run_all()
-
-    expected_keys = {"rq1_baseline", "rq3_routing", "rq4_intervention", "rq5_behavior", "rq35_interaction"}
-    assert set(all_results.keys()) == expected_keys
-    for key, res in all_results.items():
-        assert isinstance(res, ExperimentResult)
-        assert res.experiment_id == key
-
-
 def test_run_experiment_aggregates_over_seeds(monkeypatch, tmp_path):
     # run_experiment runs num_seeds times and returns aggregated metrics
     from flood_evac.models.data import SimulationResult

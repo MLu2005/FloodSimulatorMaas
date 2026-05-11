@@ -1,19 +1,14 @@
 """Hazard layer for the flood evacuation simulation engine.
 
 Public API:
-- EdgeState: per-edge runtime flood impact state
-- NetworkState: mutable network state container (apply_event, get_edge_state)
 - FloodScheduleManager: tick-indexed flood event store (get_events_at_tick)
 - StochasticFloodGenerator: generates flood events from geographic susceptibility (HAZ-04)
 - build_hazard_schedule: factory function for deterministic/stochastic toggle (HAZ-05)
 """
 from flood_evac.hazard.schedule import FloodScheduleManager
-from flood_evac.hazard.state import EdgeState, NetworkState
 from flood_evac.hazard.stochastic import StochasticFloodGenerator
 
 __all__ = [
-    "EdgeState",
-    "NetworkState",
     "FloodScheduleManager",
     "StochasticFloodGenerator",
     "build_hazard_schedule",

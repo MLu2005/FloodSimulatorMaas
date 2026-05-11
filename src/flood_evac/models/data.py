@@ -33,28 +33,6 @@ class PacketStatus(Enum):
 
 
 @dataclass
-class Packet:
-    """Mesoscopic vehicle group moving through the road network
-
-    num_vehicles represents a grouped set of vehicles for capacity calculations
-    route is a list of node IDs from current_node_id to the exit node
-    current_node_id is None until the packet departs (status transitions from WAITING to AT_NODE)
-
-    TODO (for later):
-    - num_people field for people-based metrics (v2 scope)
-    - Heterogeneous vehicle knowledge classes (v2 scope)
-    """
-
-    packet_id: int
-    origin_node_id: int
-    num_vehicles: int
-    departure_tick: int
-    status: PacketStatus = PacketStatus.WAITING
-    current_node_id: int | None = None
-    route: list[int] = field(default_factory=list)
-
-
-@dataclass
 class Agent:
     """A boundedly rational evacuee agent with heterogeneous behavioral properties
 

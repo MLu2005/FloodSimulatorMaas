@@ -152,13 +152,13 @@ def test_cli_smoke_end_to_end(tmp_path, minimal_config, monkeypatch, fake_result
             return fake_result
 
     monkeypatch.setattr(
-        "flood_evac.experiment.factory.build_simulation",
+        "flood_evac.output.csv_writer.build_simulation",
         lambda config, seed: _FakeEngine(),
     )
 
     # Each invocation runs the engine and rewrites the scenario result directory.
-    main(["--config", str(scenario_path)])
-    main(["--config", str(scenario_path)])
+    main(["--config", str(scenario_path), "--force-rerun"])
+    main(["--config", str(scenario_path), "--force-rerun"])
 
     assert counter["n"] == 2
 

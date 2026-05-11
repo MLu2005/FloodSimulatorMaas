@@ -14,7 +14,7 @@ The 5 mandated experiments:
 
 Usage:
     runner = ExperimentRunner(base_config, num_seeds=10)
-    results = runner.run_all()
+    result = runner.run_experiment("rq1_baseline", overrides)
 """
 from __future__ import annotations
 
@@ -54,25 +54,7 @@ class ExperimentResult:
     parameter_sets: list[dict] = field(default_factory=list)
 
 
-def run_single_simulation(config: "ScenarioConfig", seed: int) -> "SimulationResult":
-    """
-    Run a single simulation instance
-
-    Args:
-        config: The exact configuration describing this specific run
-        seed: The RNG seed to use for stochastic chaos
-
-    Returns:
-        The final `SimulationResult` after the engine finishes processing
-    """
-    # Patch seed into config for this run
-    patched = config.model_copy(update={"seed": seed})
-    from flood_evac.experiment.factory import build_simulation
-    engine = build_simulation(patched, seed)
-    return engine.run()
-
-
-def run_or_load(
+def run_scenario_or_load(
     config: "ScenarioConfig",
     seed: int,
     results_dir: "Path | None" = None,
@@ -81,13 +63,12 @@ def run_or_load(
 ) -> "SimulationResult":
     """Wrapper around csv_writer.run_or_load that defaults results_dir to Path('results').
 
-    We use this instead of calling csv_writer.run_or_load directly since it gives us
-    a default for results_dir without needing to know the output package's path conventions.
+    Different signature from csv_writer.run_or_load: results_dir is optional here.
     """
     from flood_evac.output.csv_writer import run_or_load as _run_or_load
     if results_dir is None:
         results_dir = Path("results")
-    # Patch seed into config for this run (matches run_single_simulation's behavior)
+    # Patch seed into config for this run
     patched = config.model_copy(update={"seed": seed})
     return _run_or_load(patched, seed, results_dir, scenario_name, force=force)
 
@@ -100,33 +81,6 @@ class ExperimentRunner:
         base_config: The default scenario configs. We patch this for experiments
         num_seeds: How many parallel universes (stochastic runs) to test per parameter combo
     """
-
-    # 5 predefined experiment definitions: name → list of parameter override sets
-    _EXPERIMENTS: dict[str, list[dict]] = {
-        "rq1_baseline": [
-            {"params": {"mode": "deterministic"}, "config_patch": {"hazard": {"stochastic": None}}},
-            {"params": {"mode": "stochastic"}, "config_patch": {"hazard": {"stochastic": {"severity_level": 0.3, "susceptibility_source": "data/layers/water.parquet", "num_seeds": 5}}}},
-        ],
-        "rq3_routing": [
-            {"params": {"routing": "static"}, "config_patch": {"routing": {"strategy": "static"}}},
-            {"params": {"routing": "adaptive"}, "config_patch": {"routing": {"strategy": "adaptive"}}},
-            {"params": {"routing": "congestion_aware"}, "config_patch": {"routing": {"strategy": "congestion_aware"}}},
-        ],
-        "rq4_intervention": [
-            {"params": {"intervention": "none"}, "config_patch": {"interventions": {"capacity_additions": [], "emergency_links": [], "contraflow_edges": [], "closures": []}}},
-            {"params": {"intervention": "contraflow"}, "config_patch": {"interventions": {"contraflow_edges": [1], "capacity_additions": [], "emergency_links": [], "closures": []}}},
-        ],
-        "rq5_behavior": [
-            {"params": {"compliance": 0.25, "info_access": 0.5}, "config_patch": {"behavior": {"mode": "heterogeneous", "compliance_rate": 0.25, "information_access": 0.5}}},
-            {"params": {"compliance": 0.5, "info_access": 0.5}, "config_patch": {"behavior": {"mode": "heterogeneous", "compliance_rate": 0.5, "information_access": 0.5}}},
-            {"params": {"compliance": 0.75, "info_access": 0.75}, "config_patch": {"behavior": {"mode": "heterogeneous", "compliance_rate": 0.75, "information_access": 0.75}}},
-            {"params": {"compliance": 1.0, "info_access": 1.0}, "config_patch": {"behavior": {"mode": "homogeneous", "compliance_rate": 1.0, "information_access": 1.0}}},
-        ],
-        "rq35_interaction": [
-            {"params": {"routing": "adaptive", "compliance": 0.5, "intervention": "contraflow"}, "config_patch": {"routing": {"strategy": "adaptive"}, "behavior": {"mode": "heterogeneous", "compliance_rate": 0.5, "information_access": 0.5}, "interventions": {"contraflow_edges": [1], "capacity_additions": [], "emergency_links": [], "closures": []}}},
-            {"params": {"routing": "congestion_aware", "compliance": 1.0, "intervention": "none"}, "config_patch": {"routing": {"strategy": "congestion_aware"}, "behavior": {"mode": "homogeneous", "compliance_rate": 1.0, "information_access": 1.0}, "interventions": {"capacity_additions": [], "emergency_links": [], "contraflow_edges": [], "closures": []}}},
-        ],
-    }
 
     def __init__(
         self,
@@ -185,7 +139,7 @@ class ExperimentRunner:
             config = self._patch_config(override.get("config_patch", {}))
             parameter_sets.append(override.get("params", {}))
             for seed in range(self._num_seeds):
-                # Patch seed into config (matches run_single_simulation behavior)
+                # Patch seed into config
                 patched_config = config.model_copy(update={"seed": seed})
                 result = _run_or_load(
                     patched_config, seed, self._results_dir,
@@ -221,14 +175,3 @@ class ExperimentRunner:
             parameter_sets=parameter_sets,
         )
 
-    def run_all(self) -> dict[str, ExperimentResult]:
-        """
-        Brute force loop through all 5 predefined research question experiments
-
-        Returns:
-            A dictionary tracking each experiment ID to its final statistical result
-        """
-        return {
-            exp_id: self.run_experiment(exp_id, overrides)
-            for exp_id, overrides in self._EXPERIMENTS.items()
-        }

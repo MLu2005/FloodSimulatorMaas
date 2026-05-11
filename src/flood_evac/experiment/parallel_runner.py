@@ -15,7 +15,7 @@ from pathlib import Path
 from time import perf_counter
 
 from flood_evac.config.loader import ScenarioLoader
-from flood_evac.experiment.runner import run_or_load
+from flood_evac.experiment.runner import run_scenario_or_load
 
 
 @dataclass(frozen=True)
@@ -78,7 +78,7 @@ def _run_one(job: ScenarioRunJob, results_dir: str, force: bool) -> ScenarioRunS
     t0 = perf_counter()
     try:
         config = ScenarioLoader.load(Path(job.scenario_path))
-        result = run_or_load(
+        result = run_scenario_or_load(
             config=config,
             seed=job.seed,
             results_dir=Path(results_dir),

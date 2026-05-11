@@ -45,7 +45,7 @@ def test_run_scenarios_serial_writes_summary(monkeypatch, tmp_path):
         )
 
     monkeypatch.setattr(
-        "flood_evac.experiment.parallel_runner.run_or_load",
+        "flood_evac.experiment.parallel_runner.run_scenario_or_load",
         fake_run_or_load,
     )
 
@@ -76,7 +76,7 @@ def test_run_scenarios_captures_failures(monkeypatch, tmp_path):
         raise RuntimeError("boom")
 
     monkeypatch.setattr(
-        "flood_evac.experiment.parallel_runner.run_or_load",
+        "flood_evac.experiment.parallel_runner.run_scenario_or_load",
         fake_run_or_load,
     )
 

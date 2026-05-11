@@ -56,7 +56,12 @@ See `docs/ACTIVE_PIPELINE.md` for the current data rebuild, elevation, and risk-
 
 ## Running the Simulation
 
+Install once in editable mode (development setup):
+```bash
+pip install -e .
+```
+
 A single instance simulation execution can be run via the CLI entry point using a provided scenario configuration:
 ```bash
-python -m flood_evac --config scenarios/maastricht_baseline.yaml
+flood-evac --config scenarios/maastricht_baseline.yaml
 ```

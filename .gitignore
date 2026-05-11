@@ -11,3 +11,4 @@ __pycache__/
 results/
 outputs/
 .idea/
+.DS_Store

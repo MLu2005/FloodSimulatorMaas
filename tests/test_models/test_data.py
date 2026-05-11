@@ -1,11 +1,11 @@
 
-#Tests for pure dataclass domain models: PacketStatus, Packet, TickSnapshot, SimulationResult
+#Tests for pure dataclass domain models: PacketStatus, TickSnapshot, SimulationResult
 
 
 import pytest
 
 try:
-    from flood_evac.models.data import Packet, PacketStatus, SimulationResult, TickSnapshot
+    from flood_evac.models.data import PacketStatus, SimulationResult, TickSnapshot
     _IMPORT_OK = True
 except ImportError:
     _IMPORT_OK = False
@@ -30,48 +30,23 @@ class TestPacketStatus:
         assert len(PacketStatus) == 6
 
 
-class TestPacket:
-    #packet dataclass construction and defaults
-
-    def test_packet_constructs_with_defaults(self):
-       #Packet(1, 42, 5, 0) has status=WAITING, current_node_id=None, route=[]
-        p = Packet(packet_id=1, origin_node_id=42, num_vehicles=5, departure_tick=0)
-        assert p.packet_id == 1
-        assert p.origin_node_id == 42
-        assert p.num_vehicles == 5
-        assert p.departure_tick == 0
-        assert p.status == PacketStatus.WAITING
-        assert p.current_node_id is None
-        assert p.route == []
-
-    def test_packet_is_dataclass(self):
-        #packet has __dataclass_fields__
-        assert hasattr(Packet, "__dataclass_fields__")
-
-    def test_two_packets_have_independent_routes(self):
-        #two Packet instances do not share the same route list
-        p1 = Packet(packet_id=1, origin_node_id=1, num_vehicles=1, departure_tick=0)
-        p2 = Packet(packet_id=2, origin_node_id=2, num_vehicles=1, departure_tick=0)
-        p1.route.append(99)
-        assert 99 not in p2.route
-
-    def test_no_pydantic_in_data_module(self):
-        #data.py without import pydantic
-        import importlib
-        import importlib.util
-        spec = importlib.util.find_spec("flood_evac.models.data")
-        import ast
-        import pathlib
-        src = pathlib.Path(spec.origin).read_text()
-        tree = ast.parse(src)
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.Import, ast.ImportFrom)):
-                if isinstance(node, ast.Import):
-                    for alias in node.names:
-                        assert "pydantic" not in alias.name, "pydantic imported in data.py"
-                elif isinstance(node, ast.ImportFrom):
-                    if node.module:
-                        assert "pydantic" not in node.module, "pydantic imported in data.py"
+def test_no_pydantic_in_data_module():
+    #data.py without import pydantic
+    import importlib
+    import importlib.util
+    spec = importlib.util.find_spec("flood_evac.models.data")
+    import ast
+    import pathlib
+    src = pathlib.Path(spec.origin).read_text()
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    assert "pydantic" not in alias.name, "pydantic imported in data.py"
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    assert "pydantic" not in node.module, "pydantic imported in data.py"
 
 
 class TestTickSnapshot:

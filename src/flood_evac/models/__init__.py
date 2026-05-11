@@ -6,7 +6,6 @@ These models have no Pydantic dependency — stdlib only.
 """
 from flood_evac.models.data import (
     Agent,
-    Packet,
     PacketStatus,
     SimulationResult,
     TickSnapshot,
@@ -14,7 +13,6 @@ from flood_evac.models.data import (
 
 __all__ = [
     "PacketStatus",
-    "Packet",
     "Agent",
     "TickSnapshot",
     "SimulationResult",

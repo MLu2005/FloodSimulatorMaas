@@ -283,13 +283,4 @@ class DemandLayer:
         status_set = set(statuses)
         return [a for a in self._agents if a.status in status_set]
 
-    @property
-    def all_packets(self) -> list[Agent]:  # type: ignore[override]
-        """Deprecated: use all_agents."""
-        return self.all_agents
-
-    def packets_by_status(self, *statuses: PacketStatus) -> list[Agent]:
-        """Deprecated: use agents_by_status."""
-        return self.agents_by_status(*statuses)
-
 #Written by Alexander
