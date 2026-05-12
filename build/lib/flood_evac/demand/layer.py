@@ -1,0 +1,295 @@
+"""
+The Demand Layer
+
+The single source of truth for all agents in the simulation
+It spins up the agents at the start using the configs and handles their entire 
+lifecycle from WAITING to EVACUATED (or TRAPPED)
+
+It hooks into almost everything:
+- The SimulationEngine wakes up departing agents via `tick_depart()`
+- The MovementEngine pushes them through status transitions via `set_status()`
+- The MetricsCollector grabs headcount snapshots from here
+- The routing layers read agents' personal behavior quirks (compliance, information access)
+"""
+from __future__ import annotations
+from typing import Literal
+import math
+import random
+from flood_evac.config.models import BehaviorConfig, DemandConfig
+from flood_evac.models.data import Agent, PacketStatus
+
+VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
+    PacketStatus.WAITING:    frozenset({PacketStatus.AT_NODE, PacketStatus.TRAPPED}),
+    PacketStatus.AT_NODE:    frozenset({PacketStatus.IN_TRANSIT, PacketStatus.TRAPPED}),
+    PacketStatus.IN_TRANSIT: frozenset({PacketStatus.IN_QUEUE, PacketStatus.EVACUATED, PacketStatus.TRAPPED}),
+    PacketStatus.IN_QUEUE:   frozenset({PacketStatus.IN_TRANSIT, PacketStatus.EVACUATED, PacketStatus.TRAPPED}),
+    PacketStatus.EVACUATED:  frozenset(),
+    PacketStatus.TRAPPED:    frozenset(),
+}
+
+def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
+    """
+    Roll the dice to give an agent their personal behavioral traits
+
+    If we're running simple homogeneous mode, everyone gets the exact baseline values
+    If we're in heterogeneous mode, we sample from normal or uniform distributions 
+    so every agent behaves a bit differently (some are stubborn, some are slow to leave, etc)
+
+    Args:
+        behavior: The config defining how wide our trait distributions are
+        rng: The seeded random generator so agent behavior is consistently distinct
+
+    Returns:
+        A dictionary containing their generated personality traits
+    """
+    if behavior.mode == "homogeneous":
+        delay = 0
+        if behavior.departure_delay_distribution != "none":
+            delay = behavior.departure_delay_max_ticks
+        return {
+            "departure_delay": delay,
+            "compliance_rate": behavior.compliance_rate,
+            "information_access": behavior.information_access,
+            "rerouting_willingness": behavior.rerouting_willingness,
+            # Written by Alexander
+            "vehicle_type": "car",
+            "risk_tolerance": behavior.risk_tolerance_baseline,
+            "max_flood_depth_crossable": behavior.max_flood_depth_crossable_baseline,
+            "evacuation_order_adherence": behavior.evacuation_order_adherence_baseline,
+            "local_knowledge": behavior.local_knowledge_baseline,
+            "panic_level": behavior.panic_level_baseline,
+            "household_size": 1,
+        # End of Written by Alexander
+        }
+
+    # Heterogeneous mode: stochastic sampling
+    max_delay = behavior.departure_delay_max_ticks
+
+    if behavior.departure_delay_distribution == "none" or max_delay == 0:
+        departure_delay = 0
+    elif behavior.departure_delay_distribution == "uniform":
+        departure_delay = rng.randint(0, max_delay)
+    else:  # "normal"
+        mean = max_delay / 2.0
+        std = max_delay / 6.0
+        raw = rng.gauss(mean, std)
+        departure_delay = int(max(0, min(max_delay, round(raw))))
+
+    def _clamp_uniform(baseline: float) -> float:
+        """Sample uniformly around baseline, clamped to [0.0, 1.0]"""
+        return max(0.0, min(1.0, rng.uniform(0.0, baseline * 2.0)))
+
+# Written by Alexander
+
+    def _sample_vehicle_type() -> Literal["car", "truck", "bus", "emergency"]:
+        """Sample vehicle type from the configured distribution"""
+        dist = behavior.vehicle_type_distribution
+        roll = rng.random()
+        cumulative = 0.0
+        for vtype, fraction in dist.items():
+            cumulative += fraction
+            if roll < cumulative:
+                return vtype
+        return "car"
+
+    def _sample_household_size() -> int:
+        """Sample household size from the configured distribution"""
+        dist = behavior.household_size_distribution
+        roll = rng.random()
+        cumulative = 0.0
+        for size, fraction in dist.items():
+            cumulative += fraction
+            if roll < cumulative:
+                return size
+        return 1
+
+    def _compute_panic_level(household_size: int) -> float:
+        """Compute panic_level based on household composition"""
+        base_panic = behavior.panic_level_baseline
+        
+        if household_size == 1:
+            modifier = behavior.panic_modifier_solo
+        elif household_size >= behavior.family_with_children_threshold:
+            modifier = behavior.panic_modifier_family_with_children
+        elif household_size == behavior.elderly_couple_threshold:
+            modifier = behavior.panic_modifier_elderly_couple
+        else:
+            modifier = 0.0
+        
+        return max(0.0, min(1.0, base_panic + modifier))
+
+    # Sample household_size FIRST (needed for panic_level calculation)
+    household_size: int = _sample_household_size()
+    
+    # Compute panic_level based on household composition
+    panic_level: float = _compute_panic_level(household_size)
+    
+    # Sample vehicle type
+    vehicle_type: Literal["car", "truck", "bus", "emergency"] = _sample_vehicle_type()
+
+    # Vehicle-type dependent flood depth crossing ability
+    default_flood_depths = {
+        "car": 0.3,
+        "truck": 0.5,
+        "bus": 0.4,
+        "emergency": 1.0,
+    }
+    # End of Written by Alexander
+    
+    return {
+        "departure_delay": departure_delay,
+        "compliance_rate": _clamp_uniform(behavior.compliance_rate),
+        "information_access": _clamp_uniform(behavior.information_access),
+        "rerouting_willingness": _clamp_uniform(behavior.rerouting_willingness),
+        "vehicle_type": vehicle_type,
+        "risk_tolerance": _clamp_uniform(behavior.risk_tolerance_baseline),
+        "max_flood_depth_crossable": max(
+            0.0, 
+            min(1.5, rng.uniform(
+                behavior.max_flood_depth_crossable_baseline * 0.7,
+                behavior.max_flood_depth_crossable_baseline * 1.3
+            ))
+        ),
+        "evacuation_order_adherence": _clamp_uniform(behavior.evacuation_order_adherence_baseline),
+        "local_knowledge": _clamp_uniform(behavior.local_knowledge_baseline),
+        "panic_level": panic_level,  # DEPENDENT ON household_size
+        "household_size": household_size,
+    }
+
+
+class DemandLayer:
+    """
+    Manages the entire population of agents for the simulation
+
+    When initialized, it creates one Agent per `DemandEntry` from the config
+    Everyone starts out WAITING. We also roll their behavioral stats right away 
+    based on the `BehaviorConfig`
+
+    Parameters:
+        config: The raw demand configurations (who, where, and when)
+        behavior: How they act (homogeneous vs heterogeneous). If omitted, 
+                  we assume everyone acts perfectly identical (homogeneous, 1.0 traits)
+        seed: The main simulation seed to make sure agent quirks are reproducible
+
+    Attributes:
+        _agents: Our internal roster of every single agent
+    """
+
+    def __init__(
+        self,
+        config: DemandConfig,
+        behavior: BehaviorConfig | None = None,
+        seed: int = 42,
+    ) -> None:
+        """
+        Build the agent roster. We create one Agent for every demand entry
+        
+        Depending on the mode, they either all act the same or get randomized 
+        behavior traits. Everyone starts in the WAITING status
+
+        Args:
+            config: The demand entries
+            behavior: The behavioral bound
+            seed: The RNG seed to use for trait generation.
+        """
+        if behavior is None:
+            behavior = BehaviorConfig()
+        rng = random.Random(seed)
+        self._agents: list[Agent] = [
+            Agent(
+                agent_id=idx,
+                origin_node_id=entry.origin_node_id,
+                num_vehicles=entry.num_vehicles,
+                departure_tick=entry.departure_tick,
+                **_sample_behavior(behavior, rng),
+            )
+            for idx, entry in enumerate(config.entries)
+        ]
+
+    @property
+    def all_agents(self) -> list[Agent]:
+        """Read-only access to the full agent list
+
+        Returns a shallow copy to prevent external callers from modifying
+        the internal list. Individual Agent objects are still mutable
+
+        Returns:
+            A list of all Agent objects managed by this layer
+        """
+        return list(self._agents)
+
+    def tick_depart(self, tick: int) -> list[Agent]:
+        """
+        Wake up any agents who need to depart right now
+
+        We check their baseline departure tick plus any personal delay they rolled.
+        If it's go-time, they switch to AT_NODE and are dropped at their origin
+
+        Args:
+            tick: The current clock tick
+
+        Returns:
+            A list of the newly spawned agents (could be empty)
+        """
+        activated: list[Agent] = []
+        for a in self._agents:
+            if a.status == PacketStatus.WAITING and a.departure_tick + a.departure_delay == tick:
+                a.status = PacketStatus.AT_NODE
+                a.current_node_id = a.origin_node_id
+                activated.append(a)
+        return activated
+
+    def set_status(self, agent: Agent, new_status: PacketStatus) -> None:
+        """
+        Safely move an agent from their current status to a new one
+
+        This checks our `VALID_TRANSITIONS` state machine to make sure we aren't 
+        doing something illegal (like marking an EVACUATED agent IN_TRANSIT)
+
+        Args:
+            agent: The agent to move
+            new_status: Where they are going next
+
+        Raises:
+            ValueError: If the jump isn't allowed by our state machine
+        """
+        allowed = VALID_TRANSITIONS[agent.status]
+        if new_status not in allowed:
+            raise ValueError(
+                f"Invalid transition for agent {agent.agent_id}: "
+                f"{agent.status.name} -> {new_status.name}"
+            )
+        agent.status = new_status
+
+    def all_terminal(self) -> bool:
+        """
+        Check if the simulation is over
+
+        It's only over when every single agent is either EVACUATED or TRAPPED
+        (If we have zero agents, we just return True)
+        """
+        terminal = {PacketStatus.EVACUATED, PacketStatus.TRAPPED}
+        return all(a.status in terminal for a in self._agents)
+
+    def agents_by_status(self, *statuses: PacketStatus) -> list[Agent]:
+        """Return all agents whose current status matches any of the given statuses
+
+        Args:
+            *statuses: One or more PacketStatus values to filter by
+
+        Returns:
+            List of Agent objects whose status is in the provided statuses
+        """
+        status_set = set(statuses)
+        return [a for a in self._agents if a.status in status_set]
+
+    @property
+    def all_packets(self) -> list[Agent]:  # type: ignore[override]
+        """Deprecated: use all_agents."""
+        return self.all_agents
+
+    def packets_by_status(self, *statuses: PacketStatus) -> list[Agent]:
+        """Deprecated: use agents_by_status."""
+        return self.agents_by_status(*statuses)
+
+#Written by Alexander

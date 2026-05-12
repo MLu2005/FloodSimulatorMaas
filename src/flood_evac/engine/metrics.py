@@ -108,11 +108,12 @@ class MetricsCollector:
 
         agents = demand_layer.all_agents
 
-        # Clearance time: first tick where evacuated + trapped == total agents
+        # Clearance time: first tick where ALL agents are evacuated (not just trapped)
+        # This measures how long it takes to successfully evacuate everyone
         total = len(agents)
         clearance_tick: int | None = None
         for snap in snapshots:
-            if total > 0 and snap.evacuated + snap.trapped == total:
+            if total > 0 and snap.evacuated == total:
                 clearance_tick = snap.tick
                 break
 

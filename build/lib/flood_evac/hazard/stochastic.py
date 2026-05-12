@@ -1,0 +1,131 @@
+"""
+The Stochastic Hazard Generator
+
+This builds flood events dynamically based on the geography of the road network
+It looks at the actual elevation of each road (if the terrain parquet is available)
+and targets the lowest-lying areas first because those are most susceptible to flooding
+
+If no terrain data is found, it falls back to a uniform random distribution, meaning 
+every road has an equal chance of going under
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from flood_evac.config.models import FloodEvent, ImpactType, SimulationConfig, StochasticHazardConfig
+
+
+# Fixed probability distribution over ImpactType for generated events.
+_IMPACT_PROBS = [0.60, 0.25, 0.15]  # CLOSED, SPEED_REDUCTION, CAPACITY_REDUCTION
+_IMPACT_TYPES = [ImpactType.CLOSED, ImpactType.SPEED_REDUCTION, ImpactType.CAPACITY_REDUCTION]
+_IMPACT_FACTORS = {
+    ImpactType.CLOSED: 0.0,
+    ImpactType.SPEED_REDUCTION: 0.4,
+    ImpactType.CAPACITY_REDUCTION: 0.5,
+}
+
+
+class StochasticFloodGenerator:
+    """
+    Spins up randomized flood events based on road elevation
+
+    It grabs the lowest-lying roads (how many depends on `severity_level`) and 
+    slaps them with a random impact (closure, speed bump, capacity drop) at a 
+    random tick early in the simulation
+
+    Args:
+        config: The hazard settings (severity and where to find the terrain data)
+        sim_config: The main sim config, needed to know how many ticks we have to work with
+        seed: Keeps the stochastic chaos predictable across runs
+    """
+
+    def __init__(
+        self,
+        config: StochasticHazardConfig,
+        sim_config: SimulationConfig,
+        seed: int,
+    ) -> None:
+        self._config = config
+        self._max_ticks = sim_config.max_ticks
+        self._rng = np.random.default_rng(seed)
+
+    def generate(self, edge_ids: list[int]) -> list[FloodEvent]:
+        """
+        Build the actual list of disasters for this run
+
+        Args:
+            edge_ids: Every single road in our network. We need them all to figure 
+                      out which ones are the most vulnerable
+
+        Returns:
+            A list of ready-to-fire `FloodEvent` objects. Can be empty if the 
+            severity is turned all the way down
+        """
+        if not edge_ids or self._config.severity_level <= 0.0:
+            return []
+
+        n_affected = int(self._config.severity_level * len(edge_ids))
+        if n_affected == 0:
+            return []
+
+        susceptibility = self._load_susceptibility(edge_ids)
+
+        # Sort edges by susceptibility descending — most vulnerable first.
+        sorted_edges = sorted(edge_ids, key=lambda eid: susceptibility.get(eid, 0.5), reverse=True)
+        selected = sorted_edges[:n_affected]
+
+        events: list[FloodEvent] = []
+        for edge_id in selected:
+            # Assign random tick in first third of simulation
+            tick_max = max(1, self._max_ticks // 3)
+            tick = int(self._rng.integers(0, tick_max))
+
+            # Assign impact type from fixed distribution
+            impact_idx = int(self._rng.choice(len(_IMPACT_TYPES), p=_IMPACT_PROBS))
+            impact = _IMPACT_TYPES[impact_idx]
+            factor = _IMPACT_FACTORS[impact]
+
+            events.append(FloodEvent(edge_id=edge_id, tick=tick, impact=impact, factor=factor))
+
+        return events
+
+    def _load_susceptibility(self, edge_ids: list[int]) -> dict[int, float]:
+        """
+        Read the terrain data and figure out how vulnerable each road is
+
+        The math is simple: lower elevation = higher susceptibility score
+        If the parquet file is missing or a road doesn't have data, we just 
+        shrug and give it a middle-of-the-road 0.5 score
+
+        Args:
+            edge_ids: The roads we need scores for
+
+        Returns:
+            A dictionary mapping `edge_id` to a danger score from 0.0 (safe) to 1.0 (doomed)
+        """
+        source_path = Path(self._config.susceptibility_source)
+        if not source_path.exists():
+            return {eid: 0.5 for eid in edge_ids}
+
+        try:
+            import pandas as pd
+
+            df = pd.read_parquet(source_path, columns=["edge_id", "z_mean"])
+            df = df[df["edge_id"].isin(edge_ids)].copy()
+            df["z_mean"] = df["z_mean"].fillna(df["z_mean"].median())
+
+            z_min = df["z_mean"].min()
+            z_max = df["z_mean"].max()
+            if z_max == z_min:
+                df["susceptibility"] = 0.5
+            else:
+                df["susceptibility"] = 1.0 - (df["z_mean"] - z_min) / (z_max - z_min)
+
+            score_map = dict(zip(df["edge_id"], df["susceptibility"]))
+            # Fallback for edges not in the parquet
+            return {eid: score_map.get(eid, 0.5) for eid in edge_ids}
+
+        except Exception:
+            return {eid: 0.5 for eid in edge_ids}
