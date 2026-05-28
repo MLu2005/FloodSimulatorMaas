@@ -79,7 +79,22 @@ class StaticRouter:
 
     def __init__(self, reroute_interval: int = 10) -> None:
         # reroute_interval unused — StaticRouter never reroutes
-        pass
+        self._free_flow_cache_key: tuple[int, ...] | None = None
+        self._free_flow_paths: dict[int, list[int]] | None = None
+
+    @staticmethod
+    def _is_free_flow(network_state: "NetworkState") -> bool:
+        return all(
+            state.speed_multiplier == 1.0 and state.capacity_multiplier == 1.0
+            for state in network_state._states.values()
+        )
+
+    @staticmethod
+    def _free_flow_cost_fn(u: int, v: int, parallel_edges: dict) -> float:
+        return min(
+            attrs.get("ff_time_sec", math.inf)
+            for attrs in parallel_edges.values()
+        )
 
     def compute_route(
         self,
@@ -103,6 +118,22 @@ class StaticRouter:
         """
         if agent.current_node_id is None:
             return []
+
+        if self._is_free_flow(network_state):
+            cache_key = tuple(sorted(exit_node_ids))
+            if self._free_flow_cache_key != cache_key or self._free_flow_paths is None:
+                reversed_graph = graph.reverse(copy=False)
+                _, self._free_flow_paths = nx.multi_source_dijkstra(
+                    reversed_graph,
+                    sources=set(exit_node_ids),
+                    weight=self._free_flow_cost_fn,
+                )
+                self._free_flow_cache_key = cache_key
+
+            reversed_path = self._free_flow_paths.get(agent.current_node_id)
+            if reversed_path is None:
+                return []
+            return list(reversed(reversed_path))
 
         rng = random.Random(agent.agent_id)
         cost_fn = _make_degraded_cost_fn(network_state, agent.information_access, rng, reversed_graph=True)

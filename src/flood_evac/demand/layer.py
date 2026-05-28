@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Literal
 import math
 import random
-from flood_evac.config.models import BehaviorConfig, DemandConfig
+from flood_evac.config.models import BehaviorConfig, DemandConfig, DemandEntry, GeneratedDemandConfig
 from flood_evac.models.data import Agent, PacketStatus
 
 VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
@@ -157,6 +157,85 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     }
 
 
+def _expand_generated_group(
+    group: GeneratedDemandConfig,
+    rng: random.Random,
+    candidate_node_ids: list[int] | None,
+    exit_node_ids: list[int] | None,
+) -> list[DemandEntry]:
+    """Expand one generated demand group into regular DemandEntry objects."""
+    if group.mode == "weighted_nodes":
+        nodes = [origin.node_id for origin in group.origins]
+        weights = [origin.weight for origin in group.origins]
+        sampled_nodes = rng.choices(nodes, weights=weights, k=group.num_agents)
+    elif group.mode == "spatial_random":
+        candidates = _spatial_random_candidates(
+            group=group,
+            candidate_node_ids=candidate_node_ids,
+            exit_node_ids=exit_node_ids,
+        )
+        sampled_nodes = [rng.choice(candidates) for _ in range(group.num_agents)]
+    else:
+        raise ValueError(f"Unsupported generated demand mode: {group.mode!r}")
+
+    return [
+        DemandEntry(
+            origin_node_id=int(node_id),
+            num_vehicles=group.num_vehicles_per_agent,
+            departure_tick=group.departure_tick,
+        )
+        for node_id in sampled_nodes
+    ]
+
+
+def _spatial_random_candidates(
+    group: GeneratedDemandConfig,
+    candidate_node_ids: list[int] | None,
+    exit_node_ids: list[int] | None,
+) -> list[int]:
+    if isinstance(group.candidate_nodes, list):
+        return [int(node_id) for node_id in group.candidate_nodes]
+
+    if group.candidate_nodes != "all_non_exit_nodes":
+        raise ValueError(f"Unsupported candidate_nodes value: {group.candidate_nodes!r}")
+    if candidate_node_ids is None:
+        raise ValueError(
+            "spatial_random demand with candidate_nodes='all_non_exit_nodes' "
+            "requires candidate_node_ids from the network"
+        )
+
+    exits = {int(node_id) for node_id in (exit_node_ids or [])}
+    candidates = sorted(int(node_id) for node_id in candidate_node_ids if int(node_id) not in exits)
+    if not candidates:
+        raise ValueError("spatial_random generated demand has no candidate origin nodes")
+    return candidates
+
+
+def expand_demand_entries(
+    config: DemandConfig,
+    *,
+    seed: int,
+    candidate_node_ids: list[int] | None = None,
+    exit_node_ids: list[int] | None = None,
+) -> list[DemandEntry]:
+    """Return explicit plus generated demand entries in deterministic order."""
+    entries = list(config.entries)
+    if not config.generated:
+        return entries
+
+    origin_rng = random.Random(seed + 7919)
+    for group in config.generated:
+        entries.extend(
+            _expand_generated_group(
+                group=group,
+                rng=origin_rng,
+                candidate_node_ids=candidate_node_ids,
+                exit_node_ids=exit_node_ids,
+            )
+        )
+    return entries
+
+
 class DemandLayer:
     """
     Manages the entire population of agents for the simulation
@@ -180,6 +259,8 @@ class DemandLayer:
         config: DemandConfig,
         behavior: BehaviorConfig | None = None,
         seed: int = 42,
+        candidate_node_ids: list[int] | None = None,
+        exit_node_ids: list[int] | None = None,
     ) -> None:
         """
         Build the agent roster. We create one Agent for every demand entry
@@ -195,6 +276,12 @@ class DemandLayer:
         if behavior is None:
             behavior = BehaviorConfig()
         rng = random.Random(seed)
+        entries = expand_demand_entries(
+            config,
+            seed=seed,
+            candidate_node_ids=candidate_node_ids,
+            exit_node_ids=exit_node_ids,
+        )
         self._agents: list[Agent] = [
             Agent(
                 agent_id=idx,
@@ -203,7 +290,7 @@ class DemandLayer:
                 departure_tick=entry.departure_tick,
                 **_sample_behavior(behavior, rng),
             )
-            for idx, entry in enumerate(config.entries)
+            for idx, entry in enumerate(entries)
         ]
 
     @property

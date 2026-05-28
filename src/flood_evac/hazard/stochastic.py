@@ -11,6 +11,8 @@ every road has an equal chance of going under
 from __future__ import annotations
 
 from pathlib import Path
+from collections import Counter
+from typing import Any
 
 import numpy as np
 
@@ -67,6 +69,8 @@ class StochasticFloodGenerator:
             return []
 
         n_affected = int(self._config.severity_level * len(edge_ids))
+        if self._config.max_events is not None:
+            n_affected = min(n_affected, self._config.max_events)
         if n_affected == 0:
             return []
 
@@ -129,3 +133,22 @@ class StochasticFloodGenerator:
 
         except Exception:
             return {eid: 0.5 for eid in edge_ids}
+
+
+def summarize_events(events: list[FloodEvent]) -> dict[str, Any]:
+    """Return compact diagnostics for a generated flood-event list."""
+    if not events:
+        return {
+            "events": 0,
+            "unique_edges": 0,
+            "impact_counts": {},
+            "first_tick": None,
+            "last_tick": None,
+        }
+    return {
+        "events": len(events),
+        "unique_edges": len({event.edge_id for event in events}),
+        "impact_counts": dict(Counter(event.impact.value for event in events)),
+        "first_tick": min(event.tick for event in events),
+        "last_tick": max(event.tick for event in events),
+    }

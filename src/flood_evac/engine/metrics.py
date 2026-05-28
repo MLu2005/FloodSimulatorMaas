@@ -53,7 +53,13 @@ class MetricsCollector:
             tick: The current simulation tick number
             movement_engine: The engine holding the live transit and queue lists
         """
-        for edge_key, q_list in movement_engine.queue_list.items():
+        active_queue_edges = getattr(
+            movement_engine,
+            "_active_queue_edges",
+            movement_engine.queue_list.keys(),
+        )
+        for edge_key in list(active_queue_edges):
+            q_list = movement_engine.queue_list[edge_key]
             attributed_counts: dict[tuple[int, int, int], int] = {}
             for agent in q_list:
                 bottleneck_key = edge_key
@@ -75,7 +81,13 @@ class MetricsCollector:
                     self._max_queue[attributed_key] = queue_count
 
         if network_state is not None:
-            for edge_key, transit in movement_engine.transit_list.items():
+            active_transit_edges = getattr(
+                movement_engine,
+                "_active_transit_edges",
+                movement_engine.transit_list.keys(),
+            )
+            for edge_key in list(active_transit_edges):
+                transit = movement_engine.transit_list[edge_key]
                 u, v, key = edge_key
                 state = network_state.get_edge_state(u, v, key)
                 if (
@@ -147,6 +159,19 @@ class MetricsCollector:
                 route_length_m=route_length,
                 travel_time_sec=travel_time,
                 exposure_ticks=self._agent_exposure.get(a.agent_id, 0),
+                num_vehicles=a.num_vehicles,
+                departure_delay=getattr(a, "departure_delay", 0),
+                effective_departure_tick=a.departure_tick + getattr(a, "departure_delay", 0),
+                compliance_rate=getattr(a, "compliance_rate", 1.0),
+                information_access=getattr(a, "information_access", 1.0),
+                rerouting_willingness=getattr(a, "rerouting_willingness", 1.0),
+                vehicle_type=getattr(a, "vehicle_type", "car"),
+                risk_tolerance=getattr(a, "risk_tolerance", 0.5),
+                max_flood_depth_crossable=getattr(a, "max_flood_depth_crossable", 0.3),
+                evacuation_order_adherence=getattr(a, "evacuation_order_adherence", 1.0),
+                local_knowledge=getattr(a, "local_knowledge", 0.3),
+                panic_level=getattr(a, "panic_level", 0.2),
+                household_size=getattr(a, "household_size", 1),
             ))
 
         # Mean travel time computed from per-agent arrival ticks

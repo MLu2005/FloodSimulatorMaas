@@ -84,6 +84,78 @@ class TestAgentInit:
         assert len(layer.all_agents) == 0
 
 
+class TestGeneratedDemand:
+    def test_weighted_nodes_generates_individual_agents(self):
+        config = DemandConfig.model_validate({
+            "generated": {
+                "mode": "weighted_nodes",
+                "num_agents": 12,
+                "num_vehicles_per_agent": 1,
+                "departure_tick": 3,
+                "origins": [
+                    {"node_id": 101, "weight": 0.5},
+                    {"node_id": 202, "weight": 0.5},
+                ],
+            }
+        })
+
+        layer = DemandLayer(config, seed=10)
+        agents = layer.all_agents
+
+        assert len(agents) == 12
+        assert {a.origin_node_id for a in agents}.issubset({101, 202})
+        assert all(a.num_vehicles == 1 for a in agents)
+        assert all(a.departure_tick == 3 for a in agents)
+
+    def test_generated_demand_is_deterministic_for_same_seed(self):
+        config = DemandConfig.model_validate({
+            "generated": {
+                "mode": "weighted_nodes",
+                "num_agents": 20,
+                "origins": [
+                    {"node_id": 1, "weight": 0.2},
+                    {"node_id": 2, "weight": 0.8},
+                ],
+            }
+        })
+
+        first = DemandLayer(config, seed=99).all_agents
+        second = DemandLayer(config, seed=99).all_agents
+
+        assert [a.origin_node_id for a in first] == [a.origin_node_id for a in second]
+
+    def test_spatial_random_excludes_exit_nodes(self):
+        config = DemandConfig.model_validate({
+            "generated": {
+                "mode": "spatial_random",
+                "num_agents": 30,
+                "candidate_nodes": "all_non_exit_nodes",
+            }
+        })
+
+        layer = DemandLayer(
+            config,
+            seed=7,
+            candidate_node_ids=[1, 2, 3],
+            exit_node_ids=[3],
+        )
+
+        assert {a.origin_node_id for a in layer.all_agents}.issubset({1, 2})
+
+    def test_spatial_random_accepts_explicit_candidate_nodes(self):
+        config = DemandConfig.model_validate({
+            "generated": {
+                "mode": "spatial_random",
+                "num_agents": 10,
+                "candidate_nodes": [5, 6],
+            }
+        })
+
+        layer = DemandLayer(config, seed=3)
+
+        assert {a.origin_node_id for a in layer.all_agents}.issubset({5, 6})
+
+
 class TestTickDepart:
     #DEM-01, DEM-02: tick_depart activates agents by their effective departure tick
 

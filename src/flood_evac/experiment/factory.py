@@ -43,7 +43,13 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
         edges_path=config.network.edges_path,
     )
     canonical.validate_exits(config.network.exit_node_ids)
+    canonical_node_ids = [int(node_id) for node_id in canonical.graph.nodes()]
     origin_node_ids = [entry.origin_node_id for entry in config.demand.entries]
+    for group in config.demand.generated:
+        if group.mode == "weighted_nodes":
+            origin_node_ids.extend(origin.node_id for origin in group.origins)
+        elif isinstance(group.candidate_nodes, list):
+            origin_node_ids.extend(group.candidate_nodes)
     canonical.validate_origins(origin_node_ids)
 
     # 2) Build mutable network state
@@ -60,9 +66,22 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
     hazard_schedule = build_hazard_schedule(
         config.hazard, config.simulation, canonical_edge_ids, seed=seed
     )
+    if config.hazard.stochastic is not None:
+        _log_stochastic_hazard_diagnostics(
+            canonical=canonical,
+            events=hazard_schedule.all_events(),
+            origin_node_ids=origin_node_ids,
+            exit_node_ids=config.network.exit_node_ids,
+        )
 
     # 5) Build demand layer
-    demand_layer = DemandLayer(config.demand, config.behavior, seed=seed)
+    demand_layer = DemandLayer(
+        config.demand,
+        config.behavior,
+        seed=seed,
+        candidate_node_ids=canonical_node_ids,
+        exit_node_ids=config.network.exit_node_ids,
+    )
 
     # 6) Build routing policy via existing routing factory
     router = build_router(config.routing, tick_duration_sec=config.simulation.tick_duration_sec)
@@ -94,5 +113,78 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
         movement_engine=movement_engine,
         exit_node_ids=config.network.exit_node_ids,
         intervention_schedule=config.intervention_schedule,
+        output_config=config.output,
         ambulance_manager=ambulance_manager,  # End of Written by Alexander
     )
+
+
+def _log_stochastic_hazard_diagnostics(
+    *,
+    canonical,
+    events,
+    origin_node_ids: list[int],
+    exit_node_ids: list[int],
+) -> None:
+    """Print compact stochastic hazard diagnostics for batch logs."""
+    import networkx as nx
+
+    from flood_evac.config.models import ImpactType
+    from flood_evac.hazard.stochastic import summarize_events
+
+    summary = summarize_events(events)
+    edge_to_key = {
+        int(data["edge_id"]): (u, v, key)
+        for u, v, key, data in canonical.graph.edges(keys=True, data=True)
+        if "edge_id" in data
+    }
+    exit_nodes = set(int(node_id) for node_id in exit_node_ids)
+    closed_edge_ids = {
+        int(event.edge_id)
+        for event in events
+        if event.impact == ImpactType.CLOSED
+    }
+    affected_exit_events = [
+        event.edge_id
+        for event in events
+        if event.edge_id in edge_to_key
+        and (
+            edge_to_key[int(event.edge_id)][0] in exit_nodes
+            or edge_to_key[int(event.edge_id)][1] in exit_nodes
+        )
+    ]
+
+    graph = canonical.graph.copy()
+    for edge_id in closed_edge_ids:
+        edge_key = edge_to_key.get(edge_id)
+        if edge_key is None:
+            continue
+        u, v, key = edge_key
+        if graph.has_edge(u, v, key):
+            graph.remove_edge(u, v, key)
+
+    unique_origins = sorted(set(int(node_id) for node_id in origin_node_ids))
+    unreachable_origins = []
+    for origin in unique_origins:
+        if origin not in graph:
+            unreachable_origins.append(origin)
+            continue
+        if not any(exit_id in graph and nx.has_path(graph, origin, exit_id) for exit_id in exit_nodes):
+            unreachable_origins.append(origin)
+
+    print(
+        (
+            "[stochastic hazard] "
+            f"events={summary['events']} unique_edges={summary['unique_edges']} "
+            f"impact_counts={summary['impact_counts']} "
+            f"first_tick={summary['first_tick']} last_tick={summary['last_tick']} "
+            f"closed_edges={len(closed_edge_ids)} "
+            f"exit_incident_events={len(affected_exit_events)} "
+            f"origins_unreachable_after_closures={len(unreachable_origins)}/{len(unique_origins)}"
+        ),
+        flush=True,
+    )
+    if unreachable_origins:
+        print(
+            f"[stochastic hazard] unreachable_origins_sample={unreachable_origins[:10]}",
+            flush=True,
+        )

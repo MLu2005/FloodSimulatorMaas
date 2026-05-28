@@ -38,24 +38,36 @@ def _build_parser() -> argparse.ArgumentParser:
         default=False,
         help="Re-run even if cached results exist",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Parallel worker count for experiment batches",
+    )
+    parser.add_argument(
+        "--results-dir",
+        default="results",
+        help="Directory for run folders and index.csv",
+    )
     return parser
 
 
-def _run_single(config_path: str, *, force: bool = False) -> None:
+def _run_single(config_path: str, *, force: bool = False, results_dir: str = "results") -> None:
     """Load up a single scenario YAML and let the engine rip."""
     from flood_evac.config.loader import ScenarioLoader
     from flood_evac.output.csv_writer import compute_cache_key, run_or_load
 
     config = ScenarioLoader.load(Path(config_path))
     scenario_name = Path(config_path).stem
+    results_path = Path(results_dir)
     result = run_or_load(
         config,
         seed=config.seed,
-        results_dir=Path("results"),
+        results_dir=results_path,
         scenario_name=scenario_name,
         force=force,
     )
-    run_dir = Path("results") / f"{scenario_name}__seed{config.seed}__{compute_cache_key(config, config.seed)}"
+    run_dir = results_path / f"{scenario_name}__seed{config.seed}__{compute_cache_key(config, config.seed)}"
 
     print("=" * 60)
     print("Simulation complete")
@@ -70,7 +82,13 @@ def _run_single(config_path: str, *, force: bool = False) -> None:
     print("=" * 60)
 
 
-def _run_experiment(experiment_path: str, *, force: bool = False) -> None:
+def _run_experiment(
+    experiment_path: str,
+    *,
+    force: bool = False,
+    workers: int = 1,
+    results_dir: str = "results",
+) -> None:
     """Load an experiment YAML, patch the configs, and run the whole batch."""
     import yaml
 
@@ -83,18 +101,22 @@ def _run_experiment(experiment_path: str, *, force: bool = False) -> None:
     exp_config = ExperimentConfig.model_validate(raw)
 
     base_config = ScenarioLoader.load(Path(exp_config.scenario))
+    results_path = Path(results_dir)
     runner = ExperimentRunner(
         base_config,
         num_seeds=exp_config.num_seeds,
         scenario_name=Path(exp_config.scenario).stem,
-        results_dir=Path("results"),
+        results_dir=results_path,
         force=force,
+        max_workers=workers,
     )
 
     print("=" * 60)
     print(
         f"Running {len(exp_config.experiments)} experiment(s), "
-        f"{exp_config.num_seeds} seed(s) each"
+        f"{exp_config.num_seeds} seed(s) each, "
+        f"{max(1, workers)} worker(s), "
+        f"results_dir={results_path}"
     )
     for entry in exp_config.experiments:
         overrides = [override.model_dump() for override in entry.overrides]
@@ -113,9 +135,14 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.config:
-        _run_single(args.config, force=args.force_rerun)
+        _run_single(args.config, force=args.force_rerun, results_dir=args.results_dir)
     else:
-        _run_experiment(args.experiment, force=args.force_rerun)
+        _run_experiment(
+            args.experiment,
+            force=args.force_rerun,
+            workers=args.workers,
+            results_dir=args.results_dir,
+        )
 
 
 if __name__ == "__main__":

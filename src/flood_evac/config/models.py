@@ -11,7 +11,7 @@ network graph is performed in the simulation factory, not here
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ScenarioConfigError(Exception):
@@ -56,12 +56,79 @@ class DemandEntry(BaseModel):
     departure_tick: int = Field(ge=0, description="Simulation tick at which this group departs (minimum 0)")
 
 
+class WeightedOrigin(BaseModel):
+    """A weighted candidate origin node for generated demand."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    node_id: int = Field(description="Road-network node ID used as a generated origin")
+    weight: float = Field(gt=0.0, description="Relative sampling weight for this origin")
+
+
+class GeneratedDemandConfig(BaseModel):
+    """Compact generated-demand specification.
+
+    This allows large individual-agent scenarios without thousands of YAML
+    entries. The DemandLayer expands generated demand into regular DemandEntry
+    objects before creating agents, so the rest of the simulator stays unchanged.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = Field(default=None, description="Optional label for this generated demand group")
+    mode: Literal["weighted_nodes", "spatial_random"] = Field(
+        description="Origin sampling mode for generated agents",
+    )
+    num_agents: int = Field(ge=1, description="Number of individual agents to generate")
+    num_vehicles_per_agent: int = Field(
+        default=1,
+        ge=1,
+        description="Vehicle count represented by each generated agent",
+    )
+    departure_tick: int = Field(
+        default=0,
+        ge=0,
+        description="Base departure tick assigned to generated agents",
+    )
+    origins: list[WeightedOrigin] = Field(
+        default_factory=list,
+        description="Weighted origin nodes used when mode='weighted_nodes'",
+    )
+    candidate_nodes: Literal["all_non_exit_nodes"] | list[int] = Field(
+        default="all_non_exit_nodes",
+        description="Candidate nodes used when mode='spatial_random'",
+    )
+
+    @model_validator(mode="after")
+    def _validate_mode_fields(self) -> "GeneratedDemandConfig":
+        if self.mode == "weighted_nodes" and not self.origins:
+            raise ValueError("weighted_nodes generated demand requires at least one origin")
+        if self.mode == "spatial_random" and isinstance(self.candidate_nodes, list) and not self.candidate_nodes:
+            raise ValueError("spatial_random candidate_nodes list must not be empty")
+        return self
+
+
 class DemandConfig(BaseModel):
     """Demand configuration: a list of vehicle group entries."""
 
     model_config = ConfigDict(extra="forbid")
 
-    entries: list[DemandEntry] = Field(description="List of vehicle group demand entries")
+    entries: list[DemandEntry] = Field(
+        default_factory=list,
+        description="Explicit vehicle group demand entries",
+    )
+    generated: list[GeneratedDemandConfig] = Field(
+        default_factory=list,
+        description="Generated individual-agent demand groups",
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_single_generated_block(cls, data):
+        if isinstance(data, dict) and isinstance(data.get("generated"), dict):
+            data = dict(data)
+            data["generated"] = [data["generated"]]
+        return data
 
 
 class FloodEvent(BaseModel):
@@ -107,6 +174,11 @@ class StochasticHazardConfig(BaseModel):
         default=5,
         ge=1,
         description="Number of stochastic realizations to generate",
+    )
+    max_events: int | None = Field(
+        default=None,
+        ge=1,
+        description="Optional cap on generated stochastic events for debug or bounded stress runs",
     )
 
 
@@ -184,6 +256,22 @@ class SimulationConfig(BaseModel):
         default=3600,
         gt=0,
         description="Maximum number of ticks before the simulation halts",
+    )
+
+
+class OutputConfig(BaseModel):
+    """Run-output controls for heavy optional artifacts."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    write_godot: bool = Field(
+        default=True,
+        description="Write Godot network and per-frame agent-position JSON outputs",
+    )
+    godot_frame_interval: int = Field(
+        default=1,
+        ge=1,
+        description="Record one Godot visualization frame every N simulation ticks",
     )
 
 
@@ -422,6 +510,7 @@ class ScenarioConfig(BaseModel):
     hazard: HazardConfig = Field(default_factory=HazardConfig)
     routing: RoutingConfig = Field(default_factory=RoutingConfig)
     simulation: SimulationConfig = Field(default_factory=SimulationConfig)
+    output: OutputConfig = Field(default_factory=OutputConfig)
     seed: int = Field(default=42, description="Random seed for reproducible simulations")
     behavior: BehaviorConfig = Field(default_factory=BehaviorConfig)
     interventions: InterventionConfig = Field(default_factory=InterventionConfig)

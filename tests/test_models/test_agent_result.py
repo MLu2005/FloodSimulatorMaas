@@ -22,8 +22,8 @@ def test_agent_has_arrival_tick_field():
     assert a.arrival_tick is None
 
 
-def test_agent_result_dataclass_has_8_fields():
-    """AgentResult has agent_id, origin_node, departure_tick, arrival_tick, status, route_length_m, travel_time_sec, exposure_ticks."""
+def test_agent_result_dataclass_has_outcome_fields():
+    """AgentResult keeps the original per-agent movement outcome fields."""
     from flood_evac.models.data import AgentResult, PacketStatus
     ar = AgentResult(
         agent_id=1, origin_node=0, departure_tick=5, arrival_tick=10,
@@ -38,6 +38,28 @@ def test_agent_result_dataclass_has_8_fields():
     assert ar.route_length_m == 500.0
     assert ar.travel_time_sec == 25.0
     assert ar.exposure_ticks == 0
+    assert ar.num_vehicles == 1
+    assert ar.effective_departure_tick == 5
+
+
+def test_agent_result_can_store_behavior_fields():
+    """AgentResult persists behavior traits for validation analysis."""
+    from flood_evac.models.data import AgentResult, PacketStatus
+    ar = AgentResult(
+        agent_id=3, origin_node=10, departure_tick=5, arrival_tick=15,
+        status=PacketStatus.EVACUATED, route_length_m=700.0,
+        travel_time_sec=50.0, exposure_ticks=1,
+        num_vehicles=4, departure_delay=3, compliance_rate=0.76,
+        information_access=0.9, rerouting_willingness=0.75,
+        vehicle_type="bus", risk_tolerance=0.25,
+        max_flood_depth_crossable=0.4, evacuation_order_adherence=0.8,
+        local_knowledge=0.5, panic_level=0.35, household_size=3,
+    )
+    assert ar.num_vehicles == 4
+    assert ar.effective_departure_tick == 8
+    assert ar.compliance_rate == 0.76
+    assert ar.vehicle_type == "bus"
+    assert ar.household_size == 3
 
 
 def test_agent_result_trapped_has_none_arrival():

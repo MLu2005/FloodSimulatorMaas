@@ -10,11 +10,13 @@ from rasterio.enums import Resampling
 from rasterio.io import MemoryFile
 from rasterio.merge import merge
 from rasterio.vrt import WarpedVRT
+from rasterio.windows import Window
 
 from flood_evac.elevation.types import RasterSource
 
 TARGET_CRS = "EPSG:28992"
 MERGED_NODATA = -9999.0
+STATS_WINDOW_PIXELS = 16_000_000
 
 
 def _open_sources_with_target_crs(sources: list[RasterSource], target_crs: str) -> tuple[list[rasterio.io.DatasetReader], list[WarpedVRT]]:
@@ -48,12 +50,15 @@ def _open_sources_with_target_crs(sources: list[RasterSource], target_crs: str) 
 
 
 def _dataset_valid_stats(ds: rasterio.io.DatasetReader, nodata: float | None) -> dict[str, object]:
-    arr = ds.read(1, masked=False)
-    valid = np.isfinite(arr)
-    if nodata is not None:
-        valid &= ~np.isclose(arr, nodata)
-    valid_count = int(valid.sum())
-    total = int(arr.size)
+    valid_count = 0
+    total = int(ds.width * ds.height)
+    nodata_value = float(nodata) if nodata is not None else None
+    for window in _iter_read_windows(ds):
+        arr = ds.read(1, window=window, masked=False)
+        valid = np.isfinite(arr)
+        if nodata_value is not None and np.isfinite(nodata_value):
+            valid &= arr != nodata_value
+        valid_count += int(np.count_nonzero(valid))
     return {
         "width": int(ds.width),
         "height": int(ds.height),
@@ -62,6 +67,29 @@ def _dataset_valid_stats(ds: rasterio.io.DatasetReader, nodata: float | None) ->
         "valid_count": valid_count,
         "total_count": total,
         "valid_ratio": float(valid_count / total) if total else 0.0,
+    }
+
+
+def _iter_read_windows(ds: rasterio.io.DatasetReader, max_pixels: int = STATS_WINDOW_PIXELS):
+    rows_per_window = max(1, int(max_pixels // max(1, ds.width)))
+    for row_off in range(0, ds.height, rows_per_window):
+        height = min(rows_per_window, ds.height - row_off)
+        yield Window(col_off=0, row_off=row_off, width=ds.width, height=height)
+
+
+def _source_pixel_counts(ds: rasterio.io.DatasetReader) -> dict[str, int]:
+    ahn_pixels = 0
+    belgium_pixels = 0
+    unresolved_pixels = 0
+    for window in _iter_read_windows(ds):
+        arr = ds.read(1, window=window, masked=False)
+        ahn_pixels += int(np.count_nonzero(arr == 1))
+        belgium_pixels += int(np.count_nonzero(arr == 2))
+        unresolved_pixels += int(np.count_nonzero(arr == 0))
+    return {
+        "ahn_pixels": ahn_pixels,
+        "belgium_pixels": belgium_pixels,
+        "unresolved_pixels": unresolved_pixels,
     }
 
 
@@ -160,12 +188,7 @@ def build_merged_terrain(
         # Build stats on the merged products.
         with rasterio.open(merged_tif) as mds, rasterio.open(source_tif) as sds:
             merged_stats = _dataset_valid_stats(mds, MERGED_NODATA)
-            src_arr = sds.read(1)
-            source_counts = {
-                "ahn_pixels": int((src_arr == 1).sum()),
-                "belgium_pixels": int((src_arr == 2).sum()),
-                "unresolved_pixels": int((src_arr == 0).sum()),
-            }
+            source_counts = _source_pixel_counts(sds)
 
         source_inventory = []
         for src in ahn_sources + belgium_sources:

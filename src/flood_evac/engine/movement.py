@@ -36,6 +36,9 @@ class MovementEngine:
         self.queue_list: dict[tuple[int, int, int], list["Agent"]] = {}
         self.flow_credits: dict[tuple[int, int, int], float] = {}
         self._transit_total_ticks: dict[tuple[int, tuple[int, int, int]], float] = {}
+        self._active_transit_edges: set[tuple[int, int, int]] = set()
+        self._active_queue_edges: set[tuple[int, int, int]] = set()
+        self._occupied_edges: set[tuple[int, int, int]] = set()
 
         # Initialize lists for all edges
         for edge_key in network._states.keys():
@@ -73,22 +76,37 @@ class MovementEngine:
         
         self.transit_list[edge_key].append((agent, float(transit_ticks)))
         self._transit_total_ticks[(agent.agent_id, edge_key)] = max(float(transit_ticks), 1.0)
+        self._active_transit_edges.add(edge_key)
+        self._occupied_edges.add(edge_key)
 
     def _advance_transit(self) -> None:
        #Tick down the transit timer for everyone currently driving. Once they finish the drive, dump them into the edge's queue
         
-        for edge_key, t_list in self.transit_list.items():
+        active_transit_edges = (
+            list(self._active_transit_edges)
+            if self._active_transit_edges
+            else [edge for edge, agents in self.transit_list.items() if agents]
+        )
+        for edge_key in active_transit_edges:
+            t_list = self.transit_list[edge_key]
             new_t_list: list[tuple["Agent", float]] = []
             for agent, remaining in t_list:
                 remaining -= 1.0
                 if remaining <= 0.0:
                     agent.status = PacketStatus.IN_QUEUE
                     self.queue_list[edge_key].append(agent)
+                    self._active_queue_edges.add(edge_key)
+                    self._occupied_edges.add(edge_key)
                     self._transit_total_ticks.pop((agent.agent_id, edge_key), None)
 
                 else:
                     new_t_list.append((agent, remaining))
             self.transit_list[edge_key] = new_t_list
+            if new_t_list:
+                self._active_transit_edges.add(edge_key)
+                self._occupied_edges.add(edge_key)
+            else:
+                self._active_transit_edges.discard(edge_key)
 
     def _process_queues(self, tick: int = 0) -> None:
         """
@@ -99,7 +117,17 @@ class MovementEngine:
         already backed up with a traffic jam (spillback)
         """
         
-        for edge_key, q_list in list(self.queue_list.items()):
+        active_queue_edges = (
+            list(self._active_queue_edges)
+            if self._active_queue_edges
+            else [edge for edge, agents in self.queue_list.items() if agents]
+        )
+        for edge_key in active_queue_edges:
+            q_list = self.queue_list[edge_key]
+            if not q_list:
+                self._active_queue_edges.discard(edge_key)
+                continue
+
             # Calculate service rate per tick
             u, v, key = edge_key
             attrs = self.network._canonical.graph.get_edge_data(u, v, key)
@@ -164,13 +192,28 @@ class MovementEngine:
                     # Blocked by spillback
                     break
 
+            if q_list:
+                self._occupied_edges.add(edge_key)
+            else:
+                self._active_queue_edges.discard(edge_key)
+
     def _sync_network_state(self) -> None:
         #Push our internal transit and queue headcounts out to the shared NetworkState so other components can see the congestion
-        for edge_key in self.network._states.keys():
+        occupied_edges = (
+            list(self._occupied_edges)
+            if self._occupied_edges
+            else [
+                edge for edge in self.network._states.keys()
+                if self.transit_list[edge] or self.queue_list[edge]
+            ]
+        )
+        for edge_key in occupied_edges:
             t_count = sum(a.num_vehicles for a, _ in self.transit_list[edge_key])
             q_count = sum(a.num_vehicles for a in self.queue_list[edge_key])
             self.network.set_occupancy(*edge_key, t_count + q_count)
             self.network.set_queue_count(*edge_key, q_count)
+            if t_count + q_count == 0:
+                self._occupied_edges.discard(edge_key)
 
     def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick
@@ -182,7 +225,8 @@ class MovementEngine:
         rows = []
         seen = set()
 
-        for edge_key, transit_agents in self.transit_list.items():
+        for edge_key in list(self._active_transit_edges):
+            transit_agents = self.transit_list[edge_key]
             u, v, key = edge_key
             for agent, remaining in transit_agents:
                 total = self._transit_total_ticks.get((agent.agent_id, edge_key), remaining)
@@ -196,7 +240,8 @@ class MovementEngine:
                 })
                 seen.add(agent.agent_id)
 
-        for edge_key, queued_agents in self.queue_list.items():
+        for edge_key in list(self._active_queue_edges):
+            queued_agents = self.queue_list[edge_key]
             u, v, key = edge_key
             for agent in queued_agents:
                 rows.append({

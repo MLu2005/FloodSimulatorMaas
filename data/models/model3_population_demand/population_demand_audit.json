@@ -1,0 +1,211 @@
+{
+  "model": "model3_population_demand",
+  "year": 2021,
+  "source": {
+    "name": "CBS Wijk- en Buurtkaart 2021 versie 3 via PDOK Atom GeoPackage",
+    "cbs_page": "https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart-2021",
+    "pdok_atom": "https://service.pdok.nl/cbs/wijkenbuurten/2021/atom/index.xml",
+    "weight_priority": [
+      "personenautos_totaal",
+      "aantal_huishoudens",
+      "aantal_inwoners"
+    ]
+  },
+  "weight_variable": "personenautos_totaal",
+  "total_weight": 45650.0,
+  "zones_used": 44,
+  "origin_nodes": 43,
+  "zones_failed_to_map_inside_own_polygon": 2,
+  "failed_zone_codes": [
+    "BU09350502",
+    "BU09350503"
+  ],
+  "fallback_mapped_weight": 550.0,
+  "fallback_mapped_weight_share": 0.012048192771084338,
+  "no_belgian_origins": true,
+  "nearest_exit_distribution": {
+    "origin_counts": {
+      "3786532112": 3,
+      "41955448": 3,
+      "295642918": 19,
+      "11708354873": 0,
+      "454640259": 2,
+      "361147525": 0,
+      "94101886": 15,
+      "1435417215": 0,
+      "41929896": 1
+    },
+    "weighted_counts": {
+      "3786532112": 770.0,
+      "41955448": 3275.0,
+      "295642918": 22095.0,
+      "11708354873": 0.0,
+      "454640259": 855.0,
+      "361147525": 0.0,
+      "94101886": 15980.0,
+      "1435417215": 0.0,
+      "41929896": 2675.0
+    },
+    "dominant_weighted_exit_share": 0.48400876232201534,
+    "unreachable_origin_nodes": []
+  },
+  "equal_weight_city_comparison": {
+    "scenario": "scenarios\\maastricht_city_boundary_smoke.yaml",
+    "origin_count": 34,
+    "total_weight": 34.0,
+    "nearest_exit_counts": {
+      "3786532112": 2,
+      "41955448": 4,
+      "295642918": 14,
+      "11708354873": 0,
+      "454640259": 4,
+      "361147525": 0,
+      "94101886": 8,
+      "1435417215": 0,
+      "41929896": 2
+    },
+    "nearest_exit_weights": {
+      "3786532112": 2.0,
+      "41955448": 4.0,
+      "295642918": 14.0,
+      "11708354873": 0.0,
+      "454640259": 4.0,
+      "361147525": 0.0,
+      "94101886": 8.0,
+      "1435417215": 0.0,
+      "41929896": 2.0
+    },
+    "dominant_weighted_exit_share": 0.4117647058823529,
+    "unreachable_origin_nodes": []
+  },
+  "top_weighted_zones": [
+    {
+      "zone_code": "BU09350602",
+      "zone_name": "Heer",
+      "weight": 3025.0,
+      "selected_node_id": 41958897
+    },
+    {
+      "zone_code": "BU09350406",
+      "zone_name": "Amby",
+      "weight": 2935.0,
+      "selected_node_id": 41992413
+    },
+    {
+      "zone_code": "BU09350209",
+      "zone_name": "Daalhof",
+      "weight": 2860.0,
+      "selected_node_id": 41962212
+    },
+    {
+      "zone_code": "BU09350603",
+      "zone_name": "De Heeg",
+      "weight": 2675.0,
+      "selected_node_id": 41942427
+    },
+    {
+      "zone_code": "BU09350405",
+      "zone_name": "Scharn",
+      "weight": 2650.0,
+      "selected_node_id": 41975219
+    },
+    {
+      "zone_code": "BU09350207",
+      "zone_name": "Malberg",
+      "weight": 2205.0,
+      "selected_node_id": 41992654
+    },
+    {
+      "zone_code": "BU09350006",
+      "zone_name": "Wyck",
+      "weight": 1780.0,
+      "selected_node_id": 41971093
+    },
+    {
+      "zone_code": "BU09350601",
+      "zone_name": "Heugem",
+      "weight": 1760.0,
+      "selected_node_id": 41943189
+    },
+    {
+      "zone_code": "BU09350402",
+      "zone_name": "Wittevrouwenveld",
+      "weight": 1660.0,
+      "selected_node_id": 41983012
+    },
+    {
+      "zone_code": "BU09350100",
+      "zone_name": "Villapark",
+      "weight": 1530.0,
+      "selected_node_id": 7161142885
+    }
+  ],
+  "top_weighted_origins": [
+    {
+      "node_id": 41958897,
+      "weight": 3025.0,
+      "zone_count": 1,
+      "zone_names": "Heer"
+    },
+    {
+      "node_id": 41992413,
+      "weight": 2935.0,
+      "zone_count": 1,
+      "zone_names": "Amby"
+    },
+    {
+      "node_id": 41962212,
+      "weight": 2860.0,
+      "zone_count": 1,
+      "zone_names": "Daalhof"
+    },
+    {
+      "node_id": 41942427,
+      "weight": 2675.0,
+      "zone_count": 1,
+      "zone_names": "De Heeg"
+    },
+    {
+      "node_id": 41975219,
+      "weight": 2650.0,
+      "zone_count": 1,
+      "zone_names": "Scharn"
+    },
+    {
+      "node_id": 41992654,
+      "weight": 2205.0,
+      "zone_count": 1,
+      "zone_names": "Malberg"
+    },
+    {
+      "node_id": 41971093,
+      "weight": 1780.0,
+      "zone_count": 1,
+      "zone_names": "Wyck"
+    },
+    {
+      "node_id": 41943189,
+      "weight": 1760.0,
+      "zone_count": 1,
+      "zone_names": "Heugem"
+    },
+    {
+      "node_id": 41983012,
+      "weight": 1660.0,
+      "zone_count": 1,
+      "zone_names": "Wittevrouwenveld"
+    },
+    {
+      "node_id": 7161142885,
+      "weight": 1530.0,
+      "zone_count": 1,
+      "zone_names": "Villapark"
+    }
+  ],
+  "output_files": {
+    "csv": "data\\models\\model3_population_demand\\maastricht_population_origins_2021.csv",
+    "yaml": "data\\models\\model3_population_demand\\maastricht_population_origins_2021.yaml",
+    "parquet": "data\\models\\model3_population_demand\\maastricht_population_origin_nodes.parquet",
+    "scenario": "scenarios\\maastricht_city_population_weighted.yaml"
+  }
+}

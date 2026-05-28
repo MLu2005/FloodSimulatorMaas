@@ -99,7 +99,12 @@ class TickSnapshot:
 
 @dataclass
 class AgentResult:
-    """Per-agent outcome recorded after simulation completes."""
+    """Per-agent outcome recorded after simulation completes.
+
+    The behavior fields are persisted so experiment outputs can support
+    validation and research-question analysis by agent traits, not only by
+    aggregate movement outcomes.
+    """
 
     agent_id: int
     origin_node: int
@@ -109,6 +114,23 @@ class AgentResult:
     route_length_m: float
     travel_time_sec: float | None
     exposure_ticks: int
+    num_vehicles: int = 1
+    departure_delay: int = 0
+    effective_departure_tick: int | None = None
+    compliance_rate: float = 1.0
+    information_access: float = 1.0
+    rerouting_willingness: float = 1.0
+    vehicle_type: Literal["car", "truck", "bus", "emergency"] = "car"
+    risk_tolerance: float = 0.5
+    max_flood_depth_crossable: float = 0.3
+    evacuation_order_adherence: float = 1.0
+    local_knowledge: float = 0.3
+    panic_level: float = 0.2
+    household_size: int = 1
+
+    def __post_init__(self) -> None:
+        if self.effective_departure_tick is None:
+            self.effective_departure_tick = self.departure_tick + self.departure_delay
 
 
 @dataclass

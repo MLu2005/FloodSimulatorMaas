@@ -30,7 +30,7 @@ import random
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from flood_evac.config.models import InterventionConfig, SimulationConfig
+    from flood_evac.config.models import InterventionConfig, OutputConfig, SimulationConfig
     from flood_evac.demand.layer import DemandLayer
     from flood_evac.engine.movement import MovementEngine
     from flood_evac.hazard.schedule import FloodScheduleManager
@@ -79,6 +79,7 @@ class SimulationEngine:
         movement_engine: "MovementEngine",
         exit_node_ids: list[int],
         intervention_schedule: dict[int, "InterventionConfig"] | None = None,
+        output_config: "OutputConfig | None" = None,
         ambulance_manager: AmbulanceManager | None = None,
     ) -> None:
         self.config = config
@@ -91,6 +92,10 @@ class SimulationEngine:
         self.intervention_schedule: dict[int, "InterventionConfig"] = (
             intervention_schedule if intervention_schedule is not None else {}
         )
+        if output_config is None:
+            from flood_evac.config.models import OutputConfig
+            output_config = OutputConfig()
+        self.output_config = output_config
 
         # Starts at -1; first step() increments to 0
         self.current_tick: int = -1
@@ -150,29 +155,30 @@ class SimulationEngine:
         if self.ambulance_manager is not None:
             self.ambulance_manager.step(tick)
 
-        agents_snapshot = self.movement_engine.snapshot_agent_positions(
-            self.demand_layer.all_agents
-        )
-        
-        # Collect ambulance positions if available
-        ambulances_snapshot = []
-        if self.ambulance_manager is not None:
-            for ambulance in self.ambulance_manager.ambulances:
-                ambulances_snapshot.append({
-                    "agent_id": ambulance.ambulance_id,
-                    "status": "AMBULANCE_" + ambulance.status.name,
-                    "node_id": ambulance.node_id,
-                    "edge": None,
-                    "progress": None,
-                })
-        # End of Written by Alexander
-        self.godot_frames.append({
-            "tick": tick,
-            "agents": agents_snapshot,
-            # Written by Alexander
-            "ambulances": ambulances_snapshot,
-            # End of Writteb by Alexander
-        })
+        if self.output_config.write_godot and tick % self.output_config.godot_frame_interval == 0:
+            agents_snapshot = self.movement_engine.snapshot_agent_positions(
+                self.demand_layer.all_agents
+            )
+
+            # Collect ambulance positions if available
+            ambulances_snapshot = []
+            if self.ambulance_manager is not None:
+                for ambulance in self.ambulance_manager.ambulances:
+                    ambulances_snapshot.append({
+                        "agent_id": ambulance.ambulance_id,
+                        "status": "AMBULANCE_" + ambulance.status.name,
+                        "node_id": ambulance.node_id,
+                        "edge": None,
+                        "progress": None,
+                    })
+            # End of Written by Alexander
+            self.godot_frames.append({
+                "tick": tick,
+                "agents": agents_snapshot,
+                # Written by Alexander
+                "ambulances": ambulances_snapshot,
+                # End of Writteb by Alexander
+            })
 
         self._snapshots.append(snapshot)
         return snapshot
@@ -334,9 +340,38 @@ class SimulationEngine:
             PacketStatus.IN_TRANSIT,
             PacketStatus.IN_QUEUE,
         )
-        for agent in self.demand_layer.agents_by_status(*active_statuses):
+        active_agents = self.demand_layer.agents_by_status(*active_statuses)
+        if not active_agents:
+            return
+
+        blocked_edge_keys = {
+            edge_key
+            for edge_key, state in self.network_state._states.items()
+            if state.speed_multiplier == 0.0 or state.capacity_multiplier == 0.0
+        }
+        agents_needing_check = [
+            agent for agent in active_agents
+            if not agent.route or self._route_uses_blocked_edge(agent, blocked_edge_keys)
+        ]
+
+        for agent in agents_needing_check:
             route = self.router.compute_route(
                 agent, graph, self.network_state, self.exit_node_ids
             )
             if not route:
                 agent.status = PacketStatus.TRAPPED
+
+    @staticmethod
+    def _route_uses_blocked_edge(agent, blocked_edge_keys: set[tuple[int, int, int]]) -> bool:
+        """Return true when an agent's remaining route crosses a blocked edge."""
+        if not blocked_edge_keys or not agent.route or len(agent.route) < 2:
+            return False
+
+        start_index = 0
+        if agent.current_node_id in agent.route:
+            start_index = agent.route.index(agent.current_node_id)
+
+        for index in range(start_index, len(agent.route) - 1):
+            if (agent.route[index], agent.route[index + 1], 0) in blocked_edge_keys:
+                return True
+        return False

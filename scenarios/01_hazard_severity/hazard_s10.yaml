@@ -41,8 +41,9 @@ hazard:
   events: []
   stochastic:
     severity_level: 0.1
-    susceptibility_source: data/layers/water.parquet
+    susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
     num_seeds: 10
+    max_events: 30
 routing:
   strategy: adaptive
   reroute_interval: 10

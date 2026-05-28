@@ -62,7 +62,7 @@ def test_config_flag_dispatches_to_run_single(tmp_path):
         from flood_evac.__main__ import main
 
         main(argv=["--config", str(scenario)])
-        mock_run.assert_called_once_with(str(scenario), force=False)
+        mock_run.assert_called_once_with(str(scenario), force=False, results_dir="results")
 
 
 def test_experiment_flag_dispatches_to_run_experiment(tmp_path):
@@ -74,7 +74,34 @@ def test_experiment_flag_dispatches_to_run_experiment(tmp_path):
         from flood_evac.__main__ import main
 
         main(argv=["--experiment", str(experiment)])
-        mock_run.assert_called_once_with(str(experiment), force=False)
+        mock_run.assert_called_once_with(str(experiment), force=False, workers=1, results_dir="results")
+
+
+def test_experiment_workers_flag_dispatches_to_run_experiment(tmp_path):
+    scenario = write_minimal_scenario(tmp_path)
+    experiment = write_minimal_experiment(tmp_path, scenario)
+
+    with patch("flood_evac.__main__._run_experiment") as mock_run:
+        from flood_evac.__main__ import main
+
+        main(argv=["--experiment", str(experiment), "--workers", "4"])
+        mock_run.assert_called_once_with(str(experiment), force=False, workers=4, results_dir="results")
+
+
+def test_experiment_results_dir_flag_dispatches_to_run_experiment(tmp_path):
+    scenario = write_minimal_scenario(tmp_path)
+    experiment = write_minimal_experiment(tmp_path, scenario)
+
+    with patch("flood_evac.__main__._run_experiment") as mock_run:
+        from flood_evac.__main__ import main
+
+        main(argv=["--experiment", str(experiment), "--results-dir", "results/debug"])
+        mock_run.assert_called_once_with(
+            str(experiment),
+            force=False,
+            workers=1,
+            results_dir="results/debug",
+        )
 
 
 def test_experiment_config_validates_minimal_yaml(tmp_path):

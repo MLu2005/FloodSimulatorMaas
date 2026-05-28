@@ -10,5 +10,9 @@ __pycache__/
 *.egg-info/
 results/
 outputs/
+archive/
+data/cache/
+*.tgz
+flood-sim-*/
 .idea/
 .DS_Store

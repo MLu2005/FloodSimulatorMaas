@@ -33,6 +33,7 @@ class FloodScheduleManager:
         self._by_tick: dict[int, list[FloodEvent]] = defaultdict(list)
         for event in events:
             self._by_tick[event.tick].append(event)
+        self._events = list(events)
 
     def get_events_at_tick(self, tick: int) -> list[FloodEvent]:
         """
@@ -48,3 +49,7 @@ class FloodScheduleManager:
             A list of events (could be empty if nothing bad is happening right now)
         """
         return list(self._by_tick[tick])
+
+    def all_events(self) -> list[FloodEvent]:
+        """Return all scheduled events in generation order."""
+        return list(self._events)

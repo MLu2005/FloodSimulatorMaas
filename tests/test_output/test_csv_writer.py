@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -126,6 +127,8 @@ def test_experiment_runner_writes_index_csv(tmp_path, minimal_config, monkeypatc
     assert len(lines) == 3
     header = lines[0].split(",")
     assert "experiment_id" in header
+    assert "variant" in header
+    assert "params_json" in header
     exp_col = header.index("experiment_id")
     for data_line in lines[1:]:
         assert data_line.split(",")[exp_col] == "rq_test"
@@ -202,6 +205,20 @@ def test_agents_csv_row_count(tmp_path, fake_result, minimal_config):
     assert len(lines) == 1 + len(fake_result.per_agent)
 
 
+def test_agents_csv_contains_behavior_columns(tmp_path, fake_result, minimal_config):
+    """agents.csv includes behavior fields needed for validation analysis."""
+    from flood_evac.output.csv_writer import write_run_to_csv
+    run_dir = tmp_path / "run_agent_behavior"
+    run_dir.mkdir()
+    write_run_to_csv(fake_result, minimal_config, seed=0,
+                     scenario_name="test", run_dir=run_dir, wallclock_sec=0.5)
+    header = (run_dir / "agents.csv").read_text().splitlines()[0].split(",")
+    assert "compliance_rate" in header
+    assert "departure_delay" in header
+    assert "vehicle_type" in header
+    assert "household_size" in header
+
+
 def test_agents_csv_load_roundtrip(tmp_path, fake_result, minimal_config):
     """load_run_from_csv reconstructs per_agent from agents.csv."""
     from flood_evac.output.csv_writer import write_run_to_csv, load_run_from_csv
@@ -228,3 +245,27 @@ def test_v1_cache_no_agents_csv(tmp_path, fake_result, minimal_config):
     loaded = load_run_from_csv(run_dir)
     assert hasattr(loaded, "per_agent")
     assert loaded.per_agent == []
+
+
+def test_run_or_load_skips_godot_outputs_when_disabled(tmp_path, minimal_config, monkeypatch, fake_result):
+    from flood_evac.config.models import OutputConfig
+    from flood_evac.output.csv_writer import run_or_load
+
+    class _FakeEngine:
+        output_config = OutputConfig(write_godot=False)
+        godot_frames = [{"tick": 0, "agents": [], "ambulances": []}]
+        network_state = SimpleNamespace(_canonical=SimpleNamespace(graph=SimpleNamespace()))
+
+        def run(self):
+            return fake_result
+
+    monkeypatch.setattr(
+        "flood_evac.output.csv_writer.build_simulation",
+        lambda config, seed: _FakeEngine(),
+    )
+
+    run_or_load(minimal_config, seed=0, results_dir=tmp_path, scenario_name="test", force=True)
+    run_dir = next(path for path in tmp_path.iterdir() if path.is_dir())
+
+    assert not (run_dir / "network_godot.json").exists()
+    assert not (run_dir / "agent_positions_godot.json").exists()

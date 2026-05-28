@@ -12,7 +12,9 @@ try:
         DemandEntry,
         HazardConfig,
         FloodEvent,
+        GeneratedDemandConfig,
         ImpactType,
+        OutputConfig,
         RoutingConfig,
         SimulationConfig,
     )
@@ -54,6 +56,8 @@ class TestOptionalDefaults:
         assert config.routing.strategy == "static"
         assert config.simulation.tick_duration_sec == 5.0
         assert config.simulation.max_ticks == 3600
+        assert config.output.write_godot is True
+        assert config.output.godot_frame_interval == 1
         assert config.seed == 42
 
 
@@ -97,6 +101,33 @@ class TestDemandEntryConstraints:
         #departure_tick=-1 raises ValidationError
         with pytest.raises(ValidationError):
             DemandEntry(origin_node_id=1, num_vehicles=1, departure_tick=-1)
+
+
+class TestGeneratedDemandConfig:
+    def test_single_generated_block_is_coerced_to_list(self):
+        config = DemandConfig.model_validate({
+            "generated": {
+                "mode": "weighted_nodes",
+                "num_agents": 3,
+                "origins": [
+                    {"node_id": 1, "weight": 0.7},
+                    {"node_id": 2, "weight": 0.3},
+                ],
+            }
+        })
+
+        assert len(config.generated) == 1
+        assert config.generated[0].mode == "weighted_nodes"
+        assert config.generated[0].num_vehicles_per_agent == 1
+
+    def test_weighted_nodes_requires_origin(self):
+        with pytest.raises(ValidationError):
+            GeneratedDemandConfig(mode="weighted_nodes", num_agents=5)
+
+    def test_spatial_random_default_candidate_mode(self):
+        config = GeneratedDemandConfig(mode="spatial_random", num_agents=5)
+
+        assert config.candidate_nodes == "all_non_exit_nodes"
 
 
 class TestExtraFieldsForbidden:
@@ -156,6 +187,18 @@ class TestRoutingCongestionAware:
         assert r.congestion_weight == 0.5
 
 
+class TestOutputConfig:
+    def test_godot_frame_interval_must_be_positive(self):
+        with pytest.raises(ValidationError):
+            OutputConfig(godot_frame_interval=0)
+
+    def test_output_config_accepts_disabling_godot(self):
+        config = OutputConfig(write_godot=False, godot_frame_interval=5)
+
+        assert config.write_godot is False
+        assert config.godot_frame_interval == 5
+
+
 class TestInterventionConfig:
     #Tests for InterventionConfig model (CFG-01)
 
@@ -177,6 +220,15 @@ class TestStochasticHazardConfig:
         from flood_evac.config.models import StochasticHazardConfig
         with pytest.raises(ValidationError):
             StochasticHazardConfig(severity_level=1.5)
+
+    def test_max_events_range(self):
+        from pydantic import ValidationError
+        from flood_evac.config.models import StochasticHazardConfig
+
+        cfg = StochasticHazardConfig(severity_level=0.1, max_events=5)
+        assert cfg.max_events == 5
+        with pytest.raises(ValidationError):
+            StochasticHazardConfig(severity_level=0.1, max_events=0)
 
 
 class TestScenarioConfigExtended:

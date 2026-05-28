@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from pathlib import Path
 
 import geopandas as gpd
@@ -141,27 +140,9 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, object]:
     print(f"[INFO] AHN rasters selected: {len(ahn_sources)}")
     print(f"[INFO] Belgium rasters selected: {len(belgium_sources)}")
 
-    # Consolidate all source DTM rasters into one folder to mirror AHN structure.
-    consolidated: list[RasterSource] = []
-    for src in ahn_sources + belgium_sources:
-        prefix = "ahn" if src.source_group == "ahn" else "belgium"
-        target_name = f"{prefix}__{src.path.stem}{src.path.suffix}"
-        target_path = tiles_dir / target_name
-        if not target_path.exists():
-            shutil.copy2(src.path, target_path)
-        consolidated.append(
-            RasterSource(
-                source_key=src.source_key,
-                source_group=src.source_group,
-                path=target_path,
-                crs=src.crs,
-                nodata=src.nodata,
-                width=src.width,
-                height=src.height,
-                bounds=src.bounds,
-                dtype=src.dtype,
-            )
-        )
+    # Use the selected source rasters directly. Copying them into terrain_merged
+    # duplicates >1 GB of local DTM data and can exhaust small disks.
+    consolidated: list[RasterSource] = list(ahn_sources + belgium_sources)
     ahn_cons = [s for s in consolidated if s.source_group == "ahn"]
     be_cons = [s for s in consolidated if s.source_group != "ahn"]
 
@@ -322,8 +303,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, object]:
             str(viz_dir / "edge_z_mean_hist.png"),
             str(source_plot),
         ],
-        "dtm_tiles_folder": str(tiles_dir),
-        "dtm_tiles_count": int(len(list(tiles_dir.glob("*.tif")))),
+        "source_raster_count": int(len(consolidated)),
     }
 
     report_path = out_dir / "validation_report.json"

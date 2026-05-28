@@ -1,0 +1,901 @@
+{
+  "source_crs_detected": "EPSG:32631",
+  "target_crs": "EPSG:28992",
+  "aoi_bounds_28992": [
+    171177.0348712511,
+    311526.5561051485,
+    179605.9392538722,
+    322741.9496954273
+  ],
+  "node_count": 4369,
+  "edge_count": 10581,
+  "node_missing_z_count": 0,
+  "node_fallback_used_count": 0,
+  "node_source_counts": {
+    "ahn": 3679,
+    "belgium": 690,
+    "unresolved": 0
+  },
+  "edge_missing_points_count": 0,
+  "edge_fallback_points_count": 8,
+  "edge_missing_stats_count": 0,
+  "edge_source_mode_counts": {
+    "ahn": 9113,
+    "belgium": 1468,
+    "unresolved": 0
+  },
+  "node_z_min": 41.80160140991211,
+  "node_z_max": 120.2159652709961,
+  "edge_z_min": 38.000999450683594,
+  "edge_z_max": 120.35006713867188,
+  "ahn_meta": {
+    "ahn_catalog_tiles": 1373,
+    "ahn_intersecting_tiles": 5,
+    "ahn_downloaded_tiles": 0,
+    "ahn_selected_tiles": [
+      "M_69AN1",
+      "M_69AZ2",
+      "M_69AZ1",
+      "M_69AN2",
+      "M_69CN2"
+    ]
+  },
+  "belgium_meta": {
+    "belgium_mode": "auto",
+    "flanders_all_count": 42,
+    "wallonia_all_count": 0,
+    "flanders_intersect_count": 42,
+    "wallonia_intersect_count": 0,
+    "selected_count": 42,
+    "selected_keys": [
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x236000_238000_y176000_178000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x238000_240000_y176000_178000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x240000_242000_y176000_178000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x242000_244000_y176000_178000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x244000_246000_y176000_178000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y164000_166000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y166000_168000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y168000_170000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y170000_172000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y172000_174000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y174000_176000",
+      "flanders:flanders_dhmvii_dtm1m_x246000_248000_y176000_178000"
+    ]
+  },
+  "belgium_manifest_download": null,
+  "belgium_official_download": {
+    "requested_mode": "auto",
+    "chunk_size_m": 2000,
+    "flanders": {
+      "attempted": 42,
+      "downloaded": 0,
+      "skipped": 42,
+      "failed": 0
+    },
+    "wallonia": {
+      "attempted": 0,
+      "downloaded": 0,
+      "skipped": 0,
+      "failed": 0,
+      "note": "not_auto_wired"
+    }
+  },
+  "merge_meta": {
+    "target_crs": "EPSG:28992",
+    "nodata": -9999.0,
+    "merged_raster": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\index\\terrain_merged.tif",
+    "source_map_raster": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\index\\terrain_source_map.tif",
+    "merged_stats": {
+      "width": 24382,
+      "height": 37500,
+      "crs": "EPSG:28992",
+      "nodata": -9999.0,
+      "valid_count": 701148507,
+      "total_count": 914325000,
+      "valid_ratio": 0.7668482290214093
+    },
+    "source_pixel_counts": {
+      "ahn_pixels": 262702927,
+      "belgium_pixels": 438445580,
+      "unresolved_pixels": 213176493
+    },
+    "source_inventory": [
+      {
+        "source_key": "ahn:M_69AN1",
+        "source_group": "ahn",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\ahn4\\tiles\\M_69AN1.tif",
+        "crs": "EPSG:28992",
+        "nodata": 3.4028234663852886e+38,
+        "bounds_28992": [
+          170000.0,
+          318750.0,
+          175000.0,
+          325000.0
+        ],
+        "dtype": "float32",
+        "width": 10000,
+        "height": 12500
+      },
+      {
+        "source_key": "ahn:M_69AZ2",
+        "source_group": "ahn",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\ahn4\\tiles\\M_69AZ2.tif",
+        "crs": "EPSG:28992",
+        "nodata": 3.4028234663852886e+38,
+        "bounds_28992": [
+          175000.0,
+          312500.0,
+          180000.0,
+          318750.0
+        ],
+        "dtype": "float32",
+        "width": 10000,
+        "height": 12500
+      },
+      {
+        "source_key": "ahn:M_69AZ1",
+        "source_group": "ahn",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\ahn4\\tiles\\M_69AZ1.tif",
+        "crs": "EPSG:28992",
+        "nodata": 3.4028234663852886e+38,
+        "bounds_28992": [
+          170000.0,
+          312500.0,
+          175000.0,
+          318750.0
+        ],
+        "dtype": "float32",
+        "width": 10000,
+        "height": 12500
+      },
+      {
+        "source_key": "ahn:M_69AN2",
+        "source_group": "ahn",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\ahn4\\tiles\\M_69AN2.tif",
+        "crs": "EPSG:28992",
+        "nodata": 3.4028234663852886e+38,
+        "bounds_28992": [
+          175000.0,
+          318750.0,
+          180000.0,
+          325000.0
+        ],
+        "dtype": "float32",
+        "width": 10000,
+        "height": 12500
+      },
+      {
+        "source_key": "ahn:M_69CN2",
+        "source_group": "ahn",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\ahn4\\tiles\\M_69CN2.tif",
+        "crs": "EPSG:28992",
+        "nodata": 3.4028234663852886e+38,
+        "bounds_28992": [
+          175000.0,
+          306250.0,
+          180000.0,
+          312500.0
+        ],
+        "dtype": "float32",
+        "width": 10000,
+        "height": 12500
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169178.71249648725,
+          310041.0951286906,
+          171206.09474576608,
+          312013.74202879553
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169206.08547858743,
+          312041.10919252253,
+          171233.4560407187,
+          314013.7464881053
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169233.45746899233,
+          314041.11260820215,
+          171260.816240061,
+          316013.7402046543
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169260.8284630882,
+          316041.10527646233,
+          171288.17533910097,
+          318013.72307909967
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169288.1984562571,
+          318041.0870979649,
+          171315.53333314238,
+          320013.6950120294
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169315.56744387714,
+          320041.0579732912,
+          171342.8902174843,
+          322013.655903962
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x236000_238000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x236000_238000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          169342.93542132052,
+          322041.0178029501,
+          171370.245987421,
+          324013.60565533803
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171178.7323598901,
+          310013.7269259755,
+          173206.10510388302,
+          311986.3855085543
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171206.09474576608,
+          312013.74202879553,
+          173233.45570807077,
+          313986.3911107617
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171233.4560407187,
+          314013.7464881053,
+          173260.80511735112,
+          315986.38597493735
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171260.816240061,
+          316013.7402046543,
+          173288.15332695833,
+          317986.3700017305
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171288.17533910097,
+          318013.72307909967,
+          173315.50033212223,
+          319986.34309175255
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171315.53333314238,
+          320013.6950120294,
+          173342.84612806796,
+          321986.30514551
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x238000_240000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x238000_240000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          171342.8902174843,
+          322013.655903962,
+          173370.19071001606,
+          323986.2560634621
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173178.7533095487,
+          309986.369267563,
+          175206.11665216147,
+          311959.0396270844
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173206.10510388302,
+          311986.3855085543,
+          175233.45657034527,
+          313959.04647144687
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173233.45570807077,
+          313986.3911107617,
+          175260.7951943293,
+          315959.04258257
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173260.80511735112,
+          315986.38597493735,
+          175288.13251927381,
+          317959.027861123
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173288.15332695833,
+          317986.3700017305,
+          175315.4685403352,
+          319959.0022077095
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173315.50033212223,
+          319986.34309175255,
+          175342.80325266442,
+          321958.9655228557
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x240000_242000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x240000_242000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          173342.84612806796,
+          321986.30514551,
+          175370.1366514079,
+          323958.91770700645
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175178.77544461258,
+          309959.0221487338,
+          177206.12948982045,
+          311931.70437958394
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175206.11665216147,
+          311959.0396270844,
+          177233.45872683486,
+          313931.7125653558
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175233.45657034527,
+          313959.04647144687,
+          177260.7865703617,
+          315931.71002275834
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175260.7951943293,
+          315959.04258257,
+          177288.11301548767,
+          317931.69665247144
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175288.13251927381,
+          317959.027861123,
+          177315.43805729543,
+          319931.67235510016
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175315.4685403352,
+          319959.0022077095,
+          177342.76169086146,
+          321931.63703117555
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x242000_244000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x242000_244000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          175342.80325266442,
+          321958.9655228557,
+          177370.08391125873,
+          323931.59058115026
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177178.79886422685,
+          309931.6855646976,
+          179206.1437160737,
+          311904.37976118806
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177206.12948982045,
+          311931.70437958394,
+          179233.4622768272,
+          313904.3893876124
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177233.45872683486,
+          313931.7125653558,
+          179260.77934481003,
+          315904.3882906181
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177260.7865703617,
+          315931.71002275834,
+          179288.0949150356,
+          317904.37637088576
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177288.11301548767,
+          317931.69665247144,
+          179315.40898251184,
+          319904.3535290265
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177315.43805729543,
+          319931.67235510016,
+          179342.72154224248,
+          321904.31966557715
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x244000_246000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x244000_246000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          177342.76169086146,
+          321931.63703117555,
+          179370.03258922597,
+          323904.2746809977
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y164000_166000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y164000_166000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179178.8236675321,
+          309904.3595105896,
+          181206.15943013082,
+          311877.06576695247
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y166000_168000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y166000_168000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179206.1437160737,
+          311904.37976118806,
+          181233.46731960506,
+          313877.07693327486
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y168000_170000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y168000_170000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179233.4622768272,
+          313904.3893876124,
+          181260.77361703094,
+          315877.0773812004
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y170000_172000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y170000_172000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179260.77934481003,
+          315904.3882906181,
+          181288.07831734765,
+          317877.06701141235
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y172000_174000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y172000_174000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179288.0949150356,
+          317904.37637088576,
+          181315.38141548948,
+          319877.0457245349
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y174000_176000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y174000_176000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179315.40898251184,
+          319904.3535290265,
+          181342.68290638606,
+          321877.0134210957
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "source_key": "flanders:flanders_dhmvii_dtm1m_x246000_248000_y176000_178000",
+        "source_group": "flanders",
+        "path": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\belgium\\raw\\flanders\\flanders_dhmvii_dtm1m_x246000_248000_y176000_178000.tif",
+        "crs": "EPSG:31370",
+        "nodata": -9999.0,
+        "bounds_28992": [
+          179342.72154224248,
+          321904.31966557715,
+          181369.98278496187,
+          323876.97000156774
+        ],
+        "dtype": "float32",
+        "width": 2000,
+        "height": 2000
+      }
+    ]
+  },
+  "output_nodes_parquet": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\nodes_with_terrain_merged.parquet",
+  "output_edges_parquet": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\edges_with_terrain_merged.parquet",
+  "output_nodes_csv": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\nodes_with_terrain_merged.csv",
+  "output_edges_csv": "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\edges_with_terrain_merged.csv",
+  "output_gpkg": null,
+  "visualizations": [
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\edge_z_mean_map.png",
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\edge_slope_map.png",
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\edge_abs_slope_map.png",
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\node_z_map.png",
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\edge_z_mean_hist.png",
+    "C:\\Users\\Dell\\IdeaProjects\\untitled\\data\\dtm\\terrain_merged\\output\\viz\\node_source_validation_map.png"
+  ],
+  "source_raster_count": 47
+}

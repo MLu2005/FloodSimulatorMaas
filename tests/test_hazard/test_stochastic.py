@@ -59,6 +59,17 @@ def test_generate_severity_one_covers_all_edges():
     assert {e.edge_id for e in events} == set(EDGE_IDS)
 
 
+def test_generate_respects_max_events_cap():
+    cfg = StochasticHazardConfig(
+        severity_level=1.0,
+        susceptibility_source="nonexistent.parquet",
+        max_events=3,
+    )
+    gen = StochasticFloodGenerator(cfg, SimulationConfig(), seed=2)
+    events = gen.generate(EDGE_IDS)
+    assert len(events) == 3
+
+
 def test_factory_toggle_deterministic():
     #HAZ-05: stochastic=none leads to uses static events list
     static_events = [

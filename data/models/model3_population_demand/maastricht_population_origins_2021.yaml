@@ -1,0 +1,112 @@
+version: 1
+model: model3_population_demand
+scope: Maastricht municipality whole-city counterfactual demand
+year: 2021
+source:
+  name: CBS Wijk- en Buurtkaart 2021 versie 3
+  cbs_page: https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart-2021
+  pdok_atom: https://service.pdok.nl/cbs/wijkenbuurten/2021/atom/index.xml
+  cached_geopackage: data\cache\cbs_wijkenbuurten_2021\wijkenbuurten_2021_v3.gpkg
+weight_priority:
+- personenautos_totaal
+- aantal_huishoudens
+- aantal_inwoners
+selected_weight_variable: personenautos_totaal
+total_weight: 45650.0
+zones_used: 44
+origin_nodes: &id001
+- node_id: 41958897
+  weight: 3025.0
+- node_id: 41992413
+  weight: 2935.0
+- node_id: 41962212
+  weight: 2860.0
+- node_id: 41942427
+  weight: 2675.0
+- node_id: 41975219
+  weight: 2650.0
+- node_id: 41992654
+  weight: 2205.0
+- node_id: 41971093
+  weight: 1780.0
+- node_id: 41943189
+  weight: 1760.0
+- node_id: 41983012
+  weight: 1660.0
+- node_id: 7161142885
+  weight: 1530.0
+- node_id: 601257982
+  weight: 1520.0
+- node_id: 41969188
+  weight: 1450.0
+- node_id: 41985184
+  weight: 1295.0
+- node_id: 41967868
+  weight: 1080.0
+- node_id: 671767265
+  weight: 1050.0
+- node_id: 41956481
+  weight: 1025.0
+- node_id: 41986926
+  weight: 1020.0
+- node_id: 41969237
+  weight: 955.0
+- node_id: 41975371
+  weight: 950.0
+- node_id: 41966548
+  weight: 910.0
+- node_id: 42021549
+  weight: 910.0
+- node_id: 41977236
+  weight: 905.0
+- node_id: 42002745
+  weight: 820.0
+- node_id: 41984363
+  weight: 770.0
+- node_id: 41959972
+  weight: 750.0
+- node_id: 41951672
+  weight: 700.0
+- node_id: 41992014
+  weight: 695.0
+- node_id: 42001678
+  weight: 620.0
+- node_id: 41970995
+  weight: 615.0
+- node_id: 41960023
+  weight: 590.0
+- node_id: 41959614
+  weight: 560.0
+- node_id: 42022904
+  weight: 525.0
+- node_id: 41980947
+  weight: 515.0
+- node_id: 41967892
+  weight: 500.0
+- node_id: 41950102
+  weight: 490.0
+- node_id: 41972353
+  weight: 460.0
+- node_id: 41984187
+  weight: 405.0
+- node_id: 42016203
+  weight: 150.0
+- node_id: 3389800363
+  weight: 135.0
+- node_id: 41949419
+  weight: 105.0
+- node_id: 41997443
+  weight: 45.0
+- node_id: 42016990
+  weight: 30.0
+- node_id: 41986226
+  weight: 20.0
+scenario_fragment:
+  demand:
+    generated:
+      mode: weighted_nodes
+      name: maastricht_city_population_weighted_2021
+      num_agents: 3000
+      num_vehicles_per_agent: 1
+      departure_tick: 0
+      origins: *id001

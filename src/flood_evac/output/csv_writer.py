@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 # csv_writer is never imported by the experiment package itself.
 from flood_evac.experiment.factory import build_simulation
 
-SCHEMA_VERSION: int = 2
+SCHEMA_VERSION: int = 3
 
 _SUMMARY_COLS = [
     "scenario", "seed", "config_hash", "schema_version",
@@ -41,12 +41,17 @@ _SNAPSHOT_COLS = [
     "in_queue", "evacuated", "trapped",
 ]
 _INDEX_COLS = [
-    "scenario", "experiment_id", "seed", "config_hash",
+    "scenario", "experiment_id", "variant", "params_json", "seed", "config_hash",
     "clearance_time", "total_evacuated", "total_trapped",
 ]
 _AGENT_COLS = [
     "agent_id", "origin_node", "departure_tick", "arrival_tick",
     "status", "route_length_m", "travel_time_sec", "exposure_ticks",
+    "num_vehicles", "departure_delay", "effective_departure_tick",
+    "compliance_rate", "information_access", "rerouting_willingness",
+    "vehicle_type", "risk_tolerance", "max_flood_depth_crossable",
+    "evacuation_order_adherence", "local_knowledge", "panic_level",
+    "household_size",
 ]
 
 
@@ -170,6 +175,19 @@ def write_run_to_csv(
             "route_length_m": ar.route_length_m,
             "travel_time_sec": "" if ar.travel_time_sec is None else ar.travel_time_sec,
             "exposure_ticks": ar.exposure_ticks,
+            "num_vehicles": ar.num_vehicles,
+            "departure_delay": ar.departure_delay,
+            "effective_departure_tick": ar.effective_departure_tick,
+            "compliance_rate": ar.compliance_rate,
+            "information_access": ar.information_access,
+            "rerouting_willingness": ar.rerouting_willingness,
+            "vehicle_type": ar.vehicle_type,
+            "risk_tolerance": ar.risk_tolerance,
+            "max_flood_depth_crossable": ar.max_flood_depth_crossable,
+            "evacuation_order_adherence": ar.evacuation_order_adherence,
+            "local_knowledge": ar.local_knowledge,
+            "panic_level": ar.panic_level,
+            "household_size": ar.household_size,
         })
     _write_atomic(run_dir / "agents.csv", agent_buf.getvalue())
 
@@ -221,17 +239,44 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
     per_agent: list[AgentResult] = []
     agents_path = run_dir / "agents.csv"
     if agents_path.exists():
+        def _int_field(row: dict[str, str], key: str, default: int) -> int:
+            value = row.get(key, "")
+            return int(value) if value != "" else default
+
+        def _float_field(row: dict[str, str], key: str, default: float) -> float:
+            value = row.get(key, "")
+            return float(value) if value != "" else default
+
         with open(agents_path, newline="") as f:
             for row in csv.DictReader(f):
+                departure_tick = int(row["departure_tick"])
+                departure_delay = _int_field(row, "departure_delay", 0)
                 per_agent.append(AgentResult(
                     agent_id=int(row["agent_id"]),
                     origin_node=int(row["origin_node"]),
-                    departure_tick=int(row["departure_tick"]),
+                    departure_tick=departure_tick,
                     arrival_tick=int(row["arrival_tick"]) if row["arrival_tick"] != "" else None,
                     status=PacketStatus[row["status"]],
                     route_length_m=float(row["route_length_m"]),
                     travel_time_sec=float(row["travel_time_sec"]) if row["travel_time_sec"] != "" else None,
                     exposure_ticks=int(row["exposure_ticks"]),
+                    num_vehicles=_int_field(row, "num_vehicles", 1),
+                    departure_delay=departure_delay,
+                    effective_departure_tick=_int_field(
+                        row,
+                        "effective_departure_tick",
+                        departure_tick + departure_delay,
+                    ),
+                    compliance_rate=_float_field(row, "compliance_rate", 1.0),
+                    information_access=_float_field(row, "information_access", 1.0),
+                    rerouting_willingness=_float_field(row, "rerouting_willingness", 1.0),
+                    vehicle_type=row.get("vehicle_type") or "car",
+                    risk_tolerance=_float_field(row, "risk_tolerance", 0.5),
+                    max_flood_depth_crossable=_float_field(row, "max_flood_depth_crossable", 0.3),
+                    evacuation_order_adherence=_float_field(row, "evacuation_order_adherence", 1.0),
+                    local_knowledge=_float_field(row, "local_knowledge", 0.3),
+                    panic_level=_float_field(row, "panic_level", 0.2),
+                    household_size=_int_field(row, "household_size", 1),
                 ))
 
     clearance = summary_row["clearance_time"]
@@ -250,6 +295,10 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
 
 # run_or_load 
 def _write_godot_outputs(engine, run_dir: Path) -> None:
+    output_config = getattr(engine, "output_config", None)
+    if output_config is not None and not getattr(output_config, "write_godot", True):
+        return
+
     frames = getattr(engine, "godot_frames", None)
     network_state = getattr(engine, "network_state", None)
     canonical = getattr(network_state, "_canonical", None)
@@ -267,6 +316,139 @@ def _write_godot_outputs(engine, run_dir: Path) -> None:
         network_payload,
         run_dir / "agent_positions_godot.json",
     )
+
+
+def _write_hazard_outputs(engine, config: "ScenarioConfig", run_dir: Path) -> None:
+    """Write generated hazard events and compact diagnostics for this run."""
+    hazard_schedule = getattr(engine, "hazard_schedule", None)
+    all_events = getattr(hazard_schedule, "all_events", None)
+    events = list(all_events()) if callable(all_events) else []
+
+    network_state = getattr(engine, "network_state", None)
+    canonical = getattr(network_state, "_canonical", None)
+    graph = getattr(canonical, "graph", None)
+
+    edge_to_key = {}
+    if graph is not None and hasattr(graph, "edges"):
+        edge_to_key = {
+            int(data["edge_id"]): (int(u), int(v), int(key))
+            for u, v, key, data in graph.edges(keys=True, data=True)
+            if "edge_id" in data
+        }
+
+    exit_nodes = {int(node_id) for node_id in config.network.exit_node_ids}
+    event_rows = []
+    closed_edge_ids = set()
+    exit_incident_events = []
+    for event in events:
+        edge_id = int(event.edge_id)
+        u, v, key = edge_to_key.get(edge_id, ("", "", ""))
+        incident_to_exit = u in exit_nodes or v in exit_nodes
+        if incident_to_exit:
+            exit_incident_events.append(edge_id)
+        if str(event.impact.value) == "closed":
+            closed_edge_ids.add(edge_id)
+        event_rows.append({
+            "edge_id": edge_id,
+            "tick": int(event.tick),
+            "impact": event.impact.value,
+            "factor": float(event.factor),
+            "u": u,
+            "v": v,
+            "key": key,
+            "incident_to_exit": str(bool(incident_to_exit)).lower(),
+        })
+
+    event_buf = io.StringIO()
+    event_fields = ["edge_id", "tick", "impact", "factor", "u", "v", "key", "incident_to_exit"]
+    writer = csv.DictWriter(event_buf, fieldnames=event_fields)
+    writer.writeheader()
+    writer.writerows(event_rows)
+    _write_atomic(run_dir / "hazard_events.csv", event_buf.getvalue())
+
+    unreachable_origins = _unreachable_origins_after_closures(
+        graph=graph,
+        edge_to_key=edge_to_key,
+        closed_edge_ids=closed_edge_ids,
+        origin_node_ids=_scenario_origin_ids(config),
+        exit_node_ids=exit_nodes,
+    )
+
+    try:
+        from flood_evac.hazard.stochastic import summarize_events
+        event_summary = summarize_events(events)
+    except Exception:
+        event_summary = {
+            "events": len(events),
+            "unique_edges": len({row["edge_id"] for row in event_rows}),
+            "impact_counts": {},
+            "first_tick": min((row["tick"] for row in event_rows), default=None),
+            "last_tick": max((row["tick"] for row in event_rows), default=None),
+        }
+
+    stochastic = config.hazard.stochastic
+    susceptibility_source = (
+        Path(stochastic.susceptibility_source)
+        if stochastic is not None else None
+    )
+    diagnostics = {
+        **event_summary,
+        "closed_edges": len(closed_edge_ids),
+        "exit_incident_event_count": len(exit_incident_events),
+        "exit_incident_edge_ids": sorted(set(exit_incident_events)),
+        "origins_checked": len(set(_scenario_origin_ids(config))),
+        "origins_unreachable_after_closures": len(unreachable_origins),
+        "unreachable_origins": unreachable_origins,
+        "stochastic_config": stochastic.model_dump() if stochastic is not None else None,
+        "deterministic_event_count": len(config.hazard.events),
+        "susceptibility_source_exists": (
+            susceptibility_source.exists() if susceptibility_source is not None else None
+        ),
+    }
+    _write_atomic(run_dir / "hazard_diagnostics.json", json.dumps(diagnostics, indent=2))
+
+
+def _scenario_origin_ids(config: "ScenarioConfig") -> list[int]:
+    origins = [int(entry.origin_node_id) for entry in config.demand.entries]
+    for group in config.demand.generated:
+        if group.mode == "weighted_nodes":
+            origins.extend(int(origin.node_id) for origin in group.origins)
+        elif isinstance(group.candidate_nodes, list):
+            origins.extend(int(node_id) for node_id in group.candidate_nodes)
+    return origins
+
+
+def _unreachable_origins_after_closures(
+    *,
+    graph,
+    edge_to_key: dict[int, tuple[int, int, int]],
+    closed_edge_ids: set[int],
+    origin_node_ids: list[int],
+    exit_node_ids: set[int],
+) -> list[int]:
+    if graph is None or not hasattr(graph, "copy"):
+        return []
+
+    import networkx as nx
+
+    patched = graph.copy()
+    for edge_id in closed_edge_ids:
+        edge_key = edge_to_key.get(edge_id)
+        if edge_key is None:
+            continue
+        u, v, key = edge_key
+        if patched.has_edge(u, v, key):
+            patched.remove_edge(u, v, key)
+
+    unreachable = []
+    valid_exits = {exit_id for exit_id in exit_node_ids if exit_id in patched}
+    for origin in sorted(set(int(node_id) for node_id in origin_node_ids)):
+        if origin not in patched:
+            unreachable.append(origin)
+            continue
+        if not any(nx.has_path(patched, origin, exit_id) for exit_id in valid_exits):
+            unreachable.append(origin)
+    return unreachable
 
 
 def run_or_load(
@@ -296,6 +478,7 @@ def run_or_load(
     wallclock = time.time() - t0
 
     write_run_to_csv(result, config, seed, scenario_name, run_dir, wallclock)
+    _write_hazard_outputs(engine, config, run_dir)
     _write_godot_outputs(engine, run_dir)
     return result
 

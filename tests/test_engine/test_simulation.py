@@ -19,6 +19,7 @@ from flood_evac.config.models import (
     DemandEntry,
     HazardConfig,
     InterventionConfig,
+    OutputConfig,
     RoutingConfig,
     SimulationConfig,
 )
@@ -274,6 +275,15 @@ class TestKernelRunTermination:
 
 class TestTrappedDetection:
     #test_trapped_detection: hazard blocks path, agent becomes TRAPPED
+
+    def test_route_blocked_check_only_matches_remaining_route(self):
+        from types import SimpleNamespace
+        from flood_evac.engine.simulation import SimulationEngine
+
+        agent = SimpleNamespace(route=[0, 1, 2, 3], current_node_id=1)
+        assert SimulationEngine._route_uses_blocked_edge(agent, {(1, 2, 0)})
+        assert not SimulationEngine._route_uses_blocked_edge(agent, {(0, 1, 0)})
+        assert not SimulationEngine._route_uses_blocked_edge(agent, {(7, 8, 0)})
 
     def test_agent_trapped_when_only_path_blocked(self, sim_config):
         #inject a flood closure on the only exit edge agent must become TRAPPED
@@ -642,3 +652,65 @@ def test_update_routing_respects_willingness():
     
     # compute_route should NOT be called because willingness is 0
     router.compute_route.assert_not_called()
+
+
+def test_godot_frames_can_be_disabled(sim_config):
+    g = _make_linear_graph(2)
+    canonical = _make_stub_canonical(g)
+    network_state = NetworkState(canonical)
+    demand_layer = DemandLayer(
+        DemandConfig(entries=[DemandEntry(origin_node_id=0, num_vehicles=1, departure_tick=0)]),
+        seed=42,
+    )
+    hazard_schedule = FloodScheduleManager([])
+
+    from flood_evac.routing.factory import build_router
+    router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+    movement_engine = MovementEngine(network_state, sim_config)
+
+    engine = SimulationEngine(
+        config=sim_config,
+        network_state=network_state,
+        hazard_schedule=hazard_schedule,
+        demand_layer=demand_layer,
+        router=router,
+        movement_engine=movement_engine,
+        exit_node_ids=[1],
+        output_config=OutputConfig(write_godot=False),
+    )
+
+    engine.step()
+
+    assert engine.godot_frames == []
+
+
+def test_godot_frame_interval_downsamples_frames(sim_config):
+    g = _make_linear_graph(2)
+    canonical = _make_stub_canonical(g)
+    network_state = NetworkState(canonical)
+    demand_layer = DemandLayer(
+        DemandConfig(entries=[DemandEntry(origin_node_id=0, num_vehicles=1, departure_tick=999)]),
+        seed=42,
+    )
+    hazard_schedule = FloodScheduleManager([])
+
+    from flood_evac.routing.factory import build_router
+    router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+    movement_engine = MovementEngine(network_state, sim_config)
+
+    engine = SimulationEngine(
+        config=sim_config,
+        network_state=network_state,
+        hazard_schedule=hazard_schedule,
+        demand_layer=demand_layer,
+        router=router,
+        movement_engine=movement_engine,
+        exit_node_ids=[1],
+        output_config=OutputConfig(write_godot=True, godot_frame_interval=2),
+    )
+
+    engine.step()
+    engine.step()
+    engine.step()
+
+    assert [frame["tick"] for frame in engine.godot_frames] == [0, 2]

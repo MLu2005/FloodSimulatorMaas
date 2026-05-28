@@ -18,7 +18,11 @@ Usage:
 """
 from __future__ import annotations
 
+import json
+import os
 import statistics
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -54,6 +58,25 @@ class ExperimentResult:
     parameter_sets: list[dict] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class ExperimentRunJob:
+    """One patched experiment configuration and seed to run."""
+
+    order: int
+    config_payload: dict
+    params: dict
+    seed: int
+
+
+@dataclass
+class ExperimentRunOutput:
+    """Result and index metadata returned by one experiment run job."""
+
+    order: int
+    result: "SimulationResult"
+    index_row: dict
+
+
 def run_scenario_or_load(
     config: "ScenarioConfig",
     seed: int,
@@ -73,6 +96,62 @@ def run_scenario_or_load(
     return _run_or_load(patched, seed, results_dir, scenario_name, force=force)
 
 
+def _run_experiment_job(
+    job: ExperimentRunJob,
+    results_dir: str,
+    scenario_name: str,
+    experiment_id: str,
+    force: bool,
+) -> ExperimentRunOutput:
+    """Run one experiment job in a worker process."""
+    from flood_evac.config.models import ScenarioConfig
+    from flood_evac.output.csv_writer import (
+        compute_cache_key as _compute_cache_key,
+        run_or_load as _run_or_load,
+    )
+
+    config = ScenarioConfig.model_validate(job.config_payload)
+    patched_config = config.model_copy(update={"seed": job.seed})
+    variant = job.params.get("variant", "")
+    print(
+        f"[experiment start] id={experiment_id} variant={variant} seed={job.seed}",
+        flush=True,
+    )
+    start = time.monotonic()
+    result = _run_or_load(
+        patched_config,
+        job.seed,
+        Path(results_dir),
+        scenario_name,
+        force=force,
+    )
+    elapsed = time.monotonic() - start
+    print(
+        (
+            f"[experiment done] id={experiment_id} variant={variant} "
+            f"seed={job.seed} elapsed_sec={elapsed:.1f} "
+            f"clearance={result.clearance_time} evacuated={result.total_evacuated} "
+            f"trapped={result.total_trapped}"
+        ),
+        flush=True,
+    )
+    return ExperimentRunOutput(
+        order=job.order,
+        result=result,
+        index_row={
+            "scenario": scenario_name,
+            "experiment_id": experiment_id,
+            "variant": job.params.get("variant", ""),
+            "params_json": json.dumps(job.params, sort_keys=True),
+            "seed": job.seed,
+            "config_hash": _compute_cache_key(patched_config, job.seed),
+            "clearance_time": "" if result.clearance_time is None else result.clearance_time,
+            "total_evacuated": result.total_evacuated,
+            "total_trapped": result.total_trapped,
+        },
+    )
+
+
 class ExperimentRunner:
     """
     The class that runs massive batches of experiments
@@ -89,12 +168,14 @@ class ExperimentRunner:
         scenario_name: str = "unknown",
         results_dir: "Path | None" = None,
         force: bool = False,
+        max_workers: int = 1,
     ) -> None:
         self._base_config = base_config
         self._num_seeds = num_seeds
         self._scenario_name = scenario_name
         self._results_dir = Path("results") if results_dir is None else results_dir
         self._force = force
+        self._max_workers = max(1, max_workers)
 
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
         """
@@ -126,35 +207,16 @@ class ExperimentRunner:
         Returns:
             The final `ExperimentResult` containing all aggregated stats
         """
-        all_results = []
-        parameter_sets = []
+        jobs, parameter_sets = self._build_run_jobs(overrides)
 
-        from flood_evac.output.csv_writer import (
-            run_or_load as _run_or_load,
-            append_index_row as _append_index_row,
-            compute_cache_key as _compute_cache_key,
-        )
+        if self._max_workers > 1 and len(jobs) > 1:
+            run_outputs = self._run_jobs_parallel(experiment_id, jobs)
+        else:
+            run_outputs = self._run_jobs_serial(experiment_id, jobs)
 
-        for override in overrides:
-            config = self._patch_config(override.get("config_patch", {}))
-            parameter_sets.append(override.get("params", {}))
-            for seed in range(self._num_seeds):
-                # Patch seed into config
-                patched_config = config.model_copy(update={"seed": seed})
-                result = _run_or_load(
-                    patched_config, seed, self._results_dir,
-                    self._scenario_name, force=self._force,
-                )
-                _append_index_row(self._results_dir, {
-                    "scenario": self._scenario_name,
-                    "experiment_id": experiment_id,
-                    "seed": seed,
-                    "config_hash": _compute_cache_key(patched_config, seed),
-                    "clearance_time": "" if result.clearance_time is None else result.clearance_time,
-                    "total_evacuated": result.total_evacuated,
-                    "total_trapped": result.total_trapped,
-                })
-                all_results.append(result)
+        all_results = [output.result for output in run_outputs]
+        for output in run_outputs:
+            self._append_index_row(output.index_row)
 
         num_runs = len(all_results)
         clearance_times = [r.clearance_time for r in all_results if r.clearance_time is not None]
@@ -174,4 +236,77 @@ class ExperimentRunner:
             std_clearance_time=std_clearance,
             parameter_sets=parameter_sets,
         )
+
+    def _build_run_jobs(self, overrides: list[dict]) -> tuple[list[ExperimentRunJob], list[dict]]:
+        """Expand override blocks and seeds into concrete run jobs."""
+        jobs: list[ExperimentRunJob] = []
+        parameter_sets: list[dict] = []
+        order = 0
+
+        for override in overrides:
+            config = self._patch_config(override.get("config_patch", {}))
+            params = override.get("params", {})
+            parameter_sets.append(params)
+            for seed in range(self._num_seeds):
+                jobs.append(
+                    ExperimentRunJob(
+                        order=order,
+                        config_payload=config.model_dump(mode="json"),
+                        params=params,
+                        seed=seed,
+                    )
+                )
+                order += 1
+        return jobs, parameter_sets
+
+    def _run_jobs_serial(
+        self,
+        experiment_id: str,
+        jobs: list[ExperimentRunJob],
+    ) -> list[ExperimentRunOutput]:
+        """Run experiment jobs in the current process."""
+        return [
+            _run_experiment_job(
+                job,
+                str(self._results_dir),
+                self._scenario_name,
+                experiment_id,
+                self._force,
+            )
+            for job in jobs
+        ]
+
+    def _run_jobs_parallel(
+        self,
+        experiment_id: str,
+        jobs: list[ExperimentRunJob],
+    ) -> list[ExperimentRunOutput]:
+        """Run experiment jobs across worker processes and preserve job order."""
+        worker_count = min(self._max_workers, len(jobs), os.cpu_count() or 1)
+        outputs: list[ExperimentRunOutput] = []
+        try:
+            with ProcessPoolExecutor(max_workers=worker_count) as executor:
+                futures = [
+                    executor.submit(
+                        _run_experiment_job,
+                        job,
+                        str(self._results_dir),
+                        self._scenario_name,
+                        experiment_id,
+                        self._force,
+                    )
+                    for job in jobs
+                ]
+                for future in as_completed(futures):
+                    outputs.append(future.result())
+        except OSError:
+            outputs = self._run_jobs_serial(experiment_id, jobs)
+        outputs.sort(key=lambda output: output.order)
+        return outputs
+
+    def _append_index_row(self, row: dict) -> None:
+        """Append one run to results/index.csv from the parent process."""
+        from flood_evac.output.csv_writer import append_index_row as _append_index_row
+
+        _append_index_row(self._results_dir, row)
 
