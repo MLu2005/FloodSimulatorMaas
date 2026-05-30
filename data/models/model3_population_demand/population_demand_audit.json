@@ -12,70 +12,77 @@
     ]
   },
   "weight_variable": "personenautos_totaal",
+  "spatial_allocation": {
+    "nodes_per_zone": 8,
+    "zone_spread_factor": 0.5,
+    "min_zone_spread_m": 150.0,
+    "max_zone_spread_m": 1000.0
+  },
   "total_weight": 45650.0,
   "zones_used": 44,
-  "origin_nodes": 43,
+  "allocation_rows": 352,
+  "origin_nodes": 343,
   "zones_failed_to_map_inside_own_polygon": 2,
   "failed_zone_codes": [
     "BU09350502",
     "BU09350503"
   ],
   "fallback_mapped_weight": 550.0,
-  "fallback_mapped_weight_share": 0.012048192771084338,
+  "fallback_mapped_weight_share": 0.012048192771084341,
   "no_belgian_origins": true,
   "nearest_exit_distribution": {
     "origin_counts": {
-      "3786532112": 3,
-      "41955448": 3,
-      "295642918": 19,
+      "3786532112": 32,
+      "41955448": 26,
+      "295642918": 155,
       "11708354873": 0,
-      "454640259": 2,
+      "454640259": 21,
       "361147525": 0,
-      "94101886": 15,
+      "94101886": 103,
       "1435417215": 0,
-      "41929896": 1
+      "41929896": 6
     },
     "weighted_counts": {
-      "3786532112": 770.0,
-      "41955448": 3275.0,
-      "295642918": 22095.0,
+      "3786532112": 790.0,
+      "41955448": 3947.27,
+      "295642918": 22627.388,
       "11708354873": 0.0,
-      "454640259": 855.0,
+      "454640259": 1255.28,
       "361147525": 0.0,
-      "94101886": 15980.0,
+      "94101886": 15027.332,
       "1435417215": 0.0,
-      "41929896": 2675.0
+      "41929896": 2002.73
     },
-    "dominant_weighted_exit_share": 0.48400876232201534,
+    "dominant_weighted_exit_share": 0.49567114958601377,
     "unreachable_origin_nodes": []
   },
   "equal_weight_city_comparison": {
-    "scenario": "scenarios\\maastricht_city_boundary_smoke.yaml",
-    "origin_count": 34,
-    "total_weight": 34.0,
+    "scenario": "equal-weight version of generated population origin nodes",
+    "origin_count": 343,
+    "total_weight": 343.0,
     "nearest_exit_counts": {
-      "3786532112": 2,
-      "41955448": 4,
-      "295642918": 14,
+      "3786532112": 32,
+      "41955448": 26,
+      "295642918": 155,
       "11708354873": 0,
-      "454640259": 4,
+      "454640259": 21,
       "361147525": 0,
-      "94101886": 8,
+      "94101886": 103,
       "1435417215": 0,
-      "41929896": 2
+      "41929896": 6
     },
     "nearest_exit_weights": {
-      "3786532112": 2.0,
-      "41955448": 4.0,
-      "295642918": 14.0,
+      "3786532112": 32.0,
+      "41955448": 26.0,
+      "295642918": 155.0,
       "11708354873": 0.0,
-      "454640259": 4.0,
+      "454640259": 21.0,
       "361147525": 0.0,
-      "94101886": 8.0,
+      "94101886": 103.0,
       "1435417215": 0.0,
-      "41929896": 2.0
+      "41929896": 6.0
     },
-    "dominant_weighted_exit_share": 0.4117647058823529,
+    "dominant_weighted_exit_share": 0.4518950437317784,
     "unreachable_origin_nodes": []
   },
   "top_weighted_zones": [
@@ -83,129 +90,139 @@
       "zone_code": "BU09350602",
       "zone_name": "Heer",
       "weight": 3025.0,
-      "selected_node_id": 41958897
+      "selected_nodes": "41957515;41956843;41956680;41958897;41958907;41957752;41957120;41958018",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350406",
       "zone_name": "Amby",
       "weight": 2935.0,
-      "selected_node_id": 41992413
+      "selected_nodes": "41991736;31092488;41990308;41992414;41995532;41995846;41992413;41991417",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350209",
       "zone_name": "Daalhof",
       "weight": 2860.0,
-      "selected_node_id": 41962212
+      "selected_nodes": "41961361;41961034;41961832;41959991;41959839;41962184;41960682;41960402",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350603",
       "zone_name": "De Heeg",
       "weight": 2675.0,
-      "selected_node_id": 41942427
+      "selected_nodes": "41942179;41942757;41941949;41942884;41942427;41942060;41941588;41941957",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350405",
       "zone_name": "Scharn",
       "weight": 2650.0,
-      "selected_node_id": 41975219
+      "selected_nodes": "41971660;41970542;41971449;41970889;41970643;41971459;41971282;41969496",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350207",
       "zone_name": "Malberg",
       "weight": 2205.0,
-      "selected_node_id": 41992654
+      "selected_nodes": "41994422;41994739;41993575;11618461356;41993230;41995223;41993909;41992959",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350006",
       "zone_name": "Wyck",
       "weight": 1780.0,
-      "selected_node_id": 41971093
+      "selected_nodes": "359969685;183957959;294792090;41970914;41970925;41971005;41971007;295350062",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350601",
       "zone_name": "Heugem",
       "weight": 1760.0,
-      "selected_node_id": 41943189
+      "selected_nodes": "41941331;6416822617;41940424;41940140;41942206;41942193;6416822616;1700814739",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350402",
       "zone_name": "Wittevrouwenveld",
       "weight": 1660.0,
-      "selected_node_id": 41983012
+      "selected_nodes": "6060908750;6060908748;6060908751;41984130;3110921082;41984201;3118450737;41982319",
+      "selected_node_count": 8
     },
     {
       "zone_code": "BU09350100",
       "zone_name": "Villapark",
       "weight": 1530.0,
-      "selected_node_id": 7161142885
+      "selected_nodes": "41954676;41955188;1851238989;41955193;7161142885;41955354;41955242;41955389",
+      "selected_node_count": 8
     }
   ],
   "top_weighted_origins": [
     {
-      "node_id": 41958897,
-      "weight": 3025.0,
-      "zone_count": 1,
-      "zone_names": "Heer"
+      "node_id": 826568314,
+      "weight": 494.856,
+      "zone_count": 2,
+      "zone_names": "Itteren;Meerssenhoven"
     },
     {
-      "node_id": 41992413,
-      "weight": 2935.0,
+      "node_id": 41991736,
+      "weight": 413.009,
       "zone_count": 1,
       "zone_names": "Amby"
     },
     {
-      "node_id": 41962212,
-      "weight": 2860.0,
+      "node_id": 31092488,
+      "weight": 401.942,
       "zone_count": 1,
-      "zone_names": "Daalhof"
+      "zone_names": "Amby"
     },
     {
-      "node_id": 41942427,
-      "weight": 2675.0,
+      "node_id": 41957515,
+      "weight": 388.995,
       "zone_count": 1,
-      "zone_names": "De Heeg"
+      "zone_names": "Heer"
     },
     {
-      "node_id": 41975219,
-      "weight": 2650.0,
+      "node_id": 41990308,
+      "weight": 383.677,
       "zone_count": 1,
-      "zone_names": "Scharn"
+      "zone_names": "Amby"
     },
     {
-      "node_id": 41992654,
-      "weight": 2205.0,
+      "node_id": 41956843,
+      "weight": 381.261,
       "zone_count": 1,
-      "zone_names": "Malberg"
+      "zone_names": "Heer"
     },
     {
-      "node_id": 41971093,
-      "weight": 1780.0,
+      "node_id": 41956680,
+      "weight": 379.51,
       "zone_count": 1,
-      "zone_names": "Wyck"
+      "zone_names": "Heer"
     },
     {
-      "node_id": 41943189,
-      "weight": 1760.0,
+      "node_id": 41958897,
+      "weight": 378.095,
       "zone_count": 1,
-      "zone_names": "Heugem"
+      "zone_names": "Heer"
     },
     {
-      "node_id": 41983012,
-      "weight": 1660.0,
+      "node_id": 41958907,
+      "weight": 377.28,
       "zone_count": 1,
-      "zone_names": "Wittevrouwenveld"
+      "zone_names": "Heer"
     },
     {
-      "node_id": 7161142885,
-      "weight": 1530.0,
+      "node_id": 41957752,
+      "weight": 376.588,
       "zone_count": 1,
-      "zone_names": "Villapark"
+      "zone_names": "Heer"
     }
   ],
   "output_files": {
-    "csv": "data\\models\\model3_population_demand\\maastricht_population_origins_2021.csv",
-    "yaml": "data\\models\\model3_population_demand\\maastricht_population_origins_2021.yaml",
-    "parquet": "data\\models\\model3_population_demand\\maastricht_population_origin_nodes.parquet",
-    "scenario": "scenarios\\maastricht_city_population_weighted.yaml"
+    "csv": "data/models/model3_population_demand/maastricht_population_origins_2021.csv",
+    "yaml": "data/models/model3_population_demand/maastricht_population_origins_2021.yaml",
+    "parquet": "data/models/model3_population_demand/maastricht_population_origin_nodes.parquet",
+    "scenario": "scenarios/maastricht_city_population_weighted.yaml"
   }
 }

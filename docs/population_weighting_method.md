@@ -63,22 +63,25 @@ residential demand origins.
 
 ## Mapping Zones To Graph Nodes
 
-Each CBS buurt is mapped to one valid road-network origin node:
+Each CBS buurt is allocated across up to eight valid road-network origin nodes:
 
 1. Reproject CBS buurt geometry to the graph CRS, `EPSG:32631`.
 2. Filter candidate road nodes to nodes inside the Maastricht municipality
-   union and not in the configured exit-node list.
+   union, not in the configured exit-node list, and able to reach at least one
+   configured exit in the baseline directed graph.
 3. For each buurt, prefer candidate nodes inside that buurt polygon.
-4. Rank inside-zone nodes by major-intersection flag, intersection flag,
-   graph degree, and distance to the zone representative point.
-5. If a buurt has no road-network node inside its polygon, map it to the
-   nearest Maastricht candidate node and flag it in the audit.
+4. Select the nearest non-connector road nodes to the buurt representative
+   point.
+5. Split the buurt demand across those nodes with a Gaussian distance weight.
+6. If a buurt has no reachable road-network node inside its polygon, allocate
+   it to the nearest reachable Maastricht candidates and flag it in the audit.
 
 Current audit result:
 
 ```text
 44 CBS zones used
-43 unique origin nodes
+352 CBS-to-node allocation rows
+343 unique origin nodes
 45,650 total passenger-car weight
 2 zones fallback-mapped outside their own polygon
 0 unreachable origin nodes
@@ -115,15 +118,15 @@ scenarios/maastricht_city_population_weighted.yaml
 
 ## Equal-Weight Comparison
 
-The old city smoke scenario has 34 equal-weight origin nodes. Its dominant
-nearest-exit share is 0.412.
+The same 343 generated origin nodes, treated as equal-weight nodes, have a
+dominant nearest-exit share of 0.452.
 
-The population-weighted scenario has 43 weighted origin nodes. Its dominant
-weighted nearest-exit share is 0.484.
+The population-weighted scenario has 343 weighted origin nodes. Its dominant
+weighted nearest-exit share is 0.496.
 
-Interpretation: the population-weighted model changes the demand distribution
-without collapsing the whole city into one exit. It is therefore a better base
-for final whole-city RQ experiments than the equal-weight smoke scenario.
+Interpretation: the model now changes both the spatial granularity and the
+official-demand weighting. It no longer collapses each buurt to one node, while
+still preserving the CBS passenger-car totals per buurt.
 
 ## Rebuild Command
 
@@ -182,4 +185,5 @@ The correct claim is:
 
 > Whole-city counterfactual experiments now sample Maastricht origins according
 > to official CBS 2021 passenger-car distribution instead of equal-weight
-> representative nodes.
+> representative nodes, and each CBS buurt is spread over multiple reachable
+> road-network origin nodes where the graph supports it.
