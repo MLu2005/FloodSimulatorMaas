@@ -1,0 +1,32 @@
+34568791
+1374488014
+41938392
+41932907
+41932798
+41970542
+432432704
+41979016
+41979162
+42003549
+42005643
+
+Exit nodes can be visualized using scripts/visualize_exit_nodes.py
+
+Reasoning:
+
+Basically, there is no real research on what exit nodes to choose
+specifically for Maastricht. Therefore, a simple and logical approach
+was taken: simply take the main exit roads from Maastricht, and where
+the Maastricht border crosses them, there we make an exit node. Exception
+was made for roads which are too small or have too low elevation, or are
+too close to the river or a water body.
+
+So, each exit node:
+- 34568791. Road (Via Regia), exiting on the Northern West side.
+- 1374488014. Road (N278), exiting on the Southern West side.
+- 41938392. Small road (Cannerweg), exiting on the Southern side.
+- 41932907, 41932798. Highway (A2/E25), exiting on the Southern side.
+- 41970542. Small road (Bemelerweg), exiting on the Eastern side.
+- 432432704. Highway (N278), exiting on the Eastern side.
+- 41979016, 41979162. Road (N590), exiting on the Eastern side. 
+- 42003549, 42005643. Highway (N2/E25/A2), eixint on the Northern East side.
