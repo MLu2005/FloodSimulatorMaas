@@ -20,8 +20,6 @@ demand:
     num_vehicles_per_agent: 1
     departure_tick: 0
     origins:
-    - node_id: 826568314
-      weight: 494.855996
     - node_id: 41991736
       weight: 413.00926
     - node_id: 31092488
@@ -204,16 +202,22 @@ demand:
       weight: 186.593006
     - node_id: 41955389
       weight: 186.529196
+    - node_id: 42022823
+      weight: 184.252413
     - node_id: 41967569
       weight: 183.876878
     - node_id: 41967331
       weight: 182.829632
+    - node_id: 42023633
+      weight: 180.917111
     - node_id: 41968375
       weight: 179.952133
     - node_id: 41967008
       weight: 175.868379
     - node_id: 41968610
       weight: 175.361125
+    - node_id: 42024441
+      weight: 174.817423
     - node_id: 41967580
       weight: 172.514993
     - node_id: 41975686
@@ -310,8 +314,6 @@ demand:
       weight: 120.122586
     - node_id: 3115422655
       weight: 119.298099
-    - node_id: 42022823
-      weight: 118.831644
     - node_id: 41977400
       weight: 118.804527
     - node_id: 7548478392
@@ -324,8 +326,6 @@ demand:
       weight: 116.638505
     - node_id: 41970856
       weight: 116.631363
-    - node_id: 42023633
-      weight: 115.541314
     - node_id: 41967464
       weight: 114.64686
     - node_id: 12196605246
@@ -348,8 +348,6 @@ demand:
       weight: 110.254144
     - node_id: 42020755
       weight: 110.091148
-    - node_id: 42024441
-      weight: 109.488487
     - node_id: 41966202
       weight: 108.53684
     - node_id: 42019950
@@ -516,10 +514,20 @@ demand:
       weight: 69.240215
     - node_id: 294032952
       weight: 68.801243
+    - node_id: 826568314
+      weight: 68.75
     - node_id: 295065947
       weight: 68.518941
     - node_id: 41957899
       weight: 66.200943
+    - node_id: 42025860
+      weight: 65.625
+    - node_id: 42027020
+      weight: 65.625
+    - node_id: 42027617
+      weight: 65.625
+    - node_id: 6436846869
+      weight: 65.625
     - node_id: 963330077
       weight: 65.174305
     - node_id: 2297990
@@ -602,26 +610,24 @@ demand:
       weight: 40.903859
     - node_id: 41982346
       weight: 39.673243
-    - node_id: 42020069
-      weight: 37.167356
     - node_id: 42016203
-      weight: 28.413795
-    - node_id: 42027617
-      weight: 23.013896
+      weight: 30.495576
+    - node_id: 42020069
+      weight: 24.994232
+    - node_id: 5808697728
+      weight: 20.824392
+    - node_id: 5808697701
+      weight: 19.464119
+    - node_id: 5808697694
+      weight: 19.264664
     - node_id: 7999717391
       weight: 18.195662
     - node_id: 3849289238
       weight: 18.188442
-    - node_id: 5808697728
-      weight: 17.817951
     - node_id: 259069797
       weight: 17.657118
     - node_id: 42013556
       weight: 16.823566
-    - node_id: 5808697701
-      weight: 16.422305
-    - node_id: 5808697694
-      weight: 16.237933
     - node_id: 42016728
       weight: 15.570011
     - node_id: 41942882
@@ -632,8 +638,6 @@ demand:
       weight: 11.761337
     - node_id: 41942032
       weight: 11.518796
-    - node_id: 42027020
-      weight: 10.76882
     - node_id: 259069916
       weight: 10.589837
     - node_id: 41949419
@@ -668,6 +672,10 @@ demand:
       weight: 3.707709
     - node_id: 42018755
       weight: 3.608259
+    - node_id: 42016843
+      weight: 3.125
+    - node_id: 6341980354
+      weight: 3.125
     - node_id: 4812337583
       weight: 2.899514
     - node_id: 4812337582
@@ -676,8 +684,6 @@ demand:
       weight: 2.614509
     - node_id: 4334676885
       weight: 2.581408
-    - node_id: 42016843
-      weight: 2.541414
     - node_id: 2939003370
       weight: 2.520247
     - node_id: 8325047830
@@ -698,14 +704,8 @@ demand:
       weight: 1.84013
     - node_id: 4625759503
       weight: 1.629343
-    - node_id: 6436846869
-      weight: 0.932108
-    - node_id: 42025860
-      weight: 0.366657
     - node_id: 5633202286
       weight: 0.268139
-    - node_id: 6341980354
-      weight: 0.130254
 hazard:
   events: []
 routing:

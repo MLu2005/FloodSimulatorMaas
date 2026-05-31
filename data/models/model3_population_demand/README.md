@@ -16,7 +16,8 @@ The source contains official CBS 2021 buurt geometries and key figures. The
 builder uses `personenautos_totaal` as the preferred demand weight, then falls
 back to households and population only if passenger cars are unavailable. Each
 buurt is allocated over multiple nearby road nodes with a Gaussian distance
-weight inside the buurt polygon where possible.
+weight inside the buurt polygon where possible. Fallback zones without internal
+graph nodes are split uniformly across their nearest reachable candidates.
 
 ## Outputs
 

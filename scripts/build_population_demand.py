@@ -250,9 +250,11 @@ def _map_zones_to_nodes(
         if inside.empty:
             pool = candidates.copy()
             mapping_method = "nearest_maastricht_node_no_node_inside_zone"
+            allocation_method = "uniform_fallback"
         else:
             pool = inside
             mapping_method = "gaussian_nodes_inside_zone"
+            allocation_method = "gaussian_distance"
 
         zone_weight = float(zone_dict["demand_weight"])
         zone_area_m2 = float(zone_dict.get("zone_area_m2", geometry.area))
@@ -262,7 +264,13 @@ def _map_zones_to_nodes(
             min_spread_m=min_zone_spread_m,
             max_spread_m=max_zone_spread_m,
         )
-        selected = _select_nodes(pool, representative, nodes_per_zone, sigma_m)
+        selected = _select_nodes(
+            pool,
+            representative,
+            nodes_per_zone,
+            sigma_m,
+            uniform_allocation=inside.empty,
+        )
         for rank, node in enumerate(selected.itertuples(index=False), start=1):
             distance_m = float(getattr(node, "distance_to_representative_m"))
             allocation_share = float(getattr(node, "allocation_share"))
@@ -296,6 +304,7 @@ def _map_zones_to_nodes(
                 "is_major_intersection": bool(getattr(node, "is_major_intersection", False)),
                 "total_degree": int(getattr(node, "total_degree", 0)),
                 "mapping_method": mapping_method,
+                "allocation_method": allocation_method,
                 "zone_candidate_nodes": int(len(inside)),
                 "zone_selected_nodes": int(len(selected)),
                 "zone_node_rank": rank,
@@ -321,6 +330,7 @@ def _select_nodes(
     representative: Point,
     nodes_per_zone: int,
     sigma_m: float,
+    uniform_allocation: bool = False,
 ) -> gpd.GeoDataFrame:
     if "node_class" in pool.columns:
         non_connector = pool[pool["node_class"].astype(str).ne("connector")]
@@ -333,6 +343,10 @@ def _select_nodes(
         ["distance_to_representative_m", "degree_rank", "node_id"],
         ascending=[True, False, True],
     ).head(nodes_per_zone).copy()
+    if uniform_allocation:
+        ranked["allocation_share"] = 1.0 / len(ranked)
+        return ranked
+
     raw_weights = [
         math.exp(-0.5 * (float(distance) / sigma_m) ** 2)
         for distance in ranked["distance_to_representative_m"]
@@ -663,7 +677,8 @@ Unreachable origin nodes: `{len(nearest['unreachable_origin_nodes'])}`
 
 Interpretation: this model keeps the official Maastricht passenger-car weights
 but spreads each buurt across multiple road-network origin nodes instead of
-collapsing every buurt to one node.
+collapsing every buurt to one node. Fallback zones without internal graph nodes
+are split uniformly across their nearest reachable candidates.
 """
 
 
@@ -686,7 +701,8 @@ The source contains official CBS 2021 buurt geometries and key figures. The
 builder uses `personenautos_totaal` as the preferred demand weight, then falls
 back to households and population only if passenger cars are unavailable. Each
 buurt is allocated over multiple nearby road nodes with a Gaussian distance
-weight inside the buurt polygon where possible.
+weight inside the buurt polygon where possible. Fallback zones without internal
+graph nodes are split uniformly across their nearest reachable candidates.
 
 ## Outputs
 
