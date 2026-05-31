@@ -4,9 +4,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.collections import LineCollection
+import osmnx as ox
+
+ox.settings.use_cache = False
 
 nodes = pd.read_parquet("data/core/nodes.parquet", columns=["node_id", "x", "y"])
 edges = pd.read_parquet("data/core/edges.parquet", columns=["u", "v"])
+maastricht = ox.geocode_to_gdf("Maastricht, Limburg, Netherlands").to_crs("EPSG:32631")
 
 positions = nodes.set_index("node_id")[["x", "y"]]
 edge_segments = [
@@ -19,6 +23,7 @@ edge_segments = [
 
 fig, ax = plt.subplots(figsize=(12, 10))
 
+maastricht.boundary.plot(ax=ax, color="#00ff00", linewidth=2, zorder=2)
 ax.add_collection(
     LineCollection(
         edge_segments,
