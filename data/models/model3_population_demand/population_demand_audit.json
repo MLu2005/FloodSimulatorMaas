@@ -28,7 +28,7 @@
     "BU09350503"
   ],
   "fallback_mapped_weight": 550.0,
-  "fallback_mapped_weight_share": 0.012048192771084341,
+  "fallback_mapped_weight_share": 0.012048192771084338,
   "no_belgian_origins": true,
   "nearest_exit_distribution": {
     "origin_counts": {
@@ -53,7 +53,7 @@
       "1435417215": 0.0,
       "41929896": 2002.73
     },
-    "dominant_weighted_exit_share": 0.49567114958601377,
+    "dominant_weighted_exit_share": 0.49567114958601366,
     "unreachable_origin_nodes": []
   },
   "equal_weight_city_comparison": {
@@ -159,12 +159,6 @@
   ],
   "top_weighted_origins": [
     {
-      "node_id": 826568314,
-      "weight": 494.856,
-      "zone_count": 2,
-      "zone_names": "Itteren;Meerssenhoven"
-    },
-    {
       "node_id": 41991736,
       "weight": 413.009,
       "zone_count": 1,
@@ -215,6 +209,12 @@
     {
       "node_id": 41957752,
       "weight": 376.588,
+      "zone_count": 1,
+      "zone_names": "Heer"
+    },
+    {
+      "node_id": 41957120,
+      "weight": 372.847,
       "zone_count": 1,
       "zone_names": "Heer"
     }

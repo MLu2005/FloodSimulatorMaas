@@ -35,7 +35,6 @@ Source: CBS Wijk- en Buurtkaart 2021 versie 3 via PDOK Atom GeoPackage.
 
 | Node | Weight | Zone count | Zones |
 |---:|---:|---:|---|
-| 826568314 | 495 | 2 | Itteren;Meerssenhoven |
 | 41991736 | 413 | 1 | Amby |
 | 31092488 | 402 | 1 | Amby |
 | 41957515 | 389 | 1 | Heer |
@@ -45,6 +44,7 @@ Source: CBS Wijk- en Buurtkaart 2021 versie 3 via PDOK Atom GeoPackage.
 | 41958897 | 378 | 1 | Heer |
 | 41958907 | 377 | 1 | Heer |
 | 41957752 | 377 | 1 | Heer |
+| 41957120 | 373 | 1 | Heer |
 
 ## Nearest Exit Distribution
 
@@ -79,4 +79,5 @@ Unreachable origin nodes: `0`
 
 Interpretation: this model keeps the official Maastricht passenger-car weights
 but spreads each buurt across multiple road-network origin nodes instead of
-collapsing every buurt to one node.
+collapsing every buurt to one node. Fallback zones without internal graph nodes
+are split uniformly across their nearest reachable candidates.

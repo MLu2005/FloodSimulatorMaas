@@ -97,4 +97,6 @@ def test_unreachable_nodes_are_not_used_for_fallback_mapping():
     assert fallback_rows["mapping_method"].unique().tolist() == [
         "nearest_maastricht_node_no_node_inside_zone"
     ]
+    assert fallback_rows["allocation_method"].unique().tolist() == ["uniform_fallback"]
     assert fallback_rows["weight"].sum() == pytest.approx(100.0)
+    assert fallback_rows["weight"].tolist() == pytest.approx([50.0, 50.0])

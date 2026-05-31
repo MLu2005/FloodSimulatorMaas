@@ -74,7 +74,8 @@ Each CBS buurt is allocated across up to eight valid road-network origin nodes:
    point.
 5. Split the buurt demand across those nodes with a Gaussian distance weight.
 6. If a buurt has no reachable road-network node inside its polygon, allocate
-   it to the nearest reachable Maastricht candidates and flag it in the audit.
+   it uniformly across the nearest reachable Maastricht candidates and flag it
+   in the audit.
 
 Current audit result:
 
@@ -126,7 +127,9 @@ weighted nearest-exit share is 0.496.
 
 Interpretation: the model now changes both the spatial granularity and the
 official-demand weighting. It no longer collapses each buurt to one node, while
-still preserving the CBS passenger-car totals per buurt.
+still preserving the CBS passenger-car totals per buurt. Fallback zones without
+internal graph nodes are split uniformly so they do not create an artificial
+single-node hotspot.
 
 ## Rebuild Command
 
