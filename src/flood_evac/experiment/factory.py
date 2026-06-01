@@ -102,6 +102,7 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
             movement_engine=movement_engine,
             exit_node_ids=config.network.exit_node_ids,
             seed=seed + 1000,  # Separate seed from main simulation
+            demand_layer=demand_layer,
         )
 
     return SimulationEngine(

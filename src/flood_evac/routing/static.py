@@ -26,6 +26,7 @@ def _make_degraded_cost_fn(
     information_access: float,
     rng: random.Random,
     reversed_graph: bool = False,
+    agent: "Agent | None" = None,
 ):
     """
     Build a custom routing cost function that simulates imperfect information
@@ -41,11 +42,19 @@ def _make_degraded_cost_fn(
         reversed_graph: Since Dijkstra runs backwards from exits, the graph is 
             reversed. We need to flip (u, v) back to (v, u) to check edge states
     """
-    states = network_state._states
+    # Information lag (audit 3.2): a lagged agent reads a stale network snapshot
+    # so it routes on old closure/queue info. lag 0 == live state.
+    lag = getattr(agent, "information_lag_ticks", 0) if agent is not None else 0
+    states = network_state.lagged_states(lag)
+
+    from flood_evac.routing.knowledge import agent_knows_edge
 
     def cost_fn(u: int, v: int, parallel_edges: dict) -> float:
         best = math.inf
         for key, attrs in parallel_edges.items():
+            # Topological knowledge: skip edges the agent does not know
+            if agent is not None and not agent_knows_edge(agent, attrs):
+                continue
             ff_time = attrs.get("ff_time_sec", math.inf)
             # When using a reversed graph, edges (u,v) in reversed correspond to
             # original (v,u), so look up state with swapped node order.
@@ -119,7 +128,12 @@ class StaticRouter:
         if agent.current_node_id is None:
             return []
 
-        if self._is_free_flow(network_state):
+        # Agents with partial topological knowledge cannot use the shared
+        # free-flow cache (paths differ per agent). Full-knowledge agents in
+        # free flow still use the fast path.
+        full_knowledge = getattr(agent, "local_knowledge", 1.0) >= 1.0
+
+        if full_knowledge and self._is_free_flow(network_state):
             cache_key = tuple(sorted(exit_node_ids))
             if self._free_flow_cache_key != cache_key or self._free_flow_paths is None:
                 reversed_graph = graph.reverse(copy=False)
@@ -135,25 +149,42 @@ class StaticRouter:
                 return []
             return list(reversed(reversed_path))
 
-        rng = random.Random(agent.agent_id)
-        cost_fn = _make_degraded_cost_fn(network_state, agent.information_access, rng, reversed_graph=True)
+        # First try the agent's known subgraph. If that gives no route, fall
+        # back to the full graph (ungated): a road physically exists, the agent
+        # just did not know it. Marking trapped here would be false trapping;
+        # ground-truth trapped detection lives in the engine.
+        route = self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=True)
+        if route:
+            return route
+        return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
 
+    def _dijkstra(
+        self,
+        agent: "Agent",
+        graph: nx.MultiDiGraph,
+        network_state: "NetworkState",
+        exit_node_ids: list[int],
+        use_knowledge: bool,
+    ) -> list[int]:
+        rng = random.Random(agent.agent_id)
+        cost_fn = _make_degraded_cost_fn(
+            network_state,
+            agent.information_access,
+            rng,
+            reversed_graph=True,
+            agent=agent if use_knowledge else None,
+        )
         try:
-            # Reverse graph so Dijkstra traverses edges backwards from exits
-            # multi_source_dijkstra on reversed graph: sources=exits,
-            # returns distances and paths keyed by node
             reversed_graph = graph.reverse(copy=False)
             distances, paths = nx.multi_source_dijkstra(
                 reversed_graph, sources=set(exit_node_ids), weight=cost_fn
             )
             dist = distances.get(agent.current_node_id)
             if dist is None or dist == math.inf:
-                # Node unreachable or only reachable via infinite-cost (blocked) edges
                 return []
             reversed_path = paths.get(agent.current_node_id)
             if reversed_path is None:
                 return []
-            # path is from exit current_node; reverse for agent's travel direction
             return list(reversed(reversed_path))
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return []

@@ -27,6 +27,43 @@ VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
     PacketStatus.TRAPPED:    frozenset(),
 }
 
+def _sample_departure_delay(behavior: BehaviorConfig, rng: random.Random) -> int:
+    """Staggered departure delay following the configured response curve.
+
+    Used in both homogeneous and heterogeneous mode. Departure *timing* is a
+    population mobilization curve (when the evac order reaches a household), not
+    a personal trait, so even homogeneous agents leave spread over the window
+    instead of all at one synchronized tick. "normal" gives a bell-shaped
+    mobilization curve; "uniform" a flat spread; "none" leaves everyone at 0.
+    """
+    max_delay = behavior.departure_delay_max_ticks
+    dist = behavior.departure_delay_distribution
+    if dist == "none" or max_delay == 0:
+        return 0
+    if dist == "uniform":
+        return rng.randint(0, max_delay)
+    # "normal": bell-shaped mobilization curve centered in the window
+    mean = max_delay / 2.0
+    std = max_delay / 6.0
+    raw = rng.gauss(mean, std)
+    return int(max(0, min(max_delay, round(raw))))
+
+
+def _sample_around(baseline: float, rng: random.Random, concentration: float = 4.0) -> float:
+    """Sample a trait in [0,1] with mean == baseline, no pile-up at the bounds.
+
+    Replaces the old uniform(0, 2*baseline)+clamp, which for baseline > 0.5
+    piled mass at 1.0 and pulled the realized mean above baseline. A Beta with
+    alpha = baseline*k, beta = (1-baseline)*k has mean exactly baseline.
+    """
+    b = max(0.0, min(1.0, baseline))
+    if b <= 0.0:
+        return 0.0
+    if b >= 1.0:
+        return 1.0
+    return rng.betavariate(b * concentration, (1.0 - b) * concentration)
+
+
 def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     """
     Roll the dice to give an agent their personal behavioral traits
@@ -43,13 +80,14 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
         A dictionary containing their generated personality traits
     """
     if behavior.mode == "homogeneous":
-        delay = 0
-        if behavior.departure_delay_distribution != "none":
-            delay = behavior.departure_delay_max_ticks
+        # Traits are identical, but departure timing still follows the
+        # population response curve so agents do not all leave on one tick.
+        delay = _sample_departure_delay(behavior, rng)
         return {
             "departure_delay": delay,
             "compliance_rate": behavior.compliance_rate,
             "information_access": behavior.information_access,
+            "information_lag_ticks": behavior.information_lag_ticks,
             "rerouting_willingness": behavior.rerouting_willingness,
             # Written by Alexander
             "vehicle_type": "car",
@@ -63,21 +101,11 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
         }
 
     # Heterogeneous mode: stochastic sampling
-    max_delay = behavior.departure_delay_max_ticks
-
-    if behavior.departure_delay_distribution == "none" or max_delay == 0:
-        departure_delay = 0
-    elif behavior.departure_delay_distribution == "uniform":
-        departure_delay = rng.randint(0, max_delay)
-    else:  # "normal"
-        mean = max_delay / 2.0
-        std = max_delay / 6.0
-        raw = rng.gauss(mean, std)
-        departure_delay = int(max(0, min(max_delay, round(raw))))
+    departure_delay = _sample_departure_delay(behavior, rng)
 
     def _clamp_uniform(baseline: float) -> float:
-        """Sample uniformly around baseline, clamped to [0.0, 1.0]"""
-        return max(0.0, min(1.0, rng.uniform(0.0, baseline * 2.0)))
+        """Sample around baseline with mean == baseline (Beta, no bound pile-up)"""
+        return _sample_around(baseline, rng)
 
 # Written by Alexander
 
@@ -127,28 +155,32 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     # Sample vehicle type
     vehicle_type: Literal["car", "truck", "bus", "emergency"] = _sample_vehicle_type()
 
-    # Vehicle-type dependent flood depth crossing ability
+    # Vehicle-type dependent flood depth crossing ability. A truck fords deeper
+    # water than a car; the crossable depth is keyed off vehicle_type (with a
+    # small spread), not a single population baseline. Matters now that flood
+    # depth drives routing (§4.1).
     default_flood_depths = {
         "car": 0.3,
         "truck": 0.5,
         "bus": 0.4,
         "emergency": 1.0,
     }
+    base_depth = default_flood_depths.get(
+        vehicle_type, behavior.max_flood_depth_crossable_baseline
+    )
     # End of Written by Alexander
-    
+
     return {
         "departure_delay": departure_delay,
         "compliance_rate": _clamp_uniform(behavior.compliance_rate),
         "information_access": _clamp_uniform(behavior.information_access),
+        "information_lag_ticks": behavior.information_lag_ticks,
         "rerouting_willingness": _clamp_uniform(behavior.rerouting_willingness),
         "vehicle_type": vehicle_type,
         "risk_tolerance": _clamp_uniform(behavior.risk_tolerance_baseline),
         "max_flood_depth_crossable": max(
-            0.0, 
-            min(1.5, rng.uniform(
-                behavior.max_flood_depth_crossable_baseline * 0.7,
-                behavior.max_flood_depth_crossable_baseline * 1.3
-            ))
+            0.0,
+            min(1.5, rng.uniform(base_depth * 0.85, base_depth * 1.15))
         ),
         "evacuation_order_adherence": _clamp_uniform(behavior.evacuation_order_adherence_baseline),
         "local_knowledge": _clamp_uniform(behavior.local_knowledge_baseline),

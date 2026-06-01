@@ -128,35 +128,57 @@ def _find_k_shortest_paths(
     if agent.current_node_id is None:
         return []
     
-    states = network_state._states
+    # Information lag (audit 3.2): lagged agent routes on a stale snapshot.
+    states = network_state.lagged_states(getattr(agent, "information_lag_ticks", 0))
     reversed_graph = graph.reverse(copy=False)
-    
+    # Closure perception is gated by information_access, same as the static and
+    # congestion routers, so only the routing *strategy* differs across routers
+    # (RQ2 fairness). At information_access=1.0 the agent sees every closure
+    # (back-compat).
+    rng = random.Random(agent.agent_id)
+
     def path_cost(path: list[int]) -> float:
         """Calculate cost of a path using agent's trait-influenced cost function"""
         if len(path) < 2:
             return math.inf
-        
+
+        from flood_evac.routing.knowledge import agent_knows_edge
+
         total_cost = 0.0
         for i in range(len(path) - 1):
             u, v = path[i], path[i + 1]
-            
+
             best_cost = math.inf
             for key, attrs in graph[v].get(u, {}).items():
+                # Topological knowledge: skip edges the agent does not know
+                if not agent_knows_edge(agent, attrs):
+                    continue
                 ff_time = attrs.get("ff_time_sec", math.inf)
-                
+
                 state_key = (v, u, key)
                 state = states.get(state_key)
-                
-                if state is None or state.speed_multiplier == 0.0:
+
+                if state is None:
                     edge_cost = math.inf
+                elif state.speed_multiplier == 0.0:
+                    # Closed edge, perception gated by information_access: with
+                    # prob information_access the agent sees the closure (inf),
+                    # otherwise it is blind and treats the road as drivable at
+                    # free-flow (still applying any flood-depth penalty).
+                    if rng.random() < agent.information_access:
+                        edge_cost = math.inf
+                    else:
+                        flood_penalty = _compute_flood_penalty_factor(agent, state.flood_depth_m)
+                        edge_cost = ff_time * flood_penalty
                 else:
                     base_edge_time = ff_time / state.speed_multiplier
-                    
-                    flood_depth = attrs.get("flood_depth_m", 0.0) if state else 0.0
+
+                    # depth lives on EdgeState now, graph attrs never carried it
+                    flood_depth = state.flood_depth_m
                     flood_penalty = _compute_flood_penalty_factor(agent, flood_depth)
-                    
+
                     edge_cost = base_edge_time * flood_penalty
-                
+
                 best_cost = min(best_cost, edge_cost)
             
             if best_cost == math.inf:

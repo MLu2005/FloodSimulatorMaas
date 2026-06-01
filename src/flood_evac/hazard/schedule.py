@@ -39,8 +39,8 @@ class FloodScheduleManager:
         """
         Get the list of disasters scheduled for precisely this moment
 
-        Keep in mind that when these events fire, they are persistent. The engine 
-        takes these and permanently degrades the network state
+        Events persist once applied, EXCEPT a RECOVERY event which reopens an
+        edge later (flood recession), so closures are not permanent.
 
         Args:
             tick: Our current simulation clock

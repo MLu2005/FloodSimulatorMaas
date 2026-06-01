@@ -23,10 +23,11 @@ import random
 from typing import TYPE_CHECKING
 
 import networkx as nx
-from flood_evac.models.data import Ambulance, AmbulanceStatus 
+from flood_evac.models.data import Ambulance, AmbulanceStatus, PacketStatus
 
 if TYPE_CHECKING:
     from flood_evac.config.models import AmbulanceConfig
+    from flood_evac.demand.layer import DemandLayer
     from flood_evac.engine.movement import MovementEngine
     from flood_evac.network.state import NetworkState
 
@@ -62,6 +63,7 @@ class AmbulanceManager:
         movement_engine: "MovementEngine",
         exit_node_ids: list[int],
         seed: int = 42,
+        demand_layer: "DemandLayer | None" = None,
     ) -> None:
         self.config = config
         self.network_state = network_state
@@ -69,6 +71,8 @@ class AmbulanceManager:
         self.exit_node_ids = list(exit_node_ids)
         self.seed = seed
         self.rng = random.Random(seed)
+        # Used to look up the rescued agent by id so we can free it on completion
+        self.demand_layer = demand_layer
 
         # Create ambulances with IDLE status at specified nodes
         self.ambulances: list[Ambulance] = []
@@ -146,10 +150,12 @@ class AmbulanceManager:
                     cost = math.inf
                 else:
                     # Apply ambulance-specific speed adjustments:
-                    # - On normal roads: +20% speed (faster traversal)
+                    # - On normal roads: +20% speed (faster traversal). No 1.0
+                    #   cap, otherwise the boost is nullified (speed_mult*1.2
+                    #   clamped back to 1.0 = no boost).
                     # - On flooded roads: use lower of current multiplier or 0.3
                     if speed_mult >= 1.0:
-                        effective_mult = min(1.0, speed_mult * 1.2)
+                        effective_mult = speed_mult * 1.2
                     else:
                         effective_mult = min(speed_mult, self.config.flood_speed_multiplier)
                     
@@ -194,24 +200,12 @@ class AmbulanceManager:
             Current simulation tick
         #Written by Alexander
         """
-        for ambulance in self.ambulances:
-            if ambulance.status == AmbulanceStatus.IDLE:
-                # Idle ambulance stays at current node, ready to respond
-                pass
+        # First dispatch idle ambulances to any trapped agents not yet serviced.
+        self._dispatch_pending()
 
-            elif ambulance.status == AmbulanceStatus.MOVING:
-                # Check if ambulance has reached its target node
-                if (
-                    len(ambulance.route) >= 2
-                    and ambulance.node_id == ambulance.route[0]
-                ):
-                    # Check if we've arrived at the trapped agent's location
-                    target_node = self._get_target_node_for_ambulance(ambulance)
-                    if ambulance.node_id == target_node:
-                        # Arrived at trapped agent - start evacuation
-                        self._start_evacuation(ambulance)
-                # If not arrived, movement is handled by MovementEngine
-                # The ambulance continues along its route
+        for ambulance in self.ambulances:
+            if ambulance.status == AmbulanceStatus.MOVING:
+                self._advance_moving(ambulance)
 
             elif ambulance.status == AmbulanceStatus.EVACUATING:
                 # Progress evacuation
@@ -222,37 +216,95 @@ class AmbulanceManager:
                     # Evacuation complete - move both to exit node
                     self._complete_evacuation(ambulance)
 
-            elif ambulance.status == AmbulanceStatus.TRAPPED:
-                # Trapped ambulance stays at current node
-                pass
+            # IDLE and TRAPPED ambulances stay where they are.
 
-    def _get_target_node_for_ambulance(
-        self, ambulance: Ambulance
-    ) -> int | None:
-        """Get the target node for an ambulance based on its current task
+    def _dispatch_pending(self) -> None:
+        """Deploy idle ambulances to trapped agents that are not already serviced.
 
-        For MOVING ambulances, this is the trapped agent's location.
-        For EVACUATING ambulances, this is the first exit node in their route.
-
-        Parameters
-        ----------
-        ambulance : Ambulance
-            The ambulance to get target for
-
-        Returns
-        -------
-        int | None
-            Target node ID, or None if no target available
-        #Written by Alexander
+        An agent is "serviced" once an ambulance is moving toward it or
+        evacuating it (its id is held in some ambulance's target_agent_id), so
+        we never send two ambulances to the same agent or redeploy every tick.
         """
-        if ambulance.status == AmbulanceStatus.MOVING:
-            # Target is the trapped agent's current location
-            return ambulance.node_id
+        if self.demand_layer is None:
+            return
 
-        elif ambulance.status == AmbulanceStatus.EVACUATING:
-            # Target is the first exit node
-            if ambulance.route and len(ambulance.route) >= 2:
-                return ambulance.route[-1]  # Final node is exit
+        serviced = {
+            a.target_agent_id
+            for a in self.ambulances
+            if a.target_agent_id is not None
+        }
+
+        for agent in self.demand_layer.all_agents:
+            if agent.status != PacketStatus.TRAPPED:
+                continue
+            if agent.agent_id in serviced or agent.current_node_id is None:
+                continue
+            # Stop early if no ambulance is free.
+            if not any(a.status == AmbulanceStatus.IDLE for a in self.ambulances):
+                break
+            self.deploy_ambulance_to_trapped_agent(agent.agent_id, agent.current_node_id)
+
+    def _advance_moving(self, ambulance: Ambulance) -> None:
+        """Move a MOVING ambulance one tick along its route toward the trapped agent.
+
+        The ambulance traverses one edge at a time: it spends `transit_remaining`
+        ticks on the current edge, then hops to the next node. When it reaches
+        the final node of its route (the trapped agent's location) it starts the
+        evacuation. If the next edge has been closed by flooding in the
+        meantime, the ambulance itself becomes trapped.
+        """
+        route = ambulance.route
+        target = route[-1] if route else ambulance.node_id
+
+        # Already at the trapped agent.
+        if ambulance.node_id == target:
+            self._start_evacuation(ambulance)
+            return
+
+        ambulance.transit_remaining -= 1.0
+        if ambulance.transit_remaining > 0.0:
+            return
+
+        # Finished the current edge: advance to the next node on the route.
+        ambulance.route_index += 1
+        if ambulance.route_index >= len(route):
+            ambulance.node_id = target
+        else:
+            ambulance.node_id = route[ambulance.route_index]
+
+        if ambulance.node_id == target:
+            self._start_evacuation(ambulance)
+            return
+
+        # Set up the next edge; a closed edge strands the ambulance.
+        u = ambulance.node_id
+        v = route[ambulance.route_index + 1]
+        ticks = self._edge_transit_ticks(u, v)
+        if not math.isfinite(ticks):
+            ambulance.status = AmbulanceStatus.TRAPPED
+            return
+        ambulance.transit_remaining = ticks
+
+    def _edge_transit_ticks(self, u: int, v: int) -> float:
+        """Ticks for an ambulance to traverse edge (u, v, 0), or inf if closed."""
+        graph = self.network_state._canonical.graph
+        attrs = graph.get_edge_data(u, v, 0)
+        if not attrs:
+            return math.inf
+        ff_time_sec = attrs.get("ff_time_sec", math.inf)
+        state = self.network_state._states.get((u, v, 0))
+        if state is None or state.speed_multiplier == 0.0:
+            return math.inf
+        speed_mult = state.speed_multiplier
+        if speed_mult >= 1.0:
+            effective_mult = min(1.0, speed_mult * 1.2)
+        else:
+            effective_mult = min(speed_mult, self.config.flood_speed_multiplier)
+        effective_transit_sec = ff_time_sec / effective_mult
+        if not math.isfinite(effective_transit_sec):
+            return math.inf
+        tick_sec = getattr(self.movement_engine.config, "tick_duration_sec", 5.0)
+        return float(math.ceil(effective_transit_sec / tick_sec))
 
         return None
 
@@ -290,6 +342,17 @@ class AmbulanceManager:
 
         # Send ambulance and evacuated agent to a random exit node
         exit_node = self.rng.choice(self.exit_node_ids)
+
+        # Free the rescued agent: move it to the exit and mark it evacuated.
+        # Set directly because TRAPPED is a terminal state in the agent state
+        # machine, so set_status would reject the transition.
+        if ambulance.target_agent_id is not None and self.demand_layer is not None:
+            for agent in self.demand_layer.all_agents:
+                if agent.agent_id == ambulance.target_agent_id:
+                    agent.status = PacketStatus.EVACUATED
+                    agent.current_node_id = exit_node
+                    break
+
         ambulance.node_id = exit_node
         ambulance.status = AmbulanceStatus.IDLE
         ambulance.target_agent_id = None
@@ -335,10 +398,12 @@ class AmbulanceManager:
                     cost = math.inf
                 else:
                     # Apply ambulance-specific speed adjustments:
-                    # - On normal roads: +20% speed (faster traversal)
+                    # - On normal roads: +20% speed (faster traversal). No 1.0
+                    #   cap, otherwise the boost is nullified (speed_mult*1.2
+                    #   clamped back to 1.0 = no boost).
                     # - On flooded roads: use lower of current multiplier or 0.3
                     if speed_mult >= 1.0:
-                        effective_mult = min(1.0, speed_mult * 1.2)
+                        effective_mult = speed_mult * 1.2
                     else:
                         effective_mult = min(speed_mult, self.config.flood_speed_multiplier)
                     
@@ -366,62 +431,24 @@ class AmbulanceManager:
             ambulance.status = AmbulanceStatus.TRAPPED
             return False
 
-        # Deploy the ambulance
+        # Deploy the ambulance and set up its edge-by-edge movement state.
         ambulance.target_agent_id = agent_id
         ambulance.status = AmbulanceStatus.MOVING
+        ambulance.node_id = route[0]
+        ambulance.route_index = 0
 
-        # Add ambulance to movement engine so it actually moves
-        self._add_ambulance_to_movement(ambulance)
+        if len(route) < 2:
+            # Already at the trapped agent's node: begin evacuation immediately.
+            self._start_evacuation(ambulance)
+        else:
+            ticks = self._edge_transit_ticks(route[0], route[1])
+            if not math.isfinite(ticks):
+                # First edge already closed by flooding.
+                ambulance.status = AmbulanceStatus.TRAPPED
+                return False
+            ambulance.transit_remaining = ticks
 
         return True
-
-    def _add_ambulance_to_movement(self, ambulance: Ambulance) -> None:
-        """Add an ambulance to the movement engine for physical traversal
-        
-        Applies ambulance-specific speed adjustments:
-        - +20% speed on normal roads (speed multiplier of 1.2)
-        - 0.3x speed on flooded roads
-
-        Parameters
-        ----------
-        ambulance : Ambulance
-            The ambulance to add to movement
-        #Written by Alexander
-        """
-        if not ambulance.route or len(ambulance.route) < 2:
-            return
-
-        # Add to the first edge of its route
-        u, v = ambulance.route[0], ambulance.route[1]
-        edge_key = (u, v, 0)
-
-        # Add to transit list with traversal time
-        graph = self.network_state._canonical.graph
-        attrs = graph.get_edge_data(u, v, 0)
-        ff_time_sec = attrs.get("ff_time_sec", math.inf)
-
-        state = self.network_state.get_edge_state(u, v, 0)
-        
-        # Apply ambulance-specific speed adjustments
-        if state.speed_multiplier == 0.0:
-            effective_transit_sec = math.inf
-        else:
-            speed_mult = state.speed_multiplier
-            if speed_mult >= 1.0:
-                # Normal road: +20% speed (faster traversal)
-                effective_mult = min(1.0, speed_mult * 1.2)
-            else:
-                # Flooded road: use lower of current multiplier or 0.3
-                effective_mult = min(speed_mult, self.config.flood_speed_multiplier)
-            
-            effective_transit_sec = ff_time_sec / effective_mult
-
-        # Calculate ticks for traversal
-        transit_ticks = math.ceil(effective_transit_sec / 5.0)  # Assuming 5s tick
-
-        self.movement_engine.transit_list[edge_key].append(
-            (ambulance, float(transit_ticks))
-        )
 
     def try_evacuate_trapped_agents(
         self, agents_by_status: list
@@ -443,7 +470,7 @@ class AmbulanceManager:
 
         # Get trapped agents
         trapped_agents = [
-            a for a in agents_by_status() if getattr(a, "status", None) == "TRAPPED"
+            a for a in agents_by_status() if getattr(a, "status", None) == PacketStatus.TRAPPED
         ]
 
         for agent in trapped_agents:

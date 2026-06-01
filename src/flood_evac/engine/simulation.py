@@ -109,6 +109,15 @@ class SimulationEngine:
         # Written by Alexander - Ambulance manager for trapped agent evacuation
         self.ambulance_manager = ambulance_manager
         # End of Written by Alexander
+
+        # Information-lag perception (audit 3.2): enable network-state history
+        # only if some agent routes on stale info, so the no-lag default pays no
+        # snapshot-copy cost.
+        max_lag = max(
+            (getattr(a, "information_lag_ticks", 0) for a in self.demand_layer.all_agents),
+            default=0,
+        )
+        self.network_state.configure_history(max_lag)
     # Public API
 
     def step(self) -> "TickSnapshot":
@@ -122,6 +131,10 @@ class SimulationEngine:
         self.current_tick += 1
         tick = self.current_tick
 
+        # Snapshot settled end-of-previous-tick state for information-lag reads
+        # (audit 3.2). No-op unless an agent uses information_lag_ticks.
+        self.network_state.push_history()
+
         # Phase 2) Hazards
         self._apply_hazards(tick)
 
@@ -132,10 +145,10 @@ class SimulationEngine:
         self._update_routing(tick)
 
         # Phase 5) Demand Injection (activate agents whose departure tick arrived)
-        newly_activated = self.demand_layer.tick_depart(tick)
+        self.demand_layer.tick_depart(tick)
 
         # Phase 6) Agent Routing (compute routes for all AT_NODE agents)
-        self._route_activated_agents(newly_activated)
+        self._route_activated_agents()
 
         # Phase 7) Movement
         self.movement_engine.step(tick)
@@ -233,6 +246,12 @@ class SimulationEngine:
                 self.network_state.set_speed_multiplier(u, v, key, event.factor)
             elif event.impact == ImpactType.CAPACITY_REDUCTION:
                 self.network_state.set_capacity_multiplier(u, v, key, event.factor)
+            elif event.impact == ImpactType.FLOOD:
+                # depth-based: set water depth, derive speed from depth
+                self.network_state.apply_flood_depth(edge_id, event.depth_m)
+            elif event.impact == ImpactType.RECOVERY:
+                # water recedes: reopen the edge (closures are not permanent)
+                self.network_state.recover_edge(edge_id)
 
     def _apply_interventions(self, tick: int) -> None:
         """Phase 3) Roll out any municipal interventions scheduled for this tick
@@ -262,42 +281,80 @@ class SimulationEngine:
                 continue
 
             if self.router.should_reroute(agent, graph, self.network_state, tick):
+                # An IN_TRANSIT agent has current_node_id at the edge start but
+                # will arrive at the edge end. Reroute from the edge end (next
+                # node in route) so the new route still has the node the agent
+                # reaches, else it is wrongly marked EVACUATED on arrival.
+                restore = None
+                if agent.status == PacketStatus.IN_TRANSIT and agent.route:
+                    if agent.current_node_id in agent.route:
+                        idx = agent.route.index(agent.current_node_id)
+                        if idx + 1 < len(agent.route):
+                            restore = agent.current_node_id
+                            agent.current_node_id = agent.route[idx + 1]
+
                 new_route = self.router.compute_route(
                     agent, graph, self.network_state, self.exit_node_ids
                 )
+
+                if restore is not None:
+                    # Prepend the edge-start node so the route stays continuous
+                    # from where the agent physically is, then restore position.
+                    if new_route and new_route[0] != restore:
+                        new_route = [restore] + new_route
+                    agent.current_node_id = restore
+
                 if new_route:
                     agent.route = new_route
                 else:
                     # No exit reachable, mark trapped
                     agent.status = PacketStatus.TRAPPED
 
-    def _route_activated_agents(self, agents: list) -> None:
-        """Phase 6) Figure out routes for the brand new agents that just hit AT_NODE
+    def _route_activated_agents(self) -> None:
+        """Phase 6) Route AT_NODE agents and admit them onto their first edge
 
-        If an agent absolutely cannot find a valid route to an exit, we mark them TRAPPED immediately
+        Processes every AT_NODE agent each tick, not just the ones activated
+        this tick: an agent whose first edge was full last tick stays AT_NODE
+        and is retried here. Origin injection goes through the same storage gate
+        as queue release (try_admit_to_edge), so agents wait at the origin node
+        instead of piling onto a full first edge past jam density.
+
+        If an agent cannot find a valid route to an exit, we mark it TRAPPED.
         """
         from flood_evac.models.data import PacketStatus
 
         graph = self.network_state._canonical.graph
-        for agent in agents:
-            route = self.router.compute_route(
-                agent, graph, self.network_state, self.exit_node_ids
-            )
-            if route:
+        for agent in self.demand_layer.agents_by_status(PacketStatus.AT_NODE):
+            if not agent.route:
+                route = self.router.compute_route(
+                    agent, graph, self.network_state, self.exit_node_ids
+                )
+                if not route:
+                    agent.status = PacketStatus.TRAPPED
+                    continue
                 agent.route = route
-                # Place agent onto the first edge of its route
-                if len(route) >= 2:
-                    edge_key = (route[0], route[1], 0)
-                    if edge_key in self.movement_engine.transit_list:
-                        self.movement_engine.add_agent_to_edge(agent, edge_key)
-                    else:
-                        # Edge not in movement engine (e.g. route goes via unknown edge)
-                        agent.status = PacketStatus.EVACUATED if route[0] in self.exit_node_ids else PacketStatus.TRAPPED
-                else:
-                    # Origin is an exit node, agent already evacuated
-                    agent.status = PacketStatus.EVACUATED
-            else:
-                agent.status = PacketStatus.TRAPPED
+
+            route = agent.route
+            if len(route) < 2:
+                # Origin is an exit node, agent already evacuated
+                agent.status = PacketStatus.EVACUATED
+                continue
+
+            # Pick the open parallel key (not always key 0) so we drive the
+            # edge routing actually chose.
+            best_key = self.movement_engine._best_open_key(route[0], route[1])
+            if best_key is None:
+                # No open edge to the next node (route via unknown/closed edge)
+                agent.status = (
+                    PacketStatus.EVACUATED if route[0] in self.exit_node_ids
+                    else PacketStatus.TRAPPED
+                )
+                continue
+
+            edge_key = (route[0], route[1], best_key)
+            # Origin admission gate: inject only if the first edge has room. If
+            # full, the agent stays AT_NODE and is retried next tick.
+            self.movement_engine.try_admit_to_edge(agent, edge_key)
 
     def _collect_metrics(self, tick: int) -> "TickSnapshot":
         """Phase 8) Tally up how many agents are in each status right now
@@ -324,17 +381,18 @@ class SimulationEngine:
         )
 
     def _detect_trapped(self) -> None:
-        """Phase 9) Find any agents that can't escape and mark them TRAPPED
+        """Phase 9) Find any agents that physically cannot reach an exit and mark them TRAPPED
 
-        We look at anyone who is still active (AT_NODE, IN_TRANSIT, IN_QUEUE)
-        If we ask `compute_route()` for a path and it comes up empty, they are officially TRAPPED
-        
-        Note: We do this after MovementEngine finishes its step so we have the most
-        up-to-date picture of road blockages and spillback
+        Uses a ground-truth reachability check over open edges, not the agent's
+        own route computation. An agent's imperfect information must not change
+        whether it is actually trapped; perception only affects which route the
+        agent chooses, not whether an escape physically exists.
+
+        We do this after MovementEngine finishes its step so we have the most
+        up-to-date picture of road blockages and spillback.
         """
         from flood_evac.models.data import PacketStatus
 
-        graph = self.network_state._canonical.graph
         active_statuses = (
             PacketStatus.AT_NODE,
             PacketStatus.IN_TRANSIT,
@@ -344,34 +402,36 @@ class SimulationEngine:
         if not active_agents:
             return
 
-        blocked_edge_keys = {
-            edge_key
-            for edge_key, state in self.network_state._states.items()
-            if state.speed_multiplier == 0.0 or state.capacity_multiplier == 0.0
-        }
-        agents_needing_check = [
-            agent for agent in active_agents
-            if not agent.route or self._route_uses_blocked_edge(agent, blocked_edge_keys)
-        ]
-
-        for agent in agents_needing_check:
-            route = self.router.compute_route(
-                agent, graph, self.network_state, self.exit_node_ids
-            )
-            if not route:
+        reachable = self._nodes_that_can_reach_exit()
+        for agent in active_agents:
+            node = agent.current_node_id
+            if node is None or node not in reachable:
                 agent.status = PacketStatus.TRAPPED
 
-    @staticmethod
-    def _route_uses_blocked_edge(agent, blocked_edge_keys: set[tuple[int, int, int]]) -> bool:
-        """Return true when an agent's remaining route crosses a blocked edge."""
-        if not blocked_edge_keys or not agent.route or len(agent.route) < 2:
-            return False
+    def _nodes_that_can_reach_exit(self) -> set[int]:
+        """Return the set of nodes from which some exit is reachable over open edges.
 
-        start_index = 0
-        if agent.current_node_id in agent.route:
-            start_index = agent.route.index(agent.current_node_id)
+        Open edge = not closed by flood or intervention (speed_multiplier > 0
+        and capacity_multiplier > 0). Computed once per tick by a reverse BFS
+        from the exit nodes, so cost is O(edges) instead of one Dijkstra per
+        agent.
+        """
+        from collections import deque
 
-        for index in range(start_index, len(agent.route) - 1):
-            if (agent.route[index], agent.route[index + 1], 0) in blocked_edge_keys:
-                return True
-        return False
+        states = self.network_state._states
+        # Map each node to the nodes that have an open edge pointing into it.
+        incoming: dict[int, list[int]] = {}
+        for (u, v, _key), state in states.items():
+            if state.speed_multiplier == 0.0 or state.capacity_multiplier == 0.0:
+                continue
+            incoming.setdefault(v, []).append(u)
+
+        reachable: set[int] = set(self.exit_node_ids)
+        queue = deque(self.exit_node_ids)
+        while queue:
+            node = queue.popleft()
+            for u in incoming.get(node, ()):  # follow open edges backward
+                if u not in reachable:
+                    reachable.add(u)
+                    queue.append(u)
+        return reachable

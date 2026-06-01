@@ -30,6 +30,7 @@ def _make_congestion_cost_fn(
     congestion_weight: float,
     tick_duration_sec: float = 5.0,
     reversed_graph: bool = False,
+    agent: "Agent | None" = None,
 ):
     """
     Build a custom routing cost function that heavily penalizes traffic jams
@@ -47,11 +48,19 @@ def _make_congestion_cost_fn(
         tick_duration_sec: Used to convert hourly vehicle capacity into per-tick capacity
         reversed_graph: True if we're running Dijkstra backwards from the exits
     """
-    states = network_state._states
+    # Information lag (audit 3.2): lagged agents read a stale snapshot, so both
+    # closures and live queue counts they route on are old. lag 0 == live.
+    lag = getattr(agent, "information_lag_ticks", 0) if agent is not None else 0
+    states = network_state.lagged_states(lag)
+
+    from flood_evac.routing.knowledge import agent_knows_edge
 
     def cost_fn(u: int, v: int, parallel_edges: dict) -> float:
         best = math.inf
         for key, attrs in parallel_edges.items():
+            # Topological knowledge: skip edges the agent does not know
+            if agent is not None and not agent_knows_edge(agent, attrs):
+                continue
             # When using a reversed graph, swap node order for state lookup
             state_key = (v, u, key) if reversed_graph else (u, v, key)
             state = states.get(state_key)
@@ -73,12 +82,21 @@ def _make_congestion_cost_fn(
             # Free-flow component
             ff_cost = ff_time / state.speed_multiplier
 
-            # Congestion component
-            effective_capacity = cap_veh_hr * state.capacity_multiplier * (tick_duration_sec / 3600.0)
-            if effective_capacity <= 0:
-                congestion_term = math.inf
+            # Congestion component, gated by information_access. Drivers do not
+            # see queues on every road in the city — only roads they have info
+            # about (ahead of them, via radio). With prob information_access the
+            # agent perceives this edge's queue, otherwise it is blind to it and
+            # treats the road as uncongested. Same perception model as closures
+            # above, so information_access drives both. At 1.0 the agent sees all
+            # queues (back-compat).
+            if rng.random() < information_access:
+                effective_capacity = cap_veh_hr * state.capacity_multiplier * (tick_duration_sec / 3600.0)
+                if effective_capacity <= 0:
+                    congestion_term = math.inf
+                else:
+                    congestion_term = state.queue_count / effective_capacity
             else:
-                congestion_term = state.queue_count / effective_capacity
+                congestion_term = 0.0  # blind to this queue
 
             edge_cost = ff_cost + congestion_weight * congestion_term
             best = min(best, edge_cost)
@@ -118,6 +136,21 @@ class CongestionAwareRouter:
         if agent.current_node_id is None:
             return []
 
+        # Try the agent's known subgraph first, then fall back to the full
+        # graph if it yields no route (avoid false trapping; see static router).
+        route = self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=True)
+        if route:
+            return route
+        return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
+
+    def _dijkstra(
+        self,
+        agent: "Agent",
+        graph: nx.MultiDiGraph,
+        network_state: "NetworkState",
+        exit_node_ids: list[int],
+        use_knowledge: bool,
+    ) -> list[int]:
         rng = random.Random(agent.agent_id)
         cost_fn = _make_congestion_cost_fn(
             network_state,
@@ -126,6 +159,7 @@ class CongestionAwareRouter:
             self._congestion_weight,
             self._tick_duration_sec,
             reversed_graph=True,
+            agent=agent if use_knowledge else None,
         )
 
         try:

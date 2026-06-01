@@ -63,6 +63,7 @@ class Agent:
     departure_delay: int = 0
     compliance_rate: float = 1.0
     information_access: float = 1.0
+    information_lag_ticks: int = 0
     rerouting_willingness: float = 1.0
 
 # Written by Alexadner
@@ -230,3 +231,7 @@ class Ambulance:
     target_agent_id: int | None = None
     evacuation_progress: float = 0.0
     route: list[int] = field(default_factory=list)
+    # Movement bookkeeping: index of node_id within route, and ticks left on
+    # the current edge. Used to advance the ambulance one edge at a time.
+    route_index: int = 0
+    transit_remaining: float = 0.0

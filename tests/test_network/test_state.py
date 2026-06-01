@@ -56,6 +56,8 @@ def test_edge_state_defaults():
     es = EdgeState()
     assert es.speed_multiplier == 1.0
     assert es.capacity_multiplier == 1.0
+    assert es.storage_multiplier == 1.0
+    assert es.flood_depth_m == 0.0
     assert es.occupancy == 0
     assert es.queue_count == 0
 
@@ -276,6 +278,84 @@ class TestInterventionClosure:
             network_state.apply_intervention_closure(99999)
 
 
+class TestFloodDepth:
+    #apply_flood_depth sets depth on EdgeState and derives speed from depth
+
+    def test_shallow_depth_reduces_speed(self, network_state, first_edge_id):
+        #shallow flood (below deep threshold) keeps edge open but slows it
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.apply_flood_depth(first_edge_id, 0.15)
+        state = network_state.get_edge_state(u, v, key)
+        assert state.flood_depth_m == pytest.approx(0.15)
+        # open but slowed
+        assert 0.0 < state.speed_multiplier < 1.0
+
+    def test_deep_depth_closes_edge(self, network_state, first_edge_id):
+        #deep flood at/above the deep threshold closes the edge
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.apply_flood_depth(first_edge_id, 0.5)
+        state = network_state.get_edge_state(u, v, key)
+        assert state.flood_depth_m == pytest.approx(0.5)
+        assert state.speed_multiplier == 0.0
+
+    def test_zero_depth_keeps_open(self, network_state, first_edge_id):
+        #zero depth leaves the edge unaffected
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.apply_flood_depth(first_edge_id, 0.0)
+        state = network_state.get_edge_state(u, v, key)
+        assert state.flood_depth_m == pytest.approx(0.0)
+        assert state.speed_multiplier == pytest.approx(1.0)
+
+    def test_unknown_edge_raises(self, network_state):
+        with pytest.raises(KeyError):
+            network_state.apply_flood_depth(99999, 0.2)
+
+
+class TestRecoverEdge:
+    #audit 4.4: closures are not permanent — water recedes and reopens the edge
+
+    def test_recover_reopens_flooded_edge(self, network_state, first_edge_id):
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.apply_flood_depth(first_edge_id, 0.6)  # close it
+        assert network_state.get_edge_state(u, v, key).speed_multiplier == 0.0
+
+        network_state.recover_edge(first_edge_id)
+        state = network_state.get_edge_state(u, v, key)
+        assert state.flood_depth_m == pytest.approx(0.0)
+        assert state.speed_multiplier == pytest.approx(1.0)
+        assert state.capacity_multiplier == pytest.approx(1.0)
+
+    def test_recover_unknown_edge_raises(self, network_state):
+        with pytest.raises(KeyError):
+            network_state.recover_edge(99999)
+
+
+class TestInformationLag:
+    #audit 3.2: agents with information_lag_ticks read a stale network snapshot
+
+    def test_disabled_returns_live(self, network_state):
+        # no configure_history -> always live _states
+        assert network_state.lagged_states(5) is network_state._states
+
+    def test_lagged_returns_stale_snapshot(self, network_state, first_edge_id):
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.configure_history(2)
+        network_state.push_history()                     # snapshot: edge open
+        network_state.set_speed_multiplier(u, v, key, 0.0)  # close it live
+
+        live = network_state.lagged_states(0)
+        stale = network_state.lagged_states(1)
+        assert live[(u, v, key)].speed_multiplier == 0.0   # live: closed
+        assert stale[(u, v, key)].speed_multiplier == 1.0  # stale: still open
+
+    def test_lag_zero_is_live(self, network_state, first_edge_id):
+        u, v, key = network_state._edge_id_to_key[first_edge_id]
+        network_state.configure_history(2)
+        network_state.push_history()
+        network_state.set_speed_multiplier(u, v, key, 0.0)
+        assert network_state.lagged_states(0)[(u, v, key)].speed_multiplier == 0.0
+
+
 class TestApplyIntervention:
     def test_empty_intervention_no_change(self, network_state, first_edge_id):
        #αpply_intervention with empty config leaves state unchanged
@@ -293,13 +373,56 @@ class TestApplyIntervention:
         network_state.apply_intervention(config)
         assert network_state.get_edge_state(u, v, key).speed_multiplier == 0.0
 
-    def test_contraflow_closes_original_and_tracks(self, network_state, first_edge_id):
-        #apply_intervention with contraflow closes original edge and adds to _contraflow_edges
+    def test_contraflow_boosts_forward_and_tracks(self, network_state, first_edge_id):
+        #apply_intervention with contraflow keeps forward edge open, boosts it, and tracks edge_id
         from flood_evac.config.models import InterventionConfig
         u, v, key = network_state._edge_id_to_key[first_edge_id]
         config = InterventionConfig(contraflow_edges=[first_edge_id])
         network_state.apply_intervention(config)
+        state = network_state.get_edge_state(u, v, key)
+        # forward edge stays open
+        assert state.speed_multiplier != 0.0
+        # capacity and storage boosted by default factor 2.0
+        assert state.capacity_multiplier == pytest.approx(2.0)
+        assert state.storage_multiplier == pytest.approx(2.0)
+        # edge still tracked
         assert first_edge_id in network_state._contraflow_edges
+
+
+def test_contraflow_closes_opposing_edge():
+    #contraflow on (u,v) closes opposing (v,u), boosts (u,v) capacity and storage
+    G = nx.MultiDiGraph()
+    G.add_edge(0, 1, key=0, ff_time_sec=10.0, edge_id=100)
+    G.add_edge(1, 0, key=0, ff_time_sec=10.0, edge_id=200)  # opposing carriageway
+    ns = NetworkState(_make_canonical_stub(G))
+    from flood_evac.config.models import InterventionConfig
+    config = InterventionConfig(contraflow_edges=[100], contraflow_capacity_factor=3.0)
+    ns.apply_intervention(config)
+    fwd = ns.get_edge_state(0, 1, 0)
+    opp = ns.get_edge_state(1, 0, 0)
+    # forward edge open and boosted by factor
+    assert fwd.speed_multiplier != 0.0
+    assert fwd.capacity_multiplier == pytest.approx(3.0)
+    assert fwd.storage_multiplier == pytest.approx(3.0)
+    # opposing edge closed and recorded
+    assert opp.speed_multiplier == 0.0
+    assert (1, 0, 0) in ns._contraflow_reversed
+    assert 100 in ns._contraflow_edges
+
+
+def test_contraflow_no_opposing_edge_still_boosts():
+    #no (v,u) edge: contraflow still boosts (u,v) and does not crash
+    G = nx.MultiDiGraph()
+    G.add_edge(0, 1, key=0, ff_time_sec=10.0, edge_id=100)
+    ns = NetworkState(_make_canonical_stub(G))
+    from flood_evac.config.models import InterventionConfig
+    config = InterventionConfig(contraflow_edges=[100])
+    ns.apply_intervention(config)
+    fwd = ns.get_edge_state(0, 1, 0)
+    assert fwd.speed_multiplier != 0.0
+    assert fwd.capacity_multiplier == pytest.approx(2.0)
+    assert fwd.storage_multiplier == pytest.approx(2.0)
+    assert 100 in ns._contraflow_edges
 
 
 def test_apply_intervention_emergency_links():
@@ -326,6 +449,23 @@ def test_apply_intervention_emergency_links():
     assert data["capacity_veh_per_hour"] == 1000
     assert data["speed_kph"] == 50.0
     assert data["highway"] == "emergency"
-    
+
+    # audit 6.2: link has real length (not a 1 m teleport) and ff_time matches
+    assert data["length_m"] == 100.0
+    assert data["ff_time_sec"] == pytest.approx(100.0 / (50.0 * 1000 / 3600))
+
+    # explicit length/lanes are honored
+    cfg2 = InterventionConfig(
+        emergency_links=[
+            EmergencyLink(from_node=1, to_node=0, capacity_veh_per_hour=1000,
+                          speed_kph=36.0, length_m=200.0, lanes_est=2.0)
+        ]
+    )
+    ns.apply_intervention(cfg2)
+    d2 = g[1][0][0]
+    assert d2["length_m"] == 200.0
+    assert d2["lanes_est"] == 2.0
+    assert d2["ff_time_sec"] == pytest.approx(200.0 / (36.0 * 1000 / 3600))
+
     # Check EdgeState initialized
     assert (0, 1, 0) in ns._states

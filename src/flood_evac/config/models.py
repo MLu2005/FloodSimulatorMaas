@@ -28,6 +28,8 @@ class ImpactType(str, Enum):
     CLOSED = "closed"
     SPEED_REDUCTION = "speed_reduction"
     CAPACITY_REDUCTION = "capacity_reduction"
+    FLOOD = "flood"
+    RECOVERY = "recovery"  # water recedes: reopen the edge (speed/capacity back to 1.0, depth 0)
 
 
 class NetworkConfig(BaseModel):
@@ -138,6 +140,8 @@ class FloodEvent(BaseModel):
     - CLOSED: factor is ignored (edge is fully blocked)
     - SPEED_REDUCTION: factor is the multiplier applied to baseline free-flow speed
     - CAPACITY_REDUCTION: factor is the multiplier applied to baseline edge capacity
+    - FLOOD: depth_m sets water depth; speed is derived from depth at runtime
+      (factor is ignored)
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -148,7 +152,12 @@ class FloodEvent(BaseModel):
     factor: float = Field(
         ge=0.0,
         le=1.0,
-        description="Multiplier in [0.0, 1.0]; ignored for CLOSED impact type",
+        description="Multiplier in [0.0, 1.0]; ignored for CLOSED and FLOOD impact types",
+    )
+    depth_m: float = Field(
+        default=0.0,
+        ge=0.0,
+        description="Flood water depth in meters; used by FLOOD impact type",
     )
 
 
@@ -308,6 +317,11 @@ class BehaviorConfig(BaseModel):
         le=1.0,
         description="Fraction of agents with full road-status information",
     )
+    information_lag_ticks: int = Field(
+        default=0,
+        ge=0,
+        description="Ticks of staleness in an agent's road-status info; agents route on a network snapshot this many ticks old (0 = live)",
+    )
     rerouting_willingness: float = Field(
         default=1.0,
         ge=0.0,
@@ -426,6 +440,12 @@ class EmergencyLink(BaseModel):
     to_node: int
     capacity_veh_per_hour: int = Field(gt=0)
     speed_kph: float = Field(gt=0)
+    length_m: float = Field(
+        default=100.0,
+        gt=0,
+        description="Physical length of the link in metres; drives free-flow time so the link is not a 1 m teleport",
+    )
+    lanes_est: float = Field(default=1.0, gt=0)
 
 
 class InterventionConfig(BaseModel):
@@ -443,6 +463,11 @@ class InterventionConfig(BaseModel):
     contraflow_edges: list[int] = Field(
         default_factory=list,
         description="Edge IDs to reverse direction",
+    )
+    contraflow_capacity_factor: float = Field(
+        default=2.0,
+        gt=1.0,
+        description="Factor for outbound capacity and storage when contraflow opens the opposing lanes",
     )
     closures: list[int] = Field(
         default_factory=list,

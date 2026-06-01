@@ -99,6 +99,14 @@ class MetricsCollector:
                             self._agent_exposure.get(agent.agent_id, 0) + 1
                         )
 
+            # Agents stranded this tick by an edge flooding closed left transit
+            # already, but they were on the flooded edge, so count their exposure.
+            for agents in getattr(movement_engine, "last_stranded", {}).values():
+                for agent in agents:
+                    self._agent_exposure[agent.agent_id] = (
+                        self._agent_exposure.get(agent.agent_id, 0) + 1
+                    )
+
     def build_result(
         self,
         snapshots: "list[TickSnapshot]",

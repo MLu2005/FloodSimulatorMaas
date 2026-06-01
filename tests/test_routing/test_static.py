@@ -61,3 +61,25 @@ def test_information_access_zero_ignores_closure(triangle_graph, network_state):
     # Result is stochastic based on agent_id seed, but no exception should be raised
     route = router.compute_route(agent, triangle_graph, network_state, exit_node_ids=[2])
     assert isinstance(route, list)
+
+
+def test_static_router_lagged_agent_uses_stale_state(triangle_graph, network_state):
+    #audit 3.2: a lagged agent routes on an old snapshot (edge still open),
+    #while a live agent sees the fresh closure and routes around it.
+    from flood_evac.models.data import Agent, PacketStatus
+    from flood_evac.routing.static import StaticRouter
+
+    network_state.configure_history(2)
+    network_state.push_history()                  # snapshot: all edges open
+    network_state.set_speed_multiplier(0, 1, 0, 0.0)  # close 0->1 live
+
+    def mk(aid, lag):
+        return Agent(agent_id=aid, origin_node_id=0, num_vehicles=1, departure_tick=0,
+                     information_lag_ticks=lag, local_knowledge=1.0,
+                     status=PacketStatus.AT_NODE, current_node_id=0)
+
+    r = StaticRouter()
+    # stale agent thinks 0->1 still open -> shortest [0,1,2]
+    assert r.compute_route(mk(1, 1), triangle_graph, network_state, [2]) == [0, 1, 2]
+    # live agent sees 0->1 closed -> routes direct [0,2]
+    assert r.compute_route(mk(2, 0), triangle_graph, network_state, [2]) == [0, 2]

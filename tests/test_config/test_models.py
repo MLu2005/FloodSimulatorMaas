@@ -89,6 +89,23 @@ class TestFactorRangeConstraints:
             FloodEvent(edge_id=0, tick=0, impact="closed", factor=-0.1)
 
 
+class TestFloodImpact:
+    #FLOOD impact carries a depth_m used to derive speed at runtime
+
+    def test_flood_impact_accepts_depth(self):
+        ev = FloodEvent(edge_id=5, tick=2, impact=ImpactType.FLOOD, factor=0.0, depth_m=0.4)
+        assert ev.impact == ImpactType.FLOOD
+        assert ev.depth_m == pytest.approx(0.4)
+
+    def test_depth_default_zero(self):
+        ev = FloodEvent(edge_id=5, tick=2, impact=ImpactType.CLOSED, factor=1.0)
+        assert ev.depth_m == pytest.approx(0.0)
+
+    def test_negative_depth_rejected(self):
+        with pytest.raises(ValidationError):
+            FloodEvent(edge_id=5, tick=2, impact=ImpactType.FLOOD, factor=0.0, depth_m=-0.1)
+
+
 class TestDemandEntryConstraints:
     #Demand entry fields have minimum value constraints
 

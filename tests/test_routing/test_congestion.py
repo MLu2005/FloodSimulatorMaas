@@ -42,3 +42,15 @@ def test_congestion_blocked_edge_infinite_cost(triangle_graph, network_state, ba
     router = CongestionAwareRouter(congestion_weight=1.0)
     route = router.compute_route(basic_agent, triangle_graph, network_state, exit_node_ids=[2])
     assert route == [0, 2]
+
+
+def test_congestion_low_info_blind_to_queue(triangle_graph, network_state):
+    #information_access=0.0: agent does not perceive queues, ignores heavy
+    #queue on 0->1 and keeps the shorter free-flow path [0,1,2] (audit 3.3)
+    from flood_evac.models.data import Agent, PacketStatus
+    network_state.set_queue_count(0, 1, 0, 1000)
+    agent = Agent(agent_id=0, origin_node_id=0, num_vehicles=1, departure_tick=0,
+                  information_access=0.0, status=PacketStatus.AT_NODE, current_node_id=0)
+    router = CongestionAwareRouter(congestion_weight=1.0, tick_duration_sec=5.0)
+    route = router.compute_route(agent, triangle_graph, network_state, exit_node_ids=[2])
+    assert route == [0, 1, 2]

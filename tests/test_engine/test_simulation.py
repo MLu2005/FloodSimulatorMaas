@@ -276,15 +276,6 @@ class TestKernelRunTermination:
 class TestTrappedDetection:
     #test_trapped_detection: hazard blocks path, agent becomes TRAPPED
 
-    def test_route_blocked_check_only_matches_remaining_route(self):
-        from types import SimpleNamespace
-        from flood_evac.engine.simulation import SimulationEngine
-
-        agent = SimpleNamespace(route=[0, 1, 2, 3], current_node_id=1)
-        assert SimulationEngine._route_uses_blocked_edge(agent, {(1, 2, 0)})
-        assert not SimulationEngine._route_uses_blocked_edge(agent, {(0, 1, 0)})
-        assert not SimulationEngine._route_uses_blocked_edge(agent, {(7, 8, 0)})
-
     def test_agent_trapped_when_only_path_blocked(self, sim_config):
         #inject a flood closure on the only exit edge agent must become TRAPPED
         from flood_evac.config.models import FloodEvent, ImpactType
@@ -481,10 +472,10 @@ class TestInterventionCapacityBoost:
 
 
 class TestInterventionContraflow:
-    #test_intervention_contraflow: contraflow makes original direction impassable
+    #test_intervention_contraflow: contraflow keeps forward direction open and boosts it
 
-    def test_contraflow_closes_original_direction_at_tick(self, sim_config):
-        #contraflow intervention closes the original edge at the designated tick
+    def test_contraflow_boosts_forward_direction_at_tick(self, sim_config):
+        #contraflow intervention boosts the forward edge at the designated tick (no opposing edge here)
         from flood_evac.config.models import FloodEvent, ImpactType
 
         g = _make_linear_graph(3)
@@ -520,20 +511,23 @@ class TestInterventionContraflow:
 
         edge_key = network_state._edge_id_to_key[1]
 
-        # Before tick 3: edge is open
+        # Before tick 3: edge is open, not yet boosted
         for _ in range(3):  # ticks 0, 1, 2
             engine.step()
         assert network_state._states[edge_key].speed_multiplier == pytest.approx(1.0)
+        assert network_state._states[edge_key].capacity_multiplier == pytest.approx(1.0)
 
         # Tick 3: contraflow fires
         engine.step()
-        # Original direction should be closed (speed_multiplier == 0.0)
-        assert network_state._states[edge_key].speed_multiplier == pytest.approx(0.0)
+        # Forward direction stays open and gets boosted
+        assert network_state._states[edge_key].speed_multiplier == pytest.approx(1.0)
+        assert network_state._states[edge_key].capacity_multiplier == pytest.approx(2.0)
+        assert network_state._states[edge_key].storage_multiplier == pytest.approx(2.0)
         # Edge should be in contraflow tracking set
         assert 1 in network_state._contraflow_edges
 
-    def test_contraflow_at_tick_0(self, sim_config):
-        #contraflow applied at tick 0 closes edge immediately
+    def test_contraflow_boosts_at_tick_0(self, sim_config):
+        #contraflow applied at tick 0 boosts forward edge immediately
         g = _make_linear_graph(3)
         canonical = _make_stub_canonical(g)
         network_state = NetworkState(canonical)
@@ -564,8 +558,141 @@ class TestInterventionContraflow:
 
         engine.step()  # tick 0
         edge_key = network_state._edge_id_to_key[1]
-        assert network_state._states[edge_key].speed_multiplier == pytest.approx(0.0)
+        assert network_state._states[edge_key].speed_multiplier == pytest.approx(1.0)
+        assert network_state._states[edge_key].capacity_multiplier == pytest.approx(2.0)
         assert 1 in network_state._contraflow_edges
+
+
+class TestRerouteTransitSync:
+    #reroute of an in-transit agent must keep the node it drives toward,
+    #so it is not falsely evacuated mid-network (audit 2.1)
+
+    def _branch_graph(self):
+        # path via node 1 (0->1->3) plus a cheaper path that skips node 1 (0->2->3)
+        g = nx.MultiDiGraph()
+        for n in range(4):
+            g.add_node(n, is_exit=(n == 3))
+
+        def _add(u, v, eid, ff):
+            g.add_edge(
+                u, v, key=0, edge_id=eid, length_m=100.0,
+                capacity_veh_per_hour=1800.0, speed_kph=36.0,
+                ff_time_sec=ff, lanes_est=1.0,
+            )
+
+        _add(0, 1, 1, 10.0)
+        _add(1, 3, 2, 10.0)
+        _add(0, 2, 3, 1.0)
+        _add(2, 3, 4, 1.0)
+        return g
+
+    def _make_engine(self, g, sim_config, agents):
+        from flood_evac.routing.factory import build_router
+        network_state = NetworkState(_make_stub_canonical(g))
+        demand_layer = DemandLayer(DemandConfig(entries=[]), seed=42)
+        demand_layer._agents = agents
+        hazard_schedule = FloodScheduleManager([])
+        router = build_router(
+            RoutingConfig(strategy="adaptive", reroute_interval=1),
+            tick_duration_sec=sim_config.tick_duration_sec,
+        )
+        movement_engine = MovementEngine(network_state, sim_config)
+        engine = SimulationEngine(
+            config=sim_config,
+            network_state=network_state,
+            hazard_schedule=hazard_schedule,
+            demand_layer=demand_layer,
+            router=router,
+            movement_engine=movement_engine,
+            exit_node_ids=[3],
+        )
+        return engine, network_state, movement_engine
+
+    def test_reroute_keeps_heading_node(self, sim_config):
+        #shortest path from edge start skips node 1, reroute must still keep node 1
+        g = self._branch_graph()
+        agent = Agent(
+            agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0,
+            route=[0, 1, 3], current_node_id=0, status=PacketStatus.IN_TRANSIT,
+        )
+        engine, _, _ = self._make_engine(g, sim_config, [agent])
+        engine._update_routing(0)
+        # node 1 is the node the agent drives toward, it must stay in the route
+        assert 1 in agent.route
+
+    def test_in_transit_agent_not_falsely_evacuated(self, sim_config):
+        #after reroute mid-transit, arriving at non-exit node 1 must not evacuate
+        g = self._branch_graph()
+        agent = Agent(
+            agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0,
+            route=[0, 1, 3], current_node_id=0, status=PacketStatus.IN_TRANSIT,
+        )
+        engine, _, movement_engine = self._make_engine(g, sim_config, [agent])
+        # agent in transit on edge 0->1, one tick from arrival
+        movement_engine.transit_list[(0, 1, 0)].append((agent, 1.0))
+        movement_engine._active_transit_edges.add((0, 1, 0))
+        engine._update_routing(0)
+        movement_engine.step(1)
+        # node 1 is not an exit, agent must keep going, not evacuate
+        assert agent.status != PacketStatus.EVACUATED
+        assert agent.current_node_id == 1
+
+
+class TestFloodDepthHazard:
+    #FLOOD events set edge depth in NetworkState and derive speed (audit 4.1)
+
+    def test_flood_event_sets_depth_and_closes_deep(self, sim_config):
+        from flood_evac.config.models import FloodEvent, ImpactType
+
+        g = _make_linear_graph(3)
+        network_state = NetworkState(_make_stub_canonical(g))
+        # deep flood on edge_id=2 (1->2) at tick 0
+        ev = FloodEvent(edge_id=2, tick=0, impact=ImpactType.FLOOD, factor=0.0, depth_m=0.6)
+        hazard_schedule = FloodScheduleManager([ev])
+        demand_layer = DemandLayer(DemandConfig(entries=[]), seed=42)
+        from flood_evac.routing.factory import build_router
+        router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+        movement_engine = MovementEngine(network_state, sim_config)
+        engine = SimulationEngine(
+            config=sim_config,
+            network_state=network_state,
+            hazard_schedule=hazard_schedule,
+            demand_layer=demand_layer,
+            router=router,
+            movement_engine=movement_engine,
+            exit_node_ids=[2],
+        )
+        engine.step()  # tick 0
+        edge_key = network_state._edge_id_to_key[2]
+        state = network_state._states[edge_key]
+        assert state.flood_depth_m == pytest.approx(0.6)
+        assert state.speed_multiplier == pytest.approx(0.0)
+
+    def test_shallow_flood_event_keeps_edge_open(self, sim_config):
+        from flood_evac.config.models import FloodEvent, ImpactType
+
+        g = _make_linear_graph(3)
+        network_state = NetworkState(_make_stub_canonical(g))
+        ev = FloodEvent(edge_id=2, tick=0, impact=ImpactType.FLOOD, factor=0.0, depth_m=0.1)
+        hazard_schedule = FloodScheduleManager([ev])
+        demand_layer = DemandLayer(DemandConfig(entries=[]), seed=42)
+        from flood_evac.routing.factory import build_router
+        router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+        movement_engine = MovementEngine(network_state, sim_config)
+        engine = SimulationEngine(
+            config=sim_config,
+            network_state=network_state,
+            hazard_schedule=hazard_schedule,
+            demand_layer=demand_layer,
+            router=router,
+            movement_engine=movement_engine,
+            exit_node_ids=[2],
+        )
+        engine.step()  # tick 0
+        edge_key = network_state._edge_id_to_key[2]
+        state = network_state._states[edge_key]
+        assert state.flood_depth_m == pytest.approx(0.1)
+        assert 0.0 < state.speed_multiplier < 1.0
 
 
 # Additional integration tests

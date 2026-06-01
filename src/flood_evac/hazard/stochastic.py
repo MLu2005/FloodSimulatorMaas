@@ -80,11 +80,20 @@ class StochasticFloodGenerator:
         sorted_edges = sorted(edge_ids, key=lambda eid: susceptibility.get(eid, 0.5), reverse=True)
         selected = sorted_edges[:n_affected]
 
+        # Onset ordered by susceptibility = a flood front, not random point
+        # events (audit 4.3). The lowest-lying / most-susceptible edge (rank 0)
+        # floods first near tick 0; higher ground floods progressively later,
+        # spread across the first third of the run. Small jitter so ties do not
+        # all fire on the exact same tick.
+        tick_max = max(1, self._max_ticks // 3)
+        n = len(selected)
+
         events: list[FloodEvent] = []
-        for edge_id in selected:
-            # Assign random tick in first third of simulation
-            tick_max = max(1, self._max_ticks // 3)
-            tick = int(self._rng.integers(0, tick_max))
+        for rank, edge_id in enumerate(selected):
+            frac = rank / max(1, n - 1)  # 0.0 (most susceptible) .. 1.0 (least)
+            base_tick = int(frac * (tick_max - 1)) if tick_max > 1 else 0
+            jitter = int(self._rng.integers(0, max(1, tick_max // 10 + 1)))
+            tick = min(self._max_ticks - 1, base_tick + jitter)
 
             # Assign impact type from fixed distribution
             impact_idx = int(self._rng.choice(len(_IMPACT_TYPES), p=_IMPACT_PROBS))

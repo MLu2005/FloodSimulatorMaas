@@ -491,3 +491,61 @@ class TestModeToggle:
         assert a.information_access == 1.0
         assert a.rerouting_willingness == 1.0
         assert a.departure_delay == 0
+
+
+class TestRealismAuditDemand:
+    #audit 5.1 (staggered homogeneous departures), 5.3 (Beta trait mean),
+    #5.4 (vehicle-type crossable depth)
+
+    def _make_n_agents(self, n, behavior, seed=42):
+        entries = [DemandEntry(origin_node_id=i, num_vehicles=1, departure_tick=0) for i in range(n)]
+        layer = DemandLayer(DemandConfig(entries=entries), behavior=behavior, seed=seed)
+        return layer.all_agents
+
+    def test_homogeneous_departures_are_staggered(self):
+        #5.1: homogeneous mode with a delay curve spreads departures over the
+        #window, not one synchronized tick
+        behavior = BehaviorConfig(
+            mode="homogeneous",
+            departure_delay_distribution="normal",
+            departure_delay_max_ticks=20,
+        )
+        agents = self._make_n_agents(60, behavior)
+        delays = {a.departure_delay for a in agents}
+        assert len(delays) > 1, "homogeneous departures must be spread, not constant"
+        for a in agents:
+            assert 0 <= a.departure_delay <= 20
+
+    def test_homogeneous_none_still_zero(self):
+        #5.1: distribution=none keeps everyone at tick 0
+        behavior = BehaviorConfig(mode="homogeneous", departure_delay_distribution="none")
+        agents = self._make_n_agents(10, behavior)
+        assert all(a.departure_delay == 0 for a in agents)
+
+    def test_trait_mean_matches_baseline_no_pileup(self):
+        #5.3: high baseline (0.8) must not pile at 1.0; realized mean ~ baseline
+        behavior = BehaviorConfig(mode="heterogeneous", compliance_rate=0.8)
+        agents = self._make_n_agents(400, behavior)
+        vals = [a.compliance_rate for a in agents]
+        mean = sum(vals) / len(vals)
+        assert 0.72 <= mean <= 0.88, f"mean {mean} skewed from baseline 0.8"
+        frac_at_one = sum(1 for v in vals if v >= 0.999) / len(vals)
+        assert frac_at_one < 0.05, "too much mass piled at 1.0"
+
+    def test_crossable_depth_keyed_to_vehicle_type(self):
+        #5.4: trucks cross deeper than cars on average (depth keyed off type)
+        behavior = BehaviorConfig(
+            mode="heterogeneous",
+            vehicle_type_distribution={"car": 1.0},
+        )
+        cars = self._make_n_agents(200, behavior, seed=1)
+        behavior_t = BehaviorConfig(
+            mode="heterogeneous",
+            vehicle_type_distribution={"truck": 1.0},
+        )
+        trucks = self._make_n_agents(200, behavior_t, seed=1)
+        car_mean = sum(a.max_flood_depth_crossable for a in cars) / len(cars)
+        truck_mean = sum(a.max_flood_depth_crossable for a in trucks) / len(trucks)
+        assert truck_mean > car_mean
+        assert 0.25 <= car_mean <= 0.35   # ~0.3 table value
+        assert 0.45 <= truck_mean <= 0.55  # ~0.5 table value

@@ -39,12 +39,78 @@ class MovementEngine:
         self._active_transit_edges: set[tuple[int, int, int]] = set()
         self._active_queue_edges: set[tuple[int, int, int]] = set()
         self._occupied_edges: set[tuple[int, int, int]] = set()
+        # agents stranded on an edge that flooded closed during the last step
+        # (edge_key -> list of agents). Reset each step. Read by metrics so a
+        # stranded agent still gets its exposure tick before it leaves transit.
+        self.last_stranded: dict[tuple[int, int, int], list["Agent"]] = {}
 
         # Initialize lists for all edges
         for edge_key in network._states.keys():
             self.transit_list[edge_key] = []
             self.queue_list[edge_key] = []
             self.flow_credits[edge_key] = 0.0
+
+    def _best_open_key(self, u: int, v: int) -> int | None:
+        """Pick the best open parallel key for node pair (u, v)
+
+        Routing returns only node IDs, so the parallel key is not carried. At
+        move time pick the open edge (speed_multiplier > 0) with the lowest
+        ff_time_sec. Returns None if no parallel edge between u and v is open.
+        This keeps movement on the same edge routing would have used instead of
+        always driving key 0 (which may be closed while key 1 is open).
+        """
+        graph = self.network._canonical.graph
+        if not graph.has_edge(u, v):
+            return None
+        best_key = None
+        best_ff = math.inf
+        for key in graph[u][v]:
+            edge_key = (u, v, key)
+            state = self.network._states.get(edge_key)
+            if state is None or state.speed_multiplier == 0.0:
+                continue
+            if edge_key not in self.transit_list:
+                continue
+            ff = graph[u][v][key].get("ff_time_sec", math.inf)
+            if ff < best_ff:
+                best_ff = ff
+                best_key = key
+        return best_key
+
+    def _edge_storage_capacity(self, edge_key: tuple[int, int, int]) -> float:
+        """Max vehicles an edge can physically hold.
+
+        Jam density ~133 veh/km/lane times lanes times length. storage_multiplier
+        grows storage when contraflow adds lanes.
+        """
+        u, v, key = edge_key
+        attrs = self.network._canonical.graph.get_edge_data(u, v, key)
+        state = self.network.get_edge_state(u, v, key)
+        lanes = attrs.get("lanes_est", 1.0) * state.storage_multiplier
+        length = attrs.get("length_m", 1.0)
+        return max(1.0, 133.0 * lanes * (length / 1000.0))
+
+    def _edge_occupancy(self, edge_key: tuple[int, int, int]) -> float:
+        """Vehicles currently on the edge (driving + queued at its end)."""
+        return sum(a.num_vehicles for a, _ in self.transit_list[edge_key]) + \
+               sum(a.num_vehicles for a in self.queue_list[edge_key])
+
+    def has_storage_room(self, edge_key: tuple[int, int, int], num_vehicles: float) -> bool:
+        """True if the edge can hold num_vehicles more without passing jam density."""
+        return self._edge_occupancy(edge_key) + num_vehicles <= self._edge_storage_capacity(edge_key)
+
+    def try_admit_to_edge(self, agent: "Agent", edge_key: tuple[int, int, int]) -> bool:
+        """Admit an agent onto an edge only if the edge has storage room.
+
+        Used at origin injection so new agents queue at their origin node
+        instead of piling onto a full first edge past jam density. Returns True
+        if admitted (agent handed to add_agent_to_edge), False if the edge is
+        full and the agent should wait at the origin and retry next tick.
+        """
+        if not self.has_storage_room(edge_key, agent.num_vehicles):
+            return False
+        self.add_agent_to_edge(agent, edge_key)
+        return True
 
     def add_agent_to_edge(self, agent: "Agent", edge_key: tuple[int, int, int]) -> None:
         """
@@ -89,6 +155,20 @@ class MovementEngine:
         )
         for edge_key in active_transit_edges:
             t_list = self.transit_list[edge_key]
+            # If the edge flooded closed mid-drive, strand the cars on it.
+            # A road that floods should trap the cars on it, not let them
+            # coast to the end at the old speed.
+            edge_state = self.network._states.get(edge_key)
+            if edge_state is not None and edge_state.speed_multiplier == 0.0 and t_list:
+                stranded = []
+                for agent, _ in t_list:
+                    agent.status = PacketStatus.TRAPPED
+                    self._transit_total_ticks.pop((agent.agent_id, edge_key), None)
+                    stranded.append(agent)
+                self.last_stranded[edge_key] = stranded
+                self.transit_list[edge_key] = []
+                self._active_transit_edges.discard(edge_key)
+                continue
             new_t_list: list[tuple["Agent", float]] = []
             for agent, remaining in t_list:
                 remaining -= 1.0
@@ -108,20 +188,52 @@ class MovementEngine:
             else:
                 self._active_transit_edges.discard(edge_key)
 
+    def _node_discharge_per_tick(self, v: int) -> float:
+        """Max vehicles a junction node v can discharge in one tick.
+
+        A junction is one conflict point shared by all its inbound approaches,
+        so total throughput is bounded by the single highest-capacity approach,
+        not the sum of all of them. Without this a 4-way node passes 4x flow
+        through one point with no competition.
+        """
+        graph = self.network._canonical.graph
+        if v not in graph:
+            return 0.0
+        best = 0.0
+        for u in graph.predecessors(v):
+            for key in graph[u][v]:
+                attrs = graph[u][v][key]
+                state = self.network.get_edge_state(u, v, key)
+                cap = attrs.get("capacity_veh_per_hour", 0.0) * state.capacity_multiplier
+                rate = cap * (self.config.tick_duration_sec / 3600.0)
+                if rate > best:
+                    best = rate
+        return best
+
     def _process_queues(self, tick: int = 0) -> None:
         """
         Process the intersection queues and let agents move to their next edge
-        
-        We accumulate "flow credits" based on the edge's capacity. When enough 
-        credits build up, we let vehicles through—as long as the next edge isn't 
+
+        We accumulate "flow credits" based on the edge's capacity. When enough
+        credits build up, we let vehicles through—as long as the next edge isn't
         already backed up with a traffic jam (spillback)
+
+        A per-node discharge budget is shared across all inbound edges of a
+        junction, so several approaches into the same node compete for one
+        conflict point instead of each discharging on its own capacity.
         """
-        
+
         active_queue_edges = (
             list(self._active_queue_edges)
             if self._active_queue_edges
             else [edge for edge, agents in self.queue_list.items() if agents]
         )
+        # Per-junction discharge budget for this tick, shared by all inbound
+        # edges of node v. Computed lazily. released_nodes tracks nodes that
+        # already let a packet through this tick, so the first (possibly
+        # indivisible) head packet always flows even when node_rate < head.
+        node_budget: dict[int, float] = {}
+        released_nodes: set[int] = set()
         for edge_key in active_queue_edges:
             q_list = self.queue_list[edge_key]
             if not q_list:
@@ -139,14 +251,32 @@ class MovementEngine:
             
             # Accumulate fractional flow credits
             self.flow_credits[edge_key] += service_rate_per_tick
-            
+
+            # Cap banked credits. Without this, an edge blocked by downstream
+            # spillback keeps banking capacity every tick, then dumps a whole
+            # jam in one tick when the block clears. An intersection cannot
+            # store throughput, so limit credits to one tick of service or the
+            # head packet (whichever is larger, so an indivisible packet can
+            # still leave).
+            credit_cap = max(service_rate_per_tick, float(q_list[0].num_vehicles))
+            if self.flow_credits[edge_key] > credit_cap:
+                self.flow_credits[edge_key] = credit_cap
+
+            node_budget.setdefault(v, self._node_discharge_per_tick(v))
+
             # Release agents while queue has items and we have enough flow credits
             while q_list and self.flow_credits[edge_key] >= q_list[0].num_vehicles:
                 agent = q_list[0]
-                
+
+                # Junction conflict point: cap total release across all inbound
+                # edges of node v. The first packet of the tick always passes
+                # (indivisible head), later ones need remaining node budget.
+                if v in released_nodes and node_budget[v] < agent.num_vehicles:
+                    break
+
                 # Check downstream block (spillback)
-                can_move = True 
-                
+                can_move = True
+
                 current_node = v
                 next_node = None
                 
@@ -155,36 +285,32 @@ class MovementEngine:
                     if current_idx + 1 < len(agent.route):
                         next_node = agent.route[current_idx + 1]
                         
+                # Pick the open parallel edge for the next hop (not always key 0)
+                target_key = None
                 if next_node is not None:
-                    target_key = (current_node, next_node, 0)
-                    if target_key in self.transit_list:
-                        u_t, v_t, key_t = target_key
-                        t_attrs = self.network._canonical.graph.get_edge_data(u_t, v_t, key_t)
-                        lanes = t_attrs.get("lanes_est", 1.0)
-                        length = t_attrs.get("length_m", 1.0)
-                        # ~133 veh/km/lane jam density
-                        storage_capacity = max(1.0, 133.0 * lanes * (length / 1000.0))
-                        
-                        target_occupancy = sum(a.num_vehicles for a, _ in self.transit_list[target_key]) + \
-                                           sum(a.num_vehicles for a in self.queue_list[target_key])
-                                           
-                        if target_occupancy + agent.num_vehicles > storage_capacity:
-                            can_move = False
-                
+                    best_key = self._best_open_key(current_node, next_node)
+                    if best_key is not None:
+                        target_key = (current_node, next_node, best_key)
+
+                if target_key is not None:
+                    if not self.has_storage_room(target_key, agent.num_vehicles):
+                        can_move = False
+
                 if can_move:
                     q_list.pop(0)
                     self.flow_credits[edge_key] -= agent.num_vehicles
-                    
+                    node_budget[v] -= agent.num_vehicles
+                    released_nodes.add(v)
+
                     # Move to next edge or evacuate
                     agent.current_node_id = current_node
-                    
+
                     if next_node is not None:
-                        target_key = (current_node, next_node, 0)
-                        if target_key in self.transit_list:
+                        if target_key is not None:
                             self.add_agent_to_edge(agent, target_key)
                         else:
-                            agent.status = PacketStatus.EVACUATED
-                            agent.arrival_tick = tick
+                            # no open parallel edge to next_node: cannot proceed
+                            agent.status = PacketStatus.TRAPPED
                     else:
                         agent.status = PacketStatus.EVACUATED
                         agent.arrival_tick = tick
@@ -217,6 +343,7 @@ class MovementEngine:
 
     def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick
+        self.last_stranded = {}
         self._advance_transit()
         self._process_queues(tick)
         self._sync_network_state()

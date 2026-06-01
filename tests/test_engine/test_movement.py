@@ -99,9 +99,12 @@ def test_spillback_blocks_entry(movement_engine):
     assert len(movement_engine.queue_list[edge_0_1]) == 1
     assert movement_engine.queue_list[edge_0_1][0] == agent
     # Agent status remains in queue
-    assert getattr(agent, "status", PacketStatus.IN_QUEUE) in [PacketStatus.IN_QUEUE, PacketStatus.IN_TRANSIT] 
-    # Did not consume flow credits( 100.0 + 2.5 base service rate)
-    assert movement_engine.flow_credits[edge_0_1] == 102.5
+    assert getattr(agent, "status", PacketStatus.IN_QUEUE) in [PacketStatus.IN_QUEUE, PacketStatus.IN_TRANSIT]
+    # Credits were not spent on a release (agent stayed queued). Banked credits
+    # are capped at one tick of service (or the head packet size, whichever is
+    # larger) so a cleared spillback cannot dump a whole jam at once: here
+    # max(2.5 service rate, 1 head vehicle) == 2.5.
+    assert movement_engine.flow_credits[edge_0_1] == 2.5
 
 def test_state_sync(movement_engine, network_state):
     from flood_evac.models.data import Agent
@@ -139,3 +142,231 @@ def test_trapped_agent_has_no_arrival_tick():
     agent.status = PacketStatus.TRAPPED
     assert hasattr(agent, "arrival_tick"), "Agent must have arrival_tick field"
     assert agent.arrival_tick is None
+
+
+# Parallel-edge handling (audit 1.1): movement must not hardcode key 0
+
+import networkx as nx
+from flood_evac.network.state import NetworkState
+from flood_evac.config.models import SimulationConfig
+
+
+def _parallel_engine():
+    #node 1->2 has two parallel edges: key 0 and key 1
+    g = nx.MultiDiGraph()
+    g.add_node(0, is_exit=False)
+    g.add_node(1, is_exit=False)
+    g.add_node(2, is_exit=True)
+    g.add_edge(0, 1, key=0, edge_id=1, length_m=100.0,
+               capacity_veh_per_hour=1800.0, speed_kph=36.0, ff_time_sec=10.0, lanes_est=1.0)
+    g.add_edge(1, 2, key=0, edge_id=2, length_m=100.0,
+               capacity_veh_per_hour=1800.0, speed_kph=36.0, ff_time_sec=10.0, lanes_est=1.0)
+    g.add_edge(1, 2, key=1, edge_id=3, length_m=100.0,
+               capacity_veh_per_hour=1800.0, speed_kph=36.0, ff_time_sec=10.0, lanes_est=1.0)
+
+    class StubCanonical:
+        graph = g
+    from flood_evac.engine import MovementEngine
+    ns = NetworkState(StubCanonical())
+    eng = MovementEngine(ns, SimulationConfig(tick_duration_sec=5.0))
+    return eng, ns
+
+
+def test_best_open_key_skips_closed_parallel():
+    #key 0 closed, key 1 open -> helper picks key 1
+    eng, ns = _parallel_engine()
+    ns.set_speed_multiplier(1, 2, 0, 0.0)  # close key 0
+    assert eng._best_open_key(1, 2) == 1
+
+
+def test_best_open_key_none_when_all_closed():
+    eng, ns = _parallel_engine()
+    ns.set_speed_multiplier(1, 2, 0, 0.0)
+    ns.set_speed_multiplier(1, 2, 1, 0.0)
+    assert eng._best_open_key(1, 2) is None
+
+
+def test_release_uses_open_parallel_key():
+    #agent queued on 0->1, next hop 1->2 has key0 closed; must move via key1
+    from flood_evac.models.data import Agent, PacketStatus
+    eng, ns = _parallel_engine()
+    ns.set_speed_multiplier(1, 2, 0, 0.0)  # close key 0 of next hop
+
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1, 2])
+    agent.current_node_id = 0
+    agent.status = PacketStatus.IN_QUEUE
+    eng.queue_list[(0, 1, 0)].append(agent)
+    eng.flow_credits[(0, 1, 0)] = 100.0
+
+    eng._process_queues(tick=0)
+
+    # agent left 0->1 and is on the OPEN parallel edge key 1, not trapped/evacuated
+    assert agent.status == PacketStatus.IN_TRANSIT
+    assert len(eng.transit_list[(1, 2, 1)]) == 1
+    assert eng.transit_list[(1, 2, 0)] == []
+
+
+def test_transit_agent_stranded_when_edge_floods_mid_drive():
+    #audit 1.6: edge closes (speed->0) while agent mid-transit -> agent TRAPPED,
+    #not coasting to the end
+    from flood_evac.models.data import Agent, PacketStatus
+    eng, ns = _parallel_engine()
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1, 2])
+    agent.current_node_id = 0
+    eng.add_agent_to_edge(agent, (0, 1, 0))  # 2 ticks of transit
+    assert agent.status == PacketStatus.IN_TRANSIT
+
+    # edge floods closed mid-drive
+    ns.set_speed_multiplier(0, 1, 0, 0.0)
+    eng._advance_transit()
+
+    assert agent.status == PacketStatus.TRAPPED
+    assert eng.transit_list[(0, 1, 0)] == []
+    assert agent not in [a for a in eng.queue_list[(0, 1, 0)]]
+
+
+def test_transit_agent_continues_when_edge_open():
+    #control: open edge -> agent keeps driving normally (no false stranding)
+    from flood_evac.models.data import Agent, PacketStatus
+    eng, ns = _parallel_engine()
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1, 2])
+    agent.current_node_id = 0
+    eng.add_agent_to_edge(agent, (0, 1, 0))
+    eng._advance_transit()
+    assert agent.status == PacketStatus.IN_TRANSIT  # still driving (2-tick edge)
+
+
+def test_release_trapped_when_all_parallel_closed():
+    #both parallel next-hop edges closed -> agent cannot proceed, stays queued
+    from flood_evac.models.data import Agent, PacketStatus
+    eng, ns = _parallel_engine()
+    ns.set_speed_multiplier(1, 2, 0, 0.0)
+    ns.set_speed_multiplier(1, 2, 1, 0.0)
+
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1, 2])
+    agent.current_node_id = 0
+    agent.status = PacketStatus.IN_QUEUE
+    eng.queue_list[(0, 1, 0)].append(agent)
+    eng.flow_credits[(0, 1, 0)] = 100.0
+
+    eng._process_queues(tick=0)
+
+    # no open next edge: agent must not be falsely evacuated
+    assert agent.status != PacketStatus.EVACUATED
+    assert eng.transit_list[(1, 2, 0)] == []
+    assert eng.transit_list[(1, 2, 1)] == []
+
+
+# Origin admission gate (audit 1.4): new agents must not pile onto a full
+# first edge past jam density; they wait at the origin instead.
+
+def test_try_admit_blocks_when_edge_full(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    # edge 0->1 storage ~13.3 veh (133 * 1 lane * 0.1 km). Fill it.
+    blocker = Agent(agent_id=99, origin_node_id=0, num_vehicles=13,
+                    departure_tick=0, route=[0, 1])
+    blocker.status = PacketStatus.IN_TRANSIT
+    movement_engine.transit_list[edge_0_1].append((blocker, 10.0))
+
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1])
+    admitted = movement_engine.try_admit_to_edge(agent, edge_0_1)
+
+    assert admitted is False
+    assert agent.status != PacketStatus.IN_TRANSIT
+    # only the blocker is on the edge
+    assert len(movement_engine.transit_list[edge_0_1]) == 1
+
+
+def test_try_admit_succeeds_when_room(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    agent = Agent(agent_id=1, origin_node_id=0, num_vehicles=1,
+                  departure_tick=0, route=[0, 1])
+    admitted = movement_engine.try_admit_to_edge(agent, edge_0_1)
+
+    assert admitted is True
+    assert agent.status == PacketStatus.IN_TRANSIT
+    assert len(movement_engine.transit_list[edge_0_1]) == 1
+
+
+def test_storage_helpers(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    assert movement_engine._edge_storage_capacity(edge_0_1) == pytest.approx(13.3)
+    assert movement_engine._edge_occupancy(edge_0_1) == 0
+
+    a = Agent(agent_id=5, origin_node_id=0, num_vehicles=3,
+              departure_tick=0, route=[0, 1])
+    a.status = PacketStatus.IN_TRANSIT
+    movement_engine.transit_list[edge_0_1].append((a, 2.0))
+    assert movement_engine._edge_occupancy(edge_0_1) == 3
+    assert movement_engine.has_storage_room(edge_0_1, 10) is True
+    assert movement_engine.has_storage_room(edge_0_1, 11) is False
+
+
+# Shared intersection capacity (audit 1.3): two approaches into one node
+# compete for one conflict point, not each on its own capacity.
+
+def _merge_engine():
+    # a(0) -> c(2) and b(1) -> c(2) -> exit(3). Both approaches feed node 2.
+    g = nx.MultiDiGraph()
+    g.add_node(0, is_exit=False)
+    g.add_node(1, is_exit=False)
+    g.add_node(2, is_exit=False)
+    g.add_node(3, is_exit=True)
+    # 720 veh/hr = 1.0 veh per 5s tick. node 2 discharge cap = 1.0/tick.
+    g.add_edge(0, 2, key=0, edge_id=1, length_m=100.0,
+               capacity_veh_per_hour=720.0, speed_kph=36.0, ff_time_sec=10.0, lanes_est=1.0)
+    g.add_edge(1, 2, key=0, edge_id=2, length_m=100.0,
+               capacity_veh_per_hour=720.0, speed_kph=36.0, ff_time_sec=10.0, lanes_est=1.0)
+    # wide outlet with big storage so spillback never blocks
+    g.add_edge(2, 3, key=0, edge_id=3, length_m=1000.0,
+               capacity_veh_per_hour=9000.0, speed_kph=50.0, ff_time_sec=72.0, lanes_est=4.0)
+
+    class StubCanonical:
+        graph = g
+    ns = NetworkState(StubCanonical())
+    eng = MovementEngineImport()(ns, SimulationConfig(tick_duration_sec=5.0))
+    return eng, ns
+
+
+def MovementEngineImport():
+    from flood_evac.engine import MovementEngine
+    return MovementEngine
+
+
+def test_node_discharge_shared_across_approaches():
+    from flood_evac.models.data import Agent, PacketStatus
+    eng, ns = _merge_engine()
+
+    a = Agent(agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0, route=[0, 2, 3])
+    a.current_node_id = 0
+    a.status = PacketStatus.IN_QUEUE
+    b = Agent(agent_id=2, origin_node_id=1, num_vehicles=1, departure_tick=0, route=[1, 2, 3])
+    b.current_node_id = 1
+    b.status = PacketStatus.IN_QUEUE
+    eng.queue_list[(0, 2, 0)].append(a)
+    eng.queue_list[(1, 2, 0)].append(b)
+    eng.flow_credits[(0, 2, 0)] = 100.0
+    eng.flow_credits[(1, 2, 0)] = 100.0
+
+    eng._process_queues(tick=0)
+
+    # node 2 budget = 1.0/tick: only one approach gets through this tick,
+    # the other waits. Without the node cap both would release.
+    queued = len(eng.queue_list[(0, 2, 0)]) + len(eng.queue_list[(1, 2, 0)])
+    assert queued == 1
+
+    # next tick: fresh node budget releases the other one
+    eng._process_queues(tick=1)
+    queued = len(eng.queue_list[(0, 2, 0)]) + len(eng.queue_list[(1, 2, 0)])
+    assert queued == 0

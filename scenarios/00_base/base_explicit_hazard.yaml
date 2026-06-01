@@ -38,18 +38,27 @@ demand:
     num_vehicles: 1
     departure_tick: 0
 hazard:
+  # Onset re-timed to overlap the evacuation (audit 4.2). Departures span
+  # tick 0..~30 (staggered below); flood now hits while agents are on the road
+  # at ticks 15/25/40 instead of 100/200/300 (after everyone has cleared), so
+  # adaptive routing has live disruption to route around. A late closure (tick
+  # 60) recedes at tick 180 to exercise recovery (audit 4.4).
   events:
   - edge_id: 42
-    tick: 100
+    tick: 15
     impact: speed_reduction
     factor: 0.5
   - edge_id: 99
-    tick: 200
+    tick: 25
     impact: capacity_reduction
     factor: 0.3
   - edge_id: 150
-    tick: 300
+    tick: 40
     impact: closed
+    factor: 0.0
+  - edge_id: 150
+    tick: 180
+    impact: recovery
     factor: 0.0
   stochastic: null
 routing:
@@ -63,8 +72,10 @@ seed: 42
 behavior:
   mode: homogeneous
   compliance_rate: 1.0
-  departure_delay_distribution: none
-  departure_delay_max_ticks: 0
+  # Staggered departures (audit 4.2/5.1): spread mobilization over ~30 ticks so
+  # road occupancy overlaps the re-timed flood onset instead of a tick-0 burst.
+  departure_delay_distribution: normal
+  departure_delay_max_ticks: 30
   information_access: 1.0
   rerouting_willingness: 1.0
 interventions:
