@@ -77,29 +77,38 @@ class AdaptiveRouter:
         Returns:
             True if we should reroute AND the agent agrees to reroute
         """
-        # Determine if reroute is warranted
+        # Determine if reroute is warranted. lookahead_edges=0 preserves the
+        # older full-route blockage check; positive values bound perception to
+        # the next N edges on the planned route.
         reroute_warranted = False
+        reroute_reason: str | None = None
 
         # Check 1) interval trigger
         if current_tick % self._reroute_interval == 0:
             reroute_warranted = True
+            reroute_reason = "interval"
 
-        # Check 2) blockage on remaining route
+        # Check 2) blockage on visible remaining route
         if not reroute_warranted and agent.route and agent.current_node_id is not None:
             try:
                 current_idx = agent.route.index(agent.current_node_id)
-                remaining = agent.route[current_idx:]
             except ValueError:
-                remaining = agent.route
+                current_idx = 0
 
-            for i in range(len(remaining) - 1):
-                u, v = remaining[i], remaining[i + 1]
+            end_idx = len(agent.route) - 1
+            lookahead = int(getattr(agent, "lookahead_edges", 0) or 0)
+            if lookahead > 0:
+                end_idx = min(current_idx + lookahead, end_idx)
+
+            for i in range(current_idx, end_idx):
+                u, v = agent.route[i], agent.route[i + 1]
                 # Check all parallel edges between u and v
                 if graph.has_edge(u, v):
                     for key in graph[u][v]:
                         state = network_state._states.get((u, v, key))
                         if state is not None and state.speed_multiplier == 0.0:
                             reroute_warranted = True
+                            reroute_reason = "visible_blockage"
                             break
                 if reroute_warranted:
                     break
@@ -109,4 +118,8 @@ class AdaptiveRouter:
 
         # Compliance gate) non-compliant agents ignore reroute
         rng = random.Random(agent.agent_id + current_tick)  # tick-varied seed
-        return rng.random() < agent.compliance_rate
+        if rng.random() < agent.compliance_rate:
+            agent.last_reroute_reason = reroute_reason or "reroute"
+            return True
+        agent.last_reroute_reason = "reroute_rejected_compliance"
+        return False

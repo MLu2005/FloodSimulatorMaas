@@ -217,6 +217,11 @@ def test_agents_csv_contains_behavior_columns(tmp_path, fake_result, minimal_con
     assert "departure_delay" in header
     assert "vehicle_type" in header
     assert "household_size" in header
+    assert "known_exit_count" in header
+    assert "actual_exit_node" in header
+    assert "reroute_count" in header
+    assert "route_discovery_mode" in header
+    assert "route_failure_count" in header
 
 
 def test_agents_csv_load_roundtrip(tmp_path, fake_result, minimal_config):

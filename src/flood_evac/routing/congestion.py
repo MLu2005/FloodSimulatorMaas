@@ -136,11 +136,14 @@ class CongestionAwareRouter:
         if agent.current_node_id is None:
             return []
 
-        # Try the agent's known subgraph first, then fall back to the full
-        # graph if it yields no route (avoid false trapping; see static router).
+        # Try the agent's known subgraph first. Legacy/default behavior falls
+        # back to the full graph; strict local modes return [] so the engine can
+        # model searching without confusing "no known route" with physical trap.
         route = self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=True)
         if route:
             return route
+        if getattr(agent, "route_discovery_mode", "fallback_full_graph") != "fallback_full_graph":
+            return []
         return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
 
     def _dijkstra(

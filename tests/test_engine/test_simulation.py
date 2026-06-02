@@ -101,6 +101,12 @@ def three_node_setup(sim_config):
     return engine, network_state, demand_layer, movement_engine
 
 
+def test_simulation_wires_configured_exits_to_movement_engine(three_node_setup):
+    engine, _, _, movement_engine = three_node_setup
+
+    assert movement_engine.exit_node_ids == set(engine.exit_node_ids)
+
+
 
 # Wave 1: Core 9-Phase Orchestration (SIM-01)
 
@@ -320,6 +326,93 @@ class TestTrappedDetection:
         agents = demand_layer.all_agents
         assert len(agents) == 1
         assert agents[0].status == PacketStatus.TRAPPED
+
+    def test_no_known_route_is_searching_not_physical_trapped(self, sim_config):
+        # Local-agent route failure should not be treated as physical trapping
+        # while an open full-graph path to the exit still exists.
+        g = nx.MultiDiGraph()
+        g.add_edge(
+            0, 1, key=0, edge_id=1, length_m=100.0,
+            capacity_veh_per_hour=1800.0, speed_kph=36.0,
+            ff_time_sec=10.0, lanes_est=1.0, highway="residential",
+        )
+        network_state = NetworkState(_make_stub_canonical(g))
+        demand_layer = DemandLayer(
+            DemandConfig(entries=[DemandEntry(origin_node_id=0, num_vehicles=1, departure_tick=0)]),
+            behavior=BehaviorConfig(
+                local_knowledge_baseline=0.0,
+                route_discovery_mode="known_only",
+            ),
+            seed=42,
+        )
+        hazard_schedule = FloodScheduleManager([])
+
+        from flood_evac.routing.factory import build_router
+        router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+        movement_engine = MovementEngine(network_state, sim_config)
+
+        engine = SimulationEngine(
+            config=sim_config,
+            network_state=network_state,
+            hazard_schedule=hazard_schedule,
+            demand_layer=demand_layer,
+            router=router,
+            movement_engine=movement_engine,
+            exit_node_ids=[1],
+        )
+
+        engine.step()
+        agent = demand_layer.all_agents[0]
+        assert agent.status == PacketStatus.AT_NODE
+        assert agent.route == []
+        assert agent.route_failure_count == 1
+        assert agent.last_reroute_reason == "searching_for_route"
+
+    def test_delayed_global_discovery_waits_then_routes(self, sim_config):
+        # delayed_global agents wait/search first, then use full-graph
+        # discovery instead of silently falling back on the first failed route.
+        g = nx.MultiDiGraph()
+        g.add_edge(
+            0, 1, key=0, edge_id=1, length_m=100.0,
+            capacity_veh_per_hour=1800.0, speed_kph=36.0,
+            ff_time_sec=10.0, lanes_est=1.0, highway="residential",
+        )
+        network_state = NetworkState(_make_stub_canonical(g))
+        demand_layer = DemandLayer(
+            DemandConfig(entries=[DemandEntry(origin_node_id=0, num_vehicles=1, departure_tick=0)]),
+            behavior=BehaviorConfig(
+                local_knowledge_baseline=0.0,
+                route_discovery_mode="delayed_global",
+                route_discovery_delay_ticks_baseline=2,
+            ),
+            seed=42,
+        )
+        hazard_schedule = FloodScheduleManager([])
+
+        from flood_evac.routing.factory import build_router
+        router = build_router(RoutingConfig(strategy="static"), tick_duration_sec=5.0)
+        movement_engine = MovementEngine(network_state, sim_config)
+
+        engine = SimulationEngine(
+            config=sim_config,
+            network_state=network_state,
+            hazard_schedule=hazard_schedule,
+            demand_layer=demand_layer,
+            router=router,
+            movement_engine=movement_engine,
+            exit_node_ids=[1],
+        )
+
+        engine.step()
+        agent = demand_layer.all_agents[0]
+        assert agent.status == PacketStatus.AT_NODE
+        assert agent.route_failure_count == 1
+
+        engine.step()
+        assert agent.route == [0, 1]
+        assert agent.status in {PacketStatus.IN_TRANSIT, PacketStatus.IN_QUEUE, PacketStatus.EVACUATED}
+        assert agent.route_failure_count == 2
+        assert agent.route_search_ticks == 0
 
     def test_agent_not_trapped_when_alternative_path_exists(self, sim_config):
         #agent is NOT trapped if an alternative path to exit is open

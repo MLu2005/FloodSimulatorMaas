@@ -400,6 +400,20 @@ class TestBehavioralHeterogeneity:
         agents = self._make_n_agents(10, behavior)
         assert all(a.rerouting_willingness == 0.5 for a in agents)
 
+    def test_homogeneous_agents_get_bounded_knowledge_controls(self):
+        behavior = BehaviorConfig(
+            mode="homogeneous",
+            known_exit_count_baseline=2,
+            lookahead_edges_baseline=5,
+            route_discovery_mode="delayed_global",
+            route_discovery_delay_ticks_baseline=4,
+        )
+        agents = self._make_n_agents(10, behavior)
+        assert all(a.known_exit_count == 2 for a in agents)
+        assert all(a.lookahead_edges == 5 for a in agents)
+        assert all(a.route_discovery_mode == "delayed_global" for a in agents)
+        assert all(a.route_discovery_delay_ticks == 4 for a in agents)
+
     def test_behavioral_floats_are_in_range(self):
         #all behavioral floats are in noremalized range for heterogeneous mode
         behavior = BehaviorConfig(

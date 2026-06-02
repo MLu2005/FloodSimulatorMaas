@@ -362,6 +362,33 @@ class BehaviorConfig(BaseModel):
         le=1.0,
         description="Baseline knowledge of alternative routes [0.0-1.0]",
     )
+
+    known_exit_count_baseline: int = Field(
+        default=0,
+        ge=0,
+        description="Number of evacuation exits known by each agent; 0 means all configured exits",
+    )
+
+    lookahead_edges_baseline: int = Field(
+        default=0,
+        ge=0,
+        description="Number of planned route edges an agent can inspect for blockages; 0 means the full remaining route",
+    )
+
+    route_discovery_mode: Literal[
+        "fallback_full_graph",
+        "delayed_global",
+        "known_only",
+    ] = Field(
+        default="fallback_full_graph",
+        description="How agents behave when no route exists in their known local graph",
+    )
+
+    route_discovery_delay_ticks_baseline: int = Field(
+        default=0,
+        ge=0,
+        description="Ticks spent searching before delayed_global agents use full-graph route discovery",
+    )
     
     panic_level_baseline: float = Field(
         default=0.2,

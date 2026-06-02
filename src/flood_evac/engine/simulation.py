@@ -89,6 +89,7 @@ class SimulationEngine:
         self.router = router
         self.movement_engine = movement_engine
         self.exit_node_ids = list(exit_node_ids)
+        self.movement_engine.exit_node_ids = set(self.exit_node_ids)
         self.intervention_schedule: dict[int, "InterventionConfig"] = (
             intervention_schedule if intervention_schedule is not None else {}
         )
@@ -105,6 +106,7 @@ class SimulationEngine:
         from flood_evac.engine.metrics import MetricsCollector
         self._metrics_collector = MetricsCollector(config)
         self.godot_frames: list[dict] = []
+        self._known_exit_cache: dict[tuple[int, int], list[int]] = {}
 
         # Written by Alexander - Ambulance manager for trapped agent evacuation
         self.ambulance_manager = ambulance_manager
@@ -293,9 +295,7 @@ class SimulationEngine:
                             restore = agent.current_node_id
                             agent.current_node_id = agent.route[idx + 1]
 
-                new_route = self.router.compute_route(
-                    agent, graph, self.network_state, self.exit_node_ids
-                )
+                new_route = self._compute_agent_route(agent, graph)
 
                 if restore is not None:
                     # Prepend the edge-start node so the route stays continuous
@@ -306,9 +306,11 @@ class SimulationEngine:
 
                 if new_route:
                     agent.route = new_route
+                    agent.reroute_count += 1
                 else:
-                    # No exit reachable, mark trapped
-                    agent.status = PacketStatus.TRAPPED
+                    # No known better route. Keep the old route and let
+                    # ground-truth trapped detection decide physical trapping.
+                    agent.last_reroute_reason = "reroute_failed_keep_old_route"
 
     def _route_activated_agents(self) -> None:
         """Phase 6) Route AT_NODE agents and admit them onto their first edge
@@ -326,18 +328,26 @@ class SimulationEngine:
         graph = self.network_state._canonical.graph
         for agent in self.demand_layer.agents_by_status(PacketStatus.AT_NODE):
             if not agent.route:
-                route = self.router.compute_route(
-                    agent, graph, self.network_state, self.exit_node_ids
-                )
+                route = self._compute_agent_route(agent, graph)
                 if not route:
-                    agent.status = PacketStatus.TRAPPED
+                    # A local/perceptual route failure is not physical trapping.
+                    # The agent stays at the origin/intersection and retries;
+                    # _detect_trapped() below marks true no-physical-path cases.
+                    agent.last_reroute_reason = "searching_for_route"
                     continue
+                self._record_route_target(agent, route)
                 agent.route = route
 
             route = agent.route
             if len(route) < 2:
-                # Origin is an exit node, agent already evacuated
-                agent.status = PacketStatus.EVACUATED
+                # Origin is an exit node, agent already evacuated. A one-node
+                # route to a non-exit is an invalid route, not an evacuation.
+                if route and route[0] in self.exit_node_ids:
+                    agent.actual_exit_node_id = route[0]
+                    agent.status = PacketStatus.EVACUATED
+                else:
+                    agent.route = []
+                    agent.last_reroute_reason = "route_ended_before_exit_replan"
                 continue
 
             # Pick the open parallel key (not always key 0) so we drive the
@@ -349,12 +359,115 @@ class SimulationEngine:
                     PacketStatus.EVACUATED if route[0] in self.exit_node_ids
                     else PacketStatus.TRAPPED
                 )
+                if agent.status == PacketStatus.EVACUATED:
+                    agent.actual_exit_node_id = route[0]
+                else:
+                    agent.last_reroute_reason = "no_open_first_edge"
                 continue
 
             edge_key = (route[0], route[1], best_key)
             # Origin admission gate: inject only if the first edge has room. If
             # full, the agent stays AT_NODE and is retried next tick.
             self.movement_engine.try_admit_to_edge(agent, edge_key)
+
+    def _compute_agent_route(self, agent, graph) -> list[int]:
+        route = self.router.compute_route(
+            agent,
+            graph,
+            self.network_state,
+            self._known_exit_ids(agent),
+        )
+        if route:
+            self._record_route_target(agent, route)
+            agent.route_search_ticks = 0
+            return route
+
+        agent.route_failure_count += 1
+        agent.route_search_ticks += 1
+        agent.last_reroute_reason = "no_known_route"
+
+        if not self._allows_global_route_discovery(agent):
+            return []
+
+        fallback_route = self._compute_global_fallback_route(agent, graph)
+        if fallback_route:
+            self._record_route_target(agent, fallback_route)
+            agent.route_search_ticks = 0
+            mode = getattr(agent, "route_discovery_mode", "fallback_full_graph")
+            agent.last_reroute_reason = (
+                "delayed_global_discovery"
+                if mode == "delayed_global"
+                else "known_exit_fallback"
+            )
+            return fallback_route
+        return []
+
+    def _allows_global_route_discovery(self, agent) -> bool:
+        mode = getattr(agent, "route_discovery_mode", "fallback_full_graph")
+        if mode == "fallback_full_graph":
+            return True
+        if mode == "delayed_global":
+            delay = int(getattr(agent, "route_discovery_delay_ticks", 0) or 0)
+            return int(getattr(agent, "route_search_ticks", 0) or 0) >= delay
+        return False
+
+    def _compute_global_fallback_route(self, agent, graph) -> list[int]:
+        old_mode = getattr(agent, "route_discovery_mode", "fallback_full_graph")
+        agent.route_discovery_mode = "fallback_full_graph"
+        try:
+            return self.router.compute_route(
+                agent,
+                graph,
+                self.network_state,
+                self.exit_node_ids,
+            )
+        finally:
+            agent.route_discovery_mode = old_mode
+
+    def _known_exit_ids(self, agent) -> list[int]:
+        requested = int(getattr(agent, "known_exit_count", 0) or 0)
+        if requested <= 0 or requested >= len(self.exit_node_ids):
+            exits = list(self.exit_node_ids)
+            agent.known_exit_node_ids = exits
+            return exits
+
+        graph = self.network_state._canonical.graph
+        origin = int(agent.origin_node_id)
+        cache_key = (origin, requested)
+        cached = self._known_exit_cache.get(cache_key)
+        if cached is not None:
+            agent.known_exit_node_ids = list(cached)
+            return list(cached)
+
+        import networkx as nx
+
+        ranked: list[tuple[float, int]] = []
+        if origin in graph:
+            try:
+                distances = nx.single_source_dijkstra_path_length(
+                    graph, origin, weight="length_m"
+                )
+                ranked = [
+                    (float(distances[int(exit_id)]), int(exit_id))
+                    for exit_id in self.exit_node_ids
+                    if int(exit_id) in distances
+                ]
+            except (nx.NetworkXException, TypeError, ValueError):
+                ranked = []
+
+        if not ranked:
+            ranked = [(math.inf, int(exit_id)) for exit_id in self.exit_node_ids]
+
+        exits = [exit_id for _distance, exit_id in sorted(ranked)[:requested]]
+        self._known_exit_cache[cache_key] = exits
+        agent.known_exit_node_ids = list(exits)
+        return exits
+
+    def _record_route_target(self, agent, route: list[int]) -> None:
+        target = route[-1] if route and route[-1] in self.exit_node_ids else None
+        agent.target_exit_node_id = target
+        if agent.initial_target_exit_node_id is None:
+            agent.initial_target_exit_node_id = target
 
     def _collect_metrics(self, tick: int) -> "TickSnapshot":
         """Phase 8) Tally up how many agents are in each status right now

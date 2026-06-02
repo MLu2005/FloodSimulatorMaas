@@ -149,13 +149,14 @@ class StaticRouter:
                 return []
             return list(reversed(reversed_path))
 
-        # First try the agent's known subgraph. If that gives no route, fall
-        # back to the full graph (ungated): a road physically exists, the agent
-        # just did not know it. Marking trapped here would be false trapping;
-        # ground-truth trapped detection lives in the engine.
+        # First try the agent's known subgraph. Legacy/default behavior falls
+        # back to the full graph; strict local modes return [] so the engine can
+        # model searching without confusing "no known route" with physical trap.
         route = self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=True)
         if route:
             return route
+        if getattr(agent, "route_discovery_mode", "fallback_full_graph") != "fallback_full_graph":
+            return []
         return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
 
     def _dijkstra(

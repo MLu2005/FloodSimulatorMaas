@@ -135,6 +135,66 @@ def test_arrival_tick_set_on_evacuated(movement_engine):
     assert isinstance(agent.arrival_tick, int)
 
 
+def test_route_desync_at_node_does_not_evacuate(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    agent = Agent(agent_id=11, origin_node_id=0, num_vehicles=1, departure_tick=0, route=[0, 2])
+    agent.current_node_id = 0
+    agent.status = PacketStatus.IN_QUEUE
+    movement_engine.queue_list[edge_0_1].append(agent)
+    movement_engine.flow_credits[edge_0_1] = 100.0
+
+    movement_engine._process_queues(tick=5)
+
+    assert movement_engine.queue_list[edge_0_1] == []
+    assert agent.current_node_id == 1
+    assert agent.status == PacketStatus.AT_NODE
+    assert agent.arrival_tick is None
+    assert agent.actual_exit_node_id is None
+    assert agent.last_reroute_reason == "route_desync_replan"
+
+
+def test_route_ending_at_non_exit_does_not_evacuate(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    edge_0_1 = (0, 1, 0)
+    agent = Agent(agent_id=12, origin_node_id=0, num_vehicles=1, departure_tick=0, route=[0, 1])
+    agent.current_node_id = 0
+    agent.status = PacketStatus.IN_QUEUE
+    movement_engine.queue_list[edge_0_1].append(agent)
+    movement_engine.flow_credits[edge_0_1] = 100.0
+
+    movement_engine._process_queues(tick=5)
+
+    assert movement_engine.queue_list[edge_0_1] == []
+    assert agent.current_node_id == 1
+    assert agent.status == PacketStatus.AT_NODE
+    assert agent.arrival_tick is None
+    assert agent.actual_exit_node_id is None
+    assert agent.last_reroute_reason == "route_ended_before_exit_replan"
+
+
+def test_configured_exit_set_overrides_graph_exit_metadata(movement_engine):
+    from flood_evac.models.data import Agent, PacketStatus
+
+    movement_engine.exit_node_ids = {99}
+    edge_1_2 = (1, 2, 0)
+    agent = Agent(agent_id=13, origin_node_id=1, num_vehicles=1, departure_tick=0, route=[1, 2])
+    agent.current_node_id = 1
+    agent.status = PacketStatus.IN_QUEUE
+    movement_engine.queue_list[edge_1_2].append(agent)
+    movement_engine.flow_credits[edge_1_2] = 100.0
+
+    movement_engine._process_queues(tick=5)
+
+    assert movement_engine.queue_list[edge_1_2] == []
+    assert agent.current_node_id == 2
+    assert agent.status == PacketStatus.AT_NODE
+    assert agent.arrival_tick is None
+    assert agent.actual_exit_node_id is None
+
+
 def test_trapped_agent_has_no_arrival_tick():
     """TRAPPED agents retain arrival_tick = None (field must exist on Agent)."""
     from flood_evac.models.data import Agent, PacketStatus

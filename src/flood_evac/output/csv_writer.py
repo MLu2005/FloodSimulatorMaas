@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 # csv_writer is never imported by the experiment package itself.
 from flood_evac.experiment.factory import build_simulation
 
-SCHEMA_VERSION: int = 3
+SCHEMA_VERSION: int = 5
 
 _SUMMARY_COLS = [
     "scenario", "seed", "config_hash", "schema_version",
@@ -50,8 +50,12 @@ _AGENT_COLS = [
     "num_vehicles", "departure_delay", "effective_departure_tick",
     "compliance_rate", "information_access", "rerouting_willingness",
     "vehicle_type", "risk_tolerance", "max_flood_depth_crossable",
-    "evacuation_order_adherence", "local_knowledge", "panic_level",
-    "household_size",
+    "evacuation_order_adherence", "local_knowledge", "known_exit_count",
+    "initial_target_exit_node", "target_exit_node", "actual_exit_node",
+    "reroute_count", "last_reroute_reason", "lookahead_edges",
+    "route_discovery_mode", "route_discovery_delay_ticks",
+    "route_search_ticks", "route_failure_count",
+    "panic_level", "household_size",
 ]
 
 
@@ -186,6 +190,17 @@ def write_run_to_csv(
             "max_flood_depth_crossable": ar.max_flood_depth_crossable,
             "evacuation_order_adherence": ar.evacuation_order_adherence,
             "local_knowledge": ar.local_knowledge,
+            "known_exit_count": ar.known_exit_count,
+            "initial_target_exit_node": "" if ar.initial_target_exit_node is None else ar.initial_target_exit_node,
+            "target_exit_node": "" if ar.target_exit_node is None else ar.target_exit_node,
+            "actual_exit_node": "" if ar.actual_exit_node is None else ar.actual_exit_node,
+            "reroute_count": ar.reroute_count,
+            "last_reroute_reason": ar.last_reroute_reason,
+            "lookahead_edges": ar.lookahead_edges,
+            "route_discovery_mode": ar.route_discovery_mode,
+            "route_discovery_delay_ticks": ar.route_discovery_delay_ticks,
+            "route_search_ticks": ar.route_search_ticks,
+            "route_failure_count": ar.route_failure_count,
             "panic_level": ar.panic_level,
             "household_size": ar.household_size,
         })
@@ -247,6 +262,10 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
             value = row.get(key, "")
             return float(value) if value != "" else default
 
+        def _optional_int_field(row: dict[str, str], key: str) -> int | None:
+            value = row.get(key, "")
+            return int(value) if value != "" else None
+
         with open(agents_path, newline="") as f:
             for row in csv.DictReader(f):
                 departure_tick = int(row["departure_tick"])
@@ -275,6 +294,17 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
                     max_flood_depth_crossable=_float_field(row, "max_flood_depth_crossable", 0.3),
                     evacuation_order_adherence=_float_field(row, "evacuation_order_adherence", 1.0),
                     local_knowledge=_float_field(row, "local_knowledge", 0.3),
+                    known_exit_count=_int_field(row, "known_exit_count", 0),
+                    initial_target_exit_node=_optional_int_field(row, "initial_target_exit_node"),
+                    target_exit_node=_optional_int_field(row, "target_exit_node"),
+                    actual_exit_node=_optional_int_field(row, "actual_exit_node"),
+                    reroute_count=_int_field(row, "reroute_count", 0),
+                    last_reroute_reason=row.get("last_reroute_reason") or "",
+                    lookahead_edges=_int_field(row, "lookahead_edges", 0),
+                    route_discovery_mode=row.get("route_discovery_mode") or "fallback_full_graph",
+                    route_discovery_delay_ticks=_int_field(row, "route_discovery_delay_ticks", 0),
+                    route_search_ticks=_int_field(row, "route_search_ticks", 0),
+                    route_failure_count=_int_field(row, "route_failure_count", 0),
                     panic_level=_float_field(row, "panic_level", 0.2),
                     household_size=_int_field(row, "household_size", 1),
                 ))

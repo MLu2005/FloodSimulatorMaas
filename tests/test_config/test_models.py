@@ -187,6 +187,31 @@ class TestBehaviorConfig:
         with pytest.raises(ValidationError):
             BehaviorConfig(information_access=2.0)
 
+    def test_bounded_knowledge_fields_validate_non_negative(self):
+        from pydantic import ValidationError
+        from flood_evac.config.models import BehaviorConfig
+        b = BehaviorConfig(known_exit_count_baseline=3, lookahead_edges_baseline=5)
+        assert b.known_exit_count_baseline == 3
+        assert b.lookahead_edges_baseline == 5
+        with pytest.raises(ValidationError):
+            BehaviorConfig(known_exit_count_baseline=-1)
+        with pytest.raises(ValidationError):
+            BehaviorConfig(lookahead_edges_baseline=-1)
+
+    def test_route_discovery_fields_validate(self):
+        from pydantic import ValidationError
+        from flood_evac.config.models import BehaviorConfig
+        b = BehaviorConfig(
+            route_discovery_mode="delayed_global",
+            route_discovery_delay_ticks_baseline=4,
+        )
+        assert b.route_discovery_mode == "delayed_global"
+        assert b.route_discovery_delay_ticks_baseline == 4
+        with pytest.raises(ValidationError):
+            BehaviorConfig(route_discovery_mode="telepathy")
+        with pytest.raises(ValidationError):
+            BehaviorConfig(route_discovery_delay_ticks_baseline=-1)
+
 
 class TestRoutingCongestionAware:
         #Tests for congestion_aware routing strategy (CFG-01)

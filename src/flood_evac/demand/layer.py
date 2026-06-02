@@ -95,6 +95,10 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
             "max_flood_depth_crossable": behavior.max_flood_depth_crossable_baseline,
             "evacuation_order_adherence": behavior.evacuation_order_adherence_baseline,
             "local_knowledge": behavior.local_knowledge_baseline,
+            "known_exit_count": behavior.known_exit_count_baseline,
+            "lookahead_edges": behavior.lookahead_edges_baseline,
+            "route_discovery_mode": behavior.route_discovery_mode,
+            "route_discovery_delay_ticks": behavior.route_discovery_delay_ticks_baseline,
             "panic_level": behavior.panic_level_baseline,
             "household_size": 1,
         # End of Written by Alexander
@@ -184,6 +188,10 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
         ),
         "evacuation_order_adherence": _clamp_uniform(behavior.evacuation_order_adherence_baseline),
         "local_knowledge": _clamp_uniform(behavior.local_knowledge_baseline),
+        "known_exit_count": behavior.known_exit_count_baseline,
+        "lookahead_edges": behavior.lookahead_edges_baseline,
+        "route_discovery_mode": behavior.route_discovery_mode,
+        "route_discovery_delay_ticks": behavior.route_discovery_delay_ticks_baseline,
         "panic_level": panic_level,  # DEPENDENT ON household_size
         "household_size": household_size,
     }

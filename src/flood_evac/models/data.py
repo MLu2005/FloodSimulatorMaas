@@ -72,6 +72,22 @@ class Agent:
     max_flood_depth_crossable: float = 0.3
     evacuation_order_adherence: float = 1.0
     local_knowledge: float = 0.3
+    known_exit_count: int = 0
+    known_exit_node_ids: list[int] = field(default_factory=list)
+    lookahead_edges: int = 0
+    route_discovery_mode: Literal[
+        "fallback_full_graph",
+        "delayed_global",
+        "known_only",
+    ] = "fallback_full_graph"
+    route_discovery_delay_ticks: int = 0
+    route_search_ticks: int = 0
+    route_failure_count: int = 0
+    initial_target_exit_node_id: int | None = None
+    target_exit_node_id: int | None = None
+    actual_exit_node_id: int | None = None
+    reroute_count: int = 0
+    last_reroute_reason: str = ""
     panic_level: float = 0.2
     household_size: int = 1
 #End of Written by Alexadner    
@@ -126,6 +142,17 @@ class AgentResult:
     max_flood_depth_crossable: float = 0.3
     evacuation_order_adherence: float = 1.0
     local_knowledge: float = 0.3
+    known_exit_count: int = 0
+    initial_target_exit_node: int | None = None
+    target_exit_node: int | None = None
+    actual_exit_node: int | None = None
+    reroute_count: int = 0
+    last_reroute_reason: str = ""
+    lookahead_edges: int = 0
+    route_discovery_mode: str = "fallback_full_graph"
+    route_discovery_delay_ticks: int = 0
+    route_search_ticks: int = 0
+    route_failure_count: int = 0
     panic_level: float = 0.2
     household_size: int = 1
 

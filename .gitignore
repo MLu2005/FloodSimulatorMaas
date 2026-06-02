@@ -8,7 +8,6 @@ scratch_pytest_probe/
 __pycache__/
 *.py[cod]
 *.egg-info/
-results/
 outputs/
 archive/
 data/cache/

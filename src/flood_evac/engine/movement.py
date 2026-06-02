@@ -35,6 +35,7 @@ class MovementEngine:
         self.transit_list: dict[tuple[int, int, int], list[tuple["Agent", float]]] = {}
         self.queue_list: dict[tuple[int, int, int], list["Agent"]] = {}
         self.flow_credits: dict[tuple[int, int, int], float] = {}
+        self.exit_node_ids: set[int] = set()
         self._transit_total_ticks: dict[tuple[int, tuple[int, int, int]], float] = {}
         self._active_transit_edges: set[tuple[int, int, int]] = set()
         self._active_queue_edges: set[tuple[int, int, int]] = set()
@@ -279,7 +280,8 @@ class MovementEngine:
 
                 current_node = v
                 next_node = None
-                
+                route_desynced = current_node not in agent.route
+
                 if current_node in agent.route:
                     current_idx = agent.route.index(current_node)
                     if current_idx + 1 < len(agent.route):
@@ -309,11 +311,27 @@ class MovementEngine:
                         if target_key is not None:
                             self.add_agent_to_edge(agent, target_key)
                         else:
-                            # no open parallel edge to next_node: cannot proceed
-                            agent.status = PacketStatus.TRAPPED
-                    else:
+                            # Route points through a closed/missing next edge.
+                            # The agent has reached the node, so let routing
+                            # replan next tick; ground-truth trap detection
+                            # decides whether this is physically trapped.
+                            agent.route = []
+                            agent.status = PacketStatus.AT_NODE
+                            agent.last_reroute_reason = "next_edge_unavailable_replan"
+                    elif self._is_exit_node(current_node):
                         agent.status = PacketStatus.EVACUATED
                         agent.arrival_tick = tick
+                        agent.actual_exit_node_id = current_node
+                    else:
+                        # Route ended at a non-exit or no longer contains the
+                        # node just reached. Do not mark false evacuation.
+                        agent.route = []
+                        agent.status = PacketStatus.AT_NODE
+                        agent.last_reroute_reason = (
+                            "route_desync_replan"
+                            if route_desynced
+                            else "route_ended_before_exit_replan"
+                        )
                 else:
                     # Blocked by spillback
                     break
@@ -340,6 +358,14 @@ class MovementEngine:
             self.network.set_queue_count(*edge_key, q_count)
             if t_count + q_count == 0:
                 self._occupied_edges.discard(edge_key)
+
+    def _is_exit_node(self, node_id: int) -> bool:
+        if self.exit_node_ids:
+            return node_id in self.exit_node_ids
+        graph = self.network._canonical.graph
+        if node_id not in graph:
+            return False
+        return bool(graph.nodes[node_id].get("is_exit", False))
 
     def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick

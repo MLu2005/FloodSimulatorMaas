@@ -83,3 +83,46 @@ def test_static_router_lagged_agent_uses_stale_state(triangle_graph, network_sta
     assert r.compute_route(mk(1, 1), triangle_graph, network_state, [2]) == [0, 1, 2]
     # live agent sees 0->1 closed -> routes direct [0,2]
     assert r.compute_route(mk(2, 0), triangle_graph, network_state, [2]) == [0, 2]
+
+
+def test_static_known_only_does_not_fallback_to_unknown_minor_road():
+    import networkx as nx
+    from flood_evac.models.data import Agent, PacketStatus
+    from flood_evac.network.state import NetworkState
+    from tests.test_routing.conftest import make_canonical_stub
+
+    g = nx.MultiDiGraph()
+    g.add_edge(
+        0, 1, key=0, edge_id=1, length_m=100.0, ff_time_sec=10.0,
+        capacity_veh_per_hour=600.0, speed_kph=36.0, lanes_est=1.0,
+        highway="residential",
+    )
+    network_state = NetworkState(make_canonical_stub(g))
+    agent = Agent(
+        agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0,
+        local_knowledge=0.0, route_discovery_mode="known_only",
+        status=PacketStatus.AT_NODE, current_node_id=0,
+    )
+    route = StaticRouter().compute_route(agent, g, network_state, exit_node_ids=[1])
+    assert route == []
+
+
+def test_static_default_fallback_keeps_legacy_unknown_minor_road_route():
+    import networkx as nx
+    from flood_evac.models.data import Agent, PacketStatus
+    from flood_evac.network.state import NetworkState
+    from tests.test_routing.conftest import make_canonical_stub
+
+    g = nx.MultiDiGraph()
+    g.add_edge(
+        0, 1, key=0, edge_id=1, length_m=100.0, ff_time_sec=10.0,
+        capacity_veh_per_hour=600.0, speed_kph=36.0, lanes_est=1.0,
+        highway="residential",
+    )
+    network_state = NetworkState(make_canonical_stub(g))
+    agent = Agent(
+        agent_id=1, origin_node_id=0, num_vehicles=1, departure_tick=0,
+        local_knowledge=0.0, status=PacketStatus.AT_NODE, current_node_id=0,
+    )
+    route = StaticRouter().compute_route(agent, g, network_state, exit_node_ids=[1])
+    assert route == [0, 1]

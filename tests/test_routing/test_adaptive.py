@@ -27,6 +27,25 @@ def test_adaptive_reroute_on_blocked_edge(triangle_graph, network_state, basic_a
     assert router.should_reroute(basic_agent, triangle_graph, network_state, current_tick=5) is True
 
 
+def test_adaptive_lookahead_ignores_distant_blocked_edge(triangle_graph, network_state, basic_agent):
+    router = AdaptiveRouter(reroute_interval=100)
+    basic_agent.route = [0, 1, 2]
+    basic_agent.current_node_id = 0
+    basic_agent.lookahead_edges = 1
+    network_state.set_speed_multiplier(1, 2, 0, 0.0)
+    assert router.should_reroute(basic_agent, triangle_graph, network_state, current_tick=5) is False
+
+
+def test_adaptive_lookahead_sees_blocked_edge_within_window(triangle_graph, network_state, basic_agent):
+    router = AdaptiveRouter(reroute_interval=100)
+    basic_agent.route = [0, 1, 2]
+    basic_agent.current_node_id = 0
+    basic_agent.lookahead_edges = 2
+    network_state.set_speed_multiplier(1, 2, 0, 0.0)
+    assert router.should_reroute(basic_agent, triangle_graph, network_state, current_tick=5) is True
+    assert basic_agent.last_reroute_reason == "visible_blockage"
+
+
 def test_adaptive_reroute_on_interval(triangle_graph, network_state, basic_agent):
   #should_reroute returns true at reroute_interval ticks
     router = AdaptiveRouter(reroute_interval=10)
