@@ -20,6 +20,7 @@ dependencies = [
     "pyyaml",
     "pyarrow",
     "requests",
+    "scipy>=1.15.3",
 ]
 
 [project.scripts]
@@ -31,3 +32,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
