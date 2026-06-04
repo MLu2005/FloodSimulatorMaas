@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from flood_evac.analysis import load, plots, stats, tables
+from flood_evac.analysis import load, plots, stats, tables, zone_risk
 
 
 def build_clearance_by_scenario(results_dir: Path, out_dir: Path) -> None:
@@ -29,7 +29,7 @@ def build_clearance_by_scenario(results_dir: Path, out_dir: Path) -> None:
 
 
 # Each RQ owner appends their builder here -> one command rebuilds everything.
-BUILDERS = [build_clearance_by_scenario]
+BUILDERS = [build_clearance_by_scenario, zone_risk.build_zone_risk_artifacts]
 
 
 def build_report_artifacts(results_dir: Path | str, out_dir: Path | str) -> Path:

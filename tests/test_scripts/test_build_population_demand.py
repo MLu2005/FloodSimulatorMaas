@@ -1,8 +1,9 @@
 import geopandas as gpd
+import pandas as pd
 import pytest
 from shapely.geometry import Point, Polygon
 
-from scripts.build_population_demand import _map_zones_to_nodes
+from scripts.build_population_demand import _map_zones_to_nodes, _origin_node_to_buurt
 
 
 def _zones() -> gpd.GeoDataFrame:
@@ -66,6 +67,31 @@ def test_zone_weight_is_spread_across_multiple_reachable_nodes():
     assert mapped["mapping_method"].unique().tolist() == ["gaussian_nodes_inside_zone"]
     assert mapped["weight"].sum() == pytest.approx(100.0)
     assert mapped["allocation_share"].sum() == pytest.approx(1.0)
+
+
+def test_origin_node_to_buurt_preserves_shared_origin_shares():
+    mapped = _map_zones_to_nodes(
+        _zones(),
+        _nodes(),
+        exit_ids=[9],
+        reachable_node_ids={1, 2, 3, 4, 9, 10},
+        nodes_per_zone=1,
+        zone_spread_factor=0.5,
+        min_zone_spread_m=10.0,
+        max_zone_spread_m=100.0,
+    )
+    second = mapped.copy()
+    second["zone_code"] = "BU2"
+    second["zone_name"] = "Secondbuurt"
+    second["weight"] = 300.0
+    second["zone_weight"] = 300.0
+
+    mapping = _origin_node_to_buurt(pd.concat([mapped, second], ignore_index=True))
+
+    assert set(mapping["buurt_code"]) == {"BU1", "BU2"}
+    shares = dict(zip(mapping["buurt_code"], mapping["origin_buurt_share"]))
+    assert shares["BU1"] == pytest.approx(0.25)
+    assert shares["BU2"] == pytest.approx(0.75)
 
 
 def test_unreachable_nodes_are_not_used_for_fallback_mapping():

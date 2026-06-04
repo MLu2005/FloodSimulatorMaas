@@ -99,12 +99,14 @@ def main() -> None:
     csv_path = args.output_dir / "maastricht_population_origins_2021.csv"
     yaml_path = args.output_dir / "maastricht_population_origins_2021.yaml"
     parquet_path = args.output_dir / "maastricht_population_origin_nodes.parquet"
+    origin_buurt_path = args.output_dir / "origin_node_to_buurt.parquet"
     audit_json_path = args.output_dir / "population_demand_audit.json"
     audit_md_path = args.output_dir / "population_demand_audit.md"
     readme_path = args.output_dir / "README.md"
 
     mapped.to_csv(csv_path, index=False)
     origin_nodes.to_parquet(parquet_path, index=False)
+    _origin_node_to_buurt(mapped).to_parquet(origin_buurt_path, index=False)
 
     payload = _origin_yaml(origin_nodes, mapped, args.num_agents, allocation_config)
     _write_yaml(payload, yaml_path)
@@ -120,6 +122,7 @@ def main() -> None:
             "csv": csv_path,
             "yaml": yaml_path,
             "parquet": parquet_path,
+            "origin_node_to_buurt": origin_buurt_path,
             "scenario": args.scenario_out,
         },
     )
@@ -130,6 +133,7 @@ def main() -> None:
     print(f"[OK] wrote {csv_path}")
     print(f"[OK] wrote {yaml_path}")
     print(f"[OK] wrote {parquet_path}")
+    print(f"[OK] wrote {origin_buurt_path}")
     print(f"[OK] wrote {audit_json_path}")
     print(f"[OK] wrote {audit_md_path}")
     print(f"[OK] wrote {readme_path}")
@@ -380,6 +384,42 @@ def _aggregate_origin_nodes(mapped: pd.DataFrame) -> pd.DataFrame:
             "total_degree": int(first["total_degree"]),
         })
     return pd.DataFrame(rows).sort_values(["weight", "node_id"], ascending=[False, True])
+
+
+def _origin_node_to_buurt(mapped: pd.DataFrame) -> pd.DataFrame:
+    """One row per generated origin node and contributing CBS buurt.
+
+    A road node can represent demand from several buurten after aggregation.
+    `origin_buurt_share` is the share of that node's demand weight belonging
+    to the buurt, so downstream agent outcomes can be assigned proportionally.
+    """
+    rows = []
+    group_cols = ["selected_node_id", "zone_code", "zone_name"]
+    for (node_id, zone_code, zone_name), group in mapped.groupby(group_cols, sort=False):
+        first = group.iloc[0]
+        rows.append({
+            "origin_node": int(node_id),
+            "buurt_code": str(zone_code),
+            "buurt_name": str(zone_name),
+            "allocation_weight": float(group["weight"].sum()),
+            "zone_weight": float(first["zone_weight"]),
+            "weight_source": str(first["weight_source"]),
+            "wijkcode": str(first["wijkcode"]),
+            "gemeentecode": str(first["gemeentecode"]),
+            "gemeentenaam": str(first["gemeentenaam"]),
+            "mapping_method": ";".join(sorted(set(group["mapping_method"].astype(str)))),
+            "allocation_method": ";".join(sorted(set(group["allocation_method"].astype(str)))),
+        })
+    out = pd.DataFrame(rows)
+    if out.empty:
+        return out
+    totals = out.groupby("origin_node")["allocation_weight"].transform("sum")
+    out["origin_total_weight"] = totals
+    out["origin_buurt_share"] = out["allocation_weight"] / totals
+    return out.sort_values(
+        ["allocation_weight", "origin_node", "buurt_code"],
+        ascending=[False, True, True],
+    )
 
 
 def _build_shortest_path_graph(nodes_path: Path, edges_path: Path) -> nx.DiGraph:
@@ -709,6 +749,7 @@ graph nodes are split uniformly across their nearest reachable candidates.
 - `maastricht_population_origins_2021.csv`: one row per CBS buurt-to-node allocation.
 - `maastricht_population_origins_2021.yaml`: scenario-ready weighted origin list.
 - `maastricht_population_origin_nodes.parquet`: aggregated origin-node model input.
+- `origin_node_to_buurt.parquet`: origin-node to CBS buurt mapping for zone-risk analysis.
 - `population_demand_audit.json`: machine-readable audit.
 - `population_demand_audit.md`: human-readable audit.
 
