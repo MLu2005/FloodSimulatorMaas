@@ -1,0 +1,4 @@
+metric,top_k,top_k_share,gini
+trapped_agents,5,1.0,0.9377307689150571
+mean_travel_time_sec,5,0.2388445002120277,0.37937679010508707
+mean_exposure_ticks,5,1.0,0.9373042653412103

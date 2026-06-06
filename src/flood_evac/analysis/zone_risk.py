@@ -243,18 +243,107 @@ def plot_zone_risk_map(
     zones = zones[zones["water"].astype(str).str.upper().ne("JA")].copy()
     zones = zones.merge(zone_table, left_on="buurtcode", right_on="buurt_code", how="left")
 
+    metric_styles = {
+        "trapped_rate_pct": {
+            "title": "Trapped-agent rate by origin zone",
+            "legend": "Mean trapped-agent rate (%)",
+            "definition": (
+                "Trapped agents / all agents originating in each CBS buurt"
+            ),
+            "label_filter": lambda frame: frame[metric].fillna(0).gt(0),
+            "label_offsets": [(0, 0)] * 5,
+        },
+        "mean_travel_time_sec": {
+            "title": "Evacuation travel time by origin zone",
+            "legend": "Mean travel time (seconds)",
+            "definition": (
+                "Travel time from departure to exit, among successfully evacuated agents only"
+            ),
+            "label_filter": lambda frame: frame[metric].notna(),
+            "label_offsets": [
+                (-22, 13),
+                (-58, 4),
+                (-50, -12),
+                (42, -20),
+                (35, -34),
+            ],
+        },
+    }
+    style = metric_styles.get(
+        metric,
+        {
+            "title": metric.replace("_", " ").title(),
+            "legend": metric.replace("_", " ").title(),
+            "definition": "Mean zone value across simulation seeds",
+            "label_filter": lambda frame: frame[metric].notna(),
+            "label_offsets": [(0, 0)] * 5,
+        },
+    )
+    seed_count = int(pd.to_numeric(zone_table["seed_count"], errors="coerce").max())
+
     plots.set_style()
     ax = zones.plot(
         column=metric,
         legend=True,
         cmap="YlOrRd",
         edgecolor="#555555",
-        linewidth=0.2,
+        linewidth=0.35,
         missing_kwds={"color": "#eeeeee", "label": "No matched agents"},
-        figsize=(6, 6),
+        legend_kwds={"label": style["legend"], "shrink": 0.78},
+        figsize=(7.2, 7.5),
     )
     ax.set_axis_off()
-    ax.set_title(metric.replace("_", " "))
+    ax.figure.suptitle(style["title"], fontsize=15, fontweight="bold", y=0.98)
+    ax.set_title(
+        f"Mean across {seed_count} severe stochastic-flood simulations\n"
+        f"{style['definition']}",
+        fontsize=9.5,
+        color="#333333",
+        pad=10,
+    )
+
+    label_zones = zones.loc[style["label_filter"](zones)].nlargest(5, metric)
+    for rank, (_, zone) in enumerate(label_zones.iterrows()):
+        point = zone.geometry.representative_point()
+        value = float(zone[metric])
+        value_label = f"{value:.1f}%" if metric == "trapped_rate_pct" else f"{value:.0f} s"
+        offset = style["label_offsets"][rank]
+        ax.annotate(
+            f"{zone['buurt_name']}\n{value_label}",
+            xy=(point.x, point.y),
+            xytext=offset,
+            textcoords="offset points",
+            ha="center",
+            va="center",
+            fontsize=7,
+            fontweight="bold",
+            color="#111111",
+            arrowprops=(
+                {
+                    "arrowstyle": "-",
+                    "color": "#555555",
+                    "linewidth": 0.6,
+                }
+                if offset != (0, 0)
+                else None
+            ),
+            bbox={
+                "boxstyle": "round,pad=0.18",
+                "facecolor": "white",
+                "edgecolor": "#555555",
+                "linewidth": 0.4,
+                "alpha": 0.82,
+            },
+        )
+
+    ax.figure.text(
+        0.5,
+        0.015,
+        "Origin zones: CBS buurten. Scenario: adaptive routing, hazard severity 0.25.",
+        ha="center",
+        fontsize=8,
+        color="#444444",
+    )
     return plots.save_fig(ax.figure, out_path)
 
 
