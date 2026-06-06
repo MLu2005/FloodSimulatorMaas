@@ -1,0 +1,305 @@
+scenario: scenarios/maastricht_city_population_weighted.yaml
+num_seeds: 5
+experiments:
+- id: information_routing
+  overrides:
+  - params:
+      variant: static_info0_knowledge015
+      routing_strategy: static
+      information_access: 0.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: static
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: static_info0_knowledge1
+      routing_strategy: static
+      information_access: 0.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: static
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: static_info1_knowledge015
+      routing_strategy: static
+      information_access: 1.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: static
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: static_info1_knowledge1
+      routing_strategy: static
+      information_access: 1.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: static
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: adaptive_info0_knowledge015
+      routing_strategy: adaptive
+      information_access: 0.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: adaptive
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: adaptive_info0_knowledge1
+      routing_strategy: adaptive
+      information_access: 0.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: adaptive
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: adaptive_info1_knowledge015
+      routing_strategy: adaptive
+      information_access: 1.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: adaptive
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: adaptive_info1_knowledge1
+      routing_strategy: adaptive
+      information_access: 1.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: adaptive
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: congestion_aware_info0_knowledge015
+      routing_strategy: congestion_aware
+      information_access: 0.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: congestion_aware
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: congestion_aware_info0_knowledge1
+      routing_strategy: congestion_aware
+      information_access: 0.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: congestion_aware
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 0.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: congestion_aware_info1_knowledge015
+      routing_strategy: congestion_aware
+      information_access: 1.0
+      local_knowledge_baseline: 0.15
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: congestion_aware
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 0.15
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
+  - params:
+      variant: congestion_aware_info1_knowledge1
+      routing_strategy: congestion_aware
+      information_access: 1.0
+      local_knowledge_baseline: 1.0
+    config_patch:
+      hazard:
+        events: []
+        stochastic:
+          severity_level: 0.1
+          susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
+          num_seeds: 5
+          max_events: 120
+      routing:
+        strategy: congestion_aware
+        reroute_interval: 600
+        congestion_weight: 0.75
+      behavior:
+        information_access: 1.0
+        information_lag_ticks: 0
+        local_knowledge_baseline: 1.0
+        route_discovery_mode: fallback_full_graph
+        route_discovery_delay_ticks_baseline: 0
+      ambulance:
+        num_ambulances: 0
