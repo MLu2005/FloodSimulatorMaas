@@ -1,0 +1,1 @@
+scenario,experiment_id,variant,seed,config_hash,rq,profile,routing,hazard,hazard_severity,max_events,actual_exit_node,is_configured_exit,evacuated_agents,exit_share,mean_travel_time_sec,mean_route_failure_count

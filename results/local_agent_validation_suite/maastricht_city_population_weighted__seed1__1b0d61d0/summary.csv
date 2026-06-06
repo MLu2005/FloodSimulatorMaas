@@ -1,0 +1,2 @@
+scenario,seed,config_hash,schema_version,clearance_time,total_evacuated,total_trapped,mean_travel_time,top_bottleneck_edges,num_ticks,wallclock_sec
+maastricht_city_population_weighted,1,1b0d61d0,5,2078,3000,0,1302.765,5652;636;382;618;612,2079,1395.3337953090668
