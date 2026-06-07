@@ -261,11 +261,12 @@ class NetworkState:
         self._states[edge_key].capacity_multiplier *= factor
 
     def apply_flood_depth(self, edge_id: int, depth_m: float) -> None:
-        """Set flood depth on an edge and derive its speed from the depth
+        """Set flood depth on an edge and derive its road-impairment state
 
         Stores depth_m on the EdgeState (graph stays immutable) and sets
         speed_multiplier via speed_multiplier_from_depth. Deep water closes
-        the edge (speed 0); shallow water slows it.
+        the edge by setting both speed and capacity to 0; shallow water slows
+        it while keeping capacity unchanged.
 
         Parameters
         edge_id:
@@ -281,6 +282,7 @@ class NetworkState:
         state = self._states[edge_key]
         state.flood_depth_m = depth_m
         state.speed_multiplier = speed_multiplier_from_depth(depth_m)
+        state.capacity_multiplier = 0.0 if depth_m >= FLOOD_DEEP_THRESHOLD_M else 1.0
 
     def recover_edge(self, edge_id: int) -> None:
         """Reopen an edge after the water recedes (flood recession).
