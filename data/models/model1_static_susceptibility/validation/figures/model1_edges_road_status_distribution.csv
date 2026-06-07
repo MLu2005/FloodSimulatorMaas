@@ -1,5 +1,0 @@
-dataset,class,count,share_percent
-model1_edges_road_status,open,5306,50.15
-model1_edges_road_status,capacity_constrained,3229,30.52
-model1_edges_road_status,speed_constrained,2005,18.95
-model1_edges_road_status,closed,41,0.39
