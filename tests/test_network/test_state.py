@@ -289,6 +289,7 @@ class TestFloodDepth:
         assert state.flood_depth_m == pytest.approx(0.15)
         # open but slowed
         assert 0.0 < state.speed_multiplier < 1.0
+        assert state.capacity_multiplier == pytest.approx(1.0)
 
     def test_deep_depth_closes_edge(self, network_state, first_edge_id):
         #deep flood at/above the deep threshold closes the edge
@@ -297,6 +298,7 @@ class TestFloodDepth:
         state = network_state.get_edge_state(u, v, key)
         assert state.flood_depth_m == pytest.approx(0.5)
         assert state.speed_multiplier == 0.0
+        assert state.capacity_multiplier == 0.0
 
     def test_zero_depth_keeps_open(self, network_state, first_edge_id):
         #zero depth leaves the edge unaffected
@@ -305,6 +307,7 @@ class TestFloodDepth:
         state = network_state.get_edge_state(u, v, key)
         assert state.flood_depth_m == pytest.approx(0.0)
         assert state.speed_multiplier == pytest.approx(1.0)
+        assert state.capacity_multiplier == pytest.approx(1.0)
 
     def test_unknown_edge_raises(self, network_state):
         with pytest.raises(KeyError):

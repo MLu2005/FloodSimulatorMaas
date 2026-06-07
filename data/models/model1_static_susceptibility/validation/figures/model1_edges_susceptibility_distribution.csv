@@ -1,0 +1,6 @@
+dataset,class,count,share_percent
+model1_edges_susceptibility,low,5073,47.94
+model1_edges_susceptibility,medium,3229,30.52
+model1_edges_susceptibility,high,2005,18.95
+model1_edges_susceptibility,very_low,233,2.2
+model1_edges_susceptibility,very_high,41,0.39

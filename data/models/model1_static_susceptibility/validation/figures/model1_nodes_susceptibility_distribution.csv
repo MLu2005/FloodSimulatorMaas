@@ -1,0 +1,6 @@
+dataset,class,count,share_percent
+model1_nodes_susceptibility,low,2950,67.52
+model1_nodes_susceptibility,medium,972,22.25
+model1_nodes_susceptibility,very_low,365,8.35
+model1_nodes_susceptibility,high,80,1.83
+model1_nodes_susceptibility,very_high,2,0.05

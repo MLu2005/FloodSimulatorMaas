@@ -1,0 +1,54 @@
+{
+  "model_name": "model1_jrc_glofas_scenarios",
+  "model_version": "1.0.0",
+  "config": {
+    "model_name": "model1_jrc_glofas_scenarios",
+    "model_version": "1.0.0",
+    "edges_path": "data/core/edges.parquet",
+    "raster_dir": "data/reference/jrc_glofas/tiles",
+    "raster_tile_prefix": "ID113_N60_W0",
+    "output_dir": "data/models/model1_jrc_glofas_scenarios",
+    "base_scenario_path": "scenarios/maastricht_city_population_weighted.yaml",
+    "scenario_output_dir": "scenarios/01_hazard_severity",
+    "network_crs": "EPSG:32631",
+    "sample_step_m": 10.0,
+    "closure_depth_m": 0.3,
+    "return_periods": [
+      "RP10",
+      "RP20",
+      "RP50",
+      "RP75",
+      "RP100",
+      "RP200",
+      "RP500"
+    ]
+  },
+  "input_paths": {
+    "edges": "data\\core\\edges.parquet",
+    "rasters": {
+      "RP10": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP10_depth.tif",
+      "RP20": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP20_depth.tif",
+      "RP50": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP50_depth.tif",
+      "RP75": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP75_depth.tif",
+      "RP100": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP100_depth.tif",
+      "RP200": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP200_depth.tif",
+      "RP500": "data\\reference\\jrc_glofas\\tiles\\ID113_N60_W0_RP500_depth.tif"
+    },
+    "base_scenario": "scenarios/maastricht_city_population_weighted.yaml"
+  },
+  "output_paths": {
+    "edge_depths_by_rp": "data\\models\\model1_jrc_glofas_scenarios\\edge_depths_by_rp.parquet",
+    "edge_impacts_by_rp": "data\\models\\model1_jrc_glofas_scenarios\\edge_impacts_by_rp.parquet",
+    "rp_impact_summary": "data\\models\\model1_jrc_glofas_scenarios\\rp_impact_summary.csv",
+    "scenarios": {
+      "baseline": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_baseline.yaml",
+      "RP10": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP10.yaml",
+      "RP20": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP20.yaml",
+      "RP50": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP50.yaml",
+      "RP75": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP75.yaml",
+      "RP100": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP100.yaml",
+      "RP200": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP200.yaml",
+      "RP500": "scenarios\\01_hazard_severity\\maastricht_jrc_glofas_RP500.yaml"
+    }
+  }
+}

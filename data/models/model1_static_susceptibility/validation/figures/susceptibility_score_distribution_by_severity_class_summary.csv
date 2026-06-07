@@ -1,0 +1,11 @@
+dataset,susceptibility_class,count,mean_score,median_score,min_score,max_score
+nodes,very_low,365,0.3727,0.378,0.1962,0.4
+nodes,low,2950,0.5001,0.5011,0.4001,0.6
+nodes,medium,972,0.6457,0.6414,0.6001,0.7197
+nodes,high,80,0.7469,0.7447,0.72,0.8198
+nodes,very_high,2,0.8668,0.8668,0.8469,0.8868
+edges,very_low,233,0.3758,0.3871,0.2352,0.3998
+edges,low,5073,0.5026,0.4979,0.4,0.5999
+edges,medium,3229,0.6566,0.6552,0.6,0.72
+edges,high,2005,0.7693,0.7657,0.72,0.8398
+edges,very_high,41,0.848,0.8436,0.8403,0.8775

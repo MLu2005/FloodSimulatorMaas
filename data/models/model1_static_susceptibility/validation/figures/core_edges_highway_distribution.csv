@@ -1,0 +1,18 @@
+dataset,class,count,share_percent
+core_edges_highway,residential,7007,66.22
+core_edges_highway,tertiary,1069,10.1
+core_edges_highway,living_street,873,8.25
+core_edges_highway,unclassified,614,5.8
+core_edges_highway,secondary,496,4.69
+core_edges_highway,primary,343,3.24
+core_edges_highway,secondary_link,42,0.4
+core_edges_highway,primary_link,30,0.28
+core_edges_highway,"['unclassified', 'residential']",28,0.26
+core_edges_highway,trunk_link,17,0.16
+core_edges_highway,busway,16,0.15
+core_edges_highway,trunk,12,0.11
+core_edges_highway,motorway_link,10,0.09
+core_edges_highway,motorway,9,0.09
+core_edges_highway,tertiary_link,8,0.08
+core_edges_highway,"['living_street', 'residential']",5,0.05
+core_edges_highway,"['unclassified', 'living_street']",2,0.02
