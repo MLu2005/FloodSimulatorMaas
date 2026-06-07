@@ -13,8 +13,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RESULTS_DIR = ROOT / "results/information_routing_agents1000_v3"
-DEFAULT_OUT_DIR = ROOT / "results/information_routing_agents1000_v3_analysis"
+DEFAULT_RESULTS_DIR = ROOT / "results/information_routing_agents1500_v7"
+DEFAULT_OUT_DIR = ROOT / "results/information_routing_agents1500_v7_analysis"
 DEFAULT_EXPERIMENT = Path(__file__).with_name("experiment.yaml")
 
 GROUP_KEYS = ["routing_strategy", "information_access", "local_knowledge_baseline"]
@@ -112,6 +112,10 @@ def collect_runs(results_dir: Path) -> list[dict]:
         agent_count = count_agents(run_dir / "agents.csv") or total_evacuated + total_trapped
         nonterminal = max(0, agent_count - total_evacuated - total_trapped)
         clearance_tick = to_int(summary.get("clearance_time"))
+        if clearance_tick is None and nonterminal == 0:
+            num_ticks = to_int(summary.get("num_ticks"))
+            if num_ticks is not None and num_ticks > 0:
+                clearance_tick = num_ticks - 1
 
         runs.append({
             "routing_strategy": params.get("routing_strategy", dig(config, "routing", "strategy")),

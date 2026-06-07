@@ -15,8 +15,8 @@ Here's how the 9-phase tick loop breaks down:
   5. Demand Injection: spawn agents and hand them their first routes
   6. Agent Routing: figure out routes for the new agents sitting at AT_NODE
   7. Movement: physically move the agents down the edges
-  8. Metrics: grab a quick snapshot of the current state
-  9. Sync + Trapped: write the new occupancy into NetworkState, and see if anyone gets trapped
+  8. Sync + Trapped: write the new occupancy into NetworkState, and see if anyone gets trapped
+  9. Metrics: grab a quick snapshot of the settled current state
 
  Design notes to keep in mind:
 - `interventions` maps ticks to `InterventionConfig`s so we can stack multiple deployments over time.
@@ -158,10 +158,7 @@ class SimulationEngine:
         # Phase 7.5) Record metrics (before snapshot so queue counts are captured)
         self._metrics_collector.record_tick(tick, self.movement_engine, self.network_state)
 
-        # Phase 8) Metrics
-        snapshot = self._collect_metrics(tick)
-
-         # Phase 9) Sync + Trapped Detection
+        # Phase 8) Sync + Trapped Detection
         # (MovementEngine.step() already calls _sync_network_state, but we
         # detect trapped agents here after movement has settled for this tick)
         self._detect_trapped()
@@ -169,6 +166,9 @@ class SimulationEngine:
         # Written by Alexander
         if self.ambulance_manager is not None:
             self.ambulance_manager.step(tick)
+
+        # Phase 9) Metrics
+        snapshot = self._collect_metrics(tick)
 
         if self.output_config.write_godot and tick % self.output_config.godot_frame_interval == 0:
             agents_snapshot = self.movement_engine.snapshot_agent_positions(
@@ -298,10 +298,6 @@ class SimulationEngine:
                 new_route = self._compute_agent_route(agent, graph)
 
                 if restore is not None:
-                    # Prepend the edge-start node so the route stays continuous
-                    # from where the agent physically is, then restore position.
-                    if new_route and new_route[0] != restore:
-                        new_route = [restore] + new_route
                     agent.current_node_id = restore
 
                 if new_route:

@@ -1,0 +1,2 @@
+scenario,seed,config_hash,schema_version,clearance_time,total_evacuated,total_trapped,mean_travel_time,top_bottleneck_edges,num_ticks,wallclock_sec
+maastricht,4,7e890465,5,389,1490,10,455.4739336492891,7017;7281;389;6941;6944,390,833.8132524490356

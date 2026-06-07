@@ -1,0 +1,50 @@
+{
+  "events": 240,
+  "unique_edges": 240,
+  "impact_counts": {
+    "closed": 122,
+    "capacity_reduction": 47,
+    "speed_reduction": 71
+  },
+  "first_tick": 11,
+  "last_tick": 654,
+  "closed_edges": 122,
+  "exit_incident_event_count": 4,
+  "exit_incident_edge_ids": [
+    47,
+    51,
+    9000,
+    9015
+  ],
+  "origins_checked": 343,
+  "origins_unreachable_after_closures": 19,
+  "unreachable_origins": [
+    41989383,
+    42002287,
+    42006304,
+    42016843,
+    42019950,
+    42020529,
+    42020755,
+    42021770,
+    42022823,
+    42023633,
+    42024441,
+    42025860,
+    42027020,
+    42027617,
+    826568314,
+    4861971404,
+    6436846869,
+    7548478392,
+    7643631820
+  ],
+  "stochastic_config": {
+    "severity_level": 0.16,
+    "susceptibility_source": "data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet",
+    "num_seeds": 5,
+    "max_events": 240
+  },
+  "deterministic_event_count": 0,
+  "susceptibility_source_exists": true
+}

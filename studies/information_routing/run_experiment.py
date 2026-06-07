@@ -20,16 +20,18 @@ GENERATED_DIR = Path(__file__).with_name("_generated")
 EXIT_NODES_PATH = ROOT / "data/exit_nodes/exit_nodes_table.md"
 
 DEFAULTS = {
-    "agents": 1000,
-    "max_ticks": 3500,
-    "departure_delay_max_ticks": 720,
-    "reroute_interval": 600,
+    "agents": 1500,
+    "max_ticks": 1800,
+    "departure_delay_max_ticks": 120,
+    "reroute_interval": 10,
     "route_discovery_mode": "fallback_full_graph",
     "route_discovery_delay_ticks": 0,
-    "hazard_max_events": 120,
-    "hazard_severity": 0.1,
-    "congestion_weight": 0.75,
-    "results_dir": "results/information_routing_agents1000_v3",
+    "hazard_max_events": 240,
+    "hazard_severity": 0.16,
+    "congestion_weight": 1.0,
+    "compliance_rate": 1.0,
+    "rerouting_willingness": 1.0,
+    "results_dir": "results/information_routing_agents1500_v7",
 }
 
 
@@ -117,6 +119,8 @@ def generated_experiment_path(
     hazard_max_events: int,
     hazard_severity: float,
     congestion_weight: float,
+    compliance_rate: float,
+    rerouting_willingness: float,
 ) -> Path:
     GENERATED_DIR.mkdir(parents=True, exist_ok=True)
     experiment = yaml.safe_load(EXPERIMENT_PATH.read_text(encoding="utf-8"))
@@ -142,6 +146,8 @@ def generated_experiment_path(
     set_generated_agents(base_scenario, num_agents)
     base_scenario["simulation"]["max_ticks"] = max_ticks
     base_scenario["behavior"]["departure_delay_max_ticks"] = departure_delay_max_ticks
+    base_scenario["behavior"]["compliance_rate"] = compliance_rate
+    base_scenario["behavior"]["rerouting_willingness"] = rerouting_willingness
 
     scenario_path = GENERATED_DIR / "maastricht.yaml"
     scenario_path.write_text(yaml.safe_dump(base_scenario, sort_keys=False), encoding="utf-8")
@@ -190,6 +196,8 @@ def main() -> None:
     parser.add_argument("--hazard-max-events", type=int)
     parser.add_argument("--hazard-severity", type=float)
     parser.add_argument("--congestion-weight", type=float)
+    parser.add_argument("--compliance-rate", type=float)
+    parser.add_argument("--rerouting-willingness", type=float)
     args = parser.parse_args()
 
     # command line values win, otherwise use the full-study defaults
@@ -229,6 +237,14 @@ def main() -> None:
     if args.congestion_weight is not None:
         congestion_weight = args.congestion_weight
 
+    compliance_rate = DEFAULTS["compliance_rate"]
+    if args.compliance_rate is not None:
+        compliance_rate = args.compliance_rate
+
+    rerouting_willingness = DEFAULTS["rerouting_willingness"]
+    if args.rerouting_willingness is not None:
+        rerouting_willingness = args.rerouting_willingness
+
     if agents < 500:
         raise SystemExit("--agents must be at least 500 for the full study")
 
@@ -242,14 +258,21 @@ def main() -> None:
         hazard_max_events,
         hazard_severity,
         congestion_weight,
+        compliance_rate,
+        rerouting_willingness,
     )
     if args.results_dir:
         results_name = args.results_dir
     elif (
         agents == DEFAULTS["agents"]
         and max_ticks == DEFAULTS["max_ticks"]
+        and departure_delay_max_ticks == DEFAULTS["departure_delay_max_ticks"]
+        and reroute_interval == DEFAULTS["reroute_interval"]
         and hazard_max_events == DEFAULTS["hazard_max_events"]
+        and hazard_severity == DEFAULTS["hazard_severity"]
         and congestion_weight == DEFAULTS["congestion_weight"]
+        and compliance_rate == DEFAULTS["compliance_rate"]
+        and rerouting_willingness == DEFAULTS["rerouting_willingness"]
     ):
         results_name = DEFAULTS["results_dir"]
     else:
