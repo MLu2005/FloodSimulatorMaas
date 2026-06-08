@@ -36,6 +36,8 @@ _SUMMARY_COLS = [
     "gridlock_onset_tick", "max_queue_ratio",
     "mean_travel_time", "top_bottleneck_edges",
     "num_ticks", "wallclock_sec",
+    "routing_strategy", "compliance_rate",
+    "information_access", "local_knowledge_baseline",
 ]
 _SNAPSHOT_COLS = [
     "tick", "waiting", "at_node", "in_transit",
@@ -45,6 +47,8 @@ _INDEX_COLS = [
     "scenario", "experiment_id", "variant", "params_json", "seed", "config_hash",
     "clearance_time", "total_evacuated", "total_trapped",
     "gridlock_onset_tick", "max_queue_ratio",
+    "routing_strategy", "compliance_rate",
+    "information_access", "local_knowledge_baseline",
 ]
 _AGENT_COLS = [
     "agent_id", "origin_node", "departure_tick", "arrival_tick",
@@ -153,6 +157,10 @@ def write_run_to_csv(
         "top_bottleneck_edges": _serialize_bottlenecks(result.bottleneck_edges),
         "num_ticks": len(result.snapshots),
         "wallclock_sec": wallclock_sec,
+        "routing_strategy": config.routing.strategy,
+        "compliance_rate": config.behavior.compliance_rate,
+        "information_access": config.behavior.information_access,
+        "local_knowledge_baseline": config.behavior.local_knowledge_baseline,
     })
     _write_atomic(run_dir / "summary.csv", summary_buf.getvalue())
 

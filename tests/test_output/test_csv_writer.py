@@ -252,6 +252,38 @@ def test_v1_cache_no_agents_csv(tmp_path, fake_result, minimal_config):
     assert loaded.per_agent == []
 
 
+def test_summary_csv_has_config_columns(tmp_path, fake_result, minimal_config):
+    """summary.csv includes routing_strategy, compliance_rate, information_access, local_knowledge_baseline."""
+    from flood_evac.output.csv_writer import write_run_to_csv
+    run_dir = tmp_path / "run_cols"
+    run_dir.mkdir()
+    write_run_to_csv(fake_result, minimal_config, seed=0,
+                     scenario_name="test", run_dir=run_dir, wallclock_sec=0.5)
+    header = (run_dir / "summary.csv").read_text().splitlines()[0].split(",")
+    assert "routing_strategy" in header
+    assert "compliance_rate" in header
+    assert "information_access" in header
+    assert "local_knowledge_baseline" in header
+
+
+def test_index_csv_has_config_columns(tmp_path):
+    """index.csv includes routing_strategy, compliance_rate, information_access, local_knowledge_baseline."""
+    from flood_evac.output.csv_writer import append_index_row
+    row = {
+        "scenario": "test", "experiment_id": "e1", "seed": 0,
+        "config_hash": "abc", "clearance_time": 10,
+        "total_evacuated": 7, "total_trapped": 1,
+        "routing_strategy": "adaptive", "compliance_rate": 0.8,
+        "information_access": 0.6, "local_knowledge_baseline": 0.3,
+    }
+    append_index_row(tmp_path, row)
+    header = (tmp_path / "index.csv").read_text().splitlines()[0].split(",")
+    assert "routing_strategy" in header
+    assert "compliance_rate" in header
+    assert "information_access" in header
+    assert "local_knowledge_baseline" in header
+
+
 def test_run_or_load_skips_godot_outputs_when_disabled(tmp_path, minimal_config, monkeypatch, fake_result):
     from flood_evac.config.models import OutputConfig
     from flood_evac.output.csv_writer import run_or_load

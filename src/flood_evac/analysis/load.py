@@ -115,3 +115,62 @@ def collect_runs(
             keep = index[["config_hash", *meta_cols]]
             df = df.merge(keep, on="config_hash", how="left")
     return df
+
+
+def _run_tags(run_dir: Path, params: list[str] | None = None) -> dict:
+    """Extract seed + config params from a single run for tagging stacked frames."""
+    params = params or list(PARAM_PATHS)
+    summary = load_summary(run_dir)
+    meta = load_meta(run_dir)
+    config = meta.get("config", {})
+    tags: dict = {"seed": summary.get("seed"), "config_hash": summary.get("config_hash")}
+    for name in params:
+        if name in PARAM_PATHS:
+            tags[name] = _dig(config, PARAM_PATHS[name])
+    return tags
+
+
+def _merge_index_tags(df: pd.DataFrame, results_dir: Path) -> pd.DataFrame:
+    """Merge variant/experiment_id from index.csv onto a stacked DataFrame."""
+    index = load_index(results_dir)
+    if index is not None and "config_hash" in df.columns \
+            and "config_hash" in index.columns:
+        meta_cols = [c for c in _INDEX_META_COLS if c in index.columns]
+        if meta_cols:
+            keep = index[["config_hash", *meta_cols]]
+            df = df.merge(keep, on="config_hash", how="left")
+    return df
+
+
+def collect_agents(
+    results_dir: Path | str,
+    params: list[str] | None = None,
+) -> pd.DataFrame:
+    """Stack every run's agents.csv, tagging each row with seed and config params."""
+    results_dir = Path(results_dir)
+    frames: list[pd.DataFrame] = []
+    for run_dir in discover_runs(results_dir):
+        agents = load_agents(run_dir)
+        tags = _run_tags(run_dir, params)
+        for k, v in tags.items():
+            agents[k] = v
+        frames.append(agents)
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    return _merge_index_tags(df, results_dir)
+
+
+def collect_snapshots(
+    results_dir: Path | str,
+    params: list[str] | None = None,
+) -> pd.DataFrame:
+    """Stack every run's snapshots.csv, tagging each row with seed and config params."""
+    results_dir = Path(results_dir)
+    frames: list[pd.DataFrame] = []
+    for run_dir in discover_runs(results_dir):
+        snaps = load_snapshots(run_dir)
+        tags = _run_tags(run_dir, params)
+        for k, v in tags.items():
+            snaps[k] = v
+        frames.append(snaps)
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    return _merge_index_tags(df, results_dir)
