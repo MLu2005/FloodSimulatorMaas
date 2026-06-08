@@ -179,10 +179,12 @@ class SimulationResult:
     mean_travel_time: float | None = None
     bottleneck_edges: list[int] = field(default_factory=list)
     agent_exposure: dict[int, int] = field(default_factory=dict)
+    
+    # NEW FIELDS FOR RQ3
+    gridlock_onset_tick: int | None = None  # First tick with >30% queue ratio
+    max_queue_ratio: float = 0.0            # Peak congestion level
+    
     per_agent: list["AgentResult"] = field(default_factory=list)
-
-
-
 # #Written by Alexander 
 
 class AgentStatus(Enum):

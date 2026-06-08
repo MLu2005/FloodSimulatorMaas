@@ -179,6 +179,15 @@ class StochasticHazardConfig(BaseModel):
         default="data/layers/water.parquet",
         description="Path to geographic susceptibility data",
     )
+    flood_type: Literal["elevation_only", "river_adjacent"] = Field(
+        default="elevation_only",
+        description="Strategy for flood event generation: 'elevation_only' uses terrain elevation; 'river_adjacent' starts near water bodies and propagates outward",
+    )
+    river_adjacent_distance: float = Field(
+        default=50.0,
+        gt=0.0,
+        description="Maximum distance in meters from water bodies to consider edges as river-adjacent (used with flood_type='river_adjacent')",
+    )
     num_seeds: int = Field(
         default=5,
         ge=1,

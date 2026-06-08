@@ -1,0 +1,9 @@
+,,clearance_time,clearance_time,total_trapped,total_trapped,max_queue_ratio
+,,mean,std,mean,std,mean
+distribution,compliance_rate,,,,,
+normal,0.4,2498.0,,339.5,20.5,1.0
+normal,0.7,2466.6,132.6,254.3,136.3,1.0
+normal,1.0,2420.5,74.6,135.8,81.0,1.0
+uniform,0.4,2837.1,186.8,128.2,51.8,1.0
+uniform,0.7,2522.0,59.6,84.7,31.4,1.0
+uniform,1.0,2490.0,,62.0,,1.0

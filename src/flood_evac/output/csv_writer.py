@@ -28,11 +28,12 @@ if TYPE_CHECKING:
 # csv_writer is never imported by the experiment package itself.
 from flood_evac.experiment.factory import build_simulation
 
-SCHEMA_VERSION: int = 5
+SCHEMA_VERSION: int = 6
 
 _SUMMARY_COLS = [
     "scenario", "seed", "config_hash", "schema_version",
     "clearance_time", "total_evacuated", "total_trapped",
+    "gridlock_onset_tick", "max_queue_ratio",
     "mean_travel_time", "top_bottleneck_edges",
     "num_ticks", "wallclock_sec",
 ]
@@ -43,6 +44,7 @@ _SNAPSHOT_COLS = [
 _INDEX_COLS = [
     "scenario", "experiment_id", "variant", "params_json", "seed", "config_hash",
     "clearance_time", "total_evacuated", "total_trapped",
+    "gridlock_onset_tick", "max_queue_ratio",
 ]
 _AGENT_COLS = [
     "agent_id", "origin_node", "departure_tick", "arrival_tick",
@@ -102,6 +104,18 @@ def _parse_bottlenecks(s: str) -> list[int]:
     return [int(x) for x in s.split(";") if x]
 
 
+def _optional_int_field_from_summary(row: dict[str, str], key: str) -> int | None:
+    """Parse optional integer from summary row (empty string = None)"""
+    value = row.get(key, "")
+    return int(value) if value != "" else None
+
+
+def _float_field_from_summary(row: dict[str, str], key: str) -> float:
+    """Parse float from summary row (empty string = 0.0)"""
+    value = row.get(key, "")
+    return float(value) if value != "" else 0.0
+
+
 #  write_run_to_csv 
 def write_run_to_csv(
     result: "SimulationResult",
@@ -133,6 +147,8 @@ def write_run_to_csv(
         "clearance_time": "" if result.clearance_time is None else result.clearance_time,
         "total_evacuated": result.total_evacuated,
         "total_trapped": result.total_trapped,
+        "gridlock_onset_tick": "" if result.gridlock_onset_tick is None else result.gridlock_onset_tick,
+        "max_queue_ratio": round(result.max_queue_ratio, 4),
         "mean_travel_time": "" if result.mean_travel_time is None else result.mean_travel_time,
         "top_bottleneck_edges": _serialize_bottlenecks(result.bottleneck_edges),
         "num_ticks": len(result.snapshots),
@@ -311,6 +327,11 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
 
     clearance = summary_row["clearance_time"]
     mtt = summary_row["mean_travel_time"]
+    
+    # Parse new RQ3 fields
+    gridlock_onset = _optional_int_field_from_summary(summary_row, "gridlock_onset_tick")
+    max_queue_ratio = _float_field_from_summary(summary_row, "max_queue_ratio")
+    
     return SimulationResult(
         snapshots=snapshots,
         clearance_time=int(clearance) if clearance not in ("", None) else None,
@@ -319,6 +340,11 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
         mean_travel_time=float(mtt) if mtt not in ("", None) else None,
         bottleneck_edges=_parse_bottlenecks(summary_row["top_bottleneck_edges"]),
         agent_exposure=agent_exposure,
+        
+        # NEW RQ3 fields
+        gridlock_onset_tick=gridlock_onset,
+        max_queue_ratio=max_queue_ratio,
+        
         per_agent=per_agent,
     )
 

@@ -221,6 +221,24 @@ class MetricsCollector:
                 if eid is not None:
                     bottleneck_edges.append(eid)
 
+        # === NEW: Compute gridlock metrics ===
+        gridlock_onset_tick: int | None = None
+        max_queue_ratio = 0.0
+        
+        for snap in snapshots:
+            # Calculate active agents (not yet evacuated/trapped)
+            active = snap.at_node + snap.in_transit + snap.in_queue
+            if active > 0:
+                queue_ratio = snap.in_queue / active
+                
+                # Track max queue ratio
+                if queue_ratio > max_queue_ratio:
+                    max_queue_ratio = queue_ratio
+                
+                # Detect gridlock onset (>30% in queue)
+                if gridlock_onset_tick is None and snap.in_queue > 0.3 * active:
+                    gridlock_onset_tick = snap.tick
+        
         return SimulationResult(
             snapshots=list(snapshots),
             clearance_time=clearance_tick,
@@ -229,5 +247,10 @@ class MetricsCollector:
             mean_travel_time=mean_travel_time,
             bottleneck_edges=bottleneck_edges,
             agent_exposure=dict(self._agent_exposure),
+            
+            # NEW RQ3 fields
+            gridlock_onset_tick=gridlock_onset_tick,
+            max_queue_ratio=max_queue_ratio,
+            
             per_agent=per_agent,
         )

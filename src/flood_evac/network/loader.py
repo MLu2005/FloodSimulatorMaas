@@ -114,6 +114,34 @@ class CanonicalNetwork:
         """Number of edges in the canonical network."""
         return self._graph.number_of_edges()
 
+    @property
+    def nodes_df(self) -> pd.DataFrame:
+        """DataFrame of node attributes (node_id, x, y)."""
+        nodes_data = [
+            {"node_id": nid, "x": data["x"], "y": data["y"]}
+            for nid, data in self._graph.nodes(data=True)
+        ]
+        return pd.DataFrame(nodes_data)
+
+    @property
+    def edges_df(self) -> pd.DataFrame:
+        """DataFrame of edge attributes (u, v, key, edge_id, length_m, ff_time_sec, speed_kph, highway, lanes_est, capacity_veh_per_hour)."""
+        edges_data = []
+        for u, v, key, data in self._graph.edges(data=True, keys=True):
+            edges_data.append({
+                "u": u,
+                "v": v,
+                "key": key,
+                "edge_id": data.get("edge_id"),
+                "length_m": data.get("length_m"),
+                "ff_time_sec": data.get("ff_time_sec"),
+                "speed_kph": data.get("speed_kph"),
+                "highway": data.get("highway"),
+                "lanes_est": data.get("lanes_est"),
+                "capacity_veh_per_hour": data.get("capacity_veh_per_hour"),
+            })
+        return pd.DataFrame(edges_data)
+
     def validate_exits(self, exit_node_ids: list[int]) -> None:
         """Validate that exit nodes exist and are topologically reachable
 

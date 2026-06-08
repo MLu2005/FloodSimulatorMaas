@@ -64,7 +64,8 @@ def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
 
     # 4) Build hazard schedule
     hazard_schedule = build_hazard_schedule(
-        config.hazard, config.simulation, canonical_edge_ids, seed=seed
+        config.hazard, config.simulation, canonical_edge_ids, seed=seed,
+        canonical_network=canonical
     )
     if config.hazard.stochastic is not None:
         _log_stochastic_hazard_diagnostics(

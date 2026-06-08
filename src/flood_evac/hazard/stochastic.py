@@ -1,22 +1,26 @@
 """
 The Stochastic Hazard Generator
 
-This builds flood events dynamically based on the geography of the road network
-It looks at the actual elevation of each road (if the terrain parquet is available)
-and targets the lowest-lying areas first because those are most susceptible to flooding
+This builds flood events dynamically based on the geography of the road network.
+Supports two modes:
 
-If no terrain data is found, it falls back to a uniform random distribution, meaning 
-every road has an equal chance of going under
+1. **elevation_only** (default): Targets lowest-lying roads based on terrain elevation
+2. **river_adjacent**: Starts near water bodies and propagates outward through the network
+
+If no terrain data is found, it falls back to a uniform random distribution.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from collections import Counter
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 import numpy as np
 
 from flood_evac.config.models import FloodEvent, ImpactType, SimulationConfig, StochasticHazardConfig
+
+if TYPE_CHECKING:
+    from flood_evac.network.loader import CanonicalNetwork
 
 
 # Fixed probability distribution over ImpactType for generated events.
@@ -41,6 +45,7 @@ class StochasticFloodGenerator:
         config: The hazard settings (severity and where to find the terrain data)
         sim_config: The main sim config, needed to know how many ticks we have to work with
         seed: Keeps the stochastic chaos predictable across runs
+        canonical_network: Optional CanonicalNetwork for river-adjacent flood mode.
     """
 
     def __init__(
@@ -48,10 +53,12 @@ class StochasticFloodGenerator:
         config: StochasticHazardConfig,
         sim_config: SimulationConfig,
         seed: int,
+        canonical_network=None,  # Optional for river_adjacent mode
     ) -> None:
         self._config = config
         self._max_ticks = sim_config.max_ticks
         self._rng = np.random.default_rng(seed)
+        self._canonical_network = canonical_network
 
     def generate(self, edge_ids: list[int]) -> list[FloodEvent]:
         """
@@ -118,6 +125,20 @@ class StochasticFloodGenerator:
         Returns:
             A dictionary mapping `edge_id` to a danger score from 0.0 (safe) to 1.0 (doomed)
         """
+        # Use river-adjacent flood mode if configured
+        if self._config.flood_type == "river_adjacent" and self._canonical_network is not None:
+            from flood_evac.hazard.river_adjacent import calculate_susceptibility
+            
+            water_parquet_path = self._config.susceptibility_source
+            max_distance_m = getattr(self._config, "river_adjacent_distance", 50.0)
+            
+            return calculate_susceptibility(
+                self._canonical_network,
+                water_parquet_path=water_parquet_path,
+                max_distance_m=max_distance_m,
+            )
+        
+        # Fallback to elevation-only mode
         source_path = Path(self._config.susceptibility_source)
         if not source_path.exists():
             return {eid: 0.5 for eid in edge_ids}
