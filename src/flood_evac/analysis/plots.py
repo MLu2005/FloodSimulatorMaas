@@ -73,6 +73,25 @@ def line_with_ci(summary, x: str, hue: str, ylabel: str = "mean", ax=None):
     return fig
 
 
+def box_plot(df, x: str, y: str, ylabel: str | None = None, ax=None):
+    """Box plot of raw values grouped by x. df is the raw (non-summarized) DataFrame."""
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(6, 4))
+    else:
+        fig = ax.figure
+    groups = df.groupby(x, sort=True)[y].apply(lambda s: s.dropna().tolist())
+    labels = list(groups.index.astype(str))
+    data = [groups[lbl] for lbl in labels]
+    bp = ax.boxplot(data, tick_labels=labels, patch_artist=True)
+    for patch in bp["boxes"]:
+        patch.set_facecolor(_PALETTE[0])
+        patch.set_alpha(0.6)
+    ax.set_xlabel(x)
+    ax.set_ylabel(ylabel or y)
+    fig.tight_layout()
+    return fig
+
+
 def save_fig(fig, path: Path | str) -> Path:
     """Save as both PDF (for LaTeX) and PNG (for slides). Returns the PDF path."""
     path = Path(path)

@@ -28,13 +28,15 @@ if TYPE_CHECKING:
 # csv_writer is never imported by the experiment package itself.
 from flood_evac.experiment.factory import build_simulation
 
-SCHEMA_VERSION: int = 5
+SCHEMA_VERSION: int = 6
 
 _SUMMARY_COLS = [
     "scenario", "seed", "config_hash", "schema_version",
     "clearance_time", "total_evacuated", "total_trapped",
     "mean_travel_time", "top_bottleneck_edges",
     "num_ticks", "wallclock_sec",
+    "routing_strategy", "compliance_rate",
+    "information_access", "local_knowledge_baseline",
 ]
 _SNAPSHOT_COLS = [
     "tick", "waiting", "at_node", "in_transit",
@@ -43,6 +45,8 @@ _SNAPSHOT_COLS = [
 _INDEX_COLS = [
     "scenario", "experiment_id", "variant", "params_json", "seed", "config_hash",
     "clearance_time", "total_evacuated", "total_trapped",
+    "routing_strategy", "compliance_rate",
+    "information_access", "local_knowledge_baseline",
 ]
 _AGENT_COLS = [
     "agent_id", "origin_node", "departure_tick", "arrival_tick",
@@ -137,6 +141,10 @@ def write_run_to_csv(
         "top_bottleneck_edges": _serialize_bottlenecks(result.bottleneck_edges),
         "num_ticks": len(result.snapshots),
         "wallclock_sec": wallclock_sec,
+        "routing_strategy": config.routing.strategy,
+        "compliance_rate": config.behavior.compliance_rate,
+        "information_access": config.behavior.information_access,
+        "local_knowledge_baseline": config.behavior.local_knowledge_baseline,
     })
     _write_atomic(run_dir / "summary.csv", summary_buf.getvalue())
 
