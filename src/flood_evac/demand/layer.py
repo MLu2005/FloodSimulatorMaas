@@ -66,7 +66,7 @@ def _sample_around(baseline: float, rng: random.Random, concentration: float = 4
     return rng.betavariate(b * concentration, (1.0 - b) * concentration)
 
 
-# writer: Omar
+# contributor: Omar
 def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     """
     Roll the dice to give an agent their personal behavioral traits
@@ -112,7 +112,7 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     # Heterogeneous mode: stochastic sampling
     departure_delay = _sample_departure_delay(behavior, rng)
 
-    # writer: Omar
+    # contributor: Omar
     def _clamp_uniform(baseline: float) -> float:
         """Sample around baseline with mean == baseline (Beta, no bound pile-up)"""
         return _sample_around(baseline, rng)
@@ -411,7 +411,7 @@ class DemandLayer:
         terminal = {PacketStatus.EVACUATED, PacketStatus.TRAPPED}
         return all(a.status in terminal for a in self._agents)
 
-    # writer: Omar
+    # contributor: Omar
     def agents_by_status(self, *statuses: PacketStatus) -> list[Agent]:
         """Return all agents whose current status matches any of the given statuses
 

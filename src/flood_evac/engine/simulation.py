@@ -69,7 +69,7 @@ class SimulationEngine:
         A growing list of TickSnapshot objects representing the metrics history
     """
 
-    # writer: Omar
+    # contributor: Omar
     def __init__(
         self,
         config: "SimulationConfig",
@@ -124,7 +124,7 @@ class SimulationEngine:
         self.network_state.configure_history(max_lag)
     # Public API
 
-    # writer: Omar
+    # contributor: Omar
     def step(self) -> "TickSnapshot":
         """Execute a full 9-phase tick sequence and return the latest snapshot
         Returns

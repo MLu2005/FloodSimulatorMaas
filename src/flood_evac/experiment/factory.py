@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from flood_evac.engine.simulation import SimulationEngine
 
 
-# writer: Omar
+# contributor: Omar
 def build_simulation(config: "ScenarioConfig", seed: int) -> "SimulationEngine":
     """
     Builds the whole SimulationEngine stack from the ground up

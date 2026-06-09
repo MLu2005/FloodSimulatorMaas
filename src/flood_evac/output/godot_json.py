@@ -147,7 +147,7 @@ def _ambulance_point(ambulance: dict, network_payload: dict, edges_by_key: dict[
     return {"latitude": None, "longitude": None}
 # End of Written by Alexander
 
-# writer: Omar
+# contributor: Omar
 def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, path: Path) -> Path:
     edges_by_key = _edge_lookup(network_payload)
     converted_frames = []
