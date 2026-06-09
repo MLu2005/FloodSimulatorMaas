@@ -1,0 +1,10 @@
+factor,metric,levels,group_sizes,group_medians,H,p_value,significant_0_05
+information_access,mean_travel_time_sec,"0.0, 1.0","30, 30","349.049, 344.674",2.5054,0.113459,False
+information_access,clearance_tick,"0.0, 1.0","30, 30","261.000, 252.000",2.8322,0.092394,False
+information_access,trapped_share_pct,"0.0, 1.0","30, 30","0.650, 0.300",19.6037,1e-05,True
+local_knowledge_baseline,mean_travel_time_sec,"0.15, 1.0","30, 30","349.114, 341.863",6.1762,0.012948,True
+local_knowledge_baseline,clearance_tick,"0.15, 1.0","30, 30","258.000, 256.000",0.0291,0.864606,False
+local_knowledge_baseline,trapped_share_pct,"0.15, 1.0","30, 30","0.300, 0.550",2.3807,0.122842,False
+routing_strategy,mean_travel_time_sec,"adaptive, congestion_aware, static","20, 20, 20","348.695, 339.994, 348.695",2.9249,0.231669,False
+routing_strategy,clearance_tick,"adaptive, congestion_aware, static","20, 20, 20","259.500, 250.500, 259.500",3.4438,0.178723,False
+routing_strategy,trapped_share_pct,"adaptive, congestion_aware, static","20, 20, 20","0.450, 0.450, 0.450",0.0,1.0,False
