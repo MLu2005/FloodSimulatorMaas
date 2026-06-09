@@ -27,6 +27,7 @@ VALID_TRANSITIONS: dict[PacketStatus, frozenset[PacketStatus]] = {
     PacketStatus.TRAPPED:    frozenset(),
 }
 
+# writer: Omar
 def _sample_departure_delay(behavior: BehaviorConfig, rng: random.Random) -> int:
     """Staggered departure delay following the configured response curve.
 
@@ -49,6 +50,7 @@ def _sample_departure_delay(behavior: BehaviorConfig, rng: random.Random) -> int
     return int(max(0, min(max_delay, round(raw))))
 
 
+# writer: Omar
 def _sample_around(baseline: float, rng: random.Random, concentration: float = 4.0) -> float:
     """Sample a trait in [0,1] with mean == baseline, no pile-up at the bounds.
 
@@ -64,6 +66,7 @@ def _sample_around(baseline: float, rng: random.Random, concentration: float = 4
     return rng.betavariate(b * concentration, (1.0 - b) * concentration)
 
 
+# writer: Omar
 def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     """
     Roll the dice to give an agent their personal behavioral traits
@@ -109,6 +112,7 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
     # Heterogeneous mode: stochastic sampling
     departure_delay = _sample_departure_delay(behavior, rng)
 
+    # writer: Omar
     def _clamp_uniform(baseline: float) -> float:
         """Sample around baseline with mean == baseline (Beta, no bound pile-up)"""
         return _sample_around(baseline, rng)
@@ -298,6 +302,7 @@ class DemandLayer:
         _agents: Our internal roster of every single agent
     """
 
+    # writer: Omar
     def __init__(
         self,
         config: DemandConfig,
@@ -338,6 +343,7 @@ class DemandLayer:
         ]
 
     @property
+    # writer: Omar
     def all_agents(self) -> list[Agent]:
         """Read-only access to the full agent list
 
@@ -349,6 +355,7 @@ class DemandLayer:
         """
         return list(self._agents)
 
+    # writer: Omar
     def tick_depart(self, tick: int) -> list[Agent]:
         """
         Wake up any agents who need to depart right now
@@ -370,6 +377,7 @@ class DemandLayer:
                 activated.append(a)
         return activated
 
+    # writer: Omar
     def set_status(self, agent: Agent, new_status: PacketStatus) -> None:
         """
         Safely move an agent from their current status to a new one
@@ -392,6 +400,7 @@ class DemandLayer:
             )
         agent.status = new_status
 
+    # writer: Omar
     def all_terminal(self) -> bool:
         """
         Check if the simulation is over
@@ -402,6 +411,7 @@ class DemandLayer:
         terminal = {PacketStatus.EVACUATED, PacketStatus.TRAPPED}
         return all(a.status in terminal for a in self._agents)
 
+    # writer: Omar
     def agents_by_status(self, *statuses: PacketStatus) -> list[Agent]:
         """Return all agents whose current status matches any of the given statuses
 

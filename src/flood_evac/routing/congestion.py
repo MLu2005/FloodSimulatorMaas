@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from flood_evac.network.state import NetworkState
 
 
+# writer: Omar
 def _make_congestion_cost_fn(
     network_state: "NetworkState",
     information_access: float,
@@ -58,6 +59,7 @@ def _make_congestion_cost_fn(
 
     from flood_evac.routing.knowledge import agent_knows_edge
 
+    # writer: Omar
     def cost_fn(u: int, v: int, parallel_edges: dict) -> float:
         best = math.inf
         for key, attrs in parallel_edges.items():
@@ -118,6 +120,7 @@ class CongestionAwareRouter:
         tick_duration_sec: From the main simulation config, used for math
     """
 
+    # writer: Omar
     def __init__(
         self,
         reroute_interval: int = 10,
@@ -128,6 +131,7 @@ class CongestionAwareRouter:
         self._congestion_weight = congestion_weight
         self._tick_duration_sec = tick_duration_sec
 
+    # writer: Omar
     def compute_route(
         self,
         agent: "Agent",
@@ -149,6 +153,7 @@ class CongestionAwareRouter:
             return []
         return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
 
+    # writer: Omar
     def _dijkstra(
         self,
         agent: "Agent",
@@ -183,6 +188,7 @@ class CongestionAwareRouter:
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return []
 
+    # writer: Omar
     def should_reroute(
         self,
         agent: "Agent",

@@ -26,6 +26,7 @@ from flood_evac.elevation.ahn4.augment import (
 from flood_evac.elevation.ahn4.pdok import download_tile_if_needed, fetch_and_parse_dtm_catalog
 
 
+# writer: Omar
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -62,6 +63,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# writer: Omar
 def run_pipeline(args: argparse.Namespace) -> dict[str, object]:
     project_root = Path(__file__).resolve().parents[3]
     nodes_path = (project_root / args.nodes).resolve()
@@ -216,6 +218,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, object]:
     return report
 
 
+# writer: Omar
 def main() -> None:
     args = parse_args()
     run_pipeline(args)

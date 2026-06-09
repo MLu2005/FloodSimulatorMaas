@@ -32,6 +32,7 @@ class GraphData:
     source_crs: str
 
 
+# writer: Omar
 def _ensure_geometry(df: pd.DataFrame, crs: str) -> gpd.GeoDataFrame:
     out = df.copy()
     sample = out["geometry"].dropna().iloc[0] if not out["geometry"].dropna().empty else None
@@ -42,6 +43,7 @@ def _ensure_geometry(df: pd.DataFrame, crs: str) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(out, geometry="geometry", crs=crs)
 
 
+# writer: Omar
 def detect_source_crs(nodes: pd.DataFrame) -> str:
     x = pd.to_numeric(nodes["x"], errors="coerce")
     y = pd.to_numeric(nodes["y"], errors="coerce")
@@ -59,6 +61,7 @@ def detect_source_crs(nodes: pd.DataFrame) -> str:
     return "EPSG:32631"
 
 
+# writer: Omar
 def load_graph_data(nodes_path: Path, edges_path: Path, source_crs: str | None = None) -> GraphData:
     nodes = pd.read_parquet(nodes_path).copy()
     edges = pd.read_parquet(edges_path).copy()
@@ -104,11 +107,13 @@ def load_graph_data(nodes_path: Path, edges_path: Path, source_crs: str | None =
     )
 
 
+# writer: Omar
 def compute_aoi_bounds_28992(graph: GraphData) -> tuple[float, float, float, float]:
     minx, miny, maxx, maxy = graph.edges_28992.total_bounds
     return float(minx), float(miny), float(maxx), float(maxy)
 
 
+# writer: Omar
 def filter_tiles_for_aoi(
     tile_catalog: list[dict[str, object]] | list,
     aoi_bounds_28992: tuple[float, float, float, float],
@@ -122,6 +127,7 @@ def filter_tiles_for_aoi(
     return selected
 
 
+# writer: Omar
 def build_mosaic(tile_paths: list[Path]) -> tuple[np.ndarray, dict, object]:
     sources = [rasterio.open(path) for path in tile_paths]
     try:
@@ -148,6 +154,7 @@ def build_mosaic(tile_paths: list[Path]) -> tuple[np.ndarray, dict, object]:
     return mosaic, profile, crs
 
 
+# writer: Omar
 def _line_parts(geom: LineString | MultiLineString) -> Iterable[LineString]:
     if isinstance(geom, LineString):
         yield geom
@@ -156,6 +163,7 @@ def _line_parts(geom: LineString | MultiLineString) -> Iterable[LineString]:
             yield part
 
 
+# writer: Omar
 def densify_line_points(geom: LineString | MultiLineString, step_m: float) -> list[tuple[float, float]]:
     points: list[tuple[float, float]] = []
     for line in _line_parts(geom):
@@ -171,6 +179,7 @@ def densify_line_points(geom: LineString | MultiLineString, step_m: float) -> li
     return points
 
 
+# writer: Omar
 def _valid_value(value: float, nodata: float | None) -> bool:
     if not np.isfinite(value):
         return False
@@ -179,6 +188,7 @@ def _valid_value(value: float, nodata: float | None) -> bool:
     return not np.isclose(value, nodata)
 
 
+# writer: Omar
 def sample_with_fallback(
     dataset: rasterio.io.DatasetReader,
     point: tuple[float, float],
@@ -237,6 +247,7 @@ def sample_with_fallback(
     return None, False
 
 
+# writer: Omar
 def augment_nodes_and_edges(
     graph: GraphData,
     tile_paths: list[Path],

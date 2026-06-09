@@ -26,6 +26,7 @@ _NUMERIC_SUMMARY = (
 )
 
 
+# writer: Omar
 def discover_runs(results_dir: Path | str) -> list[Path]:
     """Every folder at any depth under results_dir that holds a summary.csv.
 
@@ -35,19 +36,23 @@ def discover_runs(results_dir: Path | str) -> list[Path]:
     return sorted(p.parent for p in results_dir.rglob("summary.csv"))
 
 
+# writer: Omar
 def load_summary(run_dir: Path | str) -> dict:
     df = pd.read_csv(Path(run_dir) / "summary.csv")
     return df.iloc[0].to_dict()
 
 
+# writer: Omar
 def load_snapshots(run_dir: Path | str) -> pd.DataFrame:
     return pd.read_csv(Path(run_dir) / "snapshots.csv")
 
 
+# writer: Omar
 def load_agents(run_dir: Path | str) -> pd.DataFrame:
     return pd.read_csv(Path(run_dir) / "agents.csv")
 
 
+# writer: Omar
 def load_meta(run_dir: Path | str) -> dict:
     path = Path(run_dir) / "meta.json"
     return json.loads(path.read_text()) if path.exists() else {}
@@ -57,6 +62,7 @@ def load_meta(run_dir: Path | str) -> dict:
 _INDEX_META_COLS = ("experiment_id", "variant", "params_json")
 
 
+# writer: Omar
 def load_index(results_dir: Path | str) -> pd.DataFrame | None:
     """The suite-level index.csv if present, else None.
 
@@ -66,6 +72,7 @@ def load_index(results_dir: Path | str) -> pd.DataFrame | None:
     return pd.read_csv(path) if path.exists() else None
 
 
+# writer: Omar
 def _dig(config: dict, path: tuple[str, ...]):
     cur = config
     for key in path:
@@ -77,6 +84,7 @@ def _dig(config: dict, path: tuple[str, ...]):
     return cur
 
 
+# writer: Omar
 def collect_runs(
     results_dir: Path | str,
     params: list[str] | None = None,
@@ -117,6 +125,7 @@ def collect_runs(
     return df
 
 
+# writer: Omar
 def _run_tags(run_dir: Path, params: list[str] | None = None) -> dict:
     """Extract seed + config params from a single run for tagging stacked frames."""
     params = params or list(PARAM_PATHS)
@@ -130,6 +139,7 @@ def _run_tags(run_dir: Path, params: list[str] | None = None) -> dict:
     return tags
 
 
+# writer: Omar
 def _merge_index_tags(df: pd.DataFrame, results_dir: Path) -> pd.DataFrame:
     """Merge variant/experiment_id from index.csv onto a stacked DataFrame."""
     index = load_index(results_dir)
@@ -142,6 +152,7 @@ def _merge_index_tags(df: pd.DataFrame, results_dir: Path) -> pd.DataFrame:
     return df
 
 
+# writer: Omar
 def collect_agents(
     results_dir: Path | str,
     params: list[str] | None = None,
@@ -159,6 +170,7 @@ def collect_agents(
     return _merge_index_tags(df, results_dir)
 
 
+# writer: Omar
 def collect_snapshots(
     results_dir: Path | str,
     params: list[str] | None = None,

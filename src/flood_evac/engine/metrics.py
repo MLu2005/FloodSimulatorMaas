@@ -30,6 +30,7 @@ class MetricsCollector:
         config: We just need this to know how long a tick is (tick_duration_sec)
     """
 
+    # writer: Omar
     def __init__(self, config: "SimulationConfig") -> None:
         self._config = config
         # edge_key -> max queue count observed across all ticks
@@ -37,6 +38,7 @@ class MetricsCollector:
         # agent_id -> ticks spent on closed/flood-affected edges
         self._agent_exposure: dict[int, int] = {}
 
+    # writer: Omar
     def record_tick(
         self,
         tick: int,
@@ -107,6 +109,7 @@ class MetricsCollector:
                         self._agent_exposure.get(agent.agent_id, 0) + 1
                     )
 
+    # writer: Omar
     def build_result(
         self,
         snapshots: "list[TickSnapshot]",

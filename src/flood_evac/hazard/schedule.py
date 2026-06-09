@@ -22,6 +22,7 @@ class FloodScheduleManager:
     can just ask "what's happening at tick 42?" and get an instant answer
     """
 
+    # writer: Omar
     def __init__(self, events: list[FloodEvent]) -> None:
         """
         Set up the timeline
@@ -35,6 +36,7 @@ class FloodScheduleManager:
             self._by_tick[event.tick].append(event)
         self._events = list(events)
 
+    # writer: Omar
     def get_events_at_tick(self, tick: int) -> list[FloodEvent]:
         """
         Get the list of disasters scheduled for precisely this moment

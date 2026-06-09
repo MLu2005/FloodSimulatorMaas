@@ -66,6 +66,7 @@ _AGENT_COLS = [
 
 
 # cache key
+# writer: Omar
 def compute_cache_key(config: "ScenarioConfig", seed: int) -> str:
     """
     Uses json.dumps with sort_keys=True so whitespace and key-order
@@ -77,6 +78,7 @@ def compute_cache_key(config: "ScenarioConfig", seed: int) -> str:
 
 
 # atomic write
+# writer: Omar
 def _write_atomic(path: Path, content: str) -> None:
     """Write content to path atomically via a .tmp file and os.replace()."""
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -84,6 +86,7 @@ def _write_atomic(path: Path, content: str) -> None:
     os.replace(str(tmp), str(path))
 
 
+# writer: Omar
 def _git_sha() -> str:
     """Return short git SHA of the current HEAD, or 'unknown' if not a git repo."""
     try:
@@ -96,11 +99,13 @@ def _git_sha() -> str:
         return "unknown"
 
 
+# writer: Omar
 def _serialize_bottlenecks(edges: list[int]) -> str:
     """Serialize top 5 bottleneck edges as a semicolon separated string"""
     return ";".join(str(e) for e in edges[:5])
 
 
+# writer: Omar
 def _parse_bottlenecks(s: str) -> list[int]:
     """Inverse of _serialize_bottlenecks"""
     if not s:
@@ -121,6 +126,7 @@ def _float_field_from_summary(row: dict[str, str], key: str) -> float:
 
 
 #  write_run_to_csv 
+# writer: Omar
 def write_run_to_csv(
     result: "SimulationResult",
     config: "ScenarioConfig",
@@ -234,6 +240,7 @@ def write_run_to_csv(
 
 
 # load_run_from_csv
+# writer: Omar
 def load_run_from_csv(run_dir: Path) -> "SimulationResult":
     """Reconstruct a SimulationResult from the CSV files in run_dir.
 
@@ -358,6 +365,7 @@ def load_run_from_csv(run_dir: Path) -> "SimulationResult":
 
 
 # run_or_load 
+# writer: Omar
 def _write_godot_outputs(engine, run_dir: Path) -> None:
     output_config = getattr(engine, "output_config", None)
     if output_config is not None and not getattr(output_config, "write_godot", True):
@@ -515,6 +523,7 @@ def _unreachable_origins_after_closures(
     return unreachable
 
 
+# writer: Omar
 def run_or_load(
     config: "ScenarioConfig",
     seed: int,
@@ -548,6 +557,7 @@ def run_or_load(
 
 
 # index.csv helpers
+# writer: Omar
 def append_index_row(results_dir: Path, row: dict) -> None:
     """Append a single row to results/index.csv. Creates the file and header on first call."""
     results_dir = Path(results_dir)
@@ -569,6 +579,7 @@ def append_index_row(results_dir: Path, row: dict) -> None:
         w.writerow(projected)
 
 
+# writer: Omar
 def load_index(results_dir: Path) -> list[dict]:
     """Read index.csv, deduplicating by (scenario, seed, config_hash)"""
     results_dir = Path(results_dir)

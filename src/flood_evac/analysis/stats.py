@@ -9,6 +9,7 @@ import pandas as pd
 from scipy import stats as _sp
 
 
+# writer: Omar
 def _clean(values) -> np.ndarray:
     """Drop None/NaN and return a float array."""
     out = []
@@ -25,6 +26,7 @@ def _clean(values) -> np.ndarray:
     return np.asarray(out, dtype=float)
 
 
+# writer: Omar
 def mean_ci(values, confidence: float = 0.95) -> tuple[float, float, float]:
     """Return (mean, ci_low, ci_high) using a Student-t interval.
 
@@ -42,6 +44,7 @@ def mean_ci(values, confidence: float = 0.95) -> tuple[float, float, float]:
     return (mean, mean - half, mean + half)
 
 
+# writer: Omar
 def summarize_groups(
     df: pd.DataFrame,
     group_cols: list[str],
@@ -72,6 +75,7 @@ def summarize_groups(
     return pd.DataFrame(rows)
 
 
+# writer: Omar
 def mann_whitney(a, b) -> tuple[float, float]:
     """Two-sided Mann-Whitney U. Returns (U, p)."""
     arr_a, arr_b = _clean(a), _clean(b)
@@ -79,6 +83,7 @@ def mann_whitney(a, b) -> tuple[float, float]:
     return (float(res.statistic), float(res.pvalue))
 
 
+# writer: Omar
 def kruskal(*groups) -> tuple[float, float]:
     """Kruskal-Wallis H across 2+ groups. Returns (H, p)."""
     cleaned = [_clean(g) for g in groups]
@@ -86,6 +91,7 @@ def kruskal(*groups) -> tuple[float, float]:
     return (float(res.statistic), float(res.pvalue))
 
 
+# writer: Omar
 def holm_correction(pvalues) -> list[float]:
     """Holm-Bonferroni step-down adjustment. Order preserved."""
     p = np.asarray(pvalues, dtype=float)
@@ -101,6 +107,7 @@ def holm_correction(pvalues) -> list[float]:
     return adj.tolist()
 
 
+# writer: Omar
 def pairwise_mann_whitney(
     df: pd.DataFrame,
     group_col: str,

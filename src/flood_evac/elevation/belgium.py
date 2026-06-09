@@ -15,6 +15,7 @@ FLANDERS_WCS_URL = "https://geo.api.vlaanderen.be/dhmv/wcs"
 FLANDERS_WCS_COVERAGE = "DHMVII_DTM_1m"
 
 
+# writer: Omar
 def _bounds_to_28992(bounds: tuple[float, float, float, float], src_crs: CRS) -> tuple[float, float, float, float]:
     if src_crs.to_epsg() == 28992:
         return bounds
@@ -25,6 +26,7 @@ def _bounds_to_28992(bounds: tuple[float, float, float, float], src_crs: CRS) ->
     return min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)
 
 
+# writer: Omar
 def _scan_dir(group: str, path: Path) -> list[RasterSource]:
     if not path.exists():
         return []
@@ -54,11 +56,13 @@ def _scan_dir(group: str, path: Path) -> list[RasterSource]:
     return out
 
 
+# writer: Omar
 def _intersect_aoi(sources: list[RasterSource], aoi_bounds_28992: tuple[float, float, float, float]) -> list[RasterSource]:
     aoi = box(*aoi_bounds_28992)
     return [s for s in sources if box(*s.bounds).intersects(aoi)]
 
 
+# writer: Omar
 def _to_31370_bounds(bounds_28992: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
     tf = Transformer.from_crs(CRS.from_epsg(28992), CRS.from_epsg(31370), always_xy=True)
     minx, miny, maxx, maxy = bounds_28992
@@ -71,6 +75,7 @@ def _to_31370_bounds(bounds_28992: tuple[float, float, float, float]) -> tuple[f
     return min(xs), min(ys), max(xs), max(ys)
 
 
+# writer: Omar
 def _iter_chunk_bounds(
     bounds: tuple[float, float, float, float],
     chunk_size_m: int,
@@ -87,6 +92,7 @@ def _iter_chunk_bounds(
     return out
 
 
+# writer: Omar
 def _download_flanders_chunk_wcs(
     bbox_31370: tuple[int, int, int, int],
     target: Path,
@@ -141,6 +147,7 @@ def _download_flanders_chunk_wcs(
     return True
 
 
+# writer: Omar
 def download_belgium_official_sources_for_aoi(
     belgium_root: Path,
     aoi_bounds_28992: tuple[float, float, float, float],
@@ -196,6 +203,7 @@ def download_belgium_official_sources_for_aoi(
     return meta
 
 
+# writer: Omar
 def prepare_belgium_sources(
     belgium_root: Path,
     aoi_bounds_28992: tuple[float, float, float, float],
@@ -239,6 +247,7 @@ def prepare_belgium_sources(
     return selected, meta
 
 
+# writer: Omar
 def download_belgium_manifest(
     manifest_path: Path,
     belgium_root: Path,

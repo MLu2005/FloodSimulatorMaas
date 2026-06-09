@@ -69,6 +69,7 @@ class SimulationEngine:
         A growing list of TickSnapshot objects representing the metrics history
     """
 
+    # writer: Omar
     def __init__(
         self,
         config: "SimulationConfig",
@@ -123,6 +124,7 @@ class SimulationEngine:
         self.network_state.configure_history(max_lag)
     # Public API
 
+    # writer: Omar
     def step(self) -> "TickSnapshot":
         """Execute a full 9-phase tick sequence and return the latest snapshot
         Returns
@@ -199,6 +201,7 @@ class SimulationEngine:
         self._snapshots.append(snapshot)
         return snapshot
 
+    # writer: Omar
     def run(self) -> "SimulationResult":
         """Run the simulation and let it run until either the timer runs out or everyone is safe/trapped
 
@@ -215,6 +218,7 @@ class SimulationEngine:
             self._snapshots, self.demand_layer, self.network_state
         )
 
+    # writer: Omar
     def is_complete(self) -> bool:
         """
         Check if we're done here
@@ -225,6 +229,7 @@ class SimulationEngine:
 
     # Internal phases
 
+    # writer: Omar
     def _apply_hazards(self, tick: int) -> None:
         """Phase 2) Hit the network with any flood events scheduled for right now
 
@@ -256,6 +261,7 @@ class SimulationEngine:
                 # water recedes: reopen the edge (closures are not permanent)
                 self.network_state.recover_edge(edge_id)
 
+    # writer: Omar
     def _apply_interventions(self, tick: int) -> None:
         """Phase 3) Roll out any municipal interventions scheduled for this tick
 
@@ -267,6 +273,7 @@ class SimulationEngine:
             return
         self.network_state.apply_intervention(intervention)
 
+    # writer: Omar
     def _update_routing(self, tick: int) -> None:
         """Phase 4) Check if active agents need to find a new route
 
@@ -309,6 +316,7 @@ class SimulationEngine:
                     # ground-truth trapped detection decide physical trapping.
                     agent.last_reroute_reason = "reroute_failed_keep_old_route"
 
+    # writer: Omar
     def _route_activated_agents(self) -> None:
         """Phase 6) Route AT_NODE agents and admit them onto their first edge
 
@@ -469,6 +477,7 @@ class SimulationEngine:
         if agent.initial_target_exit_node_id is None:
             agent.initial_target_exit_node_id = target
 
+    # writer: Omar
     def _collect_metrics(self, tick: int) -> "TickSnapshot":
         """Phase 8) Tally up how many agents are in each status right now
 
@@ -493,6 +502,7 @@ class SimulationEngine:
             trapped=counts[PacketStatus.TRAPPED],
         )
 
+    # writer: Omar
     def _detect_trapped(self) -> None:
         """Phase 9) Find any agents that physically cannot reach an exit and mark them TRAPPED
 
@@ -521,6 +531,7 @@ class SimulationEngine:
             if node is None or node not in reachable:
                 agent.status = PacketStatus.TRAPPED
 
+    # writer: Omar
     def _nodes_that_can_reach_exit(self) -> set[int]:
         """Return the set of nodes from which some exit is reachable over open edges.
 

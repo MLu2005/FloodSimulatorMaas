@@ -33,6 +33,7 @@ ARTERIAL_HIGHWAYS = frozenset({
 })
 
 
+# writer: Omar
 def is_arterial(highway_value: Any) -> bool:
     """True if the edge is an arterial road class
 
@@ -46,6 +47,7 @@ def is_arterial(highway_value: Any) -> bool:
     return highway_value in ARTERIAL_HIGHWAYS
 
 
+# writer: Omar
 def stable_unit_hash(agent_id: int, edge_id: int) -> float:
     """Deterministic value in [0, 1) for an (agent, edge) pair
 
@@ -59,6 +61,7 @@ def stable_unit_hash(agent_id: int, edge_id: int) -> float:
     return int(digest[:8], 16) / 0x100000000
 
 
+# writer: Omar
 def agent_knows_edge(agent: "Agent", edge_attrs: dict) -> bool:
     """Does this agent know this edge as a usable route?
 

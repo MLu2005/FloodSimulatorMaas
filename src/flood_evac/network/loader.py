@@ -59,6 +59,7 @@ class CanonicalNetwork:
         "speed_kph", "highway", "lanes_est", "capacity_veh_per_hour",
     ]
 
+    # writer: Omar
     def __init__(self, nodes_path: str | Path, edges_path: str | Path) -> None:
         nodes_path = Path(nodes_path)
         edges_path = Path(edges_path)
@@ -100,16 +101,19 @@ class CanonicalNetwork:
         self._graph = G
 
     @property
+    # writer: Omar
     def graph(self) -> nx.MultiDiGraph:
         """The MultiDiGraph. Mutable for pre-simulation structural interventions."""
         return self._graph
 
     @property
+    # writer: Omar
     def node_count(self) -> int:
         """Number of nodes in the canonical network."""
         return self._graph.number_of_nodes()
 
     @property
+    # writer: Omar
     def edge_count(self) -> int:
         """Number of edges in the canonical network."""
         return self._graph.number_of_edges()
@@ -142,6 +146,7 @@ class CanonicalNetwork:
             })
         return pd.DataFrame(edges_data)
 
+    # writer: Omar
     def validate_exits(self, exit_node_ids: list[int]) -> None:
         """Validate that exit nodes exist and are topologically reachable
 

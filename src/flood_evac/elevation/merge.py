@@ -19,6 +19,7 @@ MERGED_NODATA = -9999.0
 STATS_WINDOW_PIXELS = 16_000_000
 
 
+# writer: Omar
 def _open_sources_with_target_crs(sources: list[RasterSource], target_crs: str) -> tuple[list[rasterio.io.DatasetReader], list[WarpedVRT]]:
     base_handles: list[rasterio.io.DatasetReader] = []
     vrt_handles: list[WarpedVRT] = []
@@ -49,6 +50,7 @@ def _open_sources_with_target_crs(sources: list[RasterSource], target_crs: str) 
     return base_handles, vrt_handles
 
 
+# writer: Omar
 def _dataset_valid_stats(ds: rasterio.io.DatasetReader, nodata: float | None) -> dict[str, object]:
     valid_count = 0
     total = int(ds.width * ds.height)
@@ -93,6 +95,7 @@ def _source_pixel_counts(ds: rasterio.io.DatasetReader) -> dict[str, int]:
     }
 
 
+# writer: Omar
 def build_merged_terrain(
     ahn_sources: list[RasterSource],
     belgium_sources: list[RasterSource],
@@ -224,6 +227,7 @@ def build_merged_terrain(
             ds.close()
 
 
+# writer: Omar
 def open_merged_datasets(index_dir: Path) -> tuple[rasterio.io.DatasetReader, rasterio.io.DatasetReader]:
     terrain = rasterio.open(index_dir / "terrain_merged.tif")
     source_map = rasterio.open(index_dir / "terrain_source_map.tif")

@@ -15,6 +15,7 @@ import argparse
 from pathlib import Path
 
 
+# writer: Omar
 def _build_parser() -> argparse.ArgumentParser:
     """Wire up the CLI argument parser."""
     parser = argparse.ArgumentParser(
@@ -129,6 +130,7 @@ def _run_experiment(
     print("=" * 60)
 
 
+# writer: Omar
 def main(argv: list[str] | None = None) -> None:
     """Figure out what the user wants and route them to the right execution flow."""
     parser = _build_parser()

@@ -218,6 +218,7 @@ class AmbulanceManager:
 
             # IDLE and TRAPPED ambulances stay where they are.
 
+    # writer: Omar
     def _dispatch_pending(self) -> None:
         """Deploy idle ambulances to trapped agents that are not already serviced.
 
@@ -244,6 +245,7 @@ class AmbulanceManager:
                 break
             self.deploy_ambulance_to_trapped_agent(agent.agent_id, agent.current_node_id)
 
+    # writer: Omar
     def _advance_moving(self, ambulance: Ambulance) -> None:
         """Move a MOVING ambulance one tick along its route toward the trapped agent.
 
@@ -285,6 +287,7 @@ class AmbulanceManager:
             return
         ambulance.transit_remaining = ticks
 
+    # writer: Omar
     def _edge_transit_ticks(self, u: int, v: int) -> float:
         """Ticks for an ambulance to traverse edge (u, v, 0), or inf if closed."""
         graph = self.network_state._canonical.graph

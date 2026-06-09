@@ -20,6 +20,7 @@ from pydantic import ValidationError
 from flood_evac.config.models import ScenarioConfig, ScenarioConfigError
 
 
+# writer: Omar
 def _find_project_root(start: Path) -> Path:
     """Walk up from `start` looking for pyproject.toml; return that directory.
 
@@ -63,6 +64,7 @@ class ScenarioLoader:
     """
 
     @staticmethod
+    # writer: Omar
     def load(path: Path, project_root: Path | None = None) -> ScenarioConfig:
         """Load, validate, and return a ScenarioConfig from a YAML file
 

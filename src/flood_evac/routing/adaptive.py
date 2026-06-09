@@ -39,12 +39,14 @@ class AdaptiveRouter:
                           (like a GPS recalculating periodically). Must be > 0
     """
 
+    # writer: Omar
     def __init__(self, reroute_interval: int = 10) -> None:
         if reroute_interval <= 0:
             raise ValueError(f"reroute_interval must be > 0, got {reroute_interval}")
         self._reroute_interval = reroute_interval
         self._static = StaticRouter()
 
+    # writer: Omar
     def compute_route(
         self,
         agent: "Agent",
@@ -55,6 +57,7 @@ class AdaptiveRouter:
         #Just use the static router's Dijkstra math to find the actual path
         return self._static.compute_route(agent, graph, network_state, exit_node_ids)
 
+    # writer: Omar
     def should_reroute(
         self,
         agent: "Agent",

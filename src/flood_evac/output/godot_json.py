@@ -7,10 +7,12 @@ from typing import Any
 from pyproj import Transformer
 
 
+# writer: Omar
 def _latlon_transformer(source_crs: str) -> Transformer:
     return Transformer.from_crs(source_crs, "EPSG:4326", always_xy=True)
 
 
+# writer: Omar
 def to_latlon_point(source_x: float, source_y: float, transformer: Transformer) -> dict:
     longitude, latitude = transformer.transform(source_x, source_y)
     return {
@@ -19,6 +21,7 @@ def to_latlon_point(source_x: float, source_y: float, transformer: Transformer) 
     }
 
 
+# writer: Omar
 def interpolate(points: list[dict], progress: float) -> dict:
     if not points:
         return {"latitude": None, "longitude": None}
@@ -38,12 +41,14 @@ def interpolate(points: list[dict], progress: float) -> dict:
     }
 
 
+# writer: Omar
 def write_godot_json(payload: dict[str, Any], path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2))
     return path
 
 
+# writer: Omar
 def write_network_godot_json(graph, path: Path, source_crs: str = "EPSG:32631") -> dict:
     transformer = _latlon_transformer(source_crs)
     raw_nodes = {}
@@ -103,6 +108,7 @@ def write_network_godot_json(graph, path: Path, source_crs: str = "EPSG:32631") 
     return payload
 
 
+# writer: Omar
 def _edge_lookup(network_payload: dict) -> dict[tuple[int, int, int], dict]:
     return {
         (int(edge["u"]), int(edge["v"]), int(edge["key"])): edge
@@ -110,6 +116,7 @@ def _edge_lookup(network_payload: dict) -> dict[tuple[int, int, int], dict]:
     }
 
 
+# writer: Omar
 def _agent_point(agent: dict, network_payload: dict, edges_by_key: dict[tuple[int, int, int], dict]) -> dict:
     nodes = network_payload.get("nodes", {})
     edge_ref = agent.get("edge")
@@ -140,6 +147,7 @@ def _ambulance_point(ambulance: dict, network_payload: dict, edges_by_key: dict[
     return {"latitude": None, "longitude": None}
 # End of Written by Alexander
 
+# writer: Omar
 def write_agent_positions_godot_json(frames: list[dict], network_payload: dict, path: Path) -> Path:
     edges_by_key = _edge_lookup(network_payload)
     converted_frames = []

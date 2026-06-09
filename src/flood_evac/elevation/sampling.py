@@ -12,6 +12,7 @@ from rasterio.windows import Window
 from flood_evac.elevation.ahn4.augment import GraphData, densify_line_points
 
 
+# writer: Omar
 def _valid(v: float, nodata: float | None) -> bool:
     if not np.isfinite(v):
         return False
@@ -20,6 +21,7 @@ def _valid(v: float, nodata: float | None) -> bool:
     return not np.isclose(v, nodata)
 
 
+# writer: Omar
 def sample_value_with_fallback(
     ds: rasterio.io.DatasetReader,
     point: tuple[float, float],
@@ -73,11 +75,13 @@ def sample_value_with_fallback(
     return None, False
 
 
+# writer: Omar
 def sample_source_code(source_ds: rasterio.io.DatasetReader, point: tuple[float, float]) -> int:
     code = int(round(float(next(source_ds.sample([point]))[0])))
     return code if code in (0, 1, 2) else 0
 
 
+# writer: Omar
 def sample_graph_from_merged_raster(
     graph: GraphData,
     terrain_ds: rasterio.io.DatasetReader,

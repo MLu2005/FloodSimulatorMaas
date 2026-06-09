@@ -12,10 +12,12 @@ _ESCAPE = {
 }
 
 
+# writer: Omar
 def _tex_escape(s: str) -> str:
     return "".join(_ESCAPE.get(ch, ch) for ch in str(s))
 
 
+# writer: Omar
 def to_latex_booktabs(
     df: pd.DataFrame,
     caption: str,
@@ -30,6 +32,7 @@ def to_latex_booktabs(
     cols = list(df.columns)
     align = "l" + "r" * (len(cols) - 1)
 
+    # writer: Omar
     def fmt(v) -> str:
         if isinstance(v, float):
             return _tex_escape(float_format.format(v))

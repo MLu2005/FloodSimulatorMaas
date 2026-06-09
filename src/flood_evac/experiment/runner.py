@@ -77,6 +77,7 @@ class ExperimentRunOutput:
     index_row: dict
 
 
+# writer: Omar
 def run_scenario_or_load(
     config: "ScenarioConfig",
     seed: int,
@@ -161,6 +162,7 @@ class ExperimentRunner:
         num_seeds: How many parallel universes (stochastic runs) to test per parameter combo
     """
 
+    # writer: Omar
     def __init__(
         self,
         base_config: "ScenarioConfig",
@@ -177,6 +179,7 @@ class ExperimentRunner:
         self._force = force
         self._max_workers = max(1, max_workers)
 
+    # writer: Omar
     def _patch_config(self, config_patch: dict) -> "ScenarioConfig":
         """
         Takes a base config and merges our experiment overrides into it
@@ -196,6 +199,7 @@ class ExperimentRunner:
         from flood_evac.config.models import ScenarioConfig
         return ScenarioConfig.model_validate(base_dict)
 
+    # writer: Omar
     def run_experiment(self, experiment_id: str, overrides: list[dict]) -> ExperimentResult:
         """
         Execute one specific experiment and aggregate all the data

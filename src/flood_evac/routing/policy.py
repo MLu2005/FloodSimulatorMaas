@@ -30,6 +30,7 @@ class RoutingPolicy(Protocol):
     check, so the router itself doesn't need to worry about the agent's willingness to listen
     """
 
+    # writer: Omar
     def compute_route(
         self,
         agent: "Agent",
@@ -46,6 +47,7 @@ class RoutingPolicy(Protocol):
         """
         ...
 
+    # writer: Omar
     def should_reroute(
         self,
         agent: "Agent",

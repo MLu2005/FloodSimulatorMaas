@@ -11,6 +11,7 @@ from pathlib import Path
 from flood_evac.analysis import load, plots, stats, tables, zone_risk
 
 
+# writer: Omar
 def build_clearance_by_scenario(results_dir: Path, out_dir: Path) -> None:
     """Demo/baseline artifact: mean clearance time per scenario with 95% CI."""
     df = load.collect_runs(results_dir)
@@ -32,6 +33,7 @@ def build_clearance_by_scenario(results_dir: Path, out_dir: Path) -> None:
 BUILDERS = [build_clearance_by_scenario, zone_risk.build_zone_risk_artifacts]
 
 
+# writer: Omar
 def build_report_artifacts(results_dir: Path | str, out_dir: Path | str) -> Path:
     results_dir = Path(results_dir)
     out_dir = Path(out_dir)
@@ -42,6 +44,7 @@ def build_report_artifacts(results_dir: Path | str, out_dir: Path | str) -> Path
     return out_dir
 
 
+# writer: Omar
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="python -m flood_evac.analysis.report_build",

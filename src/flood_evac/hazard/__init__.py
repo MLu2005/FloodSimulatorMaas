@@ -31,6 +31,7 @@ __all__ = [
 ]
 
 
+# writer: Omar
 def build_hazard_schedule(
     hazard_config,  # HazardConfig — avoid circular import risk
     sim_config,     # SimulationConfig

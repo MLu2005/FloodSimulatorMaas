@@ -48,6 +48,7 @@ class TileRecord:
     title: str | None
 
 
+# writer: Omar
 def _parse_bbox_from_link(value: str | None) -> tuple[float, float, float, float] | None:
     if not value:
         return None
@@ -58,6 +59,7 @@ def _parse_bbox_from_link(value: str | None) -> tuple[float, float, float, float
     return nums[0], nums[1], nums[2], nums[3]
 
 
+# writer: Omar
 def _to_int(value: str | None) -> int | None:
     if value is None or value == "":
         return None
@@ -67,6 +69,7 @@ def _to_int(value: str | None) -> int | None:
         return None
 
 
+# writer: Omar
 def _entry_to_dict(entry: AtomEntry) -> dict[str, Any]:
     return {
         "entry_id": entry.entry_id,
@@ -77,12 +80,14 @@ def _entry_to_dict(entry: AtomEntry) -> dict[str, Any]:
     }
 
 
+# writer: Omar
 def fetch_text(url: str, timeout_s: float = 60.0) -> str:
     response = requests.get(url, timeout=timeout_s)
     response.raise_for_status()
     return response.text
 
 
+# writer: Omar
 def parse_atom_entries(xml_text: str) -> list[AtomEntry]:
     root = ET.fromstring(xml_text)
     entries: list[AtomEntry] = []
@@ -111,6 +116,7 @@ def parse_atom_entries(xml_text: str) -> list[AtomEntry]:
     return entries
 
 
+# writer: Omar
 def find_dtm_feed_url(top_entries: list[AtomEntry]) -> str:
     for entry in top_entries:
         title = (entry.title or "").lower()
@@ -123,6 +129,7 @@ def find_dtm_feed_url(top_entries: list[AtomEntry]) -> str:
     raise RuntimeError("Could not find AHN4 DTM feed URL from top-level ATOM feed")
 
 
+# writer: Omar
 def _find_index_json_url(dtm_entries: list[AtomEntry]) -> str | None:
     for entry in dtm_entries:
         for link in entry.links:
@@ -131,6 +138,7 @@ def _find_index_json_url(dtm_entries: list[AtomEntry]) -> str | None:
     return None
 
 
+# writer: Omar
 def _tile_id_from_href(href: str) -> str:
     name = href.rsplit("/", 1)[-1]
     if name.lower().endswith(".tif"):
@@ -138,6 +146,7 @@ def _tile_id_from_href(href: str) -> str:
     return name
 
 
+# writer: Omar
 def _section_links_from_dtm_entries(dtm_entries: list[AtomEntry]) -> dict[str, AtomLink]:
     out: dict[str, AtomLink] = {}
     for entry in dtm_entries:
@@ -153,6 +162,7 @@ def _section_links_from_dtm_entries(dtm_entries: list[AtomEntry]) -> dict[str, A
     return out
 
 
+# writer: Omar
 def _build_tiles_from_kaartblad_index(
     index_json_text: str,
     section_links: dict[str, AtomLink],
@@ -189,6 +199,7 @@ def _build_tiles_from_kaartblad_index(
     return tiles
 
 
+# writer: Omar
 def _build_tiles_from_section_links(section_links: dict[str, AtomLink]) -> list[TileRecord]:
     to_rd = Transformer.from_crs("EPSG:4326", "EPSG:28992", always_xy=True)
     tiles: list[TileRecord] = []
@@ -212,6 +223,7 @@ def _build_tiles_from_section_links(section_links: dict[str, AtomLink]) -> list[
     return tiles
 
 
+# writer: Omar
 def persist_feed_metadata(
     out_dir: Path,
     top_xml: str,
@@ -236,6 +248,7 @@ def persist_feed_metadata(
     )
 
 
+# writer: Omar
 def fetch_and_parse_dtm_catalog(index_dir: Path) -> list[TileRecord]:
     top_xml = fetch_text(PDOK_AHN_ATOM_INDEX_URL)
     top_entries = parse_atom_entries(top_xml)
@@ -274,6 +287,7 @@ def fetch_and_parse_dtm_catalog(index_dir: Path) -> list[TileRecord]:
     return tiles
 
 
+# writer: Omar
 def download_tile_if_needed(tile: TileRecord, tiles_dir: Path, timeout_s: float = 300.0) -> tuple[Path, bool]:
     tiles_dir.mkdir(parents=True, exist_ok=True)
     target = tiles_dir / f"{tile.tile_id}.tif"

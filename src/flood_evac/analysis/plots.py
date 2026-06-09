@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 _PALETTE = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3"]
 
 
+# writer: Omar
 def set_style() -> None:
     """Apply a consistent, print-friendly style. Call once before plotting."""
     plt.rcParams.update({
@@ -30,6 +31,7 @@ def set_style() -> None:
     })
 
 
+# writer: Omar
 def _yerr(summary):
     means = summary["mean"].to_numpy(dtype=float)
     lo = summary["ci_lo"].to_numpy(dtype=float)
@@ -37,6 +39,7 @@ def _yerr(summary):
     return np.vstack([means - lo, hi - means])
 
 
+# writer: Omar
 def bar_with_ci(summary, x: str, ylabel: str = "mean", ax=None):
     """Bar chart with 95% CI whiskers. summary from stats.summarize_groups."""
     if ax is None:
@@ -52,6 +55,7 @@ def bar_with_ci(summary, x: str, ylabel: str = "mean", ax=None):
     return fig
 
 
+# writer: Omar
 def line_with_ci(summary, x: str, hue: str, ylabel: str = "mean", ax=None):
     """One CI line per hue level (e.g. routing) across an ordered x (e.g. compliance)."""
     if ax is None:
@@ -73,6 +77,7 @@ def line_with_ci(summary, x: str, hue: str, ylabel: str = "mean", ax=None):
     return fig
 
 
+# writer: Omar
 def box_plot(df, x: str, y: str, ylabel: str | None = None, ax=None):
     """Box plot of raw values grouped by x. df is the raw (non-summarized) DataFrame."""
     if ax is None:
@@ -92,6 +97,7 @@ def box_plot(df, x: str, y: str, ylabel: str | None = None, ax=None):
     return fig
 
 
+# writer: Omar
 def save_fig(fig, path: Path | str) -> Path:
     """Save as both PDF (for LaTeX) and PNG (for slides). Returns the PDF path."""
     path = Path(path)

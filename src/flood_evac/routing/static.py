@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from flood_evac.network.state import NetworkState
 
 
+# writer: Omar
 def _make_degraded_cost_fn(
     network_state: "NetworkState",
     information_access: float,
@@ -52,6 +53,7 @@ def _make_degraded_cost_fn(
 
     from flood_evac.routing.knowledge import agent_knows_edge
 
+    # writer: Omar
     def cost_fn(u: int, v: int, parallel_edges: dict) -> float:
         best = math.inf
         for key, attrs in parallel_edges.items():
@@ -89,6 +91,7 @@ class StaticRouter:
                           but we keep it so the factory can treat all routers the same
     """
 
+    # writer: Omar
     def __init__(self, reroute_interval: int = 10) -> None:
         # reroute_interval unused — StaticRouter never reroutes
         self._free_flow_cache_key: tuple[int, ...] | None = None
@@ -108,6 +111,7 @@ class StaticRouter:
             for attrs in parallel_edges.values()
         )
 
+    # writer: Omar
     def compute_route(
         self,
         agent: "Agent",
@@ -162,6 +166,7 @@ class StaticRouter:
             return []
         return self._dijkstra(agent, graph, network_state, exit_node_ids, use_knowledge=False)
 
+    # writer: Omar
     def _dijkstra(
         self,
         agent: "Agent",
@@ -193,6 +198,7 @@ class StaticRouter:
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return []
 
+    # writer: Omar
     def should_reroute(
         self,
         agent: "Agent",

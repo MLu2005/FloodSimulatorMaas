@@ -27,6 +27,7 @@ class MovementEngine:
     at the end of the edge to enter the intersection)
     """
 
+    # writer: Omar
     def __init__(self, network: "NetworkState", config: "SimulationConfig") -> None:
         self.network = network
         self.config = config
@@ -51,6 +52,7 @@ class MovementEngine:
             self.queue_list[edge_key] = []
             self.flow_credits[edge_key] = 0.0
 
+    # writer: Omar
     def _best_open_key(self, u: int, v: int) -> int | None:
         """Pick the best open parallel key for node pair (u, v)
 
@@ -78,6 +80,7 @@ class MovementEngine:
                 best_key = key
         return best_key
 
+    # writer: Omar
     def _edge_storage_capacity(self, edge_key: tuple[int, int, int]) -> float:
         """Max vehicles an edge can physically hold.
 
@@ -91,15 +94,18 @@ class MovementEngine:
         length = attrs.get("length_m", 1.0)
         return max(1.0, 133.0 * lanes * (length / 1000.0))
 
+    # writer: Omar
     def _edge_occupancy(self, edge_key: tuple[int, int, int]) -> float:
         """Vehicles currently on the edge (driving + queued at its end)."""
         return sum(a.num_vehicles for a, _ in self.transit_list[edge_key]) + \
                sum(a.num_vehicles for a in self.queue_list[edge_key])
 
+    # writer: Omar
     def has_storage_room(self, edge_key: tuple[int, int, int], num_vehicles: float) -> bool:
         """True if the edge can hold num_vehicles more without passing jam density."""
         return self._edge_occupancy(edge_key) + num_vehicles <= self._edge_storage_capacity(edge_key)
 
+    # writer: Omar
     def try_admit_to_edge(self, agent: "Agent", edge_key: tuple[int, int, int]) -> bool:
         """Admit an agent onto an edge only if the edge has storage room.
 
@@ -113,6 +119,7 @@ class MovementEngine:
         self.add_agent_to_edge(agent, edge_key)
         return True
 
+    # writer: Omar
     def add_agent_to_edge(self, agent: "Agent", edge_key: tuple[int, int, int]) -> None:
         """
         Drop an agent onto the beginning of an edge
@@ -146,6 +153,7 @@ class MovementEngine:
         self._active_transit_edges.add(edge_key)
         self._occupied_edges.add(edge_key)
 
+    # writer: Omar
     def _advance_transit(self) -> None:
        #Tick down the transit timer for everyone currently driving. Once they finish the drive, dump them into the edge's queue
         
@@ -189,6 +197,7 @@ class MovementEngine:
             else:
                 self._active_transit_edges.discard(edge_key)
 
+    # writer: Omar
     def _node_discharge_per_tick(self, v: int) -> float:
         """Max vehicles a junction node v can discharge in one tick.
 
@@ -211,6 +220,7 @@ class MovementEngine:
                     best = rate
         return best
 
+    # writer: Omar
     def _process_queues(self, tick: int = 0) -> None:
         """
         Process the intersection queues and let agents move to their next edge
@@ -341,6 +351,7 @@ class MovementEngine:
             else:
                 self._active_queue_edges.discard(edge_key)
 
+    # writer: Omar
     def _sync_network_state(self) -> None:
         #Push our internal transit and queue headcounts out to the shared NetworkState so other components can see the congestion
         occupied_edges = (
@@ -367,6 +378,7 @@ class MovementEngine:
             return False
         return bool(graph.nodes[node_id].get("is_exit", False))
 
+    # writer: Omar
     def step(self, tick: int = 0) -> None:
         #Push the movement simulation forward by a single tick
         self.last_stranded = {}
@@ -374,6 +386,7 @@ class MovementEngine:
         self._process_queues(tick)
         self._sync_network_state()
 
+    # writer: Omar
     def snapshot_agent_positions(self, agents) -> list[dict]:
         rows = []
         seen = set()

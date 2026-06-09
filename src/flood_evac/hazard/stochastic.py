@@ -48,6 +48,7 @@ class StochasticFloodGenerator:
         canonical_network: Optional CanonicalNetwork for river-adjacent flood mode.
     """
 
+    # writer: Omar
     def __init__(
         self,
         config: StochasticHazardConfig,
@@ -60,6 +61,7 @@ class StochasticFloodGenerator:
         self._rng = np.random.default_rng(seed)
         self._canonical_network = canonical_network
 
+    # writer: Omar
     def generate(self, edge_ids: list[int]) -> list[FloodEvent]:
         """
         Build the actual list of disasters for this run
@@ -111,6 +113,7 @@ class StochasticFloodGenerator:
 
         return events
 
+    # writer: Omar
     def _load_susceptibility(self, edge_ids: list[int]) -> dict[int, float]:
         """
         Read the terrain data and figure out how vulnerable each road is

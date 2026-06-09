@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from flood_evac.config.models import RoutingConfig
 
 
+# writer: Omar
 def build_router(
     config: "RoutingConfig",
     tick_duration_sec: float = 5.0,
