@@ -13,8 +13,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RESULTS_DIR = ROOT / "results/information_routing_agents1500_v7"
-DEFAULT_OUT_DIR = ROOT / "results/information_routing_agents1500_v7_analysis"
+DEFAULT_RESULTS_DIR = ROOT / "results/information_routing_agents1000_v8"
+DEFAULT_OUT_DIR = ROOT / "results/information_routing_agents1000_v8_analysis"
 DEFAULT_EXPERIMENT = Path(__file__).with_name("experiment.yaml")
 
 GROUP_KEYS = ["routing_strategy", "information_access", "local_knowledge_baseline"]
@@ -28,6 +28,24 @@ SUMMARY_COLUMNS = [
     "mean_travel_time_sec",
     "clearance_tick",
     "trapped_share_pct",
+]
+RUN_COLUMNS = [
+    "experiment_id",
+    "variant",
+    "routing_strategy",
+    "information_access",
+    "local_knowledge_baseline",
+    "seed",
+    "agents",
+    "evacuated",
+    "trapped",
+    "cleared",
+    "clearance_tick",
+    "mean_travel_time_sec",
+    "trapped_share_pct",
+    "nonterminal_agents",
+    "config_hash",
+    "run_dir",
 ]
 
 
@@ -118,6 +136,8 @@ def collect_runs(results_dir: Path) -> list[dict]:
                 clearance_tick = num_ticks - 1
 
         runs.append({
+            "experiment_id": index_row.get("experiment_id", ""),
+            "variant": params.get("variant", index_row.get("variant", "")),
             "routing_strategy": params.get("routing_strategy", dig(config, "routing", "strategy")),
             "information_access": float(params.get("information_access", dig(config, "behavior", "information_access"))),
             "local_knowledge_baseline": float(params.get(
@@ -125,11 +145,16 @@ def collect_runs(results_dir: Path) -> list[dict]:
                 dig(config, "behavior", "local_knowledge_baseline"),
             )),
             "seed": to_int(summary.get("seed")),
+            "agents": agent_count,
+            "evacuated": total_evacuated,
+            "trapped": total_trapped,
             "cleared": clearance_tick is not None,
             "clearance_tick": clearance_tick,
             "mean_travel_time_sec": to_float(summary.get("mean_travel_time")),
             "trapped_share_pct": 100.0 * total_trapped / agent_count if agent_count else None,
             "nonterminal_agents": nonterminal,
+            "config_hash": summary.get("config_hash", ""),
+            "run_dir": str(run_dir),
         })
     return runs
 
@@ -243,6 +268,23 @@ def write_csv(path: Path, rows: list[dict]) -> None:
             writer.writerow(row)
 
 
+def write_run_csv(path: Path, runs: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=RUN_COLUMNS)
+        writer.writeheader()
+        for run in sorted(runs, key=lambda item: (
+            item["routing_strategy"],
+            item["information_access"],
+            item["local_knowledge_baseline"],
+            item["seed"],
+        )):
+            row = {}
+            for column in RUN_COLUMNS:
+                row[column] = run.get(column)
+            writer.writerow(row)
+
+
 def fmt(value) -> str:
     if value is None:
         return "NA"
@@ -251,7 +293,7 @@ def fmt(value) -> str:
     return str(value)
 
 
-def write_markdown(path: Path, rows: list[dict], issues: list[str]) -> None:
+def write_markdown(path: Path, rows: list[dict], issues: list[str], runs: list[dict]) -> None:
     status = "PASS"
     if issues:
         status = "CHECK"
@@ -275,6 +317,37 @@ def write_markdown(path: Path, rows: list[dict], issues: list[str]) -> None:
         for column in SUMMARY_COLUMNS:
             row_values.append(fmt(row[column]))
         lines.append("| " + " | ".join(row_values) + " |")
+
+    lines.extend([
+        "",
+        "## All Experiments",
+        "",
+        "| variant | seed | router | info | knowledge | agents | evacuated | trapped | clearance tick | mean travel sec | trapped pct |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    for run in sorted(runs, key=lambda item: (
+        item["routing_strategy"],
+        item["information_access"],
+        item["local_knowledge_baseline"],
+        item["seed"],
+    )):
+        lines.append(
+            "| "
+            + " | ".join([
+                str(run["variant"]),
+                fmt(run["seed"]),
+                str(run["routing_strategy"]),
+                fmt(run["information_access"]),
+                fmt(run["local_knowledge_baseline"]),
+                fmt(run["agents"]),
+                fmt(run["evacuated"]),
+                fmt(run["trapped"]),
+                fmt(run["clearance_tick"]),
+                fmt(run["mean_travel_time_sec"]),
+                fmt(run["trapped_share_pct"]),
+            ])
+            + " |"
+        )
 
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -323,7 +396,8 @@ def main() -> None:
     issues = quality_issues(runs, rows, experiment_path)
 
     write_csv(out_dir / "summary.csv", rows)
-    write_markdown(out_dir / "summary.md", rows, issues)
+    write_run_csv(out_dir / "all_experiments.csv", runs)
+    write_markdown(out_dir / "summary.md", rows, issues, runs)
     print_table(rows, issues)
     if args.strict and issues:
         raise SystemExit("strict analysis failed: " + ", ".join(issues))

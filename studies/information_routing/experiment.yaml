@@ -12,10 +12,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: static
         reroute_interval: 10
@@ -37,10 +37,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: static
         reroute_interval: 10
@@ -62,10 +62,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: static
         reroute_interval: 10
@@ -87,10 +87,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: static
         reroute_interval: 10
@@ -112,10 +112,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: adaptive
         reroute_interval: 10
@@ -137,10 +137,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: adaptive
         reroute_interval: 10
@@ -162,10 +162,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: adaptive
         reroute_interval: 10
@@ -187,10 +187,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: adaptive
         reroute_interval: 10
@@ -212,10 +212,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: congestion_aware
         reroute_interval: 10
@@ -237,10 +237,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: congestion_aware
         reroute_interval: 10
@@ -262,10 +262,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: congestion_aware
         reroute_interval: 10
@@ -287,10 +287,10 @@ experiments:
       hazard:
         events: []
         stochastic:
-          severity_level: 0.16
+          severity_level: 0.14
           susceptibility_source: data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet
           num_seeds: 5
-          max_events: 240
+          max_events: 180
       routing:
         strategy: congestion_aware
         reroute_interval: 10

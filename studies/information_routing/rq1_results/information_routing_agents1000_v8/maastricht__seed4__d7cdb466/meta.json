@@ -1,0 +1,1501 @@
+{
+  "config": {
+    "version": 1,
+    "network": {
+      "edges_path": "/home/crispi/Documents/Python/project2-2/data/core/edges.parquet",
+      "nodes_path": "/home/crispi/Documents/Python/project2-2/data/core/nodes.parquet",
+      "exit_node_ids": [
+        34568791,
+        1374488014,
+        41938392,
+        41932798,
+        41970542,
+        432432704,
+        41979016,
+        41979162,
+        42003549,
+        8423031428,
+        865346647,
+        41937031,
+        42022557,
+        30975745,
+        30985236,
+        31505597
+      ]
+    },
+    "demand": {
+      "entries": [],
+      "generated": [
+        {
+          "name": "maastricht_city_population_weighted_2021",
+          "mode": "weighted_nodes",
+          "num_agents": 1000,
+          "num_vehicles_per_agent": 1,
+          "departure_tick": 0,
+          "origins": [
+            {
+              "node_id": 41991736,
+              "weight": 413.00926
+            },
+            {
+              "node_id": 31092488,
+              "weight": 401.942084
+            },
+            {
+              "node_id": 41957515,
+              "weight": 388.994812
+            },
+            {
+              "node_id": 41990308,
+              "weight": 383.677066
+            },
+            {
+              "node_id": 41956843,
+              "weight": 381.260546
+            },
+            {
+              "node_id": 41956680,
+              "weight": 379.51013
+            },
+            {
+              "node_id": 41958897,
+              "weight": 378.094732
+            },
+            {
+              "node_id": 41958907,
+              "weight": 377.279954
+            },
+            {
+              "node_id": 41957752,
+              "weight": 376.588123
+            },
+            {
+              "node_id": 41957120,
+              "weight": 372.846907
+            },
+            {
+              "node_id": 41961361,
+              "weight": 372.248818
+            },
+            {
+              "node_id": 41958018,
+              "weight": 370.424796
+            },
+            {
+              "node_id": 41961034,
+              "weight": 367.017424
+            },
+            {
+              "node_id": 41992414,
+              "weight": 362.674581
+            },
+            {
+              "node_id": 41961832,
+              "weight": 361.429422
+            },
+            {
+              "node_id": 41959991,
+              "weight": 358.347824
+            },
+            {
+              "node_id": 41995532,
+              "weight": 356.044213
+            },
+            {
+              "node_id": 41959839,
+              "weight": 352.022509
+            },
+            {
+              "node_id": 41962184,
+              "weight": 351.623031
+            },
+            {
+              "node_id": 41995846,
+              "weight": 349.926499
+            },
+            {
+              "node_id": 41971660,
+              "weight": 349.585553
+            },
+            {
+              "node_id": 41960682,
+              "weight": 349.30477
+            },
+            {
+              "node_id": 41970542,
+              "weight": 348.051637
+            },
+            {
+              "node_id": 41960402,
+              "weight": 348.006202
+            },
+            {
+              "node_id": 41971449,
+              "weight": 342.707325
+            },
+            {
+              "node_id": 41942179,
+              "weight": 340.718533
+            },
+            {
+              "node_id": 41942757,
+              "weight": 337.079126
+            },
+            {
+              "node_id": 41941949,
+              "weight": 336.312977
+            },
+            {
+              "node_id": 41942884,
+              "weight": 335.191153
+            },
+            {
+              "node_id": 41992413,
+              "weight": 335.152746
+            },
+            {
+              "node_id": 41942427,
+              "weight": 334.620354
+            },
+            {
+              "node_id": 41942060,
+              "weight": 334.286965
+            },
+            {
+              "node_id": 41991417,
+              "weight": 332.57355
+            },
+            {
+              "node_id": 41970889,
+              "weight": 332.310329
+            },
+            {
+              "node_id": 41941588,
+              "weight": 328.49384
+            },
+            {
+              "node_id": 41941957,
+              "weight": 328.297052
+            },
+            {
+              "node_id": 41970643,
+              "weight": 327.919188
+            },
+            {
+              "node_id": 41971459,
+              "weight": 320.714219
+            },
+            {
+              "node_id": 41971282,
+              "weight": 316.922801
+            },
+            {
+              "node_id": 41969496,
+              "weight": 311.788947
+            },
+            {
+              "node_id": 41994422,
+              "weight": 281.477502
+            },
+            {
+              "node_id": 41994739,
+              "weight": 279.414504
+            },
+            {
+              "node_id": 41993575,
+              "weight": 277.557713
+            },
+            {
+              "node_id": 11618461356,
+              "weight": 275.04852
+            },
+            {
+              "node_id": 41993230,
+              "weight": 274.991488
+            },
+            {
+              "node_id": 41995223,
+              "weight": 274.751622
+            },
+            {
+              "node_id": 41993909,
+              "weight": 274.475033
+            },
+            {
+              "node_id": 41992959,
+              "weight": 267.283619
+            },
+            {
+              "node_id": 359969685,
+              "weight": 242.028709
+            },
+            {
+              "node_id": 183957959,
+              "weight": 241.23641
+            },
+            {
+              "node_id": 294792090,
+              "weight": 239.824405
+            },
+            {
+              "node_id": 41941331,
+              "weight": 228.648455
+            },
+            {
+              "node_id": 6416822617,
+              "weight": 225.480897
+            },
+            {
+              "node_id": 41970914,
+              "weight": 219.924635
+            },
+            {
+              "node_id": 41940424,
+              "weight": 219.295128
+            },
+            {
+              "node_id": 41940140,
+              "weight": 218.771618
+            },
+            {
+              "node_id": 41970925,
+              "weight": 218.447961
+            },
+            {
+              "node_id": 41942206,
+              "weight": 217.315664
+            },
+            {
+              "node_id": 41942193,
+              "weight": 217.194847
+            },
+            {
+              "node_id": 6416822616,
+              "weight": 216.713026
+            },
+            {
+              "node_id": 1700814739,
+              "weight": 216.580364
+            },
+            {
+              "node_id": 41971005,
+              "weight": 214.04812
+            },
+            {
+              "node_id": 6060908750,
+              "weight": 208.836005
+            },
+            {
+              "node_id": 6060908748,
+              "weight": 208.646396
+            },
+            {
+              "node_id": 6060908751,
+              "weight": 208.049199
+            },
+            {
+              "node_id": 41984130,
+              "weight": 207.856037
+            },
+            {
+              "node_id": 3110921082,
+              "weight": 207.736417
+            },
+            {
+              "node_id": 41984201,
+              "weight": 207.266922
+            },
+            {
+              "node_id": 3118450737,
+              "weight": 206.725313
+            },
+            {
+              "node_id": 41982319,
+              "weight": 204.883711
+            },
+            {
+              "node_id": 41971007,
+              "weight": 204.252394
+            },
+            {
+              "node_id": 41954676,
+              "weight": 202.783152
+            },
+            {
+              "node_id": 295350062,
+              "weight": 200.237364
+            },
+            {
+              "node_id": 259067755,
+              "weight": 198.752044
+            },
+            {
+              "node_id": 41955188,
+              "weight": 193.155228
+            },
+            {
+              "node_id": 1851238989,
+              "weight": 192.070015
+            },
+            {
+              "node_id": 2477853166,
+              "weight": 191.491975
+            },
+            {
+              "node_id": 41955193,
+              "weight": 191.053196
+            },
+            {
+              "node_id": 295064735,
+              "weight": 190.883032
+            },
+            {
+              "node_id": 41967726,
+              "weight": 190.495751
+            },
+            {
+              "node_id": 41974854,
+              "weight": 190.490896
+            },
+            {
+              "node_id": 7161142885,
+              "weight": 190.292691
+            },
+            {
+              "node_id": 8458079768,
+              "weight": 190.233904
+            },
+            {
+              "node_id": 8458079767,
+              "weight": 190.17452
+            },
+            {
+              "node_id": 41975470,
+              "weight": 189.501905
+            },
+            {
+              "node_id": 41975369,
+              "weight": 189.411428
+            },
+            {
+              "node_id": 41968088,
+              "weight": 189.101109
+            },
+            {
+              "node_id": 8458079765,
+              "weight": 187.81234
+            },
+            {
+              "node_id": 41955354,
+              "weight": 187.523517
+            },
+            {
+              "node_id": 41955242,
+              "weight": 186.593006
+            },
+            {
+              "node_id": 41955389,
+              "weight": 186.529196
+            },
+            {
+              "node_id": 42022823,
+              "weight": 184.252413
+            },
+            {
+              "node_id": 41967569,
+              "weight": 183.876878
+            },
+            {
+              "node_id": 41967331,
+              "weight": 182.829632
+            },
+            {
+              "node_id": 42023633,
+              "weight": 180.917111
+            },
+            {
+              "node_id": 41968375,
+              "weight": 179.952133
+            },
+            {
+              "node_id": 41967008,
+              "weight": 175.868379
+            },
+            {
+              "node_id": 41968610,
+              "weight": 175.361125
+            },
+            {
+              "node_id": 42024441,
+              "weight": 174.817423
+            },
+            {
+              "node_id": 41967580,
+              "weight": 172.514993
+            },
+            {
+              "node_id": 41975686,
+              "weight": 166.4194
+            },
+            {
+              "node_id": 41976511,
+              "weight": 165.779594
+            },
+            {
+              "node_id": 41976808,
+              "weight": 164.510913
+            },
+            {
+              "node_id": 41975954,
+              "weight": 164.285086
+            },
+            {
+              "node_id": 41976843,
+              "weight": 163.289422
+            },
+            {
+              "node_id": 567922200,
+              "weight": 162.327711
+            },
+            {
+              "node_id": 41977530,
+              "weight": 155.98838
+            },
+            {
+              "node_id": 41977889,
+              "weight": 152.399494
+            },
+            {
+              "node_id": 41941594,
+              "weight": 150.951492
+            },
+            {
+              "node_id": 42004131,
+              "weight": 146.168177
+            },
+            {
+              "node_id": 41968349,
+              "weight": 144.324135
+            },
+            {
+              "node_id": 42002011,
+              "weight": 143.871274
+            },
+            {
+              "node_id": 41945418,
+              "weight": 143.048897
+            },
+            {
+              "node_id": 41945429,
+              "weight": 142.908092
+            },
+            {
+              "node_id": 41969709,
+              "weight": 139.679056
+            },
+            {
+              "node_id": 41945652,
+              "weight": 139.541061
+            },
+            {
+              "node_id": 6495389770,
+              "weight": 136.938784
+            },
+            {
+              "node_id": 41989881,
+              "weight": 136.804085
+            },
+            {
+              "node_id": 41968131,
+              "weight": 136.599052
+            },
+            {
+              "node_id": 41969932,
+              "weight": 135.193299
+            },
+            {
+              "node_id": 41988094,
+              "weight": 134.593809
+            },
+            {
+              "node_id": 42001124,
+              "weight": 134.355613
+            },
+            {
+              "node_id": 41969927,
+              "weight": 132.126787
+            },
+            {
+              "node_id": 41967843,
+              "weight": 130.930459
+            },
+            {
+              "node_id": 41940430,
+              "weight": 130.066417
+            },
+            {
+              "node_id": 42001661,
+              "weight": 129.704568
+            },
+            {
+              "node_id": 295265829,
+              "weight": 128.990505
+            },
+            {
+              "node_id": 42002287,
+              "weight": 127.162981
+            },
+            {
+              "node_id": 41971175,
+              "weight": 126.291859
+            },
+            {
+              "node_id": 840868375,
+              "weight": 125.844462
+            },
+            {
+              "node_id": 41966548,
+              "weight": 124.744719
+            },
+            {
+              "node_id": 41991006,
+              "weight": 124.323699
+            },
+            {
+              "node_id": 41966698,
+              "weight": 124.280595
+            },
+            {
+              "node_id": 41967990,
+              "weight": 124.208429
+            },
+            {
+              "node_id": 12196605240,
+              "weight": 123.964811
+            },
+            {
+              "node_id": 12196605239,
+              "weight": 123.413609
+            },
+            {
+              "node_id": 601257346,
+              "weight": 123.347829
+            },
+            {
+              "node_id": 41990610,
+              "weight": 123.16464
+            },
+            {
+              "node_id": 2238941113,
+              "weight": 123.141167
+            },
+            {
+              "node_id": 295265628,
+              "weight": 122.930971
+            },
+            {
+              "node_id": 7891038471,
+              "weight": 122.640031
+            },
+            {
+              "node_id": 41970872,
+              "weight": 122.479656
+            },
+            {
+              "node_id": 41977917,
+              "weight": 121.461173
+            },
+            {
+              "node_id": 41977785,
+              "weight": 120.362465
+            },
+            {
+              "node_id": 41946834,
+              "weight": 120.294926
+            },
+            {
+              "node_id": 1431670075,
+              "weight": 120.122586
+            },
+            {
+              "node_id": 3115422655,
+              "weight": 119.298099
+            },
+            {
+              "node_id": 41977400,
+              "weight": 118.804527
+            },
+            {
+              "node_id": 7548478392,
+              "weight": 118.544715
+            },
+            {
+              "node_id": 42021770,
+              "weight": 118.314485
+            },
+            {
+              "node_id": 41967122,
+              "weight": 116.982181
+            },
+            {
+              "node_id": 8075524006,
+              "weight": 116.638505
+            },
+            {
+              "node_id": 41970856,
+              "weight": 116.631363
+            },
+            {
+              "node_id": 41967464,
+              "weight": 114.64686
+            },
+            {
+              "node_id": 12196605246,
+              "weight": 114.404184
+            },
+            {
+              "node_id": 41966399,
+              "weight": 113.985644
+            },
+            {
+              "node_id": 41981368,
+              "weight": 113.754496
+            },
+            {
+              "node_id": 42001257,
+              "weight": 113.208077
+            },
+            {
+              "node_id": 42004822,
+              "weight": 112.626528
+            },
+            {
+              "node_id": 42020529,
+              "weight": 112.257816
+            },
+            {
+              "node_id": 41980218,
+              "weight": 112.043197
+            },
+            {
+              "node_id": 42001936,
+              "weight": 111.231211
+            },
+            {
+              "node_id": 41977738,
+              "weight": 110.254144
+            },
+            {
+              "node_id": 42020755,
+              "weight": 110.091148
+            },
+            {
+              "node_id": 41966202,
+              "weight": 108.53684
+            },
+            {
+              "node_id": 42019950,
+              "weight": 107.67989
+            },
+            {
+              "node_id": 42003382,
+              "weight": 107.544659
+            },
+            {
+              "node_id": 41971291,
+              "weight": 107.526435
+            },
+            {
+              "node_id": 41986613,
+              "weight": 106.482982
+            },
+            {
+              "node_id": 41967716,
+              "weight": 106.414816
+            },
+            {
+              "node_id": 42002473,
+              "weight": 105.958032
+            },
+            {
+              "node_id": 41978395,
+              "weight": 105.344247
+            },
+            {
+              "node_id": 42004405,
+              "weight": 104.765664
+            },
+            {
+              "node_id": 41977236,
+              "weight": 104.472142
+            },
+            {
+              "node_id": 41979929,
+              "weight": 104.178715
+            },
+            {
+              "node_id": 41987033,
+              "weight": 104.12498
+            },
+            {
+              "node_id": 247061888,
+              "weight": 103.834435
+            },
+            {
+              "node_id": 41986175,
+              "weight": 101.340115
+            },
+            {
+              "node_id": 41965694,
+              "weight": 100.408345
+            },
+            {
+              "node_id": 41959808,
+              "weight": 99.865842
+            },
+            {
+              "node_id": 41960323,
+              "weight": 99.837807
+            },
+            {
+              "node_id": 41961070,
+              "weight": 99.622097
+            },
+            {
+              "node_id": 13667676578,
+              "weight": 99.481529
+            },
+            {
+              "node_id": 41971986,
+              "weight": 99.405452
+            },
+            {
+              "node_id": 42002342,
+              "weight": 98.620835
+            },
+            {
+              "node_id": 42002745,
+              "weight": 98.501271
+            },
+            {
+              "node_id": 2737533075,
+              "weight": 97.332575
+            },
+            {
+              "node_id": 42001759,
+              "weight": 96.230264
+            },
+            {
+              "node_id": 41972037,
+              "weight": 95.870235
+            },
+            {
+              "node_id": 42003851,
+              "weight": 95.752748
+            },
+            {
+              "node_id": 41970858,
+              "weight": 95.513718
+            },
+            {
+              "node_id": 2827138441,
+              "weight": 94.92388
+            },
+            {
+              "node_id": 41987304,
+              "weight": 94.827337
+            },
+            {
+              "node_id": 41948032,
+              "weight": 94.35468
+            },
+            {
+              "node_id": 41959401,
+              "weight": 94.330277
+            },
+            {
+              "node_id": 42006647,
+              "weight": 94.067877
+            },
+            {
+              "node_id": 41970873,
+              "weight": 93.993035
+            },
+            {
+              "node_id": 41970159,
+              "weight": 93.81189
+            },
+            {
+              "node_id": 41961803,
+              "weight": 93.110304
+            },
+            {
+              "node_id": 31011812,
+              "weight": 92.713907
+            },
+            {
+              "node_id": 41951672,
+              "weight": 92.664108
+            },
+            {
+              "node_id": 41952529,
+              "weight": 92.421512
+            },
+            {
+              "node_id": 41952264,
+              "weight": 92.06256
+            },
+            {
+              "node_id": 41961526,
+              "weight": 90.458006
+            },
+            {
+              "node_id": 41986675,
+              "weight": 89.85561
+            },
+            {
+              "node_id": 41986665,
+              "weight": 89.610443
+            },
+            {
+              "node_id": 41956762,
+              "weight": 89.328942
+            },
+            {
+              "node_id": 41985660,
+              "weight": 88.834652
+            },
+            {
+              "node_id": 41959972,
+              "weight": 88.2183
+            },
+            {
+              "node_id": 41951382,
+              "weight": 86.871388
+            },
+            {
+              "node_id": 41956800,
+              "weight": 86.36568
+            },
+            {
+              "node_id": 41952951,
+              "weight": 85.033975
+            },
+            {
+              "node_id": 41951983,
+              "weight": 84.729331
+            },
+            {
+              "node_id": 41960892,
+              "weight": 84.557368
+            },
+            {
+              "node_id": 41952277,
+              "weight": 83.81928
+            },
+            {
+              "node_id": 503687430,
+              "weight": 83.636535
+            },
+            {
+              "node_id": 41956308,
+              "weight": 82.940041
+            },
+            {
+              "node_id": 42000015,
+              "weight": 82.765541
+            },
+            {
+              "node_id": 1314041016,
+              "weight": 82.423335
+            },
+            {
+              "node_id": 41952652,
+              "weight": 82.397845
+            },
+            {
+              "node_id": 42006022,
+              "weight": 82.023431
+            },
+            {
+              "node_id": 41957185,
+              "weight": 81.981779
+            },
+            {
+              "node_id": 13667705145,
+              "weight": 80.047637
+            },
+            {
+              "node_id": 41957669,
+              "weight": 79.616379
+            },
+            {
+              "node_id": 295065948,
+              "weight": 79.344502
+            },
+            {
+              "node_id": 42000208,
+              "weight": 78.790098
+            },
+            {
+              "node_id": 42000966,
+              "weight": 78.463528
+            },
+            {
+              "node_id": 42000751,
+              "weight": 78.231639
+            },
+            {
+              "node_id": 41957273,
+              "weight": 78.205288
+            },
+            {
+              "node_id": 10942082820,
+              "weight": 78.151754
+            },
+            {
+              "node_id": 42001438,
+              "weight": 77.891081
+            },
+            {
+              "node_id": 41986714,
+              "weight": 77.683385
+            },
+            {
+              "node_id": 42001024,
+              "weight": 77.26205
+            },
+            {
+              "node_id": 41999720,
+              "weight": 76.326543
+            },
+            {
+              "node_id": 41957004,
+              "weight": 76.028416
+            },
+            {
+              "node_id": 42000589,
+              "weight": 75.644876
+            },
+            {
+              "node_id": 41969738,
+              "weight": 75.412706
+            },
+            {
+              "node_id": 1497205651,
+              "weight": 74.998289
+            },
+            {
+              "node_id": 42000675,
+              "weight": 74.883308
+            },
+            {
+              "node_id": 5006029679,
+              "weight": 74.407428
+            },
+            {
+              "node_id": 41956455,
+              "weight": 73.552676
+            },
+            {
+              "node_id": 41971356,
+              "weight": 72.42023
+            },
+            {
+              "node_id": 2617862431,
+              "weight": 70.564783
+            },
+            {
+              "node_id": 3224611638,
+              "weight": 69.966932
+            },
+            {
+              "node_id": 41950529,
+              "weight": 69.404089
+            },
+            {
+              "node_id": 41958240,
+              "weight": 69.240215
+            },
+            {
+              "node_id": 294032952,
+              "weight": 68.801243
+            },
+            {
+              "node_id": 826568314,
+              "weight": 68.75
+            },
+            {
+              "node_id": 295065947,
+              "weight": 68.518941
+            },
+            {
+              "node_id": 41957899,
+              "weight": 66.200943
+            },
+            {
+              "node_id": 42025860,
+              "weight": 65.625
+            },
+            {
+              "node_id": 42027020,
+              "weight": 65.625
+            },
+            {
+              "node_id": 42027617,
+              "weight": 65.625
+            },
+            {
+              "node_id": 6436846869,
+              "weight": 65.625
+            },
+            {
+              "node_id": 963330077,
+              "weight": 65.174305
+            },
+            {
+              "node_id": 2297990,
+              "weight": 64.923072
+            },
+            {
+              "node_id": 41968013,
+              "weight": 64.90976
+            },
+            {
+              "node_id": 41968141,
+              "weight": 63.799427
+            },
+            {
+              "node_id": 41967115,
+              "weight": 63.753204
+            },
+            {
+              "node_id": 41967892,
+              "weight": 63.244363
+            },
+            {
+              "node_id": 41972353,
+              "weight": 63.074829
+            },
+            {
+              "node_id": 10686885209,
+              "weight": 62.459886
+            },
+            {
+              "node_id": 715632117,
+              "weight": 62.144815
+            },
+            {
+              "node_id": 41969963,
+              "weight": 61.883119
+            },
+            {
+              "node_id": 295028456,
+              "weight": 61.775656
+            },
+            {
+              "node_id": 41951086,
+              "weight": 61.374668
+            },
+            {
+              "node_id": 41967958,
+              "weight": 61.060163
+            },
+            {
+              "node_id": 567070764,
+              "weight": 60.62756
+            },
+            {
+              "node_id": 5921356008,
+              "weight": 60.188303
+            },
+            {
+              "node_id": 41967261,
+              "weight": 60.145636
+            },
+            {
+              "node_id": 5921355994,
+              "weight": 57.311349
+            },
+            {
+              "node_id": 41984296,
+              "weight": 57.188635
+            },
+            {
+              "node_id": 41972161,
+              "weight": 56.912717
+            },
+            {
+              "node_id": 41950102,
+              "weight": 56.297259
+            },
+            {
+              "node_id": 3389800363,
+              "weight": 55.504873
+            },
+            {
+              "node_id": 41984463,
+              "weight": 55.287574
+            },
+            {
+              "node_id": 41982809,
+              "weight": 55.122813
+            },
+            {
+              "node_id": 41984187,
+              "weight": 55.005284
+            },
+            {
+              "node_id": 6301952495,
+              "weight": 54.941263
+            },
+            {
+              "node_id": 6301952496,
+              "weight": 54.0269
+            },
+            {
+              "node_id": 41983054,
+              "weight": 53.63949
+            },
+            {
+              "node_id": 715800265,
+              "weight": 53.261447
+            },
+            {
+              "node_id": 41984317,
+              "weight": 53.09866
+            },
+            {
+              "node_id": 41959249,
+              "weight": 51.852569
+            },
+            {
+              "node_id": 41958779,
+              "weight": 51.187285
+            },
+            {
+              "node_id": 715800266,
+              "weight": 51.065004
+            },
+            {
+              "node_id": 295029028,
+              "weight": 50.994514
+            },
+            {
+              "node_id": 6005390796,
+              "weight": 50.556689
+            },
+            {
+              "node_id": 41949376,
+              "weight": 50.534327
+            },
+            {
+              "node_id": 3542013577,
+              "weight": 47.269022
+            },
+            {
+              "node_id": 41982390,
+              "weight": 46.52457
+            },
+            {
+              "node_id": 41975773,
+              "weight": 44.409244
+            },
+            {
+              "node_id": 41981463,
+              "weight": 42.558391
+            },
+            {
+              "node_id": 41959046,
+              "weight": 40.903859
+            },
+            {
+              "node_id": 41982346,
+              "weight": 39.673243
+            },
+            {
+              "node_id": 42016203,
+              "weight": 30.495576
+            },
+            {
+              "node_id": 42020069,
+              "weight": 24.994232
+            },
+            {
+              "node_id": 5808697728,
+              "weight": 20.824392
+            },
+            {
+              "node_id": 5808697701,
+              "weight": 19.464119
+            },
+            {
+              "node_id": 5808697694,
+              "weight": 19.264664
+            },
+            {
+              "node_id": 7999717391,
+              "weight": 18.195662
+            },
+            {
+              "node_id": 3849289238,
+              "weight": 18.188442
+            },
+            {
+              "node_id": 259069797,
+              "weight": 17.657118
+            },
+            {
+              "node_id": 42013556,
+              "weight": 16.823566
+            },
+            {
+              "node_id": 42016728,
+              "weight": 15.570011
+            },
+            {
+              "node_id": 41942882,
+              "weight": 14.719208
+            },
+            {
+              "node_id": 41942074,
+              "weight": 13.902168
+            },
+            {
+              "node_id": 3389800593,
+              "weight": 11.761337
+            },
+            {
+              "node_id": 41942032,
+              "weight": 11.518796
+            },
+            {
+              "node_id": 259069916,
+              "weight": 10.589837
+            },
+            {
+              "node_id": 41949419,
+              "weight": 9.59472
+            },
+            {
+              "node_id": 41939227,
+              "weight": 8.82249
+            },
+            {
+              "node_id": 293877704,
+              "weight": 8.453932
+            },
+            {
+              "node_id": 42016990,
+              "weight": 7.019774
+            },
+            {
+              "node_id": 4812373758,
+              "weight": 6.045613
+            },
+            {
+              "node_id": 4812373769,
+              "weight": 5.859876
+            },
+            {
+              "node_id": 4812373763,
+              "weight": 5.810595
+            },
+            {
+              "node_id": 42006304,
+              "weight": 5.735679
+            },
+            {
+              "node_id": 42006135,
+              "weight": 5.614784
+            },
+            {
+              "node_id": 3389800384,
+              "weight": 5.551021
+            },
+            {
+              "node_id": 4812373754,
+              "weight": 5.410348
+            },
+            {
+              "node_id": 6051662185,
+              "weight": 5.337392
+            },
+            {
+              "node_id": 11808066583,
+              "weight": 5.249476
+            },
+            {
+              "node_id": 3389800594,
+              "weight": 4.985558
+            },
+            {
+              "node_id": 4941992409,
+              "weight": 3.707709
+            },
+            {
+              "node_id": 42018755,
+              "weight": 3.608259
+            },
+            {
+              "node_id": 42016843,
+              "weight": 3.125
+            },
+            {
+              "node_id": 6341980354,
+              "weight": 3.125
+            },
+            {
+              "node_id": 4812337583,
+              "weight": 2.899514
+            },
+            {
+              "node_id": 4812337582,
+              "weight": 2.733824
+            },
+            {
+              "node_id": 7643631820,
+              "weight": 2.614509
+            },
+            {
+              "node_id": 4334676885,
+              "weight": 2.581408
+            },
+            {
+              "node_id": 2939003370,
+              "weight": 2.520247
+            },
+            {
+              "node_id": 8325047830,
+              "weight": 2.516307
+            },
+            {
+              "node_id": 2939003366,
+              "weight": 2.507572
+            },
+            {
+              "node_id": 41989383,
+              "weight": 2.452025
+            },
+            {
+              "node_id": 8325031513,
+              "weight": 2.422137
+            },
+            {
+              "node_id": 4861971404,
+              "weight": 2.385795
+            },
+            {
+              "node_id": 4812337595,
+              "weight": 2.253581
+            },
+            {
+              "node_id": 4812337594,
+              "weight": 2.162554
+            },
+            {
+              "node_id": 293877544,
+              "weight": 1.84013
+            },
+            {
+              "node_id": 4625759503,
+              "weight": 1.629343
+            },
+            {
+              "node_id": 5633202286,
+              "weight": 0.268139
+            }
+          ],
+          "candidate_nodes": "all_non_exit_nodes"
+        }
+      ]
+    },
+    "hazard": {
+      "events": [],
+      "stochastic": {
+        "severity_level": 0.14,
+        "susceptibility_source": "data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet",
+        "flood_type": "elevation_only",
+        "river_adjacent_distance": 50.0,
+        "num_seeds": 5,
+        "max_events": 180
+      }
+    },
+    "routing": {
+      "strategy": "adaptive",
+      "reroute_interval": 10,
+      "k_paths": 5,
+      "congestion_weight": 1.0
+    },
+    "simulation": {
+      "tick_duration_sec": 5.0,
+      "max_ticks": 1200
+    },
+    "output": {
+      "write_godot": false,
+      "godot_frame_interval": 1
+    },
+    "seed": 4,
+    "behavior": {
+      "mode": "heterogeneous",
+      "compliance_rate": 1.0,
+      "departure_delay_distribution": "uniform",
+      "departure_delay_max_ticks": 90,
+      "information_access": 1.0,
+      "information_lag_ticks": 0,
+      "rerouting_willingness": 1.0,
+      "vehicle_type_distribution": {
+        "car": 0.95,
+        "truck": 0.02,
+        "bus": 0.02,
+        "emergency": 0.01
+      },
+      "risk_tolerance_baseline": 0.35,
+      "max_flood_depth_crossable_baseline": 0.3,
+      "evacuation_order_adherence_baseline": 0.76,
+      "local_knowledge_baseline": 0.15,
+      "known_exit_count_baseline": 0,
+      "lookahead_edges_baseline": 0,
+      "route_discovery_mode": "fallback_full_graph",
+      "route_discovery_delay_ticks_baseline": 0,
+      "panic_level_baseline": 0.25,
+      "household_size_distribution": {
+        "1": 0.36,
+        "2": 0.34,
+        "3": 0.13,
+        "4": 0.1,
+        "5": 0.05,
+        "6": 0.02
+      },
+      "panic_modifier_solo": -0.05,
+      "panic_modifier_family_with_children": 0.2,
+      "panic_modifier_elderly_couple": 0.1,
+      "family_with_children_threshold": 3,
+      "elderly_couple_threshold": 2
+    },
+    "interventions": {
+      "capacity_additions": [],
+      "emergency_links": [],
+      "contraflow_edges": [],
+      "contraflow_capacity_factor": 2.0,
+      "closures": []
+    },
+    "intervention_schedule": {},
+    "ambulance": {
+      "num_ambulances": 0,
+      "initial_node_ids": [],
+      "evacuation_ticks": 10,
+      "trap_probability": 0.15,
+      "flood_speed_multiplier": 0.3
+    }
+  },
+  "git_sha": "1655d28d024c1efaa2f564c84bc3b2d5ce57c1eb",
+  "timestamp": "2026-06-08T09:09:10.034047+00:00",
+  "schema_version": 6,
+  "seed": 4,
+  "scenario_name": "maastricht",
+  "config_hash": "d7cdb466",
+  "agent_exposure": {
+    "86": 1
+  }
+}

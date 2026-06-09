@@ -1,0 +1,22 @@
+factor,level,metric,mean,ci95_low,ci95_high
+information_access,No info (0.0),Mean travel time (s),349.739,345.314,354.165
+information_access,No info (0.0),Clearance tick,257.967,254.33,261.604
+information_access,No info (0.0),Trapped agents (%),0.62,0.521,0.719
+information_access,Full info (1.0),Mean travel time (s),343.85,338.868,348.831
+information_access,Full info (1.0),Clearance tick,253.4,249.394,257.406
+information_access,Full info (1.0),Trapped agents (%),0.3,0.226,0.374
+local_knowledge_baseline,Low knowledge (0.15),Mean travel time (s),350.541,346.461,354.62
+local_knowledge_baseline,Low knowledge (0.15),Clearance tick,256.167,252.406,259.928
+local_knowledge_baseline,Low knowledge (0.15),Trapped agents (%),0.42,0.294,0.546
+local_knowledge_baseline,Full knowledge (1.0),Mean travel time (s),343.049,337.928,348.169
+local_knowledge_baseline,Full knowledge (1.0),Clearance tick,255.2,251.13,259.27
+local_knowledge_baseline,Full knowledge (1.0),Trapped agents (%),0.5,0.42,0.58
+routing_strategy,Static,Mean travel time (s),348.873,343.414,354.332
+routing_strategy,Static,Clearance tick,257.6,252.973,262.227
+routing_strategy,Static,Trapped agents (%),0.46,0.326,0.594
+routing_strategy,Adaptive,Mean travel time (s),348.885,343.427,354.344
+routing_strategy,Adaptive,Clearance tick,257.6,252.973,262.227
+routing_strategy,Adaptive,Trapped agents (%),0.46,0.326,0.594
+routing_strategy,Congestion- aware,Mean travel time (s),342.625,335.779,349.471
+routing_strategy,Congestion- aware,Clearance tick,251.85,246.761,256.939
+routing_strategy,Congestion- aware,Trapped agents (%),0.46,0.326,0.594

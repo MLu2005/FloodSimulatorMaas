@@ -1,0 +1,45 @@
+{
+  "events": 180,
+  "unique_edges": 180,
+  "impact_counts": {
+    "closed": 100,
+    "speed_reduction": 46,
+    "capacity_reduction": 34
+  },
+  "first_tick": 6,
+  "last_tick": 419,
+  "closed_edges": 100,
+  "exit_incident_event_count": 0,
+  "exit_incident_edge_ids": [],
+  "origins_checked": 343,
+  "origins_unreachable_after_closures": 17,
+  "unreachable_origins": [
+    42000015,
+    42006304,
+    42006647,
+    42019950,
+    42020529,
+    42020755,
+    42021770,
+    42022823,
+    42023633,
+    42024441,
+    42025860,
+    42027020,
+    42027617,
+    826568314,
+    6436846869,
+    7548478392,
+    13667676578
+  ],
+  "stochastic_config": {
+    "severity_level": 0.14,
+    "susceptibility_source": "data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet",
+    "flood_type": "elevation_only",
+    "river_adjacent_distance": 50.0,
+    "num_seeds": 5,
+    "max_events": 180
+  },
+  "deterministic_event_count": 0,
+  "susceptibility_source_exists": true
+}

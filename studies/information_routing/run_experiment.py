@@ -17,21 +17,21 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 EXPERIMENT_PATH = Path(__file__).with_name("experiment.yaml")
 GENERATED_DIR = Path(__file__).with_name("_generated")
-EXIT_NODES_PATH = ROOT / "data/exit_nodes/exit_nodes_table.md"
+EXIT_NODES_PATH = ROOT / "data/exit_nodes/exit_nodes.txt"
 
 DEFAULTS = {
-    "agents": 1500,
-    "max_ticks": 1800,
-    "departure_delay_max_ticks": 120,
+    "agents": 1000,
+    "max_ticks": 1200,
+    "departure_delay_max_ticks": 90,
     "reroute_interval": 10,
     "route_discovery_mode": "fallback_full_graph",
     "route_discovery_delay_ticks": 0,
-    "hazard_max_events": 240,
-    "hazard_severity": 0.16,
+    "hazard_max_events": 180,
+    "hazard_severity": 0.14,
     "congestion_weight": 1.0,
     "compliance_rate": 1.0,
     "rerouting_willingness": 1.0,
-    "results_dir": "results/information_routing_agents1500_v7",
+    "results_dir": "results/information_routing_agents1000_v8",
 }
 
 
@@ -49,18 +49,10 @@ def expected_runs(path: Path) -> int:
 def exit_node_ids() -> list[int]:
     ids = []
 
-    # the first column in this markdown table is the osmnx node id
-    for line in EXIT_NODES_PATH.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            continue
-
-        cells = []
-        for cell in line.strip("|").split("|"):
-            cells.append(cell.strip())
-
-        if not cells:
-            continue
-        value = cells[0]
+    # the text file is just node ids, one per line, with commas allowed
+    text = EXIT_NODES_PATH.read_text(encoding="utf-8")
+    for raw_value in text.replace("\n", " ").split(","):
+        value = raw_value.strip()
         if value.isdigit():
             ids.append(int(value))
     if not ids:
