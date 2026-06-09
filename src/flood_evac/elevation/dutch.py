@@ -1,3 +1,4 @@
+# Co-authored-by: lars <lars.van.dijnen@gmail.com>
 from __future__ import annotations
 
 from pathlib import Path

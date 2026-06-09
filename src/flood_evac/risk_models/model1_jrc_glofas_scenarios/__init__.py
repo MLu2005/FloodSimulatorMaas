@@ -1,3 +1,4 @@
+# Author: lars <lars.van.dijnen@gmail.com>
 """Model 1: JRC/GloFAS return-period road-impact data products."""
 
 from flood_evac.risk_models.model1_jrc_glofas_scenarios.config import Model1JrcGlofasConfig

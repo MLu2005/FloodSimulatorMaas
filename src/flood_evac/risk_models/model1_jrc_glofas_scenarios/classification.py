@@ -1,3 +1,4 @@
+# Author: lars <lars.van.dijnen@gmail.com>
 from __future__ import annotations
 
 import numpy as np

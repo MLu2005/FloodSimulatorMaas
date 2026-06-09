@@ -1,3 +1,4 @@
+# Co-authored-by: lars <lars.van.dijnen@gmail.com>
 """
 Main entry point for smashing AHN4 elevation data into our road network
 
