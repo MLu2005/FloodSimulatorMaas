@@ -1,3 +1,4 @@
+# Main contributor: George
 """Run the 20-seed RQ2 zone-risk experiment and rebuild its artifacts."""
 from __future__ import annotations
 
