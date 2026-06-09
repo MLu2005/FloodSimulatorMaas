@@ -20,6 +20,7 @@ dependencies = [
     "pyyaml",
     "pyarrow",
     "requests",
+    "scikit-learn",
 ]
 
 [project.scripts]

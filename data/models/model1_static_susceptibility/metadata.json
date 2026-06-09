@@ -1,0 +1,77 @@
+{
+  "model_name": "model1_static_susceptibility",
+  "created_at_utc": "2026-06-09T17:54:39.930565+00:00",
+  "model_version": "1.0.0",
+  "config_hash": "2183809b56d7cc16",
+  "config": {
+    "model_name": "model1_static_susceptibility",
+    "model_version": "1.0.0",
+    "node_input_candidates": [
+      "data/dtm/terrain_merged/output/nodes_with_terrain_merged.parquet",
+      "data/dtm/ahn4/output/nodes_with_ahn.parquet",
+      "data/core/nodes.parquet"
+    ],
+    "edge_input_candidates": [
+      "data/dtm/terrain_merged/output/edges_with_terrain_merged.parquet",
+      "data/dtm/ahn4/output/edges_with_ahn.parquet",
+      "data/core/edges.parquet"
+    ],
+    "water_input_candidates": [
+      "data/layers/water.parquet"
+    ],
+    "output_dir": "data/models/model1_static_susceptibility",
+    "neighborhood_mode": "graph",
+    "graph_hops": 1,
+    "spatial_k": 12,
+    "graph_min_mean_degree": 1.2,
+    "water_connectivity_threshold_m": 25.0,
+    "water_distance_cap_m": 500.0,
+    "depression_neighbor_fraction_threshold": 0.6,
+    "depression_delta_threshold_m": 0.5,
+    "lowland_global_percentile": 0.3,
+    "classification_method": "quantile",
+    "classification_fixed_thresholds": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "node_weights": {
+      "low_absolute_elevation_score": 0.15,
+      "local_relative_lowness_score": 0.2,
+      "low_local_percentile_score": 0.1,
+      "water_proximity_score": 0.2,
+      "low_slope_score": 0.1,
+      "depression_score": 0.15,
+      "neighborhood_lowland_score": 0.05,
+      "water_type_exposure_score": 0.05
+    },
+    "edge_weights": {
+      "endpoint_susceptibility_mean": 0.3,
+      "endpoint_susceptibility_max": 0.2,
+      "low_edge_elevation_score": 0.2,
+      "water_proximity_edge_score": 0.2,
+      "low_slope_edge_score": 0.1
+    },
+    "water_type_exposure_map": {
+      "river": 1.0,
+      "canal": 0.8,
+      "natural_water": 0.65,
+      "unknown": 0.5
+    },
+    "export_geojson": false
+  },
+  "input_paths": {
+    "nodes": "data\\dtm\\terrain_merged\\output\\nodes_with_terrain_merged.parquet",
+    "edges": "data\\dtm\\terrain_merged\\output\\edges_with_terrain_merged.parquet",
+    "water": "data\\layers\\water.parquet"
+  },
+  "output_paths": {
+    "nodes": "data\\models\\model1_static_susceptibility\\nodes_static_susceptibility.parquet",
+    "edges": "data\\models\\model1_static_susceptibility\\edges_static_susceptibility.parquet",
+    "diagnostics": "data\\models\\model1_static_susceptibility\\diagnostics.json",
+    "feature_summary": "data\\models\\model1_static_susceptibility\\feature_summary.csv"
+  },
+  "neighborhood_mode_used": "graph",
+  "crs": "unknown"
+}

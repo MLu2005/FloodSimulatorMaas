@@ -1,0 +1,60 @@
+{
+  "source": "LIWO / Basisinformatie Overstromingen",
+  "source_url": "https://basisinformatie-overstromingen.nl/",
+  "api_endpoint": "https://basisinformatie-overstromingen.nl/api/liwo.ws",
+  "wcs_endpoint": "https://basisinformatie-overstromingen.nl/geoserver/ows",
+  "layerset_id": 1,
+  "layerset_name": "Maximale overstromingsdiepte Nederland",
+  "namespace": "LIWO_Basis",
+  "crs": "EPSG:28992",
+  "native_resolution_m": 5.0,
+  "aoi_bounds_28992": [
+    171177.0348712511,
+    311526.5561051485,
+    179605.9392538722,
+    322741.9496954273
+  ],
+  "downloaded_on": "2026-06-09",
+  "source_last_updated": "2025-04-04",
+  "layers": [
+    {
+      "file": "tiles/MaximaleWaterdiepteNederland_Kaart1_maastricht_28992.tif",
+      "coverage_id": "LIWO_Basis__MaximaleWaterdiepteNederland_Kaart1",
+      "layer": "MaximaleWaterdiepteNederland_Kaart1",
+      "probability_class_nl": "grote kans",
+      "approx_return_period_years": 10
+    },
+    {
+      "file": "tiles/MaximaleWaterdiepteNederland_Kaart2_maastricht_28992.tif",
+      "coverage_id": "LIWO_Basis__MaximaleWaterdiepteNederland_Kaart2",
+      "layer": "MaximaleWaterdiepteNederland_Kaart2",
+      "probability_class_nl": "middelgrote kans",
+      "approx_return_period_years": 100
+    },
+    {
+      "file": "tiles/MaximaleWaterdiepteNederland_Kaart3_maastricht_28992.tif",
+      "coverage_id": "LIWO_Basis__MaximaleWaterdiepteNederland_Kaart3",
+      "layer": "MaximaleWaterdiepteNederland_Kaart3",
+      "probability_class_nl": "kleine kans",
+      "approx_return_period_years": 1000
+    },
+    {
+      "file": "tiles/MaximaleWaterdiepteNederland_Kaart4_maastricht_28992.tif",
+      "coverage_id": "LIWO_Basis__MaximaleWaterdiepteNederland_Kaart4",
+      "layer": "MaximaleWaterdiepteNederland_Kaart4",
+      "probability_class_nl": "zeer kleine kans",
+      "approx_return_period_years": 10000
+    },
+    {
+      "file": "tiles/MaximaleWaterdiepteNederland_Kaart5_maastricht_28992.tif",
+      "coverage_id": "LIWO_Basis__MaximaleWaterdiepteNederland_Kaart5",
+      "layer": "MaximaleWaterdiepteNederland_Kaart5",
+      "probability_class_nl": "extreem kleine kans",
+      "approx_return_period_years": 100000
+    }
+  ],
+  "notes": [
+    "These are composite maximum flood-depth maps, not simultaneous event scenarios.",
+    "Use as Dutch-local reference data for screening-model validation, separate from JRC/GloFAS."
+  ]
+}

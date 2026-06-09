@@ -1,0 +1,275 @@
+{
+  "model_name": "model1_static_susceptibility",
+  "model_version": "1.0.0",
+  "counts": {
+    "nodes": 4369,
+    "edges": 10581
+  },
+  "null_checks": {
+    "node_score_nulls": 0,
+    "edge_score_nulls": 0,
+    "node_distance_to_water_nulls": 0,
+    "edge_distance_to_water_nulls": 0
+  },
+  "node_score_distribution": {
+    "min": 0.19618109387299879,
+    "max": 0.8868139945236164,
+    "mean": 0.5265604571612293,
+    "median": 0.5233282489973954,
+    "std": 0.09467349035676731,
+    "p10": 0.4059322684729511,
+    "p25": 0.44984395584282166,
+    "p75": 0.5963301467540446,
+    "p90": 0.6546556232608322
+  },
+  "edge_score_distribution": {
+    "min": 0.23524462613443292,
+    "max": 0.8775415579747722,
+    "mean": 0.5986660009361826,
+    "median": 0.599439192681924,
+    "std": 0.11946133456190852,
+    "p10": 0.44383690726644887,
+    "p25": 0.49292173079425955,
+    "p75": 0.6924563276702634,
+    "p90": 0.7652543629188783
+  },
+  "node_class_distribution": {
+    "low": 874,
+    "very_low": 873,
+    "high": 874,
+    "medium": 874,
+    "very_high": 874
+  },
+  "edge_class_distribution": {
+    "low": 2116,
+    "very_low": 2116,
+    "high": 2117,
+    "very_high": 2116,
+    "medium": 2116
+  },
+  "top20_nodes": [
+    {
+      "node_id": 2800121221,
+      "susceptibility_score": 0.8868139945236164,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 1376471029,
+      "susceptibility_score": 0.8468727639625346,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 1639350659,
+      "susceptibility_score": 0.8197915786083337,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 6373000419,
+      "susceptibility_score": 0.812948012867386,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 305172649,
+      "susceptibility_score": 0.8068551808490207,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 3018703044,
+      "susceptibility_score": 0.7945103698513705,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 3389800594,
+      "susceptibility_score": 0.7907432486839703,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 3269182324,
+      "susceptibility_score": 0.7814276777175183,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 503677684,
+      "susceptibility_score": 0.7804965676813622,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 31723463,
+      "susceptibility_score": 0.7794045405032969,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 3276809841,
+      "susceptibility_score": 0.7791198417173569,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 34813477,
+      "susceptibility_score": 0.7708122374308148,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 41994532,
+      "susceptibility_score": 0.7612330604024621,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 41955645,
+      "susceptibility_score": 0.7611094053036427,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 41993271,
+      "susceptibility_score": 0.7609969322303832,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 42016990,
+      "susceptibility_score": 0.7604941916133361,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 41969315,
+      "susceptibility_score": 0.7600763036177883,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 1914259008,
+      "susceptibility_score": 0.7593083082932673,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 258811582,
+      "susceptibility_score": 0.7590584583535867,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "node_id": 2718128666,
+      "susceptibility_score": 0.7583800358085009,
+      "susceptibility_class": "very_high"
+    }
+  ],
+  "top20_edges": [
+    {
+      "edge_id": 251,
+      "susceptibility_score": 0.8775415579747722,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 10122,
+      "susceptibility_score": 0.8775364416498793,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 246,
+      "susceptibility_score": 0.8741773254711321,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 243,
+      "susceptibility_score": 0.8741186688026247,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 1740,
+      "susceptibility_score": 0.8554796501400239,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 1735,
+      "susceptibility_score": 0.8554796501400239,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8923,
+      "susceptibility_score": 0.8544825040471813,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8753,
+      "susceptibility_score": 0.8538408649066829,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 9026,
+      "susceptibility_score": 0.8528070272843835,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 50,
+      "susceptibility_score": 0.8528070272843835,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8069,
+      "susceptibility_score": 0.8502309901421753,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8084,
+      "susceptibility_score": 0.8502219924673639,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 10301,
+      "susceptibility_score": 0.8485395796505476,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 9556,
+      "susceptibility_score": 0.8472347907737812,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 4261,
+      "susceptibility_score": 0.8472347907737812,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 10300,
+      "susceptibility_score": 0.845907730189895,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8070,
+      "susceptibility_score": 0.8453319808615547,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 7884,
+      "susceptibility_score": 0.8453122676895994,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 7878,
+      "susceptibility_score": 0.8446915284385061,
+      "susceptibility_class": "very_high"
+    },
+    {
+      "edge_id": 8039,
+      "susceptibility_score": 0.8446915284385061,
+      "susceptibility_class": "very_high"
+    }
+  ],
+  "node_ablation_sensitivity": {
+    "low_absolute_elevation_score": 0.04421655539881727,
+    "local_relative_lowness_score": 0.03716351294100011,
+    "low_local_percentile_score": 0.02578506453581261,
+    "water_proximity_score": 0.058782522779807014,
+    "low_slope_score": 0.04874120795947955,
+    "depression_score": 0.09026876866233806,
+    "neighborhood_lowland_score": 0.022989997920175448,
+    "water_type_exposure_score": 0.0070622026640047705
+  },
+  "edge_ablation_sensitivity": {
+    "endpoint_susceptibility_mean": 0.03195557576969831,
+    "endpoint_susceptibility_max": 0.013463917005274622,
+    "low_edge_elevation_score": 0.040295228485222136,
+    "water_proximity_edge_score": 0.057671660023372734,
+    "low_slope_edge_score": 0.042173571910531296
+  },
+  "named_water_features_check": {
+    "maas_present": true,
+    "canal_de_lanaye_present": true
+  }
+}
