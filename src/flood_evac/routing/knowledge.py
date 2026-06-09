@@ -1,6 +1,8 @@
 """
 Per-agent topological knowledge
 
+Contributor: Michael - per-agent local road knowledge model.
+
 Real evacuees do not know every side street in the city. They know the big
 through-roads (arterials) plus some of their own neighborhood streets. This
 module decides which edges an agent "knows" so routers can restrict path

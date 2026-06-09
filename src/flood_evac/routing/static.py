@@ -1,6 +1,9 @@
 """
 The Static Router
 
+Contributor: Michael - local-knowledge routing, imperfect information,
+information lag, and known-subgraph fallback behavior.
+
 This router calculates a path once when the agent departs and never looks back.
 It uses NetworkX's multi-source Dijkstra starting backwards from all exit nodes 
 simultaneously, which makes finding the nearest exit extremely fast

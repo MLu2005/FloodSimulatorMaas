@@ -1,6 +1,9 @@
 """
 The K-Shortest Path Router for Behavioral Suboptimality
 
+Contributor: Michael- aligned this router with the shared local-knowledge,
+information-access, and information-lag routing model.
+
 This router extends the static routing concept by computing multiple candidate
 paths and selecting one based on agent behavioral traits. This models real-world
 behaviors where agents may intentionally or unintentionally choose suboptimal routes.

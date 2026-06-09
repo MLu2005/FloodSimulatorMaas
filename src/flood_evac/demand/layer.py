@@ -94,11 +94,13 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
             "risk_tolerance": behavior.risk_tolerance_baseline,
             "max_flood_depth_crossable": behavior.max_flood_depth_crossable_baseline,
             "evacuation_order_adherence": behavior.evacuation_order_adherence_baseline,
+            # Routing/local-knowledge traits by Michael
             "local_knowledge": behavior.local_knowledge_baseline,
             "known_exit_count": behavior.known_exit_count_baseline,
             "lookahead_edges": behavior.lookahead_edges_baseline,
             "route_discovery_mode": behavior.route_discovery_mode,
             "route_discovery_delay_ticks": behavior.route_discovery_delay_ticks_baseline,
+            # End of routing/local-knowledge traits by Michael
             "panic_level": behavior.panic_level_baseline,
             "household_size": 1,
         # End of Written by Alexander
@@ -187,11 +189,13 @@ def _sample_behavior(behavior: BehaviorConfig, rng: random.Random) -> dict:
             min(1.5, rng.uniform(base_depth * 0.85, base_depth * 1.15))
         ),
         "evacuation_order_adherence": _clamp_uniform(behavior.evacuation_order_adherence_baseline),
+        # Routing/local-knowledge traits by Michael
         "local_knowledge": _clamp_uniform(behavior.local_knowledge_baseline),
         "known_exit_count": behavior.known_exit_count_baseline,
         "lookahead_edges": behavior.lookahead_edges_baseline,
         "route_discovery_mode": behavior.route_discovery_mode,
         "route_discovery_delay_ticks": behavior.route_discovery_delay_ticks_baseline,
+        # End of routing/local-knowledge traits by Michael
         "panic_level": panic_level,  # DEPENDENT ON household_size
         "household_size": household_size,
     }

@@ -1,6 +1,9 @@
 """
 The Congestion-Aware Router, it actively watches the queue buildups at intersections
 
+Contributor: Michael - congestion-aware route costs integrated with local
+knowledge, information access, information lag, and adaptive rerouting.
+
 When calculating the cost of a road, it combines the free-flow driving time with 
 a penalty for how backed up the queue is. The `congestion_weight` dictates how 
 much agents hate sitting in traffic versus just taking a longer but clearer route

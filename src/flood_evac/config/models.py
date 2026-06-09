@@ -364,7 +364,8 @@ class BehaviorConfig(BaseModel):
         le=1.0,
         description="Baseline compliance with mandatory evacuation orders [0.0-1.0]",
     )
-    
+
+    # Routing/local-knowledge behavior fields by Michael
     local_knowledge_baseline: float = Field(
         default=0.3,
         ge=0.0,
@@ -398,6 +399,7 @@ class BehaviorConfig(BaseModel):
         ge=0,
         description="Ticks spent searching before delayed_global agents use full-graph route discovery",
     )
+    # End of routing/local-knowledge behavior fields by Michael
     
     panic_level_baseline: float = Field(
         default=0.2,

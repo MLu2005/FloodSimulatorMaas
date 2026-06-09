@@ -1,9 +1,12 @@
 """
 The Routing Policy Protocol
 
+Contributor: Michael - routing policy interface used by the local-knowledge,
+information-aware, adaptive, and congestion-aware routing implementations.
+
 This lays out the exact interface that every routing strategy needs to implement
 We're using `typing.Protocol` here, so as long as a router class has these methods, 
-it works—no strict base class inheritance needed
+it works—no strict base class inheritance is needed
 """
 from __future__ import annotations
 

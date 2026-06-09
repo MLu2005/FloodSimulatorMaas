@@ -1,6 +1,9 @@
 """
 The Adaptive Router
 
+Contributor: Michael - compliance-gated rerouting, lookahead-limited blockage
+checks, and reroute reason tracking.
+
 This strategy acts just like the Static Router when finding a path, but it 
 actively monitors the network and recalculates when things go wrong
 

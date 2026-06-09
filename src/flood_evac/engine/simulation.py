@@ -106,6 +106,7 @@ class SimulationEngine:
         from flood_evac.engine.metrics import MetricsCollector
         self._metrics_collector = MetricsCollector(config)
         self.godot_frames: list[dict] = []
+        # Routing known-exit cache by Michael
         self._known_exit_cache: dict[tuple[int, int], list[int]] = {}
 
         # Written by Alexander - Ambulance manager for trapped agent evacuation
@@ -367,6 +368,7 @@ class SimulationEngine:
             self.movement_engine.try_admit_to_edge(agent, edge_key)
 
     def _compute_agent_route(self, agent, graph) -> list[int]:
+        # Routing/local-knowledge and known-exit route selection by Michael
         route = self.router.compute_route(
             agent,
             graph,
@@ -399,6 +401,7 @@ class SimulationEngine:
         return []
 
     def _allows_global_route_discovery(self, agent) -> bool:
+        # Route-discovery fallback timing by Michael
         mode = getattr(agent, "route_discovery_mode", "fallback_full_graph")
         if mode == "fallback_full_graph":
             return True
@@ -421,6 +424,7 @@ class SimulationEngine:
             agent.route_discovery_mode = old_mode
 
     def _known_exit_ids(self, agent) -> list[int]:
+        # Per-agent known-exit selection by Michael
         requested = int(getattr(agent, "known_exit_count", 0) or 0)
         if requested <= 0 or requested >= len(self.exit_node_ids):
             exits = list(self.exit_node_ids)

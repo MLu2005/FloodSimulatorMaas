@@ -1,6 +1,9 @@
 """
 The Router Factory
 
+Contributor: Michael - routing factory integration for static, adaptive, and
+congestion-aware routing variants.
+
 This wires up the right routing policy based on the `RoutingConfig`
 It just maps the requested strategy (like 'static' or 'adaptive') to the actual 
 router class and hands it the parameters it needs

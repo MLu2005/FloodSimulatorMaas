@@ -1,6 +1,9 @@
 """
 Routing layer for the flood evacuation simulation engine. 
 
+Contributor: Michael - local-knowledge, information-aware, adaptive, and
+congestion-aware routing exports.
+
 Public API:
     RoutingPolicy         — Structural Protocol (RTE-01)
     StaticRouter          — Route once, never reroutes (RTE-02)
